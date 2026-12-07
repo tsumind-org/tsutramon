@@ -1,10 +1,10 @@
 {
-  "chupNgay": "01/12/2026",
+  "chupNgay": "07/12/2026",
   "nguon": "GitHub REST /repos/{owner}/{repo}/contributors + /releases; scripts/ban-quyen-github.mjs",
   "tacGia": {
     "ten": "TsuMIND",
     "repo": "tsumind-org/tsutramon",
-    "commit": 111
+    "commit": 117
   },
   "dongTacGia": {
     "repo": "zhongyang219/TrafficMonitor",
