@@ -35,7 +35,7 @@ trắng/đen đơn sắc, cú tròn viền xanh lơ - các kiểu trong "Đổi 
 
    ```bash
    .venv/bin/pip install "opencv-contrib-python-headless>=4.10,<5"     # OpenCV 5 không đọc được mô hình .pb
-   curl -sSLo /tmp/EDSR_x4.pb https://raw.githubusercontent.com/Saafke/EDSR_Tensorflow/master/models/EDSR_x4.pb
+   # tải models/EDSR_x4.pb của repo GitHub Saafke/EDSR_Tensorflow (Apache-2.0) về /tmp/EDSR_x4.pb
    .venv/bin/python tools/brand/prepare_source.py --raw assets/brand/source/raw/logo-tsutramon-raw.png --sr-model /tmp/EDSR_x4.pb
    ```
 
