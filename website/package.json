@@ -14,11 +14,11 @@
     "chup:ban-quyen": "node scripts/ban-quyen-github.mjs"
   },
   "devDependencies": {
-    "@axe-core/playwright": "4.14.0",
+    "@axe-core/playwright": "4.14.1",
     "astro": "7.4.13",
-    "knip": "6.48.0",
+    "knip": "6.49.0",
     "marked": "18.3.0",
     "playwright": "1.65.1",
-    "wrangler": "4.167.0"
+    "wrangler": "4.169.0"
   }
 }
