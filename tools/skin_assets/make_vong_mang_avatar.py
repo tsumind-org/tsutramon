@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Dựng avatar skin tsumind_VongMang: vòng mạng của ảnh cũ + dấu cú TsuMIND ở giữa (bỏ chữ cũ vẽ sẵn).
+"""Dựng avatar skin 03_VongMang_Toi: vòng mạng của ảnh cũ + dấu cú TsuMIND ở giữa (bỏ chữ cũ vẽ sẵn).
 
   python tools/skin_assets/make_vong_mang_avatar.py <ảnh vòng mạng> <tsumind-mark.png> <ra.png>
 
 Dải chữ cũ được vá bằng chính vòng mạng xoay 90°; dấu cú lấy từ tsumind-standards
-assets/brand/tsumind/source/master/tsumind-mark.png. Sau đó chạy make_skins.py --only tsumind_VongMang.
+assets/brand/tsumind/source/master/tsumind-mark.png. Sau đó chạy make_skins.py --only 03_VongMang_Toi.
 """
 import sys
 from PIL import Image, ImageDraw, ImageFilter

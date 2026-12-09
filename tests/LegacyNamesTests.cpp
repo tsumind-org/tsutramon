@@ -165,29 +165,88 @@ static void TestNguonDiTru()
     CHECK(asked.size() == 2 && asked[0] == L"tsutramon" && asked[1] == L"tsudev-trafficmonitor");
 }
 
-// TM7: skin "tsudev_*" -> "tsumind_*"; tên khác (skin người dùng, skin dự án gốc) giữ nguyên.
+// TM7: skin "tsudev_*" -> "tsumind_*"; SK1: mọi skin đi kèm -> "<NN>_<TênMôTả>_<Sang|Toi>"; tên khác (skin người dùng)
+// giữ nguyên. Mọi tên cũ của cả hai lần đổi đi thẳng tới tên cuối.
+static bool EndsWith(const std::wstring& s, const std::wstring& tail)
+{
+    return s.size() >= tail.size() && s.compare(s.size() - tail.size(), tail.size(), tail) == 0;
+}
+
 static void TestDoiTenSkin()
 {
-    CHECK(MigrateSkinName(L"0_tsudev_Cu") == L"0_tsumind_Cu");
-    CHECK(MigrateSkinName(L"tsudev_DoThi_Sang") == L"tsumind_DoThi_Sang");
-    CHECK(MigrateSkinName(L"tsudev_DoThi_Toi") == L"tsumind_DoThi_Toi");
-    CHECK(MigrateSkinName(L"tsudev_Logo") == L"tsumind_Logo");
-    CHECK(MigrateSkinName(L"tsudev_VongMang") == L"tsumind_VongMang");
-    CHECK(MigrateSkinName(L"TSUDEV_LOGO") == L"tsumind_Logo");          // đường dẫn Windows không phân biệt hoa/thường
-    CHECK(MigrateSkinName(L"tsumind_Logo") == L"tsumind_Logo");         // đã là tên mới: không đổi (chạy lại an toàn)
+    CHECK(MigrateSkinName(L"0_tsudev_Cu") == L"01_CuTsuMIND_Sang");     // bản <= 26.11.2502
+    CHECK(MigrateSkinName(L"0_tsumind_Cu") == L"01_CuTsuMIND_Sang");    // bản 26.12.0101
+    CHECK(MigrateSkinName(L"tsudev_DoThi_Sang") == L"04_DoThi_Sang");
+    CHECK(MigrateSkinName(L"tsumind_DoThi_Toi") == L"05_DoThi_Toi");
+    CHECK(MigrateSkinName(L"tsudev_Logo") == L"02_LogoTsuTramon_Toi");
+    CHECK(MigrateSkinName(L"tsumind_VongMang") == L"03_VongMang_Toi");
+    CHECK(MigrateSkinName(L"GiaoDien10_Doc") == L"07_GonDoc_Sang");
+    CHECK(MigrateSkinName(L"GiaoDien10") == L"06_GonNgang_Sang");       // không nhầm tiền tố với GiaoDien10_Doc
+    CHECK(MigrateSkinName(L"GiaoDien03") == L"09_HoDem_Toi");
+    CHECK(MigrateSkinName(L"TSUDEV_LOGO") == L"02_LogoTsuTramon_Toi");   // đường dẫn Windows không phân biệt hoa/thường
+    CHECK(MigrateSkinName(L"giaodien11") == L"08_OMau_Toi");
+    CHECK(MigrateSkinName(L"02_LogoTsuTramon_Toi") == L"02_LogoTsuTramon_Toi");   // đã là tên mới: chạy lại an toàn
+    CHECK(MigrateSkinName(kDefaultSkin) == kDefaultSkin);
     CHECK(MigrateSkinName(L"xxx1") == L"xxx1");
     CHECK(MigrateSkinName(L"tsudev_Khac") == L"tsudev_Khac");           // skin người dùng tự đặt tên: không đụng
+    CHECK(MigrateSkinName(L"GiaoDien12") == L"GiaoDien12");
+    CHECK(MigrateSkinName(L"0_MacDinh") == L"0_MacDinh");               // skin đã gỡ: không đổi sang skin khác
     CHECK(MigrateSkinName(L"") == L"");
     CHECK(IsRenamedSkin(L"tsudev_DoThi_Toi"));
-    CHECK(!IsRenamedSkin(L"tsumind_DoThi_Toi"));
+    CHECK(IsRenamedSkin(L"tsumind_DoThi_Toi"));
+    CHECK(!IsRenamedSkin(L"05_DoThi_Toi"));
     CHECK(!IsRenamedSkin(L"0_default_"));
-    // Mọi tên mới khác nhau và không tự đổi tiếp (không có chuỗi đổi tên).
+    // Tên cũ không trùng nhau; không tên mới nào lại là tên cũ (không chuỗi đổi tên); mọi tên mới theo mẫu
+    // "<2 chữ số>_<...>_<Sang|Toi>" và skin mặc định là tên mới nhỏ nhất (đứng đầu danh sách thư mục).
+    std::set<std::wstring> new_names;
     for (const auto& a : kSkinRenames)
     {
-        CHECK(MigrateSkinName(a.new_name) == a.new_name);
+        const std::wstring n = a.new_name;
+        new_names.insert(n);
+        CHECK(MigrateSkinName(n) == n);
+        CHECK(n.size() > 3 && n[0] >= L'0' && n[0] <= L'9' && n[1] >= L'0' && n[1] <= L'9' && n[2] == L'_');
+        CHECK(EndsWith(n, L"_Sang") || EndsWith(n, L"_Toi"));
+        CHECK(n >= std::wstring(kDefaultSkin));
         for (const auto& b : kSkinRenames)
-            CHECK(&a == &b || std::wstring(a.new_name) != b.new_name);
+            CHECK(&a == &b || !EqualsNoCase(a.old_name, b.old_name));
     }
+    CHECK(new_names.size() == 13);
+    std::set<std::wstring> prefixes;
+    for (const auto& n : new_names)
+        prefixes.insert(n.substr(0, 2));
+    CHECK(prefixes.size() == new_names.size());                          // mỗi skin một số thứ tự
+}
+
+// SK1: dọn thư mục skin cũ còn sót sau khi giải nén bản mới đè bản cũ.
+static void TestDonThuMucSkinCu()
+{
+    const std::vector<std::wstring> goc{ L"skin.ini", L"background.bmp", L"background_l.bmp" };
+    const std::vector<std::wstring> khong_chon{ L"05_DoThi_Toi", L"", L"" };
+    auto co = [](const std::wstring&) { return true; };
+    auto khong = [](const std::wstring&) { return false; };
+    CHECK(ShouldRemoveObsoleteSkinFolder(L"GiaoDien03", goc, false, khong_chon, co));
+    CHECK(ShouldRemoveObsoleteSkinFolder(L"tsudev_Logo", std::vector<std::wstring>{ L"skin.ini", L"background.png",
+        L"background_l.png", L"Thumbs.db" }, false, khong_chon, co));
+    CHECK(ShouldRemoveObsoleteSkinFolder(L"0_MacDinh", goc, false, khong_chon, khong));    // đã gỡ: không cần tên mới
+    // Tên mới CHƯA có trên đĩa (giải nén dở, bản cũ chạy lại): giữ.
+    CHECK(!ShouldRemoveObsoleteSkinFolder(L"GiaoDien03", goc, false, khong_chon, khong));
+    // Đang chọn (cấu hình chưa di trú, hoặc skin đã gỡ vẫn đang dùng): giữ.
+    CHECK(!ShouldRemoveObsoleteSkinFolder(L"0_MacDinh", goc, false, std::vector<std::wstring>{ L"0_macdinh" }, co));
+    CHECK(!ShouldRemoveObsoleteSkinFolder(L"GiaoDien03", goc, false, std::vector<std::wstring>{ L"", L"GiaoDien03" }, co));
+    // Người dùng thêm tệp/thư mục con: giữ.
+    CHECK(!ShouldRemoveObsoleteSkinFolder(L"GiaoDien03", std::vector<std::wstring>{ L"skin.ini", L"anh-cua-toi.png" },
+        false, khong_chon, co));
+    CHECK(!ShouldRemoveObsoleteSkinFolder(L"GiaoDien03", goc, true, khong_chon, co));
+    // Skin người dùng, skin tên mới: không bao giờ xoá.
+    CHECK(!ShouldRemoveObsoleteSkinFolder(L"SkinCuaToi", goc, false, khong_chon, co));
+    CHECK(!ShouldRemoveObsoleteSkinFolder(L"09_HoDem_Toi", goc, false, khong_chon, co));
+    CHECK(!ShouldRemoveObsoleteSkinFolder(kDefaultSkin, goc, false, khong_chon, co));
+    // Thư mục rỗng của skin cũ: xoá.
+    CHECK(ShouldRemoveObsoleteSkinFolder(L"GiaoDien09", std::vector<std::wstring>{}, false, khong_chon, co));
+    // Lớp gọi được hỏi đúng tên mới.
+    std::wstring hoi;
+    ShouldRemoveObsoleteSkinFolder(L"tsumind_Logo", goc, false, khong_chon, [&](const std::wstring& n) { hoi = n; return true; });
+    CHECK(hoi == L"02_LogoTsuTramon_Toi");
 }
 
 int main()
@@ -198,6 +257,7 @@ int main()
     TestMucTuKhoiDong();
     TestNguonDiTru();
     TestDoiTenSkin();
+    TestDonThuMucSkinCu();
     std::cout << "LegacyNamesTests: " << g_passed << " dat, " << g_failed << " that bai\n";
     return g_failed == 0 ? 0 : 1;
 }

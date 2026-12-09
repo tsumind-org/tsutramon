@@ -30,6 +30,22 @@ lịch sử ở `logs/STATE.md`. Mỗi Phase một ngữ cảnh; xong Phase thì
 
 Tiêu chí nghiệm thu: mục 6 phiếu TM7 + mục 4 phiếu TMD1.
 
+## Phase SK1 - Logo mới chú cú ô bo góc + chuẩn hoá tên thư mục skins (chủ dự án yêu cầu 10/12/2026)
+
+- [x] Ảnh thô `logo-tsutramon.png` (gốc repo) → `assets/brand/source/raw/`; `tools/brand/prepare_source.py` tách nền sáng +
+      bóng đổ bằng khớp hình học ô bo góc (mép khử răng cưa, không viền trắng) + siêu phân giải EDSR x4 → ảnh gốc 1024 RGBA
+- [x] `build_brand.py` nhận ảnh gốc có alpha; đo lại `mark_box`/`mark_small_box`, `logo_accent`; sinh lại icon exe/khay
+      (`check_tray_icons.py` ≥ 3:1 ĐẠT), ảnh Giới thiệu, favicon/PWA/og-image, `brand/*.{png,webp,avif}`; skin Logo + Đồ thị
+- [x] 13 skin đi kèm → `<NN>_<TenMoTa>_<Sang|Toi>` (`git mv` thư mục + ảnh xem trước); `LegacyNames::kSkinRenames` đi
+      thẳng tới tên cuối (cả `tsudev_*`, `tsumind_*`, `GiaoDien*`); dọn thư mục tên cũ còn sót khi khởi động
+      (`ShouldRemoveObsoleteSkinFolder`: chỉ khi có tên mới, không đang chọn, chỉ tệp của bản phát hành) + test
+- [x] Tài liệu: Kho giao diện vi/en, hướng dẫn tạo skin, README, `assets/brand/README.md`, AGENTS B.3/B.4, UpdateLog
+- [ ] PR xanh + gộp; deploy website; thử thật trên Windows (build CI): danh sách skin, đổi skin, nâng cấp từ 26.12.0101
+      giải nén đè (thư mục cũ tự dọn, skin đang chọn giữ màu)
+
+Tiêu chí nghiệm thu: CI xanh (gồm "Kiểm thử C++" LegacyNames, build `/WX`), `build_brand.py --check` khớp, website
+production hiện favicon/og mới, thử thật Windows ĐẠT.
+
 ## Phase TM7b - Phần chờ của TM7 (làm ngay khi điều kiện đạt, không chờ phiếu mới)
 
 - [ ] **TM5 - máy chủ đăng nhập**: mở khoá khi discovery `https://<máy chủ mới>/oidc/.well-known/openid-configuration`

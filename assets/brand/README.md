@@ -4,11 +4,12 @@ Một ảnh gốc, một script, mọi logo/icon/favicon sinh ra từ đó. **Kh
 
 | Tệp | Là gì |
 | --- | --- |
-| `source/logo-tsutramon.png` | **Ảnh gốc** (1040x1040, nền đen) = huy hiệu TsuMIND `tsumind-emblem.png` của bộ quy ước (TM7, 01/12/2026) ghép lên nền đen. Nguồn duy nhất. |
-| `brand.json` | Cấu hình: tham số tách nền, ô cắt dấu hiệu thu gọn, màu nền đặc |
+| `source/raw/logo-tsutramon-raw.png` | **Ảnh thô** chủ dự án đưa (10/12/2026, SK1): ô vuông bo góc chú cú xanh lam trên nền sáng có bóng đổ, 1408x768. Giữ nguyên để truy nguồn và làm lại. |
+| `source/logo-tsutramon.png` | **Ảnh gốc** 1024x1024 RGBA nền trong suốt, sinh từ ảnh thô bằng `tools/brand/prepare_source.py` (khớp hình học ô bo góc + siêu phân giải EDSR x4). Nguồn duy nhất của mọi sản phẩm bên dưới. |
+| `brand.json` | Cấu hình: ô cắt dấu hiệu thu gọn, màu nền đặc/màu nhấn, tham số tách nền (chỉ cho ảnh gốc kiểu cũ nền đen) |
 | `fonts/BeVietnamPro-*.ttf` | Phông vẽ chữ lên og-image và ảnh hộp thoại Giới thiệu (SIL OFL 1.1, `fonts/OFL.txt`) |
 | `logo-tsutramon.{png,webp,avif}` | Logo đầy đủ, **nền trong suốt**, 1024x1024 (sinh ra) |
-| `mark-tsutramon.{png,webp,avif}` | Dấu hiệu thu gọn: mặt cú cắt từ logo, không chữ, ô bo góc 512x512 (sinh ra) |
+| `mark-tsutramon.{png,webp,avif}` | Dấu hiệu thu gọn: mặt cú phóng to cắt từ logo, ô bo góc 512x512 - dùng cho icon <= 40 px (sinh ra) |
 
 ## Sinh lại
 
@@ -17,7 +18,7 @@ python3 -m venv .venv && .venv/bin/pip install "pillow>=11.3" numpy scipy
 .venv/bin/python tools/brand/build_brand.py            # ~2 phút (nén PNG/AVIF mức cao)
 .venv/bin/python tools/brand/build_brand.py --check    # chỉ kiểm, không ghi
 # Skin mang logo và dấu hiệu nhỏ trên skin đồ thị (cần phông Segoe UI cho ảnh xem trước):
-cd tools/skin_assets && ../../.venv/bin/python make_skins.py --font /mnt/c/Windows/Fonts/segoeui.ttf --only tsumind_Logo \
+cd tools/skin_assets && ../../.venv/bin/python make_skins.py --font /mnt/c/Windows/Fonts/segoeui.ttf --only 02_LogoTsuTramon_Toi \
   && ../../.venv/bin/python make_skins_dothi.py --font /mnt/c/Windows/Fonts/segoeui.ttf
 ```
 
@@ -29,14 +30,24 @@ trắng/đen đơn sắc, cú tròn viền xanh lơ - các kiểu trong "Đổi 
 
 ## Đổi logo
 
-1. Thay `source/logo-tsutramon.png` (vuông, cạnh >= 1024 px, nền đen đặc hoặc trong suốt).
-2. Mở ảnh, đo lại `mark_box` / `mark_small_box` trong `brand.json` (ô vuông quanh mặt cú, không dính chữ). Cú giữ nguyên hình,
-   chỉ đổi cỡ/vị trí ⇒ tìm ô mới bằng tương quan chéo với ô cũ (TM7: hệ số 0,94, tương quan 0,955).
-3. Chạy các lệnh ở trên, xem lại icon ở 16/32/48 px và og-image, rồi commit cả ảnh gốc lẫn sản phẩm.
+1. Đặt ảnh thô vào `source/raw/logo-tsutramon-raw.png` rồi tạo ảnh gốc trong suốt (bỏ nền sáng + bóng đổ, mép là
+   đường cong toán học nên không viền trắng, không vỡ hạt):
+
+   ```bash
+   .venv/bin/pip install "opencv-contrib-python-headless>=4.10,<5"     # OpenCV 5 không đọc được mô hình .pb
+   curl -sSLo /tmp/EDSR_x4.pb https://raw.githubusercontent.com/Saafke/EDSR_Tensorflow/master/models/EDSR_x4.pb
+   .venv/bin/python tools/brand/prepare_source.py --raw assets/brand/source/raw/logo-tsutramon-raw.png --sr-model /tmp/EDSR_x4.pb
+   ```
+
+   Script kiểm SHA-256 ghim của mô hình (không commit, 38 MB); EDSR trên CPU mất ~7 phút. Bỏ `--sr-model` thì phóng LANCZOS.
+   Logo dạng khác (không phải ô bo góc) ⇒ thay ảnh gốc trực tiếp bằng PNG vuông >= 1024 px nền trong suốt.
+2. Đo lại `mark_box` / `mark_small_box` trong `brand.json` (ô vuông quanh mặt cú; ô nhỏ chặt hơn cho mắt to ở 16-20 px).
+3. Chạy `build_brand.py` + sinh lại skin như trên, xem icon ở 16/32/48 px, `tools/check_tray_icons.py` (>= 3:1) và og-image,
+   rồi commit ảnh thô, ảnh gốc lẫn sản phẩm.
 
 ## Vì sao không có SVG
 
-Logo là ảnh minh họa có quầng sáng và chuyển màu; dò nét ra SVG làm mất chi tiết rõ rệt. Thay vào đó website dùng
+Logo là ảnh minh họa có chuyển màu và tia sáng; dò nét ra SVG làm mất chi tiết rõ rệt. Thay vào đó website dùng
 `<picture>` AVIF -> WebP -> PNG (component `website/src/components/AnhThuongHieu.astro`), mọi cỡ icon thu nhỏ bằng LANCZOS
 từ bản gốc kèm làm nét nhẹ ở cỡ <= 48 px, nên hiển thị sắc nét trên màn hình mật độ cao.
 

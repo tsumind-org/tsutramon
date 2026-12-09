@@ -1,28 +1,39 @@
 {
-  "_ghi_chu": "Cấu hình dây chuyền thương hiệu (tools/brand/build_brand.py). Đổi logo: thay source/, sửa ô cắt nếu cần, chạy lại script. Toạ độ tính theo ảnh nguồn (px).",
+  "_ghi_chu": "Cấu hình dây chuyền thương hiệu (tools/brand/build_brand.py). Đổi logo: đặt ảnh thô vào source/raw/, chạy tools/brand/prepare_source.py, sửa ô cắt nếu cần, chạy lại build_brand.py. Toạ độ tính theo ảnh nguồn 1024 px.",
   "source": "source/logo-tsutramon.png",
   "name": "tsutramon",
   "background": {
-    "_ghi_chu": "Nền ảnh nguồn là đen đặc. Vùng tối (max RGB < seed_max) nối với mép ảnh là nền; quầng sáng gần mép lấy alpha theo độ sáng (gỡ nhân trước với nền đen).",
+    "_ghi_chu": "Chỉ dùng khi ảnh nguồn KHÔNG có kênh alpha (nền đen đặc kiểu cũ). Ảnh nguồn hiện tại đã trong suốt (prepare_source.py) nên bỏ qua bước này.",
     "seed_max": 12,
     "open_px": 7,
     "soft_band_px": 13,
     "soft_lo": 6,
     "soft_hi": 60
   },
-  "mark_box": [276, 176, 765, 665],
-  "mark_small_box": [318, 232, 722, 636],
+  "mark_box": [
+    120,
+    110,
+    904,
+    894
+  ],
+  "mark_small_box": [
+    190,
+    220,
+    834,
+    864
+  ],
   "mark_radius": 0.22,
   "colors": {
-    "_ghi_chu": "Màu nền đặc cho apple-touch/maskable/og-image: bg-base chế độ Tối (.standards/tokens/tokens.css). logo_accent lấy từ logo (xanh lơ); nút/hoạ tiết og-image lấy màu bản sắc từ .standards/tokens/products/trafficmonitor.json.",
+    "_ghi_chu": "Màu nền đặc cho apple-touch/maskable/og-image: bg-base chế độ Tối (.standards/tokens/tokens.css). logo_accent lấy từ logo (xanh lam sáng của cú, viền icon khay + quầng og-image); nút/hoạ tiết og-image lấy màu bản sắc từ .standards/tokens/products/trafficmonitor.json.",
     "bg": "#0A0A0A",
     "surface": "#111111",
     "border": "#242424",
     "text": "#EDEDED",
     "text2": "#B4B4B4",
-    "logo_accent": "#3FB6F5",
+    "logo_accent": "#6CB4F0",
     "about_bg": "#FFFFFF",
     "about_text": "#0A0A0A",
     "about_accent": "#1565C0"
-  }
+  },
+  "raw": "source/raw/logo-tsutramon-raw.png"
 }

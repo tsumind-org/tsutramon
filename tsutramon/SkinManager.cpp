@@ -8,10 +8,56 @@ CSkinManager CSkinManager::m_instance;
 
 const std::wstring SKIN_SETTINGS_PREFIX = L"skin_";
 
+//SK1: xoá thư mục skin đi kèm tên cũ còn sót khi giải nén bản mới đè bản cũ (quyết định ở LegacyNames::ShouldRemoveObsoleteSkinFolder).
+//Lỗi (thiếu quyền ghi, tệp đang mở) bỏ qua: lần khởi động sau thử lại, danh sách skin chỉ trùng lặp chứ không hỏng.
+static void RemoveObsoleteBundledSkinFolders(const std::wstring& skin_path)
+{
+    const std::wstring selected[] = { theApp.m_cfg_data.m_skin_name, theApp.m_cfg_data.skin_name_dark_mode, theApp.m_cfg_data.skin_name_light_mode };
+    std::vector<std::wstring> folders;
+    CCommon::GetFiles((skin_path + L"*").c_str(), [&](const wstring& name)
+        {
+            if (name != L"." && name != L".." && CCommon::IsFolder(skin_path + name))
+                folders.push_back(name);
+        });
+    for (const auto& folder : folders)
+    {
+        const std::wstring dir = skin_path + folder + L"\\";
+        std::vector<std::wstring> entries;
+        bool has_subfolder = false;
+        WIN32_FIND_DATAW fd{};
+        HANDLE find = FindFirstFileW((dir + L"*").c_str(), &fd);
+        if (find == INVALID_HANDLE_VALUE)
+            continue;
+        do
+        {
+            const std::wstring name = fd.cFileName;
+            if (name == L"." || name == L"..")
+                continue;
+            if ((fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) || (fd.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT))
+                has_subfolder = true;
+            entries.push_back(name);
+        } while (FindNextFileW(find, &fd));
+        FindClose(find);
+
+        auto exists = [&](const std::wstring& new_name) { return CCommon::IsFolder(skin_path + new_name); };
+        if (!LegacyNames::ShouldRemoveObsoleteSkinFolder(folder, entries, has_subfolder, selected, exists))
+            continue;
+        for (const auto& file : entries)
+        {
+            const std::wstring file_path = dir + file;
+            SetFileAttributesW(file_path.c_str(), FILE_ATTRIBUTE_NORMAL);    //Thumbs.db/desktop.ini thường là tệp ẩn/hệ thống
+            DeleteFileW(file_path.c_str());
+        }
+        RemoveDirectoryW((skin_path + folder).c_str());
+    }
+}
+
 void CSkinManager::Init()
 {
     if (!m_init)    //Tránh tải lặp lại
     {
+        RemoveObsoleteBundledSkinFolders(theApp.m_skin_path);
+
         //Lấy tên của tất cả skin
         CCommon::GetFiles((theApp.m_skin_path + L"*").c_str(), [&](const wstring& file_name)
             {
@@ -27,7 +73,7 @@ void CSkinManager::Init()
         for (const std::wstring& section_skin_name : skin_data_app_names)
         {
             std::wstring app_name = SKIN_SETTINGS_PREFIX + section_skin_name;
-            //TM7: mục [skin_tsudev_*] của bản cũ nạp vào skin tsumind_* - chỉ khi chưa có mục tên mới (tên mới thắng) TMNC-EXCEPTION: tên cũ để di trú
+            //TM7/SK1: mục [skin_<tên cũ>] của bản cũ nạp vào skin tên mới - chỉ khi chưa có mục tên mới (tên mới thắng) TMNC-EXCEPTION: tên cũ để di trú
             const std::wstring skin_name = LegacyNames::MigrateSkinName(section_skin_name);
             if (skin_name != section_skin_name
                 && std::find(skin_data_app_names.begin(), skin_data_app_names.end(), skin_name) != skin_data_app_names.end())
