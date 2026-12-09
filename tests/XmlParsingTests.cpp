@@ -203,7 +203,7 @@ static void TestRealSkins(const std::string& skins_dir)
         count++;
     } while (FindNextFileA(find, &data));
     FindClose(find);
-    CHECK(count >= 2);      //tsumind_DoThi_Sang, tsumind_DoThi_Toi
+    CHECK(count >= 2);      //04_DoThi_Sang, 05_DoThi_Toi
 }
 
 int main(int argc, char* argv[])

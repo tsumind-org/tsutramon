@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """Sinh các skin của TsuMIND cho cửa sổ nổi.
 
-  tsumind-cu.png        chú cú mascot TsuMIND (nền trong suốt)  -> skin mặc định  0_tsumind_Cu   (nền sáng)
-  tsumind-vong-mang.png avatar cú TsuMIND trong vòng mạng        -> skin           tsumind_VongMang (nền tối)  (make_vong_mang_avatar.py)
+  tsumind-cu.png        chú cú mascot TsuMIND (nền trong suốt)  -> skin mặc định  01_CuTsuMIND_Sang   (nền sáng)
+  tsumind-vong-mang.png avatar cú TsuMIND trong vòng mạng        -> skin           03_VongMang_Toi (nền tối)  (make_vong_mang_avatar.py)
   assets/brand/logo-tsutramon.png (logo sản phẩm, sinh bởi tools/brand/build_brand.py)
-                                                               -> skin           tsumind_Logo     (nền đen)
+                                                               -> skin           02_LogoTsuTramon_Toi     (nền đen)
 
 Ảnh nền vẽ ở tỉ lệ 1,5 so với kích thước cửa sổ trong skin.ini (giống các skin có sẵn): cửa sổ lớn 232x55 -> 348x82,
 cửa sổ nhỏ 232x40 -> 348x59. Ảnh xem trước cho KhoGiaoDien.md lưu ở Screenshots/skins/.
 Màu lấy từ token TsuMIND (tsumind-standards/tokens). Cần Pillow.
 
-  python3 tools/skin_assets/make_skins.py --font C:/Windows/Fonts/segoeui.ttf [--only tsumind_Logo]
+  python3 tools/skin_assets/make_skins.py --font C:/Windows/Fonts/segoeui.ttf [--only 02_LogoTsuTramon_Toi]
 """
 from __future__ import annotations
 
@@ -177,16 +177,16 @@ def main() -> None:
     cu = cu.crop(cu.getbbox())
     vong = circle_crop(Image.open(HERE / "tsumind-vong-mang.png"))
     # Nền sáng (token light): bg-surface -> bg-base, viền border-strong, chữ text-primary
-    if want("0_tsumind_Cu"):
-        build("0_tsumind_Cu", cu, "#FFFFFF", "#E3EDF8", "#9FB8D4", "#1C2B3A", None, a.font)
+    if want("01_CuTsuMIND_Sang"):
+        build("01_CuTsuMIND_Sang", cu, "#FFFFFF", "#E3EDF8", "#9FB8D4", "#1C2B3A", None, a.font)
     # Nền tối (token dark): bg-surface -> bg-base, viền border, chữ text-primary, quầng sáng primary
-    if want("tsumind_VongMang"):
-        build("tsumind_VongMang", vong, "#16263C", "#0F1B2D", "#3F5B80", "#E6EDF5", "#66A3F2", a.font, art_scale=0.8)
+    if want("03_VongMang_Toi"):
+        build("03_VongMang_Toi", vong, "#16263C", "#0F1B2D", "#3F5B80", "#E6EDF5", "#66A3F2", a.font, art_scale=0.8)
     # Nền đen (bảng màu Tối của website: bg-surface #111111 -> bg-base #0A0A0A), viền và quầng sáng lấy màu xanh lơ
     # của logo, chữ text-primary #EDEDED (tương phản 17:1 trên nền)
-    if want("tsumind_Logo"):
+    if want("02_LogoTsuTramon_Toi"):
         logo = Image.open(ROOT / "assets/brand/logo-tsutramon.png").convert("RGBA")
-        build("tsumind_Logo", logo.crop(logo.getbbox()), "#111111", "#0A0A0A", "#1F5F8F", "#EDEDED", "#3FB6F5", a.font,
+        build("02_LogoTsuTramon_Toi", logo.crop(logo.getbbox()), "#111111", "#0A0A0A", "#1F5F8F", "#EDEDED", "#3FB6F5", a.font,
               art_scale=1.0)
 
 

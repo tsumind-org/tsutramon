@@ -10,7 +10,7 @@ Không sửa tay bất kỳ sản phẩm sinh ra nào; muốn đổi logo thì t
 
 Sinh ra (xem assets/brand/README.md):
   assets/brand/logo-tsutramon.{png,webp,avif}  logo đầy đủ, nền trong suốt, 1024x1024
-  assets/brand/mark-tsutramon.{png,webp,avif}  dấu hiệu thu gọn (mặt cú, không chữ), 512x512
+  assets/brand/mark-tsutramon.{png,webp,avif}  dấu hiệu thu gọn (mặt cú phóng to trong ô bo góc), 512x512
   tsutramon/res/tsutramon.ico                    icon exe/cửa sổ/khay kiểu 4: 16..256 (16-40 dùng dấu hiệu thu gọn)
   tsutramon/res/about_background_hd.bmp               ảnh đầu hộp thoại Giới thiệu 479x92, 24-bit
   tsutramon/res/notifyicon{,2,3,4,5}.ico              icon vùng thông báo (khay) 16..64, các kiểu chọn trong
@@ -19,7 +19,8 @@ Sinh ra (xem assets/brand/README.md):
   website/public/og-image.png                              ảnh chia sẻ 1200x630
   website/public/brand/{logo,mark}-tsutramon.{png,webp,avif}
 
-Tách nền: ảnh gốc có nền đen đặc. Vùng tối nối với mép ảnh là nền (lan vùng + phép mở hình thái để cắt khe hẹp
+Ảnh gốc hiện tại đã trong suốt (ô bo góc, sinh bằng tools/brand/prepare_source.py từ ảnh thô source/raw/).
+Tách nền dưới đây chỉ chạy khi ảnh gốc KHÔNG có kênh alpha (kiểu cũ): nền đen đặc. Vùng tối nối với mép ảnh là nền (lan vùng + phép mở hình thái để cắt khe hẹp
 lọt vào trong hình); dải sát mép hình lấy alpha theo độ sáng và gỡ nhân trước với nền đen, nên quầng sáng giữ độ
 mềm trên mọi màu nền. Phần tối BÊN TRONG hình (xanh đậm) không bị đụng tới.
 """
@@ -43,7 +44,7 @@ RES = ROOT / "tsutramon/res"
 WEB = ROOT / "website/public"
 ICO_SIZES = [16, 20, 24, 28, 32, 40, 48, 64, 128, 256]
 FAVICON_SIZES = [16, 24, 32, 48, 64, 128, 256]
-SMALL_MAX = 40          # cỡ <= 40 px dùng dấu hiệu thu gọn (chữ "TSUMIND" của logo không đọc được ở cỡ nhỏ)
+SMALL_MAX = 40          # cỡ <= 40 px dùng dấu hiệu thu gọn (cú phóng to trong ô, đọc rõ hơn ở cỡ nhỏ)
 TINY_MAX = 20           # cỡ <= 20 px dùng ô cắt chặt hơn (mắt to hơn)
 NOTIFY_SIZES = [16, 20, 24, 28, 32, 48, 64]   # icon khay: Windows nạp cỡ 16 x DPI (100%-400%)
 
@@ -339,7 +340,8 @@ def main() -> int:
     c = cfg["colors"]
     out = Out(a.check)
 
-    cut = remove_background(src, cfg["background"])
+    # ảnh nguồn đã trong suốt (tools/brand/prepare_source.py) thì dùng thẳng; nền đen đặc kiểu cũ thì tách nền
+    cut = src.convert("RGBA") if "A" in src.getbands() else remove_background(src, cfg["background"])
     logo = trim_square(cut, 1024)
     mark = mark_tile(src, cfg["mark_box"], cfg["mark_radius"], 512)
     tiny = mark_tile(src, cfg["mark_small_box"], cfg["mark_radius"], 512)

@@ -30,9 +30,47 @@ lịch sử ở `logs/STATE.md`. Mỗi Phase một ngữ cảnh; xong Phase thì
 
 Tiêu chí nghiệm thu: mục 6 phiếu TM7 + mục 4 phiếu TMD1.
 
+## Phase SK1 - Logo mới chú cú ô bo góc + chuẩn hoá tên thư mục skins (chủ dự án yêu cầu 10/12/2026)
+
+- [x] Ảnh thô `logo-tsutramon.png` (gốc repo) → `assets/brand/source/raw/`; `tools/brand/prepare_source.py` tách nền sáng +
+      bóng đổ bằng khớp hình học ô bo góc (mép khử răng cưa, không viền trắng) + siêu phân giải EDSR x4 → ảnh gốc 1024 RGBA
+- [x] `build_brand.py` nhận ảnh gốc có alpha; đo lại `mark_box`/`mark_small_box`, `logo_accent`; sinh lại icon exe/khay
+      (`check_tray_icons.py` ≥ 3:1 ĐẠT), ảnh Giới thiệu, favicon/PWA/og-image, `brand/*.{png,webp,avif}`; skin Logo + Đồ thị
+- [x] 13 skin đi kèm → `<NN>_<TenMoTa>_<Sang|Toi>` (`git mv` thư mục + ảnh xem trước); `LegacyNames::kSkinRenames` đi
+      thẳng tới tên cuối (cả `tsudev_*`, `tsumind_*`, `GiaoDien*`); dọn thư mục tên cũ còn sót khi khởi động
+      (`ShouldRemoveObsoleteSkinFolder`: chỉ khi có tên mới, không đang chọn, chỉ tệp của bản phát hành) + test
+- [x] Tài liệu: Kho giao diện vi/en, hướng dẫn tạo skin, README, `assets/brand/README.md`, AGENTS B.3/B.4, UpdateLog
+- [ ] PR xanh + gộp; deploy website; thử thật trên Windows (build CI): danh sách skin, đổi skin, nâng cấp từ 26.12.0101
+      giải nén đè (thư mục cũ tự dọn, skin đang chọn giữ màu)
+
+Tiêu chí nghiệm thu: CI xanh (gồm "Kiểm thử C++" LegacyNames, build `/WX`), `build_brand.py --check` khớp, website
+production hiện favicon/og mới, thử thật Windows ĐẠT.
+
+## Lộ trình sau SK1 (đối soát 29 phiếu tồn 10/12/2026 - mỗi Phase một ngữ cảnh, làm từ trên xuống)
+
+> TM5 (đổi issuer OIDC) **THAY bằng NB1** - ADR-0008 bỏ tài khoản/đăng nhập (phiếu NB1R); phiếu TM5B chỉ còn là thông tin.
+
+- [ ] **Phase QU1 - Đồng bộ bộ quy ước** v10.11.0 → bản mới nhất (`scripts/sync-standards.sh --ref <nhãn>`, hai lượt, đọc
+      "Hướng dẫn nâng cấp" từng bản) + áp quy trình: HD3, KN9R, HD-0025, HD-0059 (tự duyệt/gộp, 4 rào chắn), DP-0001 (mã phiếu),
+      DP-0002 (team `maintainers`, CODEOWNERS), DP-0004 (kho bí mật `tsu-kv`), CT0 (bố cục thư mục), WR1 (an toàn ổ đĩa), NN1/UT1
+      (khai nền tảng: website → Windows; Linux/macOS dừng), LO-0023 (link-check đỏ theo lịch). Điền "Kết quả" từng phiếu.
+- [ ] **Phase NB1 - Dữ liệu tuyệt đối ở thiết bị** (NB1R, CAO): kiểm kê đường mạng; gỡ đăng nhập OIDC/JWS quyền lợi/Credential
+      Manager (`ProAuth.h`, `ProAccount`, thẻ "Tài khoản", màn đăng nhập/QR); Pro = ủng hộ tự nguyện/mã `.tsulic` ngoại tuyến;
+      `network-egress.json` + `check-network-egress.sh`; chế độ máy bay; PRIVACY. Bỏ mục TM5 + mục 4, 7 `allowlist-legacy.txt`.
+- [ ] **Phase TM9 - TsuDEV → TsuMIND phần còn lại**: HD-0007, HD-0009 (tên TrafficMonitor còn sót), HD-0062 (tài nguyên nền
+      tảng), HD-0027 (đường miễn 301 `tsudev.com`), DP-0005 (tuyên bố liên tục khoá ký, hạn 18/12), DP-0006 (winget/Scoop
+      `tsumind`, = B10), email `security@tsumind.com` (TM10).
+- [ ] **Phase CN1 - Cài đặt + cập nhật một chạm** (chặn phát hành, 5e TRƯỢT từ 23/12): HD-0071 + DP-0003 (cài theo người dùng
+      vào `TsuMIND`, `install_scope`, `silent_update`), HD-0083 (`version_raise` CI), HD9R (huy hiệu bản cũ `update_gate.badge`),
+      KN5R (một target x64, ARM64 chạy tay - đổi từ `arm64ec`, ADR repo).
+- [ ] **Phase VI1 - Chỉ tiếng Việt** (HD-0018, ADR-0021): gỡ gói ngôn ngữ khác/tài liệu `*_en-us` ở lần phát hành kế.
+- [ ] **Phase HH1 - Huy hiệu + rà quét bảo mật**: HH1 + HD4R (kế hoạch huy hiệu chi phí 0), RQ1 (rà quét sâu, dọn cảnh báo
+      Code scanning #13...).
+- [ ] **Phát hành kế** sau CN1 + NB1 + VI1 (thử thật Windows; TM11 theo phiếu riêng).
+
 ## Phase TM7b - Phần chờ của TM7 (làm ngay khi điều kiện đạt, không chờ phiếu mới)
 
-- [ ] **TM5 - máy chủ đăng nhập**: mở khoá khi discovery `https://<máy chủ mới>/oidc/.well-known/openid-configuration`
+- [~] **TM5 - máy chủ đăng nhập** (THAY bằng Phase NB1 10/12/2026 - giữ ghi chú dưới để tham khảo): mở khoá khi discovery `https://<máy chủ mới>/oidc/.well-known/openid-configuration`
       trả `issuer` mới (01/12/2026 18:20 và 23:10: `tsumind.com` vẫn trả issuer `https://tsudev.com/oidc`; scope
       `tsumind.entitlements` đã có song song `tsudev.entitlements`). Việc: đổi một lượt
       `FORK_TSUMIND_OIDC_*`, `FORK_TSUMIND_ENTITLEMENTS_URL`, `FORK_TSUMIND_PRO_URL_PREFIX`, `FORK_TSUMIND_HTTPS_ORIGIN`,

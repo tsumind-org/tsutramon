@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sinh hai skin "đồ thị mạng" của TsuMIND cho cửa sổ nổi: tsumind_DoThi_Sang (nền sáng) và tsumind_DoThi_Toi (nền tối).
+"""Sinh hai skin "đồ thị mạng" của TsuMIND cho cửa sổ nổi: 04_DoThi_Sang (nền sáng) và 05_DoThi_Toi (nền tối).
 
 Nền: thẻ bo góc, lưới mờ, hai đường đồ thị tốc độ (tải xuống/tải lên) dạng vùng tô trong suốt ở nửa dưới,
 dấu hiệu thu gọn của tsutramon (mặt cú) nhỏ ở góc phải trên. PNG trong suốt ngoài thẻ.
@@ -144,10 +144,10 @@ def main() -> None:
     a = ap.parse_args()
     logo = mark()
     # Sáng (token light): bg-surface -> bg-base, viền border-strong, chữ text-primary, đồ thị primary/info
-    build("tsumind_DoThi_Sang", "#FFFFFF", "#E3EDF8", "#9FB8D4", "#1C2B3A",
+    build("04_DoThi_Sang", "#FFFFFF", "#E3EDF8", "#9FB8D4", "#1C2B3A",
           grid="#9FB8D4", down="#1F6FD1", up="#C2410C", logo_alpha=150, logo=logo, font_path=a.font)
     # Tối (token dark): bg-surface -> bg-base, viền border, chữ text-primary, đồ thị primary/cam
-    build("tsumind_DoThi_Toi", "#16263C", "#0F1B2D", "#3F5B80", "#E6EDF5",
+    build("05_DoThi_Toi", "#16263C", "#0F1B2D", "#3F5B80", "#E6EDF5",
           grid="#3F5B80", down="#66A3F2", up="#FE7B2E", logo_alpha=170, logo=logo, font_path=a.font)
 
 

@@ -92,7 +92,7 @@ The screenshots show the Vietnamese UI; with English selected, the same windows 
 
 Floating window (default skin):
 
-![Floating window with the default skin 0_tsumind_Cu: upload and download speed, CPU and RAM](./Screenshots/vi/main.png)
+![Floating window with the default skin 01_CuTsuMIND_Sang: upload and download speed, CPU and RAM](./Screenshots/vi/main.png)
 
 Taskbar window (Windows 11):
 

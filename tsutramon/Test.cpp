@@ -25,7 +25,7 @@ static void TestGetLicense()
 static void TestSkin()
 {
     CSkinFile skin;
-    skin.Load(L"0_tsumind_Cu");
+    skin.Load(L"01_CuTsuMIND_Sang");
     int a = 0;
 }
 

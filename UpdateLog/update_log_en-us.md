@@ -5,6 +5,12 @@
 Changes in each Tsu Tramon release by tsudev, newest first. One-line summary per release: [CHANGELOG.md](../CHANGELOG.md).
 Releases 26.11.1201-1202 were called **tsudev-trafficmonitor** and earlier ones **TrafficMonitor-VN**; their entries below are kept as released.
 
+## Unreleased
+
+### New logo and tidy skins
+* New TsuTramon logo: an owl in a blue rounded square with a transparent background - used for the program icon, tray icons, About box, Logo and Graph skins and the website (favicons, home-screen icons, share image). Tray icons still meet the 3:1 minimum contrast on light and dark taskbars.
+* Bundled skin folders now use one naming scheme `<order>_<description>_<Sang|Toi>` (e.g. `01_CuTsuMIND_Sang`, `05_DoThi_Toi`), listed in order. The selected skin switches to its new name and keeps your colours; leftover old-name skin folders from extracting over an older version are removed at startup (only when they contain no files you added).
+
 ## 26.12.0101 (01/12/2026)
 
 ### New name: TsuTramon, part of TsuMIND

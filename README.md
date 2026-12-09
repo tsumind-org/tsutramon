@@ -91,7 +91,7 @@ Gặp sự cố? Xem [Câu hỏi thường gặp](./Help.md).
 
 Cửa sổ nổi (skin mặc định):
 
-![Cửa sổ nổi với skin mặc định 0_tsumind_Cu: tốc độ tải lên, tải xuống, CPU và RAM](./Screenshots/vi/main.png)
+![Cửa sổ nổi với skin mặc định 01_CuTsuMIND_Sang: tốc độ tải lên, tải xuống, CPU và RAM](./Screenshots/vi/main.png)
 
 Cửa sổ trên thanh tác vụ (Windows 11):
 

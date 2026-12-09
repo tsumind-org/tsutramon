@@ -10,21 +10,23 @@ Every TsuTramon release ships the skins below in the `skins` folder next to `Tsu
 
 | Folder name | Background | Notes |
 |---|---|---|
-| `0_tsumind_Cu` | ![](./Screenshots/skins/0_tsumind_Cu.png) | **Default skin** - TsuMIND owl, light background |
-| `tsumind_Logo` | ![](./Screenshots/skins/tsumind_Logo.png) | TsuTramon logo, black background |
-| `tsumind_VongMang` | ![](./Screenshots/skins/tsumind_VongMang.png) | TsuMIND logo, dark background |
-| `tsumind_DoThi_Sang` | ![](./Screenshots/skins/tsumind_DoThi_Sang.png) | Network graph, light background; also shows GPU and disk (`skin.xml`) |
-| `tsumind_DoThi_Toi` | ![](./Screenshots/skins/tsumind_DoThi_Toi.png) | Network graph, dark background; also shows GPU and disk (`skin.xml`) |
-| `GiaoDien03` | ![](./Screenshots/skins/GiaoDien03.png) | Dark background |
-| `GiaoDien05` | ![](./Screenshots/skins/GiaoDien05.png) | |
-| `GiaoDien06` | ![](./Screenshots/skins/GiaoDien06.png) | Dark background |
-| `GiaoDien08` | ![](./Screenshots/skins/GiaoDien08.png) | Dark background |
-| `GiaoDien09` | ![](./Screenshots/skins/GiaoDien09.png) | |
-| `GiaoDien10` | ![](./Screenshots/skins/GiaoDien10.png) | Compact, icon style |
-| `GiaoDien10_Doc` | ![](./Screenshots/skins/GiaoDien10_Doc.png) | Vertical |
-| `GiaoDien11` | ![](./Screenshots/skins/GiaoDien11.png) | Coloured CPU/RAM tiles |
+| `01_CuTsuMIND_Sang` | ![](./Screenshots/skins/01_CuTsuMIND_Sang.png) | **Default skin** - TsuMIND owl, light background |
+| `02_LogoTsuTramon_Toi` | ![](./Screenshots/skins/02_LogoTsuTramon_Toi.png) | TsuTramon logo, black background |
+| `03_VongMang_Toi` | ![](./Screenshots/skins/03_VongMang_Toi.png) | TsuMIND logo, dark background |
+| `04_DoThi_Sang` | ![](./Screenshots/skins/04_DoThi_Sang.png) | Network graph, light background; also shows GPU and disk (`skin.xml`) |
+| `05_DoThi_Toi` | ![](./Screenshots/skins/05_DoThi_Toi.png) | Network graph, dark background; also shows GPU and disk (`skin.xml`) |
+| `06_GonNgang_Sang` | ![](./Screenshots/skins/06_GonNgang_Sang.png) | Compact, icon style |
+| `07_GonDoc_Sang` | ![](./Screenshots/skins/07_GonDoc_Sang.png) | Vertical |
+| `08_OMau_Toi` | ![](./Screenshots/skins/08_OMau_Toi.png) | Coloured CPU/RAM tiles |
+| `09_HoDem_Toi` | ![](./Screenshots/skins/09_HoDem_Toi.png) | Dark background |
+| `10_HoaDao_Sang` | ![](./Screenshots/skins/10_HoaDao_Sang.png) | |
+| `11_VuTru_Toi` | ![](./Screenshots/skins/11_VuTru_Toi.png) | Dark background |
+| `12_MeoDen_Toi` | ![](./Screenshots/skins/12_MeoDen_Toi.png) | Dark background |
+| `13_DongCo_Sang` | ![](./Screenshots/skins/13_DongCo_Sang.png) | |
 
-`0_tsumind_Cu`, `tsumind_Logo`, `tsumind_VongMang`, `tsumind_DoThi_Sang` and `tsumind_DoThi_Toi` are designed by TsuMIND (source images and generator scripts in `tools/skin_assets/`: `make_skins.py`, `make_skins_dothi.py`). The `GiaoDien*` skins come from the original TrafficMonitor project (see [NOTICE.md](./NOTICE.md)). Since V1.90-vn, four skins featuring third-party cartoon characters (`0_MacDinh`, `MacDinh2`, `GiaoDien01`, `GiaoDien02`) are no longer included; computers using them switch to `0_tsumind_Cu` automatically.
+Folder names follow `<order>_<description>_<Sang|Toi>` (the number keeps the list order; `Sang`/`Toi` mean light/dark background). Skins `01` to `05` are designed by TsuMIND (source images and generator scripts in `tools/skin_assets/`: `make_skins.py`, `make_skins_dothi.py`). Skins `06` to `13` are inherited from the original TrafficMonitor project (see [NOTICE.md](./NOTICE.md)). Since V1.90-vn, four third-party skins featuring cartoon characters (`0_MacDinh`, `MacDinh2`, `GiaoDien01`, `GiaoDien02`) are no longer bundled.
+
+Since 26.12 (SK1) the bundled skins use the names above (previously `0_tsumind_Cu`, `tsumind_*`, `GiaoDien03`...`GiaoDien11`). TsuTramon switches the selected skin to its new name and keeps your colours; leftover old-name folders from extracting over an older version are removed at startup (only when the new-name folder exists and the old one contains no files you added; skins you installed yourself are never touched).
 
 ## Installing more skins
 
