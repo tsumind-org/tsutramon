@@ -21,6 +21,10 @@ static void RemoveObsoleteBundledSkinFolders(const std::wstring& skin_path)
         });
     for (const auto& folder : folders)
     {
+        //Thư mục skin là junction/symlink: bỏ qua (xoá tệp bên trong sẽ xoá ở thư mục đích ngoài "skins")
+        const DWORD folder_attr = GetFileAttributesW((skin_path + folder).c_str());
+        if (folder_attr == INVALID_FILE_ATTRIBUTES || (folder_attr & FILE_ATTRIBUTE_REPARSE_POINT))
+            continue;
         const std::wstring dir = skin_path + folder + L"\\";
         std::vector<std::wstring> entries;
         bool has_subfolder = false;
@@ -75,9 +79,18 @@ void CSkinManager::Init()
             std::wstring app_name = SKIN_SETTINGS_PREFIX + section_skin_name;
             //TM7/SK1: mục [skin_<tên cũ>] của bản cũ nạp vào skin tên mới - chỉ khi chưa có mục tên mới (tên mới thắng) TMNC-EXCEPTION: tên cũ để di trú
             const std::wstring skin_name = LegacyNames::MigrateSkinName(section_skin_name);
-            if (skin_name != section_skin_name
-                && std::find(skin_data_app_names.begin(), skin_data_app_names.end(), skin_name) != skin_data_app_names.end())
-                continue;
+            if (skin_name != section_skin_name)
+            {
+                //Có mục tên mới, hoặc mục của một tên cũ mới hơn cùng trỏ tên mới này (vd. tsumind_Logo thắng tsudev_Logo): bỏ mục này
+                const int rank = LegacyNames::SkinRenameRank(section_skin_name);
+                const bool superseded = std::any_of(skin_data_app_names.begin(), skin_data_app_names.end(), [&](const std::wstring& other)
+                    {
+                        return other == skin_name
+                            || (LegacyNames::MigrateSkinName(other) == skin_name && LegacyNames::SkinRenameRank(other) > rank);
+                    });
+                if (superseded)
+                    continue;
+            }
             //Kiểm tra skin có tồn tại không
             if (std::find(m_skins.begin(), m_skins.end(), skin_name) != m_skins.end())
             {

@@ -108,6 +108,8 @@ def main() -> int:
     # cắt vùng vuông quanh ô (thừa 8 px để SR có ngữ cảnh mép), rồi siêu phân giải
     m = 8
     cx0, cy0 = int(x0) - m, int(y0) - m
+    if cx0 < 0 or cy0 < 0 or int(x1) + m >= rgb.shape[1] or int(y1) + m >= rgb.shape[0]:
+        raise SystemExit("Ô logo sát mép ảnh thô (cần >= 8 px lề quanh ô) - dùng ảnh thô có lề.")
     crop = rgb[cy0:int(y1) + m + 1, cx0:int(x1) + m + 1]
     up, k, how = super_resolve(np.ascontiguousarray(crop), a.sr_model)
     print("phóng:", how, crop.shape[:2], "->", up.shape[:2])

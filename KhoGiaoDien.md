@@ -26,7 +26,7 @@ Mọi bản phát hành của TsuTramon kèm sẵn các skin dưới đây trong
 
 Tên thư mục theo mẫu `<số thứ tự>_<tên mô tả>_<Sang|Toi>` (số thứ tự giữ đúng thứ tự trong danh sách, `Sang`/`Toi` là nền sáng/tối). Các skin `01` đến `05` do TsuMIND thiết kế (nguồn ảnh và script sinh ở `tools/skin_assets/`: `make_skins.py`, `make_skins_dothi.py`). Các skin `06` đến `13` kế thừa từ dự án gốc TrafficMonitor (xem [NOTICE.md](./NOTICE.md)). Từ V1.90-vn, bốn skin có hình nhân vật hoạt hình của bên thứ ba (`0_MacDinh`, `MacDinh2`, `GiaoDien01`, `GiaoDien02`) không còn kèm theo.
 
-Từ bản 26.12 (SK1), các skin đi kèm đổi sang tên trên (trước đó là `0_tsumind_Cu`, `tsumind_*`, `GiaoDien03`...`GiaoDien11`). TsuTramon tự chuyển skin đang chọn sang tên mới và giữ nguyên tuỳ chỉnh màu; thư mục tên cũ còn sót do giải nén đè bản cũ được tự dọn khi khởi động (chỉ khi thư mục đó không chứa tệp nào bạn tự thêm).
+Từ bản 26.12 (SK1), các skin đi kèm đổi sang tên trên (trước đó là `0_tsumind_Cu`, `tsumind_*`, `GiaoDien03`...`GiaoDien11`). TsuTramon tự chuyển skin đang chọn sang tên mới và giữ nguyên tuỳ chỉnh màu; thư mục tên cũ còn sót do giải nén đè bản cũ được tự dọn khi khởi động (chỉ khi thư mục tên mới đã có và thư mục cũ không chứa tệp nào bạn tự thêm; skin bạn tự cài không bị đụng tới).
 
 ## Cài thêm skin
 

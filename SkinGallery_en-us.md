@@ -26,7 +26,7 @@ Every TsuTramon release ships the skins below in the `skins` folder next to `Tsu
 
 Folder names follow `<order>_<description>_<Sang|Toi>` (the number keeps the list order; `Sang`/`Toi` mean light/dark background). Skins `01` to `05` are designed by TsuMIND (source images and generator scripts in `tools/skin_assets/`: `make_skins.py`, `make_skins_dothi.py`). Skins `06` to `13` are inherited from the original TrafficMonitor project (see [NOTICE.md](./NOTICE.md)). Since V1.90-vn, four third-party skins featuring cartoon characters (`0_MacDinh`, `MacDinh2`, `GiaoDien01`, `GiaoDien02`) are no longer bundled.
 
-Since 26.12 (SK1) the bundled skins use the names above (previously `0_tsumind_Cu`, `tsumind_*`, `GiaoDien03`...`GiaoDien11`). TsuTramon switches the selected skin to its new name and keeps your colours; leftover old-name folders from extracting over an older version are removed at startup (only when they contain no files you added).
+Since 26.12 (SK1) the bundled skins use the names above (previously `0_tsumind_Cu`, `tsumind_*`, `GiaoDien03`...`GiaoDien11`). TsuTramon switches the selected skin to its new name and keeps your colours; leftover old-name folders from extracting over an older version are removed at startup (only when the new-name folder exists and the old one contains no files you added; skins you installed yourself are never touched).
 
 ## Installing more skins
 

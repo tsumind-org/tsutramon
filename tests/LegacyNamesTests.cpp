@@ -227,11 +227,13 @@ static void TestDonThuMucSkinCu()
     CHECK(ShouldRemoveObsoleteSkinFolder(L"GiaoDien03", goc, false, khong_chon, co));
     CHECK(ShouldRemoveObsoleteSkinFolder(L"tsudev_Logo", std::vector<std::wstring>{ L"skin.ini", L"background.png",
         L"background_l.png", L"Thumbs.db" }, false, khong_chon, co));
-    CHECK(ShouldRemoveObsoleteSkinFolder(L"0_MacDinh", goc, false, khong_chon, khong));    // đã gỡ: không cần tên mới
+    // Skin đã gỡ khỏi bản phát hành: KHÔNG xoá (không có bản thay thế).
+    CHECK(!ShouldRemoveObsoleteSkinFolder(L"0_MacDinh", goc, false, khong_chon, co));
+    CHECK(!ShouldRemoveObsoleteSkinFolder(L"GiaoDien01", goc, false, khong_chon, co));
     // Tên mới CHƯA có trên đĩa (giải nén dở, bản cũ chạy lại): giữ.
     CHECK(!ShouldRemoveObsoleteSkinFolder(L"GiaoDien03", goc, false, khong_chon, khong));
-    // Đang chọn (cấu hình chưa di trú, hoặc skin đã gỡ vẫn đang dùng): giữ.
-    CHECK(!ShouldRemoveObsoleteSkinFolder(L"0_MacDinh", goc, false, std::vector<std::wstring>{ L"0_macdinh" }, co));
+    // Đang chọn (rào chắn phụ: tên đang chọn vốn đã được MigrateSkinName trước khi dọn): giữ.
+    CHECK(!ShouldRemoveObsoleteSkinFolder(L"GiaoDien03", goc, false, std::vector<std::wstring>{ L"giaodien03" }, co));
     CHECK(!ShouldRemoveObsoleteSkinFolder(L"GiaoDien03", goc, false, std::vector<std::wstring>{ L"", L"GiaoDien03" }, co));
     // Người dùng thêm tệp/thư mục con: giữ.
     CHECK(!ShouldRemoveObsoleteSkinFolder(L"GiaoDien03", std::vector<std::wstring>{ L"skin.ini", L"anh-cua-toi.png" },
@@ -247,6 +249,12 @@ static void TestDonThuMucSkinCu()
     std::wstring hoi;
     ShouldRemoveObsoleteSkinFolder(L"tsumind_Logo", goc, false, khong_chon, [&](const std::wstring& n) { hoi = n; return true; });
     CHECK(hoi == L"02_LogoTsuTramon_Toi");
+    // Nhiều mục cấu hình tên cũ cùng trỏ một tên mới: tên cũ mới hơn (tsumind_*) xếp sau tsudev_* nên thắng.
+    CHECK(SkinRenameRank(L"tsumind_Logo") > SkinRenameRank(L"tsudev_Logo"));
+    CHECK(SkinRenameRank(L"0_tsumind_Cu") > SkinRenameRank(L"0_tsudev_Cu"));
+    CHECK(SkinRenameRank(L"TSUMIND_DOTHI_TOI") > SkinRenameRank(L"tsudev_DoThi_Toi"));
+    CHECK(SkinRenameRank(L"02_LogoTsuTramon_Toi") == -1);
+    CHECK(SkinRenameRank(L"SkinCuaToi") == -1);
 }
 
 int main()

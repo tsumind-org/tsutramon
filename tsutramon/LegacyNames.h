@@ -78,12 +78,6 @@ namespace LegacyNames
         { L"GiaoDien09", L"13_DongCo_Sang" },
     };
 
-    // Skin từng đi kèm rồi bị gỡ (bản quyền hình bên thứ ba, ảnh của Microsoft, skin thử). Không đổi tên sang skin khác
-    // (màu tuỳ chỉnh của skin này không hợp skin khác); thư mục còn sót khi giải nén đè bản mới được dọn nếu không dùng.
-    inline constexpr const wchar_t* kRemovedBundledSkins[] = {
-        L"0_MacDinh", L"MacDinh2", L"GiaoDien01", L"GiaoDien02", L"GiaoDien04", L"GiaoDien07", L"xml_test",
-    };
-
     // Tệp do bản phát hành đặt vào thư mục skin (và tệp Windows tự sinh). Thư mục skin cũ chỉ được dọn khi KHÔNG có
     // tệp nào khác - người dùng tự thêm/sửa gì vào đó thì giữ nguyên.
     inline constexpr const wchar_t* kBundledSkinFiles[] = {
@@ -171,14 +165,18 @@ namespace LegacyNames
         return MigrateSkinName(name) != name;
     }
 
-    inline bool IsRemovedBundledSkin(const std::wstring& name)
+    // Thứ tự của tên cũ trong kSkinRenames (tên cũ mới hơn đứng sau => số lớn hơn); -1 nếu không phải tên cũ.
+    // Dùng khi cấu hình có nhiều mục [skin_<tên cũ>] cùng trỏ một tên mới (vd. tsudev_Logo và tsumind_Logo): mục mới nhất thắng.
+    inline int SkinRenameRank(const std::wstring& name)
     {
-        for (const auto* removed : kRemovedBundledSkins)
+        int rank = 0;
+        for (const auto& r : kSkinRenames)
         {
-            if (EqualsNoCase(name, removed))
-                return true;
+            if (EqualsNoCase(name, r.old_name))
+                return rank;
+            rank++;
         }
-        return false;
+        return -1;
     }
 
     inline bool IsBundledSkinFile(const std::wstring& file_name)
@@ -202,10 +200,7 @@ namespace LegacyNames
     bool ShouldRemoveObsoleteSkinFolder(const std::wstring& folder_name, const Entries& folder_entries, bool has_subfolder,
         const Selected& selected_skins, ExistsFn replacement_exists)
     {
-        const bool renamed = IsRenamedSkin(folder_name);
-        if (!renamed && !IsRemovedBundledSkin(folder_name))
-            return false;
-        if (renamed && !replacement_exists(MigrateSkinName(folder_name)))
+        if (!IsRenamedSkin(folder_name) || !replacement_exists(MigrateSkinName(folder_name)))
             return false;
         for (const auto& selected : selected_skins)
         {
