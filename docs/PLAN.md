@@ -40,8 +40,10 @@ Tiêu chí nghiệm thu: mục 6 phiếu TM7 + mục 4 phiếu TMD1.
       thẳng tới tên cuối (cả `tsudev_*`, `tsumind_*`, `GiaoDien*`); dọn thư mục tên cũ còn sót khi khởi động
       (`ShouldRemoveObsoleteSkinFolder`: chỉ khi có tên mới, không đang chọn, chỉ tệp của bản phát hành) + test
 - [x] Tài liệu: Kho giao diện vi/en, hướng dẫn tạo skin, README, `assets/brand/README.md`, AGENTS B.3/B.4, UpdateLog
-- [ ] PR xanh + gộp; deploy website; thử thật trên Windows (build CI): danh sách skin, đổi skin, nâng cấp từ 26.12.0101
-      giải nén đè (thư mục cũ tự dọn, skin đang chọn giữ màu)
+- [x] PR #137 xanh 17/17 + rà độc lập opus (vá: không xoá skin đã gỡ, bỏ qua junction, mục ini tên cũ mới nhất thắng) +
+      gộp `6a599f1`; deploy website 10/12/2026 (`scripts/deploy-website.sh`, tầng 1) - production khớp bản build
+- [ ] Thử thật trên Windows (artifact CI của `6a599f1`): icon exe/khay mới, danh sách skin 01-13 đúng thứ tự, đổi skin,
+      nâng cấp từ 26.12.0101 giải nén đè (thư mục tên cũ tự dọn, skin đang chọn giữ màu)
 
 Tiêu chí nghiệm thu: CI xanh (gồm "Kiểm thử C++" LegacyNames, build `/WX`), `build_brand.py --check` khớp, website
 production hiện favicon/og mới, thử thật Windows ĐẠT.
@@ -56,7 +58,8 @@ production hiện favicon/og mới, thử thật Windows ĐẠT.
       (khai nền tảng: website → Windows; Linux/macOS dừng), LO-0023 (link-check đỏ theo lịch). Điền "Kết quả" từng phiếu.
 - [ ] **Phase NB1 - Dữ liệu tuyệt đối ở thiết bị** (NB1R, CAO): kiểm kê đường mạng; gỡ đăng nhập OIDC/JWS quyền lợi/Credential
       Manager (`ProAuth.h`, `ProAccount`, thẻ "Tài khoản", màn đăng nhập/QR); Pro = ủng hộ tự nguyện/mã `.tsulic` ngoại tuyến;
-      `network-egress.json` + `check-network-egress.sh`; chế độ máy bay; PRIVACY. Bỏ mục TM5 + mục 4, 7 `allowlist-legacy.txt`.
+      `network-egress.json` + `check-network-egress.sh`; chế độ máy bay; PRIVACY. **Gộp HD-0098** (bộ quy ước 13.73.0, ADR-0030):
+      gỡ hẳn TsuMIND Pro + modal xác nhận trước mọi liên kết mở ra ngoài app. Bỏ mục TM5 + mục 4, 7 `allowlist-legacy.txt`.
 - [ ] **Phase TM9 - TsuDEV → TsuMIND phần còn lại**: HD-0007, HD-0009 (tên TrafficMonitor còn sót), HD-0062 (tài nguyên nền
       tảng), HD-0027 (đường miễn 301 `tsudev.com`), DP-0005 (tuyên bố liên tục khoá ký, hạn 18/12), DP-0006 (winget/Scoop
       `tsumind`, = B10), email `security@tsumind.com` (TM10).
