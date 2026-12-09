@@ -81,7 +81,7 @@ void CSkinManager::Init()
             const std::wstring skin_name = LegacyNames::MigrateSkinName(section_skin_name);
             if (skin_name != section_skin_name)
             {
-                //Có mục tên mới, hoặc mục của một tên cũ mới hơn cùng trỏ tên mới này (vd. tsumind_Logo thắng tsudev_Logo): bỏ mục này
+                //Có mục tên mới, hoặc mục của một tên cũ mới hơn cùng trỏ tên mới này (SkinRenameRank lớn hơn thắng): bỏ mục này
                 const int rank = LegacyNames::SkinRenameRank(section_skin_name);
                 const bool superseded = std::any_of(skin_data_app_names.begin(), skin_data_app_names.end(), [&](const std::wstring& other)
                     {
