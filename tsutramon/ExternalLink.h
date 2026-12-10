@@ -131,7 +131,10 @@ namespace ExternalLink
                 !IsRepoPath(path, L"/LibreHardwareMonitor/LibreHardwareMonitor") &&
                 !IsRepoPath(path, L"/leethomason/tinyxml2"))
                 return r;
-            r.kind = path.find(L"/releases") != std::wstring::npos ? Kind::Releases : Kind::Source;
+            //Chỉ /<chủ>/<repo>/releases... mới là trang phát hành
+            const size_t owner_end = path.find(L'/', 1);
+            const size_t repo_end = owner_end == std::wstring::npos ? std::wstring::npos : path.find(L'/', owner_end + 1);
+            r.kind = repo_end != std::wstring::npos && IsRepoPath(path.substr(repo_end), L"/releases") ? Kind::Releases : Kind::Source;
         }
         else
             return r;

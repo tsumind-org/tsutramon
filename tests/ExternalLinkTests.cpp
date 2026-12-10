@@ -93,6 +93,8 @@ int main()
     Expect(Check(L"https://github.com/tsumind-org/tsutramon/releases/latest").kind == Kind::Releases, L"releases", "loai dich");
     Expect(Check(L"https://github.com/tsumind-org/tsutramon").kind == Kind::Source, L"source", "loai dich");
 
+    Expect(Check(L"https://github.com/tsumind-org/tsutramon/blob/main/releases.md").kind == Kind::Source, L"tep releases.md", "loai dich");
+
     std::wstring long_url = L"https://tsumind.com/" + std::wstring(ExternalLink::kMaxUrlLength, L'a');
     Expect(!Check(long_url).allowed, L"url qua dai", "phai truot");
 

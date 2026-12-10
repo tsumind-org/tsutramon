@@ -78,7 +78,6 @@ BOOL COptionsDlg::OnInitDialog()
     ImageList.Add(theApp.GetMenuIcon(IDI_MAIN_WINDOW));
     ImageList.Add(theApp.GetMenuIcon(IDI_TASKBAR_WINDOW));
     ImageList.Add(theApp.GetMenuIcon(IDI_SETTINGS));
-    ImageList.Add(theApp.GetMenuIcon(IDI_LOCK));
     m_tab.SetImageList(&ImageList);
     ImageList.Detach();
 

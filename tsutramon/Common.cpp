@@ -1,6 +1,7 @@
 ﻿#include "stdafx.h"
 #include "Common.h"
 #include "ExternalLink.h"
+#pragma comment(lib, "comctl32.lib")     //TaskDialogIndirect
 #include "AdapterCommon.h"
 #include "TsuTramon.h"
 #include "UpdateSecurity.h"

@@ -8,7 +8,6 @@
 #include "afxdialogex.h"
 #include "Test.h"
 #include "PluginManagerDlg.h"
-#pragma comment(lib, "comctl32.lib")     //TaskDialogIndirect (hộp thoại nhắc gia hạn TsuMIND Pro)
 #include "SetItemOrderDlg.h"
 #include "WindowsSettingHelper.h"
 #include "PluginInfoDlg.h"

@@ -40,8 +40,10 @@ bool CAboutDlg::InitializeControls()
         { CtrlTextInfo::L3, IDC_STATIC_GITHUB },
         { CtrlTextInfo::L2, IDC_STATIC_TSUMIND },
         { CtrlTextInfo::L4, IDC_STATIC_LICENSE },             //Dòng "Giấy phép": mở LICENSE (nơi giữ thông báo bản quyền bắt buộc)
-        { CtrlTextInfo::L3, IDC_SUPPORT_BUTTON, CtrlTextInfo::W16 }
         });
+    RepositionTextBasedControls({
+        { CtrlTextInfo::L4, IDC_SUPPORT_BUTTON, CtrlTextInfo::W16 }
+    });
     return true;
 }
 

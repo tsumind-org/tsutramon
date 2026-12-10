@@ -42,7 +42,7 @@
 
 // Máy chủ được phép trả dữ liệu cho GetURL sau khi theo chuyển hướng (redirect).
 // URL cuối cùng phải là HTTPS và có host nằm trong danh sách này, phân tách bằng dấu "|".
-#define FORK_TRUSTED_HOSTS          L"github.com|objects.githubusercontent.com|release-assets.githubusercontent.com|raw.githubusercontent.com|tramon.tsumind.com|tramon.tsudev.com|trafficmonitor.tsudev.com"   // TMNC-EXCEPTION: host cũ giữ tới TM11
+#define FORK_TRUSTED_HOSTS          L"github.com|objects.githubusercontent.com|release-assets.githubusercontent.com|tramon.tsumind.com|tramon.tsudev.com|trafficmonitor.tsudev.com"   // TMNC-EXCEPTION: host cũ giữ tới TM11
 // Máy chủ được phép ở MỌI bước chuyển hướng khi ứng dụng tự tải gói cập nhật (CUpdateHelper::DownloadPackage).
 // Hẹp hơn FORK_TRUSTED_HOSTS: chỉ trang Releases của GitHub và máy chủ lưu tệp đính kèm của GitHub.
 #define FORK_UPDATE_DOWNLOAD_HOSTS  L"github.com|objects.githubusercontent.com|release-assets.githubusercontent.com"
