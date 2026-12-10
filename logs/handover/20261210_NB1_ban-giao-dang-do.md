@@ -1,4 +1,4 @@
-# BÀN GIAO - Phase NB1 + HD-0098 (dở dang, 10/12/2026)
+# BÀN GIAO - Phase NB1 + HD-0098 (ĐÃ XONG 10/12/2026, PR #149 - chỉ còn là lịch sử)
 
 - Nhánh `feat/nb1-du-lieu-o-thiet-bi` (worktree `../tsutramon-wt-nb1`). Phương án chủ dự án ĐÃ DUYỆT 10/12/2026 (mục 1).
 - PR 0 xong: #148 đã gộp (deploy website là job của `website.yml`, đóng code scanning #15).
