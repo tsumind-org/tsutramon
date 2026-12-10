@@ -17,6 +17,9 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] **Ngay sau QU1**: cảnh báo Dependabot #40 (css-what, trung bình, `website/package-lock.json`, vá ở 8.1.0) - chưa có PR
+      Dependabot; nâng phụ thuộc bắc cầu ở PR riêng, CI xanh rồi kiểm cảnh báo tự đóng.
+
 > **Kế hoạch phase 24/11/2026** (mỗi phase = một PR, một phiên agent nếu ngữ cảnh đầy). Phiếu nguồn ở `logs/handover/`.
 > Gom cổng kiểm/CI một lần mỗi PR; website deploy sau khi gộp P2 và P3.
 
