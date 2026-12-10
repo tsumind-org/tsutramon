@@ -7,8 +7,11 @@
 # Thông tin xác thực theo tầng (SECURITY_BASELINE mục 12.6, ADR-0003 bộ quy ước, phiếu TK1):
 #   - Tầng 0 (đích chuẩn): CI - workflow website-deploy.yml, environment `production`, secret CLOUDFLARE_API_TOKEN của
 #     repo này; script nhận token qua biến môi trường khi chạy trong GitHub Actions.
-#   - Tầng 1 (máy agent, xem trước/khẩn cấp): ~/.config/tsumind/cloudflare-tsumind-pages.env (KEY=VALUE, 600):
-#     CLOUDFLARE_API_TOKEN (Account API token, "Cloudflare Pages: Edit") + CLOUDFLARE_ACCOUNT_ID.
+#   - Tầng 1 (máy agent, xem trước/khẩn cấp) - bó `cloudflare-tsumind-pages` (Account API token "Cloudflare Pages: Edit"
+#     + CLOUDFLARE_ACCOUNT_ID). Ưu tiên lấy từ kho, không ghi đĩa (ADR-0007, DP-0004):
+#       tsu-kv --tai-khoan may-agent-ghi chay cloudflare-tsumind-pages -- scripts/deploy-website.sh --kiem
+#     Dự phòng: tệp ~/.config/tsumind/cloudflare-tsumind-pages.env (KEY=VALUE, 600).
+#     Lấy từ môi trường thì BẮT BUỘC có cả CLOUDFLARE_ACCOUNT_ID để đối chiếu tài khoản ghim bên dưới.
 #   - Tầng 2 (token riêng dự án): KHÔNG dùng - website chỉ là Pages, Cloudflare không cô lập Pages theo dự án
 #     (12.6 ý 1); không có R2/zone riêng/dữ liệu cá nhân.
 # Agent không tự tạo/xoay token. KHÔNG `wrangler login/logout`, không dựa vào phiên đăng nhập chung. Không in giá trị token.
@@ -23,6 +26,9 @@ cd "$(git rev-parse --show-toplevel)/website"
 if [[ "${GITHUB_ACTIONS:-}" == "true" ]]; then
   [[ -n "${CLOUDFLARE_API_TOKEN:-}" ]] || { echo "CI: thiếu secret CLOUDFLARE_API_TOKEN (environment production)." >&2; exit 1; }
   echo "Tài khoản: tầng 0 - secret của environment production (CI)"
+elif [[ -n "${CLOUDFLARE_API_TOKEN:-}" ]]; then
+  [[ -n "${CLOUDFLARE_ACCOUNT_ID:-}" ]] || { echo "Có CLOUDFLARE_API_TOKEN trong môi trường nhưng thiếu CLOUDFLARE_ACCOUNT_ID - dừng (chạy qua: tsu-kv ... chay cloudflare-tsumind-pages -- ...)." >&2; exit 1; }
+  echo "Tài khoản: tầng 1 - bó cloudflare-tsumind-pages từ môi trường (tsu-kv chay, không ghi đĩa)"
 elif [[ -f "$TIER1_FILE" ]]; then
   unset CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID
   set -a; . "$TIER1_FILE"; set +a
