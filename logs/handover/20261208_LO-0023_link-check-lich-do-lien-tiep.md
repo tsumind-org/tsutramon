@@ -3,7 +3,7 @@
 - **Mã phiếu**: LO-0023
 - **Từ**: tsumind-standards (phiên `tsudev-standards-f5`) - **Đến**: tsutramon
 - **Thời điểm**: 08/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG
 - **Ưu tiên / hạn**: vừa (lượt lịch kế ~14/12/2026)
 
 ## 1. Bối cảnh
@@ -34,3 +34,4 @@ Công cụ giám sát mới `lich-do.py` (bộ quy ước `13.55.0`, `SECURITY_B
 
 - **Đã làm**:
 - **Ngày**:
+- **10/12/2026 - Phase QU1 (tsutramon)**: Nguyên nhân: bước "Liên kết còn sống" báo 10 URL - API cần xác thực (OIDC/quyền lợi tsudev.com + tsumind.com, VirusTotal API: 400/401/404 là đúng hành vi), 2 trang Malwarebytes trả 403 cho client không phải trình duyệt, tiền tố ghép `releases/tag/` (404). Sửa ở PR #140: `tools/check_urls.py` loại trừ có lý do (chỉ áp cho `--live`, danh sách cho phép giữ nguyên). Kiểm chứng: lượt tay trên `main` https://github.com/tsumind-org/tsutramon/actions/runs/48486525934 xanh.
