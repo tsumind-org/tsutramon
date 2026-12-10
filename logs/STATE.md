@@ -1,6 +1,9 @@
 # STATE.md - Trạng thái project
 
-> **Phiên kế tiếp:** đọc `docs/PLAN.md` TRƯỚC - **QU1 (10/12/2026) đồng bộ bộ quy ước v10.11.0 → v13.74.0: XONG (PR QU1, 8 phiếu ĐÓNG, link-check sửa). Kế: Phase HD-0119 khi bộ quy ước 13.75.0 phát hành, nếu chưa thì Phase NB1 theo lộ trình PLAN. Xem `## Chờ chủ dự án`.** TM7 XONG; TM7b chờ điều kiện (TM5 issuer mới - chờ TM5b repo tsudev nhắn, winget #477193, TM10 email); P10 XONG (#127); **bản Latest TsuTramon 26.12.0101 (01/12/2026)**. Kế: theo dõi TM7b (TM5/winget/TM10); 👤 TK1 secret CI `production`, phiếu TM1 scoop-bucket (bỏ `*_Lite.zip`), VT arm64ec (Malwarebytes ticket 8706403; 01/12 23:10 vẫn 1/65). 2 nút Duyệt ĐẠT trên Windows. Repo `tsumind-org/tsutramon`. Deploy website: CI "Website deploy" (tầng 0) khi có secret; từ máy chỉ khẩn cấp `scripts/deploy-website.sh` (token tầng 1, `--kiem` chỉ-đọc trước). Việc khó đảo ngược (phát hành, xoá, đổi khoá) hỏi chủ dự án.
+> **Phiên kế tiếp:** đọc `docs/PLAN.md`. **Phase NB1 XONG 10/12/2026 (PR #149). Kế: Phase TM9** (hạn DP-0005: 18/12).
+> TM5 không còn (đã gỡ đăng nhập); TM7b còn chờ winget #477193 và email TM10. Bản Latest: 26.12.0101. Repo
+> `tsumind-org/tsutramon`. Deploy website: job `deploy` của workflow "Website"; từ máy chỉ khẩn cấp
+> `scripts/deploy-website.sh`. Việc khó đảo ngược (phát hành, xoá, đổi khoá) hỏi chủ dự án.
 
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `.standards/docs/AGENT_PROTOCOL.md`.
@@ -11,6 +14,8 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [x] **10/12/2026 - Phase NB1** (#149): gỡ tài khoản/Pro/IP công cộng, xác nhận liên kết ngoài, nút Ủng hộ. Rà độc lập
+      Opus: ĐẠT. Phiếu `WEB-0024` chờ website chính. Rà quét: còn Scorecard cấu trúc, lý do ở `docs/THREAT_MODEL.md` mục 3.
 - [x] **10/12/2026 - Dependabot #40** (#146): override `css-what` 8.1.0 + `wrangler` 4.172.1 (vá `ws`); 0 cảnh báo mở.
 - [x] **10/12/2026 - Phase HD-0119** (bộ quy ước v13.76.1): logo = chú cú viền trắng nền trong suốt (chủ dự án chốt), sửa tai cú
       bị cắt (ô cắt phóng to + `border-radius` website), cổng `check-logo-nen.py`. Phiếu `HD-0137` ở `tsumind-standards`, `WEB`

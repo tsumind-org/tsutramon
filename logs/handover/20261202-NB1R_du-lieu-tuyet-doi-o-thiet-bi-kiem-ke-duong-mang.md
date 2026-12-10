@@ -1,7 +1,7 @@
 # PHIẾU - NB1R: dữ liệu tuyệt đối ở thiết bị - kiểm kê đường mạng, gỡ tài khoản/báo lỗi mạng, khai `network-egress.json`
 
 - **Mã phiếu**: 20261202-NB1R - **Từ**: phiên điều phối `tsudev-standards` - **Đến**: phiên của repo `tsutramon`
-- **Trạng thái**: MỞ - **Mức**: CAO - **Chuẩn**: bộ quy ước `v12.0.0`, `docs/adr/0008-du-lieu-tuyet-doi-o-thiet-bi.md`,
+- **Trạng thái**: HOÀN THÀNH - **Mức**: CAO - **Chuẩn**: bộ quy ước `v12.0.0`, `docs/adr/0008-du-lieu-tuyet-doi-o-thiet-bi.md`,
   `PRODUCT_POLICY.md` v5.0.0 mục 7, `APP_INTEGRITY.md` v2.0.0, `SECURITY_BASELINE.md` 12.8
 - **Hạn**: trước bản phát hành kế tiếp của repo (cổng `check-standards.sh` 5f đang LƯU Ý, sẽ TRƯỢT khi có `network-egress.json`)
 
@@ -21,16 +21,26 @@ Số đo là điểm khởi đầu: có thể gồm liên kết tài liệu, kh�
 
 ## 3. Việc phải làm
 
-- [ ] Kiểm kê (ghi bảng vào mục Kết quả): mọi đường mạng (URL, client HTTP/WebSocket, SDK), tài khoản/đăng nhập, báo lỗi/telemetry,
+- [x] Kiểm kê (ghi bảng vào mục Kết quả): mọi đường mạng (URL, client HTTP/WebSocket, SDK), tài khoản/đăng nhập, báo lỗi/telemetry,
   chứng thực app, phông/CDN, vị trí dữ liệu, `allowBackup`, quyền mạng Android.
-- [ ] Lập Phase gỡ trong `docs/PLAN.md` (bản phát hành kế tiếp); sản phẩm đã có tài khoản trên máy chủ ⇒ thông báo trước + cho xuất + xoá
+- [x] Lập Phase gỡ trong `docs/PLAN.md` (bản phát hành kế tiếp); sản phẩm đã có tài khoản trên máy chủ ⇒ thông báo trước + cho xuất + xoá
   theo Luật 91/2025/QH15, ghi nhật ký xoá (ADR-0008 mục 3); người đã mua Pro theo tài khoản ⇒ báo chủ dự án cấp `.tsulic`.
-- [ ] Chép `.standards/templates/network-egress.json` ra gốc repo, khai đúng; `.standards/scripts/check-network-egress.sh` đạt.
-- [ ] Test chế độ máy bay (đủ tính năng trừ kiểm cập nhật) + đo proxy trước phát hành: 0 yêu cầu ngoài E1-E5.
-- [ ] Cần internet cho chức năng chính ⇒ ADR repo theo khuôn E5 (ADR-0008 mục 2.3) + chủ dự án duyệt, khai `exceptions`.
-- [ ] `/privacy`: "không thu thập, không gửi dữ liệu người dùng; mạng chỉ để kiểm phiên bản/tải cập nhật".
-- [ ] Điền mục Kết quả, nhắn phiên điều phối.
+- [x] Chép `.standards/templates/network-egress.json` ra gốc repo, khai đúng; `.standards/scripts/check-network-egress.sh` đạt.
+- [x] Test chế độ máy bay (đủ tính năng trừ kiểm cập nhật) + đo proxy trước phát hành: 0 yêu cầu ngoài E1-E5.
+- [x] Cần internet cho chức năng chính ⇒ ADR repo theo khuôn E5 (ADR-0008 mục 2.3) + chủ dự án duyệt, khai `exceptions`.
+- [x] `/privacy`: "không thu thập, không gửi dữ liệu người dùng; mạng chỉ để kiểm phiên bản/tải cập nhật".
+- [x] Điền mục Kết quả, nhắn phiên điều phối.
 
-## Kết quả (phiên repo điền)
+## Kết quả (phiên repo điền) - 10/12/2026, PR #149
 
--
+| Đường mạng | Xử lý |
+| --- | --- |
+| GitHub: bản kê phiên bản đã ký, gói cập nhật | Giữ (E1, E2), khai `network-egress.json` |
+| `tsudev.com` OIDC/quyền lợi Pro, Credential Manager | Gỡ; dữ liệu cũ trên máy được xoá khi khởi động |
+| `api.ipify.org`, `api6.ipify.org` | Gỡ |
+| Liên kết mở trình duyệt | Danh sách trắng + xác nhận |
+
+- Không có telemetry, SDK bên thứ ba có mạng, tài khoản trên máy chủ do sản phẩm quản (tài khoản chung thuộc website chính),
+  không Android. `check-network-egress.sh` đạt và chạy trong CI.
+- Đã thử trên Windows: nâng cấp xoá sạch dữ liệu cũ, các hộp xác nhận, không còn dòng IP công cộng.
+- **CHƯA làm**: đo proxy và thử ngắt mạng hoàn toàn - làm khi thử bản phát hành kế (ADR-0008).

@@ -141,30 +141,15 @@ It relies on the open-source library [LibreHardwareMonitor](https://github.com/L
 Install the latest Microsoft Visual C++ Redistributable from Microsoft:
 [Latest supported Visual C++ Redistributable downloads | Microsoft Learn](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist)
 
-### Do I need a TsuMIND account? Does the app send my data anywhere?
+### Does the app send my data anywhere?
 
-**No account is needed.** TsuTramon runs with every feature without an account. A TsuMIND account is only used for TsuMIND Pro (an optional paid plan of the TsuMIND ecosystem). While you are **not signed in**, the app sends none of your data over the network: settings and traffic history stay on your computer.
-
-The full list of the app's network connections, when they open and what they send: [Privacy](./PRIVACY_en-us.md).
-
-### Signing in to a TsuMIND account
-
-1. Open **Options** → the **TsuMIND account** tab → click **Sign in to your TsuMIND account to check and renew TsuMIND Pro...**.
-2. Pick a sign-in option: **Google**, **GitHub**, **TsuMIND account (email)**, or under **More sign-in options**: a **passkey** or a **QR code** (scan it with a phone signed in to a TsuMIND account). The first time, tick the box accepting the Terms of Service and the Privacy Policy.
-3. Your default browser opens tsumind.com; sign in and click **Allow**. You have 3 minutes to finish.
-4. Back in TsuTramon the tab shows that you are signed in, together with your TsuMIND Pro status.
-
-The **TsuMIND Pro...** button on the same tab opens the TsuMIND Pro screen: see your status, buy or renew on tsumind.com, or support TsuMIND (no account needed).
-
-Your password is only typed on tsumind.com, **never** into TsuTramon. The session is kept in Windows Credential Manager; the Pro status is digitally signed, so the app still knows it while offline.
-
-**Sign out and clear local data** revokes the session on tsumind.com, then deletes the session, the saved Pro status and the installation ID from your computer. Settings and traffic history are not affected.
+**No.** TsuTramon has no accounts; settings and traffic history stay on your computer. Every network connection is listed on the [Privacy](./PRIVACY_en-us.md) page.
 
 ### What is full offline mode?
 
-A switch in **Options** → **TsuMIND account**. When it is on, TsuTramon **makes no connections on its own**: no update check, no public IP lookup (the Connection Details dialog shows it as blocked), no TsuMIND Pro sign-in or refresh. All monitoring keeps working. Links you click still open your browser; third-party plugins manage their own connections.
+A checkbox in **General Settings**. When it is on, TsuTramon **makes no connections on its own**: no update check. All monitoring keeps working. Links you click (and confirm) still open your browser; third-party plugins manage their own connections.
 
-With this mode on, **check for new releases yourself** on the [download page](https://tramon.tsumind.com/tai-ve/) so you do not miss security fixes.
+With this mode on, **check for new versions yourself** on the [download page](https://tramon.tsumind.com/tai-ve/) so you do not miss security fixes.
 
 ### Plugins
 

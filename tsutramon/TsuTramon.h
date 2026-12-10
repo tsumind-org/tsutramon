@@ -21,7 +21,6 @@
 #include "DllFunctions.h"
 #include "StrTable.h"
 #include "PluginInterface.h"
-#include "ProAccount.h"
 
 // CTsuTramonApp:
 // Về phần triển khai của lớp này, xem TsuTramon.cpp
@@ -91,10 +90,6 @@ public:
     CStrTable m_str_table;
 
     //Tài khoản TsuMIND / TsuMIND Pro (P9; ADR-0002). Luồng nền chỉ gọi mạng khi đã đăng nhập và không ngoại tuyến.
-    CProAccount m_pro_account;
-    std::string m_installation_id;          //Mã cài đặt 128 bit (AUTH_AND_ACCOUNT 14.3), chỉ gửi đi khi đã đăng nhập
-    int64_t m_pro_notified_until{};         //Khoá tsu.pro_expired.notified_until (PRODUCT_POLICY 7.6)
-    std::wstring m_last_sign_in_method;     //Lối đăng nhập lần trước (google/github/email/passkey/qr) cho nhãn 13.2; xoá khi đăng xuất
 
     CMenu m_main_menu;          //Menu chuột phải của cửa sổ chính
     CMenu m_main_menu_plugin;   //Menu chuột phải khi nhấp vào vùng plugin của cửa sổ chính
@@ -124,9 +119,7 @@ public:
     void SaveGlobalConfig();
 
     //Đăng xuất và xóa dữ liệu cục bộ của tài khoản TsuMIND (AUTH_AND_ACCOUNT 14.2-14.3): bỏ cả mã cài đặt cũ
-    void SignOutTsuMindAccount();
     //Ngày theo ngôn ngữ giao diện: DD/MM/YYYY (vi), "November 25, 2026" (ngôn ngữ khác - chuỗi Pro dự phòng tiếng Anh)
-    CString FormatProDate(int64_t unix_time) const;
 
     int DPI(int pixel);
     void DPI(CRect& rect);

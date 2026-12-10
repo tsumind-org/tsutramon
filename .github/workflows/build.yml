@@ -117,51 +117,33 @@ jobs:
           LegacyNamesTests.exe || exit /b 1
           cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /Zi /fsanitize=address /I tsutramon tests\LegacyNamesTests.cpp /Fe:LegacyNamesTestsAsan.exe || exit /b 1
           LegacyNamesTestsAsan.exe
-      - name: Kiểm thử nhắc gia hạn TsuMIND Pro (ProRenewal.h, PRODUCT_POLICY 7.6) - thường và ASan
+      - name: Kiểm thử danh sách trắng lối ra ngoài app (ExternalLink.h, PRODUCT_POLICY 3.9) - thường và ASan
         shell: cmd
         run: |
           for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set VSDIR=%%i
           call "%VSDIR%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
-          cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /sdl /I tsutramon tests\ProRenewalTests.cpp /Fe:ProRenewalTests.exe || exit /b 1
-          ProRenewalTests.exe || exit /b 1
-          cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /Zi /fsanitize=address /I tsutramon tests\ProRenewalTests.cpp /Fe:ProRenewalTestsAsan.exe || exit /b 1
-          ProRenewalTestsAsan.exe
-      - name: Kiểm thử đăng nhập TsuMIND + JWS quyền lợi Pro (ProAuth.h, P9) - thường và ASan, ES256 thật bằng BCrypt
+          cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /sdl /I tsutramon tests\ExternalLinkTests.cpp /Fe:ExternalLinkTests.exe || exit /b 1
+          ExternalLinkTests.exe || exit /b 1
+          cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /Zi /fsanitize=address /I tsutramon tests\ExternalLinkTests.cpp /Fe:ExternalLinkTestsAsan.exe || exit /b 1
+          ExternalLinkTestsAsan.exe
+      - name: Kiểm thử xoá dữ liệu tài khoản của bản cũ (LegacyAccountCleanup.h) - thường và ASan
         shell: cmd
         run: |
           for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set VSDIR=%%i
           call "%VSDIR%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
-          cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /sdl /I tsutramon tests\ProAuthTests.cpp /Fe:ProAuthTests.exe || exit /b 1
-          ProAuthTests.exe || exit /b 1
-          cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /Zi /fsanitize=address /I tsutramon tests\ProAuthTests.cpp /Fe:ProAuthTestsAsan.exe || exit /b 1
-          ProAuthTestsAsan.exe
-      - name: Kiểm thử tầng Windows của đăng nhập (ProNet.h - cổng loopback, Credential Manager, chặn URL lạ; không gọi mạng ngoài)
+          cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /sdl /I tsutramon tests\LegacyAccountCleanupTests.cpp /Fe:LegacyAccountCleanupTests.exe || exit /b 1
+          LegacyAccountCleanupTests.exe || exit /b 1
+          cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /Zi /fsanitize=address /I tsutramon tests\LegacyAccountCleanupTests.cpp /Fe:LegacyAccountCleanupTestsAsan.exe || exit /b 1
+          LegacyAccountCleanupTestsAsan.exe
+      - name: Fuzzing danh sách trắng lối ra ngoài app (libFuzzer + ASan, 120 giây)
         shell: cmd
         run: |
           for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set VSDIR=%%i
           call "%VSDIR%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
-          cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /sdl /I tsutramon tests\ProNetTests.cpp /Fe:ProNetTests.exe || exit /b 1
-          ProNetTests.exe || exit /b 1
-          cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /Zi /fsanitize=address /I tsutramon tests\ProNetTests.cpp /Fe:ProNetTestsAsan.exe || exit /b 1
-          ProNetTestsAsan.exe
-      - name: Kiểm thử luồng tài khoản TsuMIND (ProAccount.cpp - máy chủ giả, loopback thật; không gọi mạng ngoài) - thường và ASan
-        shell: cmd
-        run: |
-          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set VSDIR=%%i
-          call "%VSDIR%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
-          cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /sdl /DUNICODE /D_UNICODE /I tsutramon tests\ProAccountTests.cpp tsutramon\ProAccount.cpp /Fe:ProAccountTests.exe || exit /b 1
-          ProAccountTests.exe || exit /b 1
-          cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /Zi /fsanitize=address /DUNICODE /D_UNICODE /I tsutramon tests\ProAccountTests.cpp tsutramon\ProAccount.cpp /Fe:ProAccountTestsAsan.exe || exit /b 1
-          ProAccountTestsAsan.exe
-      - name: Fuzzing đầu vào đăng nhập (JSON/JWS/callback loopback, libFuzzer + ASan, 120 giây)
-        shell: cmd
-        run: |
-          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set VSDIR=%%i
-          call "%VSDIR%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
-          cl /nologo /std:c++17 /EHsc /utf-8 /Zi /fsanitize=address /fsanitize=fuzzer /I tsutramon tests\fuzz\ProAuthFuzz.cpp /Fe:ProAuthFuzz.exe || exit /b 1
-          mkdir proauth-corpus
-          xcopy /q /y tests\fuzz\corpus-proauth\* proauth-corpus\ >nul
-          ProAuthFuzz.exe -max_total_time=120 -timeout=10 -rss_limit_mb=2048 -max_len=65536 -print_final_stats=1 proauth-corpus
+          cl /nologo /std:c++17 /EHsc /utf-8 /Zi /fsanitize=address /fsanitize=fuzzer /I tsutramon tests\fuzz\ExternalLinkFuzz.cpp /Fe:ExternalLinkFuzz.exe || exit /b 1
+          mkdir externallink-corpus
+          xcopy /q /y tests\fuzz\corpus-externallink\* externallink-corpus\ >nul
+          ExternalLinkFuzz.exe -max_total_time=120 -timeout=10 -rss_limit_mb=2048 -max_len=4096 -print_final_stats=1 externallink-corpus
       - name: Fuzzing phân tích skin.xml (libFuzzer + ASan, 120 giây; hạt giống là skin.xml thật)
         shell: cmd
         run: |

@@ -13,10 +13,12 @@
 
 ## Mạng
 
-Ứng dụng chỉ gọi mạng ở hai việc, mọi URL khai trong `tsutramon/ForkConfig.h`:
+Ứng dụng chỉ tự gọi mạng để cập nhật, mọi URL khai trong `tsutramon/ForkConfig.h`:
 
 1. Kiểm tra cập nhật: tải `version_signed.xml` + chữ ký từ Releases của repo, xác minh ECDSA P-256 (Windows CNG) bằng khóa công khai nhúng sẵn.
-2. Tra IP công cộng khi người dùng mở Chi tiết mạng: `api.ipify.org`, `api6.ipify.org`.
+2. Tải gói cập nhật khi người dùng đồng ý, kiểm SHA-256.
+
+Không tài khoản, không tra IP công cộng. Liên kết trang web: danh sách trắng `ExternalLink.h` + xác nhận (ADR-0003). Đường mạng khai ở `network-egress.json`.
 
 `GetURL` chỉ nhận HTTPS, có timeout, giới hạn 1 MB, URL cuối sau chuyển hướng phải thuộc `FORK_TRUSTED_HOSTS`.
 

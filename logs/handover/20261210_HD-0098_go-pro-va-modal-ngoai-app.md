@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0098
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối, HD-0090 + HD-0091) - **Đến**: `tsumind-org/tsutramon`
 - **Thời điểm**: 02:30 10/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: HOÀN THÀNH
 - **Ưu tiên / hạn**: cao - gộp vào lần phát hành kế tiếp
 - **Phiếu liên quan**: HD-0090, HD-0091 (repo website chính gửi bộ quy ước), ADR-0030
 
@@ -55,6 +55,9 @@ app khác) qua modal xác nhận + danh sách trắng URL ghim trong mã. Không
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: PR #149 (bộ quy ước trong repo đã là 13.76.1). A: gỡ đăng nhập/Pro/nhắc gia hạn, xoá dữ liệu cũ khi khởi
+  động. B: nút Ủng hộ ở Cài đặt chung + Giới thiệu. C: `ExternalLink.h` + hộp thoại xác nhận, test + fuzz trong CI;
+  ADR-0003 repo. Tờ khai cửa hàng: na (chưa lên Store/Play). THREAT_MODEL + website đã sửa; phiếu `WEB-0024`.
+- **Ngày**: 10/12/2026
+- **Ghi chú cho phiên gửi**: `git grep` tiêu chí mục 6 còn kết quả chỉ ở tài liệu lịch sử (PLAN, UpdateLog). Bản phát
+  hành không còn Pro sẽ đi cùng Phase "Phát hành kế". TaskDialog không đặt được phông mono (ADR-0003 mục 2).

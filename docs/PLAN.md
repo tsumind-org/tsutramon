@@ -64,10 +64,10 @@ production hiện favicon/og mới, thử thật Windows ĐẠT.
       cầu không cắt tai cú ở đâu; cổng `check-logo-nen.py` trong CI; icon hệ điều hành trên ô xanh đặc; ảnh "Cửa sổ nổi" trên
       website/README thay bằng ảnh dựng skin 02; phiếu `WEB` gửi website chính, `HD-0137` gửi bộ quy ước. Còn: xem icon thật
       trên Windows ở lần thử bản phát hành kế (kèm chụp lại ảnh cửa sổ nổi thật).
-- [ ] **Phase NB1 - Dữ liệu tuyệt đối ở thiết bị** (NB1R, CAO): kiểm kê đường mạng; gỡ đăng nhập OIDC/JWS quyền lợi/Credential
-      Manager (`ProAuth.h`, `ProAccount`, thẻ "Tài khoản", màn đăng nhập/QR); Pro = ủng hộ tự nguyện/mã `.tsulic` ngoại tuyến;
-      `network-egress.json` + `check-network-egress.sh`; chế độ máy bay; PRIVACY. **Gộp HD-0098** (bộ quy ước 13.73.0, ADR-0030):
-      gỡ hẳn TsuMIND Pro + modal xác nhận trước mọi liên kết mở ra ngoài app. Bỏ mục TM5 + mục 4, 7 `allowlist-legacy.txt`.
+- [x] **Phase NB1 - Dữ liệu tuyệt đối ở thiết bị** (10/12/2026, PR #149; NB1R + HD-0098): gỡ tài khoản, TsuMIND Pro, tra IP
+      công cộng; liên kết ngoài qua danh sách trắng + xác nhận; nút Ủng hộ; `network-egress.json` trong CI; ADR-0003. Thử
+      thật Windows ĐẠT. Còn cho lần phát hành kế: đo proxy + thử ngắt mạng; nhãn "Ngôn ngữ" ở Cài đặt chung bị cắt (lỗi có
+      sẵn, VI1 gỡ ô chọn ngôn ngữ).
 - [ ] **Phase TM9 - TsuDEV → TsuMIND phần còn lại**: HD-0007, HD-0009 (tên TrafficMonitor còn sót), HD-0062 (tài nguyên nền
       tảng), HD-0027 (đường miễn 301 `tsudev.com`), DP-0005 (tuyên bố liên tục khoá ký, hạn 18/12), DP-0006 (winget/Scoop
       `tsumind`, = B10), email `security@tsumind.com` (TM10).

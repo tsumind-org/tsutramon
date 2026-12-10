@@ -174,7 +174,6 @@ struct LanguageInfo
     wstring bcp_47;                 // Mã BCP-47
     wstring default_font_name;      // Phông chữ mặc định
     wstring translator;
-    wstring translator_url;
     WORD language_id{};
 
     bool operator==(const LanguageInfo& another) const;

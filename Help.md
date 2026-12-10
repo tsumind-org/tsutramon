@@ -142,28 +142,13 @@ Tính năng này dựa trên thư viện mã nguồn mở [LibreHardwareMonitor]
 Cài đặt Microsoft Visual C++ Redistributable bản mới nhất từ trang chính thức của Microsoft:
 [Latest supported Visual C++ Redistributable downloads | Microsoft Learn](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist)
 
-### Có cần tài khoản TsuMIND không? Ứng dụng có gửi dữ liệu của tôi đi không?
+### Ứng dụng có gửi dữ liệu của tôi đi không?
 
-**Không cần.** TsuTramon chạy đủ mọi tính năng mà không cần tài khoản. Tài khoản TsuMIND chỉ dùng cho TsuMIND Pro (gói trả phí tuỳ chọn của hệ sinh thái TsuMIND). Khi **chưa đăng nhập**, ứng dụng không gửi dữ liệu nào của bạn lên mạng: cấu hình và lịch sử lưu lượng chỉ nằm trên máy.
-
-Danh sách đầy đủ mọi kết nối mạng của ứng dụng, khi nào mở và gửi gì: trang [Quyền riêng tư](./PRIVACY.md).
-
-### Đăng nhập tài khoản TsuMIND
-
-1. Mở **Cài đặt** → thẻ **Tài khoản TsuMIND** → bấm **Đăng nhập tài khoản TsuMIND để kiểm tra và gia hạn TsuMIND Pro...**.
-2. Chọn cách đăng nhập: **Google**, **GitHub**, **Tài khoản TsuMIND (email)**, hoặc trong **Thêm tuỳ chọn đăng nhập**: **khoá truy cập** (passkey) và **mã QR** (quét bằng điện thoại đã đăng nhập tài khoản TsuMIND). Lần đầu cần tích ô đồng ý Điều khoản dịch vụ và Chính sách quyền riêng tư.
-3. Trình duyệt mặc định mở trang tsumind.com; đăng nhập rồi bấm **Cho phép**. Bạn có 3 phút để hoàn tất.
-4. Quay lại TsuTramon: thẻ hiện "Đã đăng nhập tài khoản TsuMIND" cùng trạng thái TsuMIND Pro.
-
-Nút **TsuMIND Pro...** trong cùng thẻ mở màn TsuMIND Pro: xem trạng thái, mua hoặc gia hạn trên tsumind.com, hoặc ủng hộ TsuMIND (không cần tài khoản).
-
-Mật khẩu chỉ nhập trên trang tsumind.com, **không bao giờ** nhập vào TsuTramon. Phiên đăng nhập được lưu trong Windows Credential Manager; trạng thái Pro có chữ ký số nên ứng dụng vẫn biết khi mất mạng.
-
-**Đăng xuất và xóa dữ liệu cục bộ** thu hồi phiên trên tsumind.com rồi xoá phiên, trạng thái Pro đã lưu và mã cài đặt trên máy. Cấu hình và lịch sử lưu lượng không bị ảnh hưởng.
+**Không.** TsuTramon không có tài khoản; cấu hình và lịch sử lưu lượng chỉ nằm trên máy. Danh sách đầy đủ mọi kết nối mạng: trang [Quyền riêng tư](./PRIVACY.md).
 
 ### Chế độ ngoại tuyến hoàn toàn là gì?
 
-Công tắc ở **Cài đặt** → **Tài khoản TsuMIND**. Khi bật, TsuTramon **không tự kết nối ra ngoài**: không kiểm tra bản cập nhật, không lấy địa chỉ IP công cộng (hộp thoại Chi tiết mạng hiện "Bị chặn"), không đăng nhập hay làm mới TsuMIND Pro. Mọi tính năng theo dõi vẫn chạy bình thường. Liên kết bạn tự bấm vẫn mở trình duyệt; plugin bên thứ ba tự quản lý kết nối của chúng.
+Ô chọn ở **Cài đặt Chung**. Khi bật, TsuTramon **không tự kết nối ra ngoài**: không kiểm tra bản cập nhật. Mọi tính năng theo dõi vẫn chạy bình thường. Liên kết bạn tự bấm (và xác nhận) vẫn mở trình duyệt; plugin bên thứ ba tự quản lý kết nối của chúng.
 
 Khi bật chế độ này bạn cần **tự kiểm tra bản mới** trên [trang Tải về](https://tramon.tsumind.com/tai-ve/) để không bỏ lỡ bản vá bảo mật.
 

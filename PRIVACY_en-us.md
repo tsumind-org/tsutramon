@@ -8,43 +8,30 @@ policy of the TsuMIND ecosystem: [tsumind.com/privacy](https://tsumind.com/priva
 
 ## Summary
 
-* **Not signed in to a TsuMIND account** (the default): the app sends **none of your data** over the network. Settings and
-  traffic history stay on your computer (`%AppData%\tsutramon` or the program folder). No telemetry, no ads, no
-  identifiers sent anywhere. The **Export CSV...** button (traffic statistics) only writes a file where you choose on
-  your computer; nothing is sent.
-* **Full offline mode** (Options → TsuMIND account): the app **makes no connections on its own** - no update check, no
-  public IP lookup, no TsuMIND Pro sign-in or refresh. Third-party plugins manage their own connections.
-* **Signed in to a TsuMIND account** (optional, only for TsuMIND Pro): the app talks only to `tsudev.com` to verify the
-  account and the Pro entitlement. Your traffic, history and settings are **not** sent.
+* The app has **no accounts** and sends **none of your data** over the network. Settings and traffic history stay on your
+  computer (`%AppData%\tsutramon` or the program folder). No telemetry, no ads, no identifiers. **Export CSV...** only
+  writes a file where you choose.
+* **Full offline mode** (General Settings): the app **makes no connections on its own** - no update check. Third-party
+  plugins manage their own connections.
 
-## Every connection the app makes
+## Every connection the app can make
 
-| Connection | When | Sends | Receives |
+| Connection | When | Sent | Received |
 | --- | --- | --- | --- |
-| GitHub: signed version info (`version_signed.xml` + `.sig`) | At startup (option "Check for update at startup") or when you click "Check for Update..." | None of your data (a plain GET request) | Version, download links, SHA-256 - trusted only with a valid signature |
-| GitHub: update package `.zip` | Only when you accept an update | Nothing | The zip, saved only if its SHA-256 matches |
-| `api.ipify.org`, `api6.ipify.org` | Only when you open the "Connection Details" dialog | Nothing (the service sees your public IP - which is what is being asked) | Your public IP address, not stored |
-| `tsudev.com` (OIDC sign-in, Pro entitlement) | **Only when signed in**: at sign-in, 15 seconds after startup then every 12 hours, on "Refresh status", on sign-out | One-time sign-in code + PKCE, session tokens, the **installation ID** (128 random bits, renewed on sign-out) | Session tokens, a digitally signed TsuMIND Pro status |
-| Web pages (Help, Update log, Support, Skin gallery) | Only when you click a link | Opens your default browser | - |
+| GitHub: signed version information (`version_signed.xml` + `.sig`) | At startup (if automatic update checks are on) or when you check manually | Nothing about you (a plain GET) | Version, download link, SHA-256 - trusted only with a valid signature |
+| GitHub: update package `.zip` | Only when you accept an update | Nothing | The package, kept only if its SHA-256 matches |
+| Web pages (help, change log, support, skin gallery...) | Only when you click a link **and confirm** the dialog showing the address | Opens your default browser | - |
 
 **Full offline mode blocks every row above** (except links you click yourself, which open your browser).
 
-## Account data kept on your computer
+## Data left by older versions
 
-When you sign in, the app stores on your computer:
+Version 26.12.0101 and earlier had an optional account. New versions delete it at startup, without any network call: the
+session in Windows Credential Manager, the two Pro status files in the configuration folder and the account section of
+`config.ini`.
 
-* The sign-in session (refresh token) in **Windows Credential Manager** (entry `tsudev/tsutramon/refresh_token`),
-  encrypted by Windows for your user account.
-* The signed TsuMIND Pro status (`tsudev_entitlement.jws`) and the tsudev.com public keys (`tsudev_jwks.json`) in the
-  configuration folder, so the app knows your Pro status while offline.
-* The installation ID in `config.ini` (section `[tsudev_account]`).
+## Verifying
 
-**Options → TsuMIND account → Sign out and clear local data** revokes the session on tsudev.com, deletes all three and
-creates a new installation ID. TsuTramon settings and traffic history are not affected.
-
-## Verify it
-
-The source code is open at [tsumind-org/tsutramon](https://github.com/tsumind-org/tsutramon): the connections above are
-inventoried in [ADR-0002](./docs/adr/0002-tsudev-pro-ban-mien-phi-cuc-bo.md) (Vietnamese); automated tests
-(`tests/ProAccountTests.cpp`) check that nothing calls `tsudev.com` while signed out or in full offline mode. How to
-check a download is genuine: [SECURITY.md](./SECURITY.md).
+The source is public at [tsumind-org/tsutramon](https://github.com/tsumind-org/tsutramon): network destinations are
+declared in [`network-egress.json`](./network-egress.json) and checked in CI; see
+[ADR-0003](./docs/adr/0003-du-lieu-o-thiet-bi-go-tai-khoan-pro.md) (Vietnamese). To verify a download: [Security](./SECURITY.md).

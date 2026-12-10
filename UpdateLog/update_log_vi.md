@@ -7,6 +7,12 @@ Bản 26.11.1201-1202 mang tên **tsudev-trafficmonitor**, các bản trước �
 
 ## Chưa phát hành
 
+### Dữ liệu chỉ ở trên máy bạn
+* Gỡ đăng nhập tài khoản và TsuMIND Pro. Mọi tính năng miễn phí; dữ liệu đăng nhập do bản cũ lưu trên máy được tự xoá.
+* Gỡ tra cứu địa chỉ IP công cộng trong hộp thoại Chi tiết kết nối mạng.
+* Mọi liên kết mở trang web đều hiện địa chỉ và hỏi xác nhận trước.
+* Thêm nút Ủng hộ ở Cài đặt Chung và hộp Giới thiệu; ô Chế độ ngoại tuyến hoàn toàn chuyển sang Cài đặt Chung.
+
 ### Logo mới và skin gọn gàng
 * Logo TsuTramon mới: chú cú trong ô vuông bo góc xanh lam, nền trong suốt - dùng cho icon chương trình, icon khay hệ thống, ảnh hộp Giới thiệu, skin Logo, skin Đồ thị và website (favicon, icon cài lên màn hình chính, ảnh chia sẻ). Icon khay vẫn đạt độ tương phản tối thiểu 3:1 trên thanh tác vụ sáng và tối.
 * Thư mục skin đi kèm đổi sang tên thống nhất `<số thứ tự>_<tên mô tả>_<Sang|Toi>` (ví dụ `01_CuTsuMIND_Sang`, `05_DoThi_Toi`, `09_HoDem_Toi`), sắp đúng thứ tự trong danh sách. Skin đang dùng tự chuyển sang tên mới và giữ nguyên tuỳ chỉnh màu; thư mục skin tên cũ còn sót do giải nén đè bản cũ được tự dọn khi khởi động (chỉ khi thư mục không chứa tệp bạn tự thêm).

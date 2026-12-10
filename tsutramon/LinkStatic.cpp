@@ -3,6 +3,7 @@
 #include "stdafx.h"
 #include "TsuTramon.h"
 #include "LinkStatic.h"
+#include "Common.h"
 
 
 // CLinkStatic
@@ -71,7 +72,7 @@ void CLinkStatic::OnLButtonUp(UINT nFlags, CPoint point)
 	if (m_link_is_url)
 	{
 		if (!m_strURL.IsEmpty())
-			ShellExecute(NULL, _T("open"), m_strURL, NULL, NULL, SW_SHOW);	//Mở siêu liên kết
+			CCommon::OpenExternal(m_strURL, GetParent()->GetSafeHwnd());	//Mở siêu liên kết (hỏi xác nhận trước)
 	}
 	else
 	{

@@ -13,7 +13,7 @@ Network speed, CPU and RAM monitor for Windows - the Vietnamese-localized, secur
 
 A [TsuMIND](https://tsumind.com) product. Product page: [tramon.tsumind.com](https://tramon.tsumind.com). Product class **C** (works offline, no account needed; the network is used only to check for updates, to look up your public IP when you ask for it and - if you choose to sign in to an optional TsuMIND account - to check TsuMIND Pro).
 
-**Free and open source; TsuMIND Pro is an optional way to support the author.** Every TsuTramon feature works without an account and without ads. [TsuMIND Pro](https://tsumind.com/pro?app=tsutramon) is an optional paid plan (1 year, never auto-renewed) that only adds a Pro badge and Pro themes to your account; to donate without an account: [tramon.tsumind.com/ung-ho](https://tramon.tsumind.com/ung-ho/).
+**Free, open source, no ads, no accounts.** Supporting the author is voluntary and unlocks nothing: [tramon.tsumind.com/ung-ho](https://tramon.tsumind.com/ung-ho/).
 
 **TsuTramon** monitors network speed and CPU/RAM/GPU/disk usage on Windows, with a floating window and an embedded display on the taskbar.
 
@@ -32,7 +32,8 @@ A [TsuMIND](https://tsumind.com) product. Product page: [tramon.tsumind.com](htt
 | Download link validation | Any path on the code-hosting site | Only this repository's Releases page; rejects `..`, `@`, `?`, `#`, `%`; `.zip`/`.exe` only |
 | Version comparison | String comparison (wrong for `1.100` vs `1.86`) | Numeric |
 | Network protocol | Anything `OpenURL` supports (including `file://`, `ftp://`) | **HTTPS only**, timeout, 1 MB limit, no cache/cookies, allowed hosts only |
-| Public IP lookup | Third-party service that also returns location | [ipify](https://www.ipify.org/) (open source, returns only the IP), only on demand |
+| Public IP lookup | Third-party service that also returns location | **Removed** |
+| Web links | Open immediately | Allow-listed addresses only, with confirmation |
 | DLL / plugin loading | Default DLL search order | DLL hijacking protection (`SetDefaultDllDirectories`, safe `LoadLibraryEx`) |
 | Compiler flags | Defaults | `/guard:cf`, `/sdl`, `/GS`, ASLR, DEP, CET Shadow Stack |
 | CI/CD | Build on tag | Build on every push/PR, CodeQL, Dependabot, SHA-256 and build provenance attestation for releases |

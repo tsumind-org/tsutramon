@@ -45,7 +45,6 @@ public:
 
 	//Kiểm tra máy có địa chỉ IPv6 toàn cầu (có thể ra Internet) trên một card mạng đang hoạt động hay không.
 	//Không tính địa chỉ loopback, link-local (fe80::/10) và ULA (fc00::/7).
-	static bool HasGlobalIpv6Address();
 private:
 	//Kiểm tra một mô tả kết nối mạng có trong danh sách IfTable hay không, trả về chỉ số, không tìm thấy thì trả về -1
 	static int FindConnectionInIfTable(string connection, MIB_IFTABLE* pIfTable);

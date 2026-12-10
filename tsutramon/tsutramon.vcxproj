@@ -772,6 +772,8 @@
     <Text Include="ReadMe.txt" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="ExternalLink.h" />
+    <ClInclude Include="LegacyAccountCleanup.h" />
     <ClInclude Include="..\include\PluginInterface.h" />
     <ClInclude Include="AboutDlg.h" />
     <ClInclude Include="AdapterCommon.h" />
@@ -869,12 +871,6 @@
     <ClInclude Include="EdgeDock.h" />
     <ClInclude Include="HistoryCsv.h" />
     <ClInclude Include="LegacyNames.h" />
-    <ClInclude Include="ProAuth.h" />
-    <ClInclude Include="ProNet.h" />
-    <ClInclude Include="ProRenewal.h" />
-    <ClInclude Include="ProAccount.h" />
-    <ClInclude Include="AccountSettingsDlg.h" />
-    <ClInclude Include="SignInDlg.h" />
     <ClInclude Include="EdgeHandleWnd.h" />
     <ClInclude Include="UpdateHelper.h" />
     <ClInclude Include="UpdateSecurity.h" />
@@ -889,11 +885,6 @@
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="AboutDlg.cpp" />
-    <ClCompile Include="AccountSettingsDlg.cpp" />
-    <ClCompile Include="SignInDlg.cpp" />
-    <ClCompile Include="ProAccount.cpp">
-      <PrecompiledHeader>NotUsing</PrecompiledHeader>
-    </ClCompile>
     <ClCompile Include="AdapterCommon.cpp" />
     <ClCompile Include="AppAlreadyRuningDlg.cpp" />
     <ClCompile Include="auto_start_helper.cpp" />

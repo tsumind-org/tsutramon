@@ -11,13 +11,13 @@ const tinhNang = [
   { t: 'Thu gọn vào mép màn hình', d: 'Kéo cửa sổ nổi sát mép là nó trượt khuất, chỉ còn mũi tên nhỏ; bấm mũi tên là trượt trở lại, chuyển động mượt.' },
   { t: 'Thống kê lưu lượng', d: 'Lưu lượng đã dùng theo ngày, tháng, năm; cảnh báo khi dùng hết hạn mức dữ liệu trong ngày.' },
   { t: 'Đổi giao diện (skin), plugin', d: '13 mẫu giao diện có sẵn, gồm 5 mẫu TsuMIND (có mẫu mang logo sản phẩm); tự làm mẫu riêng; mở rộng thông số bằng plugin.' },
-  { t: 'Chạy ngoại tuyến, không tài khoản', d: 'Không thu thập dữ liệu. Mạng chỉ dùng để kiểm tra bản cập nhật và tra IP công cộng khi bạn bấm.' },
+  { t: 'Chạy ngoại tuyến, không tài khoản', d: 'Không thu thập dữ liệu. Mạng chỉ dùng để kiểm tra và tải bản cập nhật.' },
 ];
 const baoMat = [
   { t: 'Bản cập nhật có chữ ký', d: 'Thông tin phiên bản được ký ECDSA và xác minh trong ứng dụng; kèm SHA-256 của từng gói.' },
   { t: 'Chứng thực nguồn gốc build', d: 'Mỗi gói được GitHub Actions build từ mã nguồn công khai và chứng thực, kiểm tra được bằng gh attestation verify.' },
   { t: 'Chỉ HTTPS, máy chủ cho phép', d: 'Mọi kết nối chỉ qua HTTPS tới danh sách máy chủ cố định, có giới hạn thời gian và kích thước.' },
-  { t: 'Không tài khoản, không gửi dữ liệu', d: 'Chưa đăng nhập tài khoản TsuMIND thì ứng dụng không gửi dữ liệu nào của bạn; Chế độ ngoại tuyến hoàn toàn chặn mọi kết nối tự động.' },
+  { t: 'Không tài khoản, không gửi dữ liệu', d: 'Ứng dụng không gửi dữ liệu nào của bạn; Chế độ ngoại tuyến hoàn toàn chặn cả việc kiểm tra bản cập nhật.' },
   { t: 'Gia cố tệp chương trình', d: 'Bật Control Flow Guard, ASLR, DEP, CET; chống nạp DLL giả mạo khi khởi động và khi nạp plugin.' },
 ];
 ---

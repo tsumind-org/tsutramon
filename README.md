@@ -11,9 +11,9 @@
 
 Theo dõi tốc độ mạng, CPU, RAM trên Windows - bản Việt hóa và gia cố bảo mật của TrafficMonitor.
 
-Một sản phẩm của [TsuMIND](https://tsumind.com). Trang sản phẩm: [tramon.tsumind.com](https://tramon.tsumind.com). Hạng sản phẩm **C** (chạy ngoại tuyến, không cần tài khoản; mạng chỉ dùng để kiểm tra bản cập nhật, tra IP công cộng khi người dùng bấm và - nếu người dùng tự đăng nhập tài khoản TsuMIND tuỳ chọn - kiểm tra TsuMIND Pro).
+Một sản phẩm của [TsuMIND](https://tsumind.com). Trang sản phẩm: [tramon.tsumind.com](https://tramon.tsumind.com). Hạng sản phẩm **C** (chạy ngoại tuyến, không tài khoản; mạng chỉ dùng để kiểm tra bản cập nhật).
 
-**Miễn phí, mã nguồn mở; TsuMIND Pro là tuỳ chọn để ủng hộ tác giả.** Mọi tính năng của TsuTramon dùng được không cần tài khoản, không quảng cáo. [TsuMIND Pro](https://tsumind.com/pro?app=tsutramon) là gói dịch vụ không bắt buộc (kỳ 1 năm, không tự gia hạn) chỉ thêm huy hiệu và giao diện Pro cho tài khoản; muốn ủng hộ không cần tài khoản: [tramon.tsumind.com/ung-ho](https://tramon.tsumind.com/ung-ho/).
+**Miễn phí, mã nguồn mở, không quảng cáo, không tài khoản.** Ủng hộ tác giả là tự nguyện và không mở khoá gì: [tramon.tsumind.com/ung-ho](https://tramon.tsumind.com/ung-ho/).
 
 **TsuTramon** là bản Việt hóa và gia cố bảo mật của TrafficMonitor - phần mềm giám sát tốc độ mạng, mức sử dụng CPU/RAM/GPU/ổ cứng trên Windows với cửa sổ nổi và hiển thị trực tiếp trên thanh tác vụ (Taskbar).
 
@@ -33,7 +33,8 @@ Một sản phẩm của [TsuMIND](https://tsumind.com). Trang sản phẩm: [tr
 | Tải bản cập nhật | Mở trình duyệt, không kiểm tệp tải về | Thông tin phiên bản có **chữ ký số** (ECDSA P-256); ứng dụng tự tải gói và chỉ lưu khi **SHA-256 khớp** giá trị đã ký |
 | So sánh phiên bản | So sánh chuỗi (sai khi `1.100` vs `1.86`) | So sánh theo số |
 | Giao thức tải dữ liệu | Mọi giao thức `OpenURL` hỗ trợ (kể cả `file://`, `ftp://`) | **Chỉ HTTPS**, có timeout, giới hạn 1 MB, không cache/cookie |
-| Tra cứu IP công cộng | Dịch vụ bên thứ ba ở nước ngoài, có gửi vị trí | [ipify](https://www.ipify.org/) (mã nguồn mở, chỉ trả IP), chỉ khi người dùng bấm |
+| Tra cứu IP công cộng | Dịch vụ bên thứ ba ở nước ngoài, có gửi vị trí | **Đã gỡ** - ứng dụng không tra IP công cộng |
+| Liên kết mở trang web | Mở ngay | Chỉ địa chỉ trong danh sách trắng, hỏi xác nhận trước |
 | Nạp DLL / plugin | Thứ tự tìm DLL mặc định | Chống DLL hijacking (`SetDefaultDllDirectories`, `LoadLibraryEx` an toàn) |
 | Cờ biên dịch | Mặc định | `/guard:cf`, `/sdl`, `/GS`, ASLR, DEP, CET Shadow Stack |
 | CI/CD | Build khi gắn tag | Build mỗi lần push/PR, CodeQL quét lỗ hổng, Dependabot, SHA-256 cho bản phát hành |

@@ -1,7 +1,6 @@
 # ADR-0002: TsuDEV Pro cho Tsu Tramon - bản miễn phí chạy cục bộ trọn vẹn, Pro chỉ thêm đồng bộ đám mây
 
-- **Trạng thái**: ĐÃ CHẤP NHẬN (khung chung do chủ dự án chốt 19-20/11/2026 ở PRODUCT_POLICY mục 3, 7; phần riêng của
-  sản phẩm do agent chốt theo uỷ quyền phiếu `20261124-UQ1`)
+- **Trạng thái**: ĐÃ THAY bằng [ADR-0003](0003-du-lieu-o-thiet-bi-go-tai-khoan-pro.md) (10/12/2026)
 - **Ngày**: 24/11/2026
 - **Người quyết định**: chủ dự án (gói, giá, kênh thanh toán - hợp đồng chung); phiên tsutramon (phạm vi Pro của sản phẩm)
 - **Liên quan**: phiếu `logs/handover/20261119-PRO1_luu-cuc-bo-pro-dong-bo.md`, `20261120-PRO2_pro-ky-1-nam-nhac-gia-han-xoa-co-xac-minh.md`;
