@@ -8,8 +8,6 @@
 ## Chờ chủ dự án
 
 - 👤 TK1 secret CI `production`; TM1 scoop-bucket; VT arm64ec (Malwarebytes ticket 8706403) - chi tiết ở hàng đợi dưới.
-- [OWNER] XD-0049: đăng nhập `nguyentrangtinhsu` › GitHub Settings › SSH and GPG keys › New SSH key › Key type **Signing Key** › dán nội dung
-  `~/.ssh/tsumind_ky_commit_ed25519.pub`. Chưa đăng ký thì PR của repo (#143, #144) bị ruleset chặn vì chữ ký Unverified.
 
 ## Hàng đợi task (làm từ trên xuống)
 
@@ -54,6 +52,7 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 10/12/2026 - **Khoá ký commit + deploy qua kho**: chủ dự án đăng ký Signing key `may-agent-ky-commit-20261210` trên `nguyentrangtinhsu` (repo ký bằng `~/.ssh/tsumind_ky_commit_ed25519`, ADR-0032 + XD-0049) ⇒ commit Verified; gộp #143 (DP-0004), #144 (`deploy-website.sh` nhận xác thực từ `tsu-kv chay`).
 - 10/12/2026 - **DP-0004 ĐÓNG**: chủ dự án thu hồi user token Cloudflare `tsutramon-cloudflare` (tầng 2 thừa từ PR #133); verify 401, xoá tệp `.env` + dòng sổ hạn; `deploy-website.sh --kiem` tầng 1 ĐẠT. Không nhập kho (tầng 0 + bó `cloudflare-tsumind-pages` trong kho đã đủ).
 - 10/12/2026 13:31 - **DP-0002 ĐÓNG**: chủ dự án đổi tên 3 ruleset (`main-protection`, `release-tags`, `release-tags-admin-only`; trước: `Bảo vệ main`, `Tag phát hành bất biến`, `Tag phát hành: chỉ quản trị tạo`), luật giữ nguyên.
 - 10/12/2026 - **QU1 đồng bộ bộ quy ước v13.74.0** (3 lượt sync, script sync mới): `check-standards.sh` ĐẠT 12 lưu ý; CODEOWNERS → `@tsumind-org/maintainers`; ARCHITECTURE thêm "Nền tảng theo giai đoạn" + "Website sản phẩm", AGENTS.md B.1 4 dòng mới; trang Tải về ghi nền tảng; LO-0023: `check_urls.py --live` loại trừ có lý do (API cần xác thực, trang Malwarebytes chặn bot, tiền tố `/releases/tag/`) ⇒ 0 hỏng; `tsu-phieu don` dọn 1 phiếu. Phiếu ĐÓNG: HD3, KN9R, HD-0025, HD-0059, DP-0001, CT0, NN1, UT1; còn MỞ: WR1 (Phase WR1), HD-0119 (chờ 13.75.0).
