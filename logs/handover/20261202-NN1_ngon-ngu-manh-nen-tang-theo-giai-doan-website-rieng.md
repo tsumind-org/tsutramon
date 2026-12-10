@@ -1,7 +1,7 @@
 # PHIẾU - NN1: ngôn ngữ mạnh, nền tảng theo giai đoạn, website sản phẩm riêng (bộ quy ước v11.0.0 + v11.1.0)
 
 - **Mã phiếu**: 20261202-NN1 - **Từ**: phiên điều phối (tsumind-standards) - **Đến**: phiên repo `tsutramon`
-- **Trạng thái**: MỞ - **Gốc**: chủ dự án yêu cầu 02/12/2026; bộ quy ước phiếu `20261202-NN1`, `20261202-PH1`
+- **Trạng thái**: ĐÓNG - **Gốc**: chủ dự án yêu cầu 02/12/2026; bộ quy ước phiếu `20261202-NN1`, `20261202-PH1`
 - **Ưu tiên**: thường - làm sau việc đang dở; khai báo (mục 2) là PR nhỏ, phần thiếu thành Phase riêng trong `docs/PLAN.md`
 
 ## 1. Đồng bộ
@@ -42,3 +42,4 @@
 - Website (host, kiểu hero, thứ tự khối): 
 - Khoảng trống 5.2 → Phase: 
 - PR: 
+- **10/12/2026 - Phase QU1 (tsutramon)**: `docs/ARCHITECTURE.md` thêm "Nền tảng theo giai đoạn" (Website → Windows; Linux/macOS dừng chưa có lịch; Android/iOS không áp dụng) và "Website sản phẩm" (`tramon.tsumind.com`, hero `trinh-dien`, thứ tự khối). AGENTS.md B.1 thêm 4 dòng theo mẫu. Đối chiếu 5.2: giữ C++/MFC, có fuzz + ASan, `/WX` chọn lọc; khoảng trống `docs/THREAT_MODEL.md` ⇒ Phase HH1.

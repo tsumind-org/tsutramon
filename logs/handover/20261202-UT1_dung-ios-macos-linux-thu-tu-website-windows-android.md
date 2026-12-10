@@ -1,7 +1,7 @@
 # PHIẾU - UT1: thứ tự nền tảng TUYỆT ĐỐI Website → Windows → Android; DỪNG ngay iOS/macOS/Linux
 
 - **Mã phiếu**: 20261202-UT1 - **Từ**: phiên điều phối `tsudev-standards` - **Đến**: phiên của repo `tsutramon`
-- **Trạng thái**: MỞ - **Mức**: CAO (chủ dự án yêu cầu trực tiếp 02/12/2026, áp NGAY) - **Chuẩn**: bộ quy ước `v12.0.0`,
+- **Trạng thái**: ĐÓNG - **Mức**: CAO (chủ dự án yêu cầu trực tiếp 02/12/2026, áp NGAY) - **Chuẩn**: bộ quy ước `v12.0.0`,
   `docs/adr/0009-thu-tu-nen-tang-website-windows-android.md`, `LANGUAGE_SELECTION.md` v4.0.0 mục 5.3, `PRODUCT_POLICY.md` v5.0.0 mục 2
 
 ## 1. Yêu cầu chủ dự án (nguyên ý)
@@ -41,3 +41,4 @@ Riêng **Lotus Share** làm song song Linux.
 ## Kết quả (phiên repo điền)
 
 -
+- **10/12/2026 - Phase QU1 (tsutramon)**: Không có job macOS/iOS/Linux đóng gói (đo lại 10/12/2026). Trang Tải về thêm dòng "Nền tảng: có trên Windows 10/11. Linux, macOS: tạm dừng phát triển. Android, iOS: không áp dụng". ARCHITECTURE ghi Linux/macOS "chờ chủ dự án ấn định". Sync v13.74.0, cổng 5g ĐẠT.

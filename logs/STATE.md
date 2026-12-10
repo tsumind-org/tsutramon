@@ -1,9 +1,19 @@
 # STATE.md - Trạng thái project
 
-> **Phiên kế tiếp:** đọc `docs/PLAN.md` TRƯỚC - **SK1 (10/12/2026) logo mới + skins `<NN>_<TenMoTa>_<Sang|Toi>`: XONG (gộp #137, website deploy, thử thật Windows ĐẠT). Kế: Phase QU1 (đồng bộ bộ quy ước v10.11.0 → mới nhất) theo lộ trình PLAN; PR Dependabot #135 (setup-node 7.2.0, đã Approve + rà độc lập ĐẠT) chờ `@dependabot rebase` rồi gộp.** TM7 XONG; TM7b chờ điều kiện (TM5 issuer mới - chờ TM5b repo tsudev nhắn, winget #477193, TM10 email); P10 XONG (#127); **bản Latest TsuTramon 26.12.0101 (01/12/2026)**. Kế: theo dõi TM7b (TM5/winget/TM10); 👤 TK1 secret CI `production`, phiếu TM1 scoop-bucket (bỏ `*_Lite.zip`), VT arm64ec (Malwarebytes ticket 8706403; 01/12 23:10 vẫn 1/65). 2 nút Duyệt ĐẠT trên Windows. Repo `tsumind-org/tsutramon`. Deploy website: CI "Website deploy" (tầng 0) khi có secret; từ máy chỉ khẩn cấp `scripts/deploy-website.sh` (token tầng 1, `--kiem` chỉ-đọc trước). Việc khó đảo ngược (phát hành, xoá, đổi khoá) hỏi chủ dự án.
+> **Phiên kế tiếp:** đọc `docs/PLAN.md` TRƯỚC - **QU1 (10/12/2026) đồng bộ bộ quy ước v10.11.0 → v13.74.0: XONG (PR QU1, 8 phiếu ĐÓNG, link-check sửa). Kế: Phase HD-0119 khi bộ quy ước 13.75.0 phát hành, nếu chưa thì Phase NB1 theo lộ trình PLAN. Xem `## Chờ chủ dự án`.** TM7 XONG; TM7b chờ điều kiện (TM5 issuer mới - chờ TM5b repo tsudev nhắn, winget #477193, TM10 email); P10 XONG (#127); **bản Latest TsuTramon 26.12.0101 (01/12/2026)**. Kế: theo dõi TM7b (TM5/winget/TM10); 👤 TK1 secret CI `production`, phiếu TM1 scoop-bucket (bỏ `*_Lite.zip`), VT arm64ec (Malwarebytes ticket 8706403; 01/12 23:10 vẫn 1/65). 2 nút Duyệt ĐẠT trên Windows. Repo `tsumind-org/tsutramon`. Deploy website: CI "Website deploy" (tầng 0) khi có secret; từ máy chỉ khẩn cấp `scripts/deploy-website.sh` (token tầng 1, `--kiem` chỉ-đọc trước). Việc khó đảo ngược (phát hành, xoá, đổi khoá) hỏi chủ dự án.
 
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `.standards/docs/AGENT_PROTOCOL.md`.
+
+## Chờ chủ dự án
+
+- [OWNER] DP-0002: đổi TÊN 3 ruleset (chỉ `name`, hook chặn agent ghi ruleset - ADR-0014 2.3 điểm 4). Chạy lần lượt:
+  `! GH_TOKEN=$(gh auth token --user tsumind-tsudev) gh api -X PUT repos/tsumind-org/tsutramon/rulesets/26801731 -f name=main-protection`
+  `! GH_TOKEN=$(gh auth token --user tsumind-tsudev) gh api -X PUT repos/tsumind-org/tsutramon/rulesets/26801736 -f name=release-tags`
+  `! GH_TOKEN=$(gh auth token --user tsumind-tsudev) gh api -X PUT repos/tsumind-org/tsutramon/rulesets/26801732 -f name=release-tags-admin-only`
+  (trước: `Bảo vệ main`, `Tag phát hành bất biến`, `Tag phát hành: chỉ quản trị tạo`).
+- [OWNER] DP-0004: nhập token Cloudflare tầng 2 của repo vào kho `tsu-kv` (agent tạo tệp nhập, chủ dự án Import data trên web) - xem phiếu.
+- 👤 TK1 secret CI `production`; TM1 scoop-bucket; VT arm64ec (Malwarebytes ticket 8706403) - chi tiết ở hàng đợi dưới.
 
 ## Hàng đợi task (làm từ trên xuống)
 
@@ -46,6 +56,7 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 10/12/2026 - **QU1 đồng bộ bộ quy ước v13.74.0** (3 lượt sync, script sync mới): `check-standards.sh` ĐẠT 12 lưu ý; CODEOWNERS → `@tsumind-org/maintainers`; ARCHITECTURE thêm "Nền tảng theo giai đoạn" + "Website sản phẩm", AGENTS.md B.1 4 dòng mới; trang Tải về ghi nền tảng; LO-0023: `check_urls.py --live` loại trừ có lý do (API cần xác thực, trang Malwarebytes chặn bot, tiền tố `/releases/tag/`) ⇒ 0 hỏng; `tsu-phieu don` dọn 1 phiếu. Phiếu ĐÓNG: HD3, KN9R, HD-0025, HD-0059, DP-0001, CT0, NN1, UT1; còn MỞ: DP-0002 (ruleset OWNER), DP-0004 (OWNER), WR1 (Phase WR1), LO-0023 (chờ lượt xanh), HD-0119 (chờ 13.75.0).
 - 10/12/2026 12:10 - **SK1 thử thật Windows ĐẠT** (artifact CI `6a599f1`): nâng cấp giải nén đè từ 26.12.0101 với cấu hình chủ máy - thư mục skin tên cũ tự dọn (26 → 13), danh sách 01-13 đúng thứ tự, skin đang chọn `tsudev_Logo` → `02_LogoTsuTramon_Toi` giữ màu chữ, đổi skin qua hộp Kho Giao diện ĐẠT; icon exe + 5 icon khay mới. Bẫy: bản thử đặt trong `%TEMP%` bị app buộc lưu cấu hình vào `%AppData%\tsutramon` (`LoadGlobalConfig`) ⇒ đã khôi phục AppData từ sao lưu, làm lại ở `%LOCALAPPDATA%`. Bản 2502 của chủ máy đã mở lại, AppData khớp sao lưu.
 - 02/12/2026 00:30 - **TM5: phiên tsudev trả lời về issuer mới** (phiên tsutramon-41, PR #131): issuer `tsumind.com/oidc` bật ở TM5b repo tsudev (chưa có ngày, phiên đó nhắn khi bật); issuer cũ giữ song song, token cũ vẫn dùng được theo mã ⇒ TM5 có thể refresh phiên cũ ở `tsudev.com/oidc/token` thay vì bắt đăng nhập lại. Chi tiết ở `docs/PLAN.md` mục TM5.
 - 01/12/2026 23:10 - **Kiểm TM7b + thử 2 nút Duyệt + đo lại VT** (phiên tsutramon-41, worktree `~/projects/tsutramon-wt-tm7b`): TM5 vẫn khoá (discovery `tsumind.com/oidc` trả issuer `https://tsudev.com/oidc`, endpoint vẫn `tsudev.com/oidc/*`); tsumind-standards #134 ADR-0003 OPEN ⇒ TK1 chờ; winget #477193 OPEN; TM10: `tramon.tsudev.com` đã 301 và Email Routing `tsumind.com` khai `security` (MX Cloudflare chạy) nhưng tsumind-infra chưa báo TM10 xong ⇒ chưa đổi email; scoop-bucket chỉ có `tsudev-trafficmonitor.json` (chưa có `tsutramon.json`) ⇒ chưa bỏ `*_Lite.zip`. VT arm64ec 0101 phân tích lại 16:10 UTC: 1+0/65 Malwarebytes `Malware.Heuristic.2108` (2502 vẫn cờ) - ghi `docs/store/antivirus.md`. **Thử Windows 11 gói x64 0101 phát hành (bản portable riêng)**: 2 nút "Chọn (.exe)..." (Tùy chọn > Cửa sổ Chính / Cửa sổ Taskbar, hành động nhấp đúp = ứng dụng chỉ định) mở hộp thoại Open kiểu mới (bộ lọc "Ứng dụng (*.exe)"), app phản hồi, chọn `notepad.exe` ⇒ ô đường dẫn đúng ở cả 2 tab - ĐẠT (kịch bản `%TEMP%\tsutramon-thu\duyet\chay.ps1`; đóng Tùy chọn bằng Hủy bỏ, không ghi cấu hình; bản 2502 của máy đã mở lại).

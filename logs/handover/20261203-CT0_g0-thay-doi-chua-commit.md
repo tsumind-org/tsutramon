@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-CT0 (`HD` - chuyển bố cục `~/projects` theo ADR-0010)
 - **Từ**: tsumind-standards (phiên `tsudev-standards-87`, điều phối) - **Đến**: `tsutramon`
 - **Thời điểm**: 04:37 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG
 - **Ưu tiên / hạn**: vừa - trước lô CT5 của repo này (không trả lời sau 24 giờ ⇒ repo để lô sau, KHÔNG chuyển hộ)
 - **AKB**: không
 
@@ -61,3 +61,4 @@ Worktree:
 - **Đã làm**:
 - **Ngày**:
 - **Ghi chú cho phiên gửi**:
+- **10/12/2026 - Phase QU1 (tsutramon)**: Mọi thay đổi chưa commit liệt kê ở mục 3 đã được commit ở các Phase trước (TM7/SK1); `git status` 10/12/2026 chỉ còn phiếu HD-0119 - commit trong PR QU1. Không nhánh chưa đẩy. Worktree `../tsutramon-qu1` của PR QU1 gỡ sau khi gộp.

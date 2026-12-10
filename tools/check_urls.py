@@ -94,7 +94,14 @@ ALLOWED_PREFIXES = [
 
 # http:// duy nhất được chấp nhận: namespace XML (không phải liên kết tải)
 # URL là định danh (không phải trang web), bỏ qua khi kiểm liên kết còn sống
-NOT_PAGES = ["https://spdx.dev/Document/"]
+NOT_PAGES = [
+    "https://spdx.dev/Document/",
+    # API cần xác thực (401/400/404 khi gọi trần là đúng hành vi): OIDC + quyền lợi Pro (gỡ ở Phase NB1), VirusTotal (cần x-apikey)
+    "https://tsudev.com/oidc", "https://tsudev.com/api/", "https://tsumind.com/oidc", "https://tsumind.com/api/",
+    "https://www.virustotal.com/api/",
+    # Trang chặn client không phải trình duyệt (403 từ 30/11/2026, trước đó ĐẠT) - trang hỗ trợ/diễn đàn công khai (LO-0023)
+    "https://forums.malwarebytes.com/", "https://help.malwarebytes.com/",
+]
 
 ALLOWED_HTTP = ["http://schemas.microsoft.com/developer/msbuild/2003", "http://www.sitemaps.org/schemas/sitemap/0.9",
                 "http://localhost:", "http://127.0.0.1"]   # máy chủ tạm chỉ trên máy (website/scripts/check-a11y.mjs)
@@ -209,7 +216,7 @@ def check_live(urls: set[str]) -> list[str]:
     bad = []
     for url in sorted(urls):
         host = (urllib.parse.urlsplit(url).hostname or "").lower()
-        if host == "img.shields.io" or re.match(r"api\d*\.", host) or url.endswith("/releases/download/") \
+        if host == "img.shields.io" or re.match(r"api\d*\.", host) or url.endswith(("/releases/download/", "/releases/tag/")) \
                 or any(url.startswith(p) for p in NOT_PAGES):
             continue  # huy hiệu, API trả nội dung động, tiền tố tải, định danh (không phải trang)
         target = url.split("#", 1)[0]
