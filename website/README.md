@@ -23,7 +23,7 @@ npm run check:a11y   # axe-core WCAG 2.2 AA mọi trang, Sáng + Tối (lần đ
 npm run check:theme  # bộ chọn giao diện trong Chromium, với CSP của production
 ../scripts/deploy-website.sh --kiem   # chỉ đọc: đúng tài khoản Cloudflare, dự án Pages, đủ tên miền
 npm run deploy                         # = ../scripts/deploy-website.sh: kiểm như trên, build, deploy (chỉ khẩn cấp)
-# Production deploy qua CI (tầng 0, ADR-0003): workflow "Website deploy" chạy sau khi "Website" xanh trên main, dùng secret
+# Production deploy qua CI (tầng 0, ADR-0003): job `deploy` của workflow "Website" chạy sau khi build xanh trên main, dùng secret
 # CLOUDFLARE_API_TOKEN của environment `production`. Từ máy: token tầng 1 ~/.config/tsumind/cloudflare-tsumind-pages.env
 # (Account API token, Cloudflare Pages: Edit + CLOUDFLARE_ACCOUNT_ID). Không token riêng dự án. KHÔNG dùng `wrangler login` chung.
 # Dự án Pages: tsudev-trafficmonitor (giữ tên, hạ tầng đang chạy); tên miền tramon.tsumind.com + tramon.tsudev.com
