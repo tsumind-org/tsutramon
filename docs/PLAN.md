@@ -42,8 +42,12 @@ Tiêu chí nghiệm thu: mục 6 phiếu TM7 + mục 4 phiếu TMD1.
 - [x] Tài liệu: Kho giao diện vi/en, hướng dẫn tạo skin, README, `assets/brand/README.md`, AGENTS B.3/B.4, UpdateLog
 - [x] PR #137 xanh 17/17 + rà độc lập opus (vá: không xoá skin đã gỡ, bỏ qua junction, mục ini tên cũ mới nhất thắng) +
       gộp `6a599f1`; deploy website 10/12/2026 (`scripts/deploy-website.sh`, tầng 1) - production khớp bản build
-- [ ] Thử thật trên Windows (artifact CI của `6a599f1`): icon exe/khay mới, danh sách skin 01-13 đúng thứ tự, đổi skin,
-      nâng cấp từ 26.12.0101 giải nén đè (thư mục tên cũ tự dọn, skin đang chọn giữ màu)
+- [x] Thử thật trên Windows (artifact CI của `6a599f1`): icon exe/khay mới, danh sách skin 01-13 đúng thứ tự, đổi skin,
+      nâng cấp từ 26.12.0101 giải nén đè (thư mục tên cũ tự dọn, skin đang chọn giữ màu) - ĐẠT 10/12/2026: 0101 + cấu hình
+      chủ máy (`tsudev_Logo`, mục màu đánh dấu đỏ) → chép đè exe CI + `skins/` của `6a599f1`: 26 thư mục → còn 13 (01-13),
+      hộp Kho Giao diện liệt kê đúng thứ tự, chọn sẵn `02_LogoTsuTramon_Toi` giữ chữ đỏ, đổi 08 rồi về 02 ĐẠT; icon exe +
+      5 kiểu icon khay là chú cú mới (trích từ tài nguyên exe). Kịch bản `%TEMP%\tsutramon-thu\sk1\thu_sk1.ps1` (chạy bản thử
+      NGOÀI `%TEMP%` - app buộc lưu AppData khi nằm trong Temp)
 
 Tiêu chí nghiệm thu: CI xanh (gồm "Kiểm thử C++" LegacyNames, build `/WX`), `build_brand.py --check` khớp, website
 production hiện favicon/og mới, thử thật Windows ĐẠT.
