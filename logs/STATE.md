@@ -8,6 +8,8 @@
 ## Chờ chủ dự án
 
 - 👤 TK1 secret CI `production`; TM1 scoop-bucket; VT arm64ec (Malwarebytes ticket 8706403) - chi tiết ở hàng đợi dưới.
+- [OWNER] XD-0049: đăng nhập `nguyentrangtinhsu` › GitHub Settings › SSH and GPG keys › New SSH key › Key type **Signing Key** › dán nội dung
+  `~/.ssh/tsumind_ky_commit_ed25519.pub`. Chưa đăng ký thì PR của repo (#143, #144) bị ruleset chặn vì chữ ký Unverified.
 
 ## Hàng đợi task (làm từ trên xuống)
 
