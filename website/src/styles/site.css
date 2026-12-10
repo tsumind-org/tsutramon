@@ -69,7 +69,7 @@ pre {
 .thuong-hieu { display: inline-flex; align-items: center; gap: 0.6rem; color: var(--text-primary); text-decoration: none; font-weight: 600; font-size: 1.05rem; }
 .thuong-hieu:hover { color: var(--text-primary); }
 .thuong-hieu picture { display: inline-flex; }
-.thuong-hieu img { width: auto; height: 2.2rem; border-radius: 22%; }
+.thuong-hieu img { width: auto; height: 2.2rem; }   /* không bo góc: sẽ cắt tai cú */
 .thuong-hieu--nho { font-size: 1rem; }
 .thuong-hieu--nho img { height: 1.6rem; }
 .menu { display: flex; gap: 0.15rem; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }

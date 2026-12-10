@@ -1,5 +1,5 @@
 {
-  "_ghi_chu": "Cấu hình dây chuyền thương hiệu (tools/brand/build_brand.py). Đổi logo: đặt ảnh thô vào source/raw/, chạy tools/brand/prepare_source.py, sửa ô cắt nếu cần, chạy lại build_brand.py. Toạ độ tính theo ảnh nguồn 1024 px.",
+  "_ghi_chu": "Cấu hình dây chuyền thương hiệu (tools/brand/build_brand.py). Đổi logo: đặt ảnh thô vào source/raw/, chạy tools/brand/prepare_source.py rồi build_brand.py. Không cắt vào hình logo ở bất kỳ cỡ nào.",
   "source": "source/logo-tsutramon.png",
   "name": "tsutramon",
   "background": {
@@ -10,21 +10,8 @@
     "soft_lo": 6,
     "soft_hi": 60
   },
-  "mark_box": [
-    120,
-    110,
-    904,
-    894
-  ],
-  "mark_small_box": [
-    190,
-    220,
-    834,
-    864
-  ],
-  "mark_radius": 0.22,
   "colors": {
-    "_ghi_chu": "Màu nền đặc cho apple-touch/maskable/og-image: bg-base chế độ Tối (.standards/tokens/tokens.css). logo_accent lấy từ logo (xanh lam sáng của cú, viền icon khay + quầng og-image); nút/hoạ tiết og-image lấy màu bản sắc từ .standards/tokens/products/trafficmonitor.json.",
+    "_ghi_chu": "tile_top/tile_bottom: ô xanh đặc của icon hệ điều hành (.ico, favicon, apple-touch, PWA, og-image). bg/text: nền og-image (bg-base chế độ Tối). logo_accent: viền icon khay + quầng og-image.",
     "bg": "#0A0A0A",
     "surface": "#111111",
     "border": "#242424",
@@ -33,7 +20,9 @@
     "logo_accent": "#6CB4F0",
     "about_bg": "#FFFFFF",
     "about_text": "#0A0A0A",
-    "about_accent": "#1565C0"
+    "about_accent": "#1565C0",
+    "tile_top": "#34659B",
+    "tile_bottom": "#15366F"
   },
   "raw": "source/raw/logo-tsutramon-raw.png"
 }

@@ -10,8 +10,8 @@ Không sửa tay bất kỳ sản phẩm sinh ra nào; muốn đổi logo thì t
 
 Sinh ra (xem assets/brand/README.md):
   assets/brand/logo-tsutramon.{png,webp,avif}  logo đầy đủ, nền trong suốt, 1024x1024
-  assets/brand/mark-tsutramon.{png,webp,avif}  dấu hiệu thu gọn (mặt cú phóng to trong ô bo góc), 512x512
-  tsutramon/res/tsutramon.ico                    icon exe/cửa sổ/khay kiểu 4: 16..256 (16-40 dùng dấu hiệu thu gọn)
+  assets/brand/mark-tsutramon.{png,webp,avif}  NGUYÊN chú cú, không lề (dùng cho cỡ nhỏ), 512x512
+  tsutramon/res/tsutramon.ico                    icon exe/cửa sổ/khay kiểu 4: 16..256 (chú cú trọn trong ô xanh đặc)
   tsutramon/res/about_background_hd.bmp               ảnh đầu hộp thoại Giới thiệu 479x92, 24-bit
   tsutramon/res/notifyicon{,2,3,4,5}.ico              icon vùng thông báo (khay) 16..64, các kiểu chọn trong
                                                                   "Đổi biểu tượng vùng thông báo" (xem make_notify_icons)
@@ -19,7 +19,10 @@ Sinh ra (xem assets/brand/README.md):
   website/public/og-image.png                              ảnh chia sẻ 1200x630
   website/public/brand/{logo,mark}-tsutramon.{png,webp,avif}
 
-Ảnh gốc hiện tại đã trong suốt (ô bo góc, sinh bằng tools/brand/prepare_source.py từ ảnh thô source/raw/).
+Quy tắc: KHÔNG cắt vào chú cú ở bất kỳ cỡ nào (tai cú là một phần của logo). Logo giao diện không nền, không khung
+(BRAND_ASSETS 15.1); icon hệ điều hành đặt trọn chú cú trên ô xanh đặc (app_tile).
+
+Ảnh gốc hiện tại đã trong suốt (chú cú, sinh bằng tools/brand/prepare_source.py từ ảnh thô source/raw/).
 Tách nền dưới đây chỉ chạy khi ảnh gốc KHÔNG có kênh alpha (kiểu cũ): nền đen đặc. Vùng tối nối với mép ảnh là nền (lan vùng + phép mở hình thái để cắt khe hẹp
 lọt vào trong hình); dải sát mép hình lấy alpha theo độ sáng và gỡ nhân trước với nền đen, nên quầng sáng giữ độ
 mềm trên mọi màu nền. Phần tối BÊN TRONG hình (xanh đậm) không bị đụng tới.
@@ -44,8 +47,9 @@ RES = ROOT / "tsutramon/res"
 WEB = ROOT / "website/public"
 ICO_SIZES = [16, 20, 24, 28, 32, 40, 48, 64, 128, 256]
 FAVICON_SIZES = [16, 24, 32, 48, 64, 128, 256]
-SMALL_MAX = 40          # cỡ <= 40 px dùng dấu hiệu thu gọn (cú phóng to trong ô, đọc rõ hơn ở cỡ nhỏ)
-TINY_MAX = 20           # cỡ <= 20 px dùng ô cắt chặt hơn (mắt to hơn)
+TILE_SCALE = 0.84       # cạnh dài của cú so với ô xanh (cỡ > 40 px)
+TILE_SCALE_SMALL = 0.92 # cỡ <= 40 px: bớt lề cho dễ đọc
+TILE_RADIUS = 0.22
 NOTIFY_SIZES = [16, 20, 24, 28, 32, 48, 64]   # icon khay: Windows nạp cỡ 16 x DPI (100%-400%)
 
 
@@ -93,28 +97,36 @@ def trim_square(im: Image.Image, size: int, pad: float = 0.02) -> Image.Image:
     return c.resize((size, size), Image.LANCZOS)
 
 
-def mark_tile(src: Image.Image, box: list[int], radius: float, size: int) -> Image.Image:
-    """Dấu hiệu thu gọn: ô vuông bo góc cắt từ ảnh gốc (nền xanh đậm của logo, không chữ)."""
-    t = src.convert("RGBA").crop(tuple(box)).resize((size, size), Image.LANCZOS)
-    ss = 4
-    m = Image.new("L", (size * ss, size * ss), 0)
-    ImageDraw.Draw(m).rounded_rectangle((0, 0, size * ss - 1, size * ss - 1), radius=round(size * ss * radius), fill=255)
-    t.putalpha(m.resize((size, size), Image.LANCZOS))
-    return t
+def app_tile(owl: Image.Image, size: int, c: dict, rounded: bool = True, scale: float | None = None) -> Image.Image:
+    """Icon hệ điều hành: ô xanh đặc (chuyển sắc dọc) + NGUYÊN chú cú ở giữa, không cắt."""
+    top, bottom = np.array(hex_rgb(c["tile_top"])), np.array(hex_rgb(c["tile_bottom"]))
+    t = np.linspace(0, 1, size)[:, None]
+    column = (top + (bottom - top) * t).round().astype(np.uint8)
+    tile = Image.fromarray(np.repeat(column[:, None, :], size, axis=1), "RGB").convert("RGBA")
+    inner = round(size * (scale or (TILE_SCALE_SMALL if size <= 40 else TILE_SCALE)))
+    tile.alpha_composite(downscale(owl, inner), ((size - inner) // 2, (size - inner) // 2))
+    if rounded:
+        tile.putalpha(Image.fromarray((_shape_mask(size, "rounded", TILE_RADIUS) * 255).round().astype(np.uint8)))
+    return tile
+
+
+def fit_circle(owl: Image.Image, size: int, radius: float) -> Image.Image:
+    """Chú cú thu vừa trong hình tròn bán kính `radius * size` (đo điểm đục xa tâm nhất) - không gì lọt ra ngoài."""
+    ys, xs = np.nonzero(np.asarray(owl.getchannel("A")) > 8)
+    cx, cy = (owl.width - 1) / 2, (owl.height - 1) / 2
+    far = float(np.sqrt((xs - cx) ** 2 + (ys - cy) ** 2).max())
+    inner = int(size * radius / far * owl.width)
+    c = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+    c.alpha_composite(owl.convert("RGBa").resize((inner, inner), Image.LANCZOS).convert("RGBA"),
+                      ((size - inner) // 2, (size - inner) // 2))
+    return c
 
 
 def downscale(im: Image.Image, s: int) -> Image.Image:
-    out = im.resize((s, s), Image.LANCZOS)
+    out = im.convert("RGBa").resize((s, s), Image.LANCZOS).convert("RGBA")
     if s <= 48:   # bù độ nét bị mất khi thu nhỏ nhiều lần
         out = out.filter(ImageFilter.UnsharpMask(radius=0.6, percent=60, threshold=1))
     return out
-
-
-def on_solid(im: Image.Image, size: int, color: str, scale: float) -> Image.Image:
-    c = Image.new("RGBA", (size, size), hex_rgb(color) + (255,))
-    s = round(size * scale)
-    c.alpha_composite(downscale(im, s), ((size - s) // 2, (size - s) // 2))
-    return c.convert("RGB")
 
 
 # ---------------------------------------------------------------- ghi tệp tất định
@@ -156,10 +168,9 @@ def font(weight: str, size: int) -> ImageFont.FreeTypeFont:
 
 
 # ---------------------------------------------------------------- sản phẩm
-def make_ico(out: Out, path: Path, logo: Image.Image, mark: Image.Image, tiny: Image.Image, sizes: list[int]) -> None:
-    layers = [downscale(tiny if s <= TINY_MAX else mark if s <= SMALL_MAX else logo, s) for s in sizes]
-    big = layers[-1]
-    out.image(path, big, sizes=[(s, s) for s in sizes], append_images=layers[:-1])
+def make_ico(out: Out, path: Path, owl: Image.Image, c: dict, sizes: list[int]) -> None:
+    layers = [app_tile(owl, s, c) for s in sizes]
+    out.image(path, layers[-1], sizes=[(s, s) for s in sizes], append_images=layers[:-1])
 
 
 def _shape_mask(size: int, shape: str, radius: float) -> np.ndarray:
@@ -173,79 +184,71 @@ def _shape_mask(size: int, shape: str, radius: float) -> np.ndarray:
     return np.asarray(m.resize((size, size), Image.LANCZOS)).astype(np.float32) / 255
 
 
-def owl_circle(face: Image.Image, ring: str) -> Image.Image:
-    """Mặt cú cắt tròn, viền màu nhấn của logo."""
-    s = face.width
-    im = face.convert("RGBA").copy()
+def owl_circle(owl: Image.Image, c: dict) -> Image.Image:
+    """Chú cú trọn trong đĩa tròn xanh, viền màu nhấn của logo."""
+    s = owl.width
+    im = app_tile(owl, s, c, rounded=False, scale=0.01)
+    im.alpha_composite(fit_circle(owl, s, 0.46))
     im.putalpha(Image.fromarray((_shape_mask(s, "circle", 0) * 255).round().astype(np.uint8)))
     ss = 4
     r = Image.new("RGBA", (s * ss, s * ss), (0, 0, 0, 0))
     w = round(s * ss * 0.05)
-    # Viền sát mép hình tròn (không lùi vào w/2): mép ngoài phải là màu nhấn, nếu không dải mặt cú xanh đậm lọt ra
-    # ngoài viền và chìm vào thanh tác vụ Tối (UI1, tools/check_tray_icons.py).
-    ImageDraw.Draw(r).ellipse((0, 0, s * ss - 1, s * ss - 1), outline=hex_rgb(ring) + (255,), width=w)
+    # Viền sát mép hình tròn: mép ngoài phải là màu nhấn để không chìm vào thanh tác vụ Tối (UI1, check_tray_icons.py).
+    ImageDraw.Draw(r).ellipse((0, 0, s * ss - 1, s * ss - 1), outline=hex_rgb(c["logo_accent"]) + (255,), width=w)
     im.alpha_composite(r.resize((s, s), Image.LANCZOS))
     return im
 
 
-def owl_knockout(face: Image.Image, rgb: tuple[int, int, int]) -> Image.Image:
-    """Icon đơn sắc: hình tròn đặc một màu, các nét sáng của mặt cú (mắt, mày, mỏ) khoét trong suốt.
+def owl_knockout(owl: Image.Image, rgb: tuple[int, int, int]) -> Image.Image:
+    """Icon đơn sắc: bóng chú cú (đủ tai) một màu, các nét sáng (mắt, mày, mỏ) khoét trong suốt.
 
-    Giống kiểu icon khay đơn sắc của Windows: nền taskbar lộ qua chỗ khoét nên đọc được ở 16 px trên cả nền sáng lẫn tối.
+    Giống kiểu icon khay đơn sắc của Windows: nền taskbar lộ qua chỗ khoét nên đọc được trên cả nền sáng lẫn tối.
     """
-    a = np.asarray(face.convert("RGB")).astype(np.float32)
+    a = np.asarray(owl.convert("RGBA")).astype(np.float32)
     lum = (0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]) / 255
     feat = np.clip((lum - 0.30) / 0.35, 0, 1)
-    alpha = _shape_mask(face.width, "circle", 0) * (1 - feat)
+    alpha = a[..., 3] / 255 * (1 - feat)
     out = np.zeros((*alpha.shape, 4), np.uint8)
     out[..., :3] = rgb
     out[..., 3] = (alpha * 255).round().astype(np.uint8)
     return Image.fromarray(out, "RGBA")
 
 
-def tile_outline(im: Image.Image, s: int, radius: float, rgb: tuple[int, int, int]) -> Image.Image:
-    """Viền sáng quanh ô bo góc, vẽ ở ĐÚNG cỡ cuối (nét 1 px ở 16 px): ô nền xanh đậm của dấu hiệu gần trùng màu
-    thanh tác vụ Tối nên mất hình khối; viền màu nhấn đạt >= 3:1 trên nền tối (UI1, tools/check_tray_icons.py)."""
+def owl_outlined(owl: Image.Image, s: int, rgb: tuple[int, int, int]) -> Image.Image:
+    """Chú cú màu + viền ngoài vẽ ở ĐÚNG cỡ cuối (1 px ở 16 px): thân cú xanh đậm chìm vào thanh tác vụ Tối nếu
+    không có viền sáng >= 3:1 (UI1, tools/check_tray_icons.py). Cú thu vào đúng bề dày viền nên không bị cắt."""
     ss = 4
-    w = max(1, round(s / 16)) * ss
-    full, size = s * ss, s * ss - 1
-    ring = Image.new("L", (full, full), 0)
-    d = ImageDraw.Draw(ring)
-    d.rounded_rectangle((0, 0, size, size), radius=round(full * radius), fill=255)
-    d.rounded_rectangle((w, w, size - w, size - w), radius=max(0, round(full * radius) - w), fill=0)
-    layer = Image.new("RGBA", (s, s), rgb + (255,))
-    layer.putalpha(ring.resize((s, s), Image.LANCZOS))
-    base = im.copy()
-    base.alpha_composite(layer)
-    return base
+    w = max(ss, round(s * ss / 18))          # bề dày viền ở 4x: viền mịn (khử răng cưa) sau khi thu về
+    pad = (w + ss - 1) // ss
+    base = Image.new("RGBA", (s * ss, s * ss), (0, 0, 0, 0))
+    inner = (s - 2 * pad) * ss
+    base.alpha_composite(owl.convert("RGBa").resize((inner, inner), Image.LANCZOS).convert("RGBA"), (pad * ss, pad * ss))
+    ring = base.getchannel("A").point(lambda v: 255 if v >= 96 else 0).filter(ImageFilter.MaxFilter(2 * w + 1))
+    layer = Image.new("RGBA", base.size, rgb + (255,))
+    layer.putalpha(ring)
+    layer.alpha_composite(base)
+    return downscale(layer, s)
 
 
-def make_notify_icons(out: Out, src: Image.Image, cfg: dict, mark: Image.Image, tiny: Image.Image) -> None:
+def make_notify_icons(out: Out, owl: Image.Image, c: dict) -> None:
     """Icon vùng thông báo (khay hệ thống). Chỉ số = m_notify_icon_selected (TsuTramonDlg.cpp):
 
-    0 notifyicon.ico   mặc định taskbar tối: mặt cú màu (giống icon ứng dụng ở cỡ nhỏ) + viền màu nhấn (UI1)
+    0 notifyicon.ico   mặc định taskbar tối: chú cú màu + viền màu nhấn (UI1)
     1 notifyicon2.ico  đơn sắc trắng (taskbar tối)       <-> 5 khi "tự thích ứng" sáng/tối
-    2 notifyicon3.ico  mặt cú tròn viền xanh lơ (mặc định Windows 7/8)
+    2 notifyicon3.ico  chú cú trong đĩa tròn viền xanh lơ (mặc định Windows 7/8)
     3 (tsutramon.ico của ứng dụng)
-    4 notifyicon4.ico  mặc định taskbar sáng: mặt cú màu  <-> 0
+    4 notifyicon4.ico  mặc định taskbar sáng: chú cú màu + viền xanh đậm  <-> 0
     5 notifyicon5.ico  đơn sắc đen (taskbar sáng)        <-> 1
     """
-    def face(box_key: str) -> Image.Image:
-        return src.convert("RGB").crop(tuple(cfg[box_key])).resize((512, 512), Image.LANCZOS)
-
-    big, small = face("mark_box"), face("mark_small_box")
-    ring = cfg["colors"]["logo_accent"]
     styles = {
-        "notifyicon.ico": (mark, tiny),
-        "notifyicon4.ico": (mark, tiny),
-        "notifyicon2.ico": (owl_knockout(big, (255, 255, 255)), owl_knockout(small, (255, 255, 255))),
-        "notifyicon5.ico": (owl_knockout(big, (0, 0, 0)), owl_knockout(small, (0, 0, 0))),
-        "notifyicon3.ico": (owl_circle(big, ring), owl_circle(small, ring)),
+        "notifyicon.ico": lambda s: owl_outlined(owl, s, hex_rgb(c["logo_accent"])),
+        "notifyicon4.ico": lambda s: owl_outlined(owl, s, hex_rgb(c["tile_bottom"])),
+        "notifyicon2.ico": lambda s: downscale(owl_knockout(owl, (255, 255, 255)), s),
+        "notifyicon5.ico": lambda s: downscale(owl_knockout(owl, (0, 0, 0)), s),
+        "notifyicon3.ico": lambda s: downscale(owl_circle(owl, c), s),
     }
-    for name, (normal, tight) in styles.items():
-        layers = [downscale(tight if s <= TINY_MAX else normal, s) for s in NOTIFY_SIZES]
-        if name == "notifyicon.ico":
-            layers = [tile_outline(im, s, cfg["mark_radius"], hex_rgb(ring)) for im, s in zip(layers, NOTIFY_SIZES)]
+    for name, layer in styles.items():
+        layers = [layer(s) for s in NOTIFY_SIZES]
         out.image(RES / name, layers[-1], sizes=[(s, s) for s in NOTIFY_SIZES], append_images=layers[:-1])
 
 
@@ -301,7 +304,7 @@ def draw_motif(og: Image.Image, box: tuple[int, int, int, int], pc: dict) -> Non
     og.alpha_composite(layer)
 
 
-def make_og(out: Out, logo: Image.Image, c: dict) -> None:
+def make_og(out: Out, owl: Image.Image, c: dict) -> None:
     W, H = 1200, 630
     pc = product_colors()
     og = Image.new("RGBA", (W, H), hex_rgb(c["bg"]) + (255,))
@@ -311,7 +314,7 @@ def make_og(out: Out, logo: Image.Image, c: dict) -> None:
     ImageDraw.Draw(glow).ellipse((70, 95, 510, 535), fill=hex_rgb(c["logo_accent"]) + (70,))
     og.alpha_composite(glow.filter(ImageFilter.GaussianBlur(70)))
     ls = 420
-    og.alpha_composite(downscale(logo, ls), (80, (H - ls) // 2))
+    og.alpha_composite(app_tile(owl, ls, c), (80, (H - ls) // 2))
     d = ImageDraw.Draw(og)
     x = 560
     d.text((x, 205), "TsuTramon", font=font("Bold", 50), fill=hex_rgb(c["text"]), anchor="ls")
@@ -343,27 +346,27 @@ def main() -> int:
     # ảnh nguồn đã trong suốt (tools/brand/prepare_source.py) thì dùng thẳng; nền đen đặc kiểu cũ thì tách nền
     cut = src.convert("RGBA") if "A" in src.getbands() else remove_background(src, cfg["background"])
     logo = trim_square(cut, 1024)
-    mark = mark_tile(src, cfg["mark_box"], cfg["mark_radius"], 512)
-    tiny = mark_tile(src, cfg["mark_small_box"], cfg["mark_radius"], 512)
+    mark = trim_square(cut, 512, pad=0.0)
 
     # bản gốc đã xử lý (dùng cho mọi nơi khác: skin, tài liệu, ảnh đại diện)
     out.triple(BRAND / "logo-tsutramon.png", logo)
     out.triple(BRAND / "mark-tsutramon.png", mark)
 
     # ứng dụng Windows
-    make_ico(out, RES / "tsutramon.ico", logo, mark, tiny, ICO_SIZES)
-    make_notify_icons(out, src, cfg, mark, tiny)
+    make_ico(out, RES / "tsutramon.ico", logo, c, ICO_SIZES)
+    make_notify_icons(out, mark, c)
     make_about(out, logo, c)
 
     # website
-    make_ico(out, WEB / "favicon.ico", logo, mark, tiny, FAVICON_SIZES)
-    for s in (16, 32):
-        out.image(WEB / f"favicon-{s}x{s}.png", downscale(tiny if s <= TINY_MAX else mark, s))
-    out.image(WEB / "favicon-96x96.png", downscale(logo, 96))
-    out.image(WEB / "apple-touch-icon.png", on_solid(logo, 180, c["bg"], 0.88))       # iOS: nền đặc, tự bo góc
+    make_ico(out, WEB / "favicon.ico", logo, c, FAVICON_SIZES)
+    for s in (16, 32, 96):
+        out.image(WEB / f"favicon-{s}x{s}.png", app_tile(logo, s, c))
+    out.image(WEB / "apple-touch-icon.png", app_tile(logo, 180, c, rounded=False).convert("RGB"))  # iOS tự bo góc
     for s in (192, 512):
-        out.image(WEB / f"android-chrome-{s}x{s}.png", downscale(logo, s))
-        out.image(WEB / f"android-chrome-maskable-{s}x{s}.png", on_solid(logo, s, c["bg"], 0.78))  # vùng an toàn 80%
+        out.image(WEB / f"android-chrome-{s}x{s}.png", app_tile(logo, s, c))
+        mask = app_tile(logo, s, c, rounded=False, scale=0.01)
+        mask.alpha_composite(fit_circle(logo, s, 0.40))   # vùng an toàn maskable: hình tròn đường kính 80%
+        out.image(WEB / f"android-chrome-maskable-{s}x{s}.png", mask.convert("RGB"))
     out.triple(WEB / "brand/logo-tsutramon.png", downscale(logo, 512))
     out.triple(WEB / "brand/mark-tsutramon.png", downscale(mark, 128))
     make_og(out, logo, c)

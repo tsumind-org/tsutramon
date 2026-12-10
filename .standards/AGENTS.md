@@ -50,7 +50,7 @@ chuyên đề. Bản đồ đầy đủ: [`docs/00-INDEX.md`](docs/00-INDEX.md).
 | Giao diện, token, component | [`docs/DESIGN_SYSTEM.md`](docs/DESIGN_SYSTEM.md) |
 | **Hỏi chủ dự án chọn giao diện/bố cục**: một tệp HTML chứa MỌI mẫu, lưu Downloads + tự mở trình duyệt | [`docs/AGENT_PROTOCOL.md`](docs/AGENT_PROTOCOL.md) mục 6.5 điểm 4a, `scripts/mau-giao-dien.sh` |
 | Bảng bản ghi, bộ chọn số bản ghi | [`docs/DATA_TABLE.md`](docs/DATA_TABLE.md) |
-| Logo, favicon, icon ứng dụng | [`docs/BRAND_ASSETS.md`](docs/BRAND_ASSETS.md) |
+| Logo, favicon, icon ứng dụng; **logo giao diện không nền, không chữ** (mục 15.1, cổng `check-logo-nen.py`) | [`docs/BRAND_ASSETS.md`](docs/BRAND_ASSETS.md) |
 | **Sổ tay thương hiệu TsuMIND**: màu, phông, vùng an toàn, điều cấm | [`docs/BRAND_GUIDELINES.md`](docs/BRAND_GUIDELINES.md) |
 | **Đặt tên** thương hiệu, repo, tệp, biến, hàm, định danh (TsuMIND) | [`docs/NAMING_CONVENTION.md`](docs/NAMING_CONVENTION.md) |
 | **Chuyển đổi TsuDEV → TsuMIND**: tên miền `tsumind.com`, Phase TM1-TM11 | [`docs/TSUMIND_MIGRATION.md`](docs/TSUMIND_MIGRATION.md), [`docs/PLAN.md`](docs/PLAN.md) |

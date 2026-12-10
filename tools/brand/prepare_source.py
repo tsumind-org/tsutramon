@@ -14,7 +14,8 @@ Cách làm:
      khử răng cưa bằng siêu lấy mẫu, nên KHÔNG dính viền trắng/bóng đổ của nền cũ và không vỡ hạt ở mọi cỡ.
   3. Siêu phân giải (tuỳ chọn, EDSR x4 của OpenCV dnn_superres; không có mô hình thì LANCZOS) để ảnh gốc đạt 1024 px
      từ ô logo ~476 px mà nét vẫn sắc; thu về 1024 px bằng LANCZOS.
-  4. Nền ngoài ô trong suốt hoàn toàn; ảnh vuông, ô chiếm `1 - 2*PAD`.
+  4. Tách chú cú (giữ viền trắng) khỏi ô nền (BRAND_ASSETS 15.1: logo không nền, không khung).
+  5. Nền ngoài chú cú trong suốt hoàn toàn; ảnh vuông, cạnh dài của cú chiếm `1 - 2*PAD`.
 
 Mô hình EDSR_x4.pb (Saafke/EDSR_Tensorflow, Apache-2.0) không commit (38 MB); SHA-256 ghim bên dưới.
 """
@@ -92,6 +93,32 @@ def super_resolve(rgb: np.ndarray, model: Path | None) -> tuple[np.ndarray, int,
     return cv2.cvtColor(up, cv2.COLOR_BGR2RGB), 4, "EDSR x4"
 
 
+def cut_owl(tile: Image.Image) -> Image.Image:
+    """Tách chú cú (giữ viền trắng) khỏi ô nền xanh - logo giao diện không nền, không khung (BRAND_ASSETS 15.1).
+
+    Viền trắng là đường khép kín quanh cú: lấy thành phần sáng lớn nhất, lấp lỗ. Tính ở 4x để mép khử răng cưa.
+    """
+    k = 4
+    w = tile.width
+    big = np.asarray(tile.resize((w * k, w * k), Image.BICUBIC))
+    white = (big[..., 0] > 140) & (big[..., 1] > 160) & (big[..., 3] > 128)   # nền xanh có kênh đỏ thấp
+    lab, n = ndimage.label(white)
+    if n == 0:
+        raise SystemExit("Không tìm thấy viền trắng quanh chú cú.")
+    sizes = ndimage.sum(white, lab, range(1, n + 1))
+    ring = lab == 1 + int(np.argmax(sizes))
+    mask = ndimage.binary_erosion(ndimage.binary_fill_holes(ring), iterations=k)   # bỏ dải pha với nền xanh
+    rgb = big[..., :3].copy()
+    rgb[mask & ~ndimage.binary_erosion(mask, iterations=3 * k) & ring] = 255
+    owl = Image.fromarray(np.dstack([rgb, mask * 255]).astype(np.uint8), "RGBA")
+    owl = owl.convert("RGBa").resize((w, w), Image.LANCZOS).convert("RGBA")
+    owl = owl.crop(owl.getchannel("A").getbbox())
+    side = round(max(owl.size) / (1 - 2 * PAD))
+    canvas = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+    canvas.alpha_composite(owl, ((side - owl.width) // 2, (side - owl.height) // 2))
+    return canvas.convert("RGBa").resize((SIZE, SIZE), Image.LANCZOS).convert("RGBA")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--raw", type=Path, required=True)
@@ -123,7 +150,7 @@ def main() -> int:
     inner = round(SIZE * (1 - 2 * PAD))
     canvas = Image.new("RGBA", (SIZE, SIZE), (0, 0, 0, 0))
     canvas.alpha_composite(tile.resize((inner, inner), Image.LANCZOS), ((SIZE - inner) // 2, (SIZE - inner) // 2))
-    px = np.asarray(canvas)
+    px = np.asarray(cut_owl(canvas))
     px = np.where(px[..., 3:4] == 0, 0, px).astype(np.uint8)   # điểm trong suốt hoàn toàn: RGB = 0 (tệp tất định, nhỏ)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     Image.fromarray(px, "RGBA").save(a.out, optimize=True)
