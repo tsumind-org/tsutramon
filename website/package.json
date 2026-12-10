@@ -19,6 +19,9 @@
     "knip": "6.49.0",
     "marked": "18.3.0",
     "playwright": "1.65.1",
-    "wrangler": "4.169.0"
+    "wrangler": "4.172.1"
+  },
+  "overrides": {
+    "css-what": "^8.1.0"
   }
 }
