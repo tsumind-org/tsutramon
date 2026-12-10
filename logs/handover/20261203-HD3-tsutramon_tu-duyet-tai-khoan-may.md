@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-HD3-tsutramon (`HD` - quy tắc dùng chung mọi repo)
 - **Từ**: `tsumind-org/tsumind-standards` (phiên `tsudev-standards`) - **Đến**: repo `tsutramon` (`tsutramon`)
 - **Thời điểm**: 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG
 - **Ưu tiên / hạn**: cao - áp ngay từ phiên kế; sync bộ quy ước trong 7 ngày (10/12/2026)
 - **Chuẩn**: bộ quy ước `13.3.0` - `AGENT_PROTOCOL.md` v2.16.0 mục 6.3.1, ADR-0011 mục 2.2 điểm 5, `GIT_WORKFLOW.md` v2.3.0 mục 4.5
   (trước khi phát hành đọc trên nhánh `hd3-tu-duyet-tai-khoan-may` của tsumind-standards)
@@ -41,3 +41,4 @@ lên GitHub, chỉ phê duyệt những yêu cầu đó; yêu cầu từ tài kh
 
 - **Đã làm**:
 - **Ngày**:
+- **10/12/2026 - Phase QU1 (tsutramon)**: Bộ quy ước đồng bộ v13.74.0 (PR QU1). `git config user.email` = noreply của `tsumind-tsudev` (tài khoản máy). AGENTS.md B.5 trỏ AGENT_PROTOCOL 6.3.1 (`duyet-pr.py --gop` đứng riêng). Rà PR mở 10/12/2026: không còn PR nào (Dependabot #135 đã gộp), không có PR ngoài máy.

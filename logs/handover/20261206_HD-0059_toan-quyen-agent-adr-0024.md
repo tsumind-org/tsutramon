@@ -4,7 +4,7 @@
 - **Loại**: HD - đổi hợp đồng dùng chung
 - **Từ**: tsumind-standards (phiên điều phối) - **Đến**: tsutramon
 - **Thời điểm**: 06/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG
 - **Ưu tiên / hạn**: vừa - làm trong phiên kế của repo
 
 ## 1. Bối cảnh
@@ -35,3 +35,4 @@ Lưu ý: nếu `duyet-pr.py` trên máy vẫn thoát 3 với làn bản quyền 
 
 - **Đã làm**:
 - **Ngày**:
+- **10/12/2026 - Phase QU1 (tsutramon)**: Sync v13.74.0. Không còn ghi chú "chờ chủ dự án duyệt"/"thoát 3" trong AGENTS.md, PLAN, STATE. Dòng bản quyền đã là TsuMIND (`tsutramon.rc`, `app.rc` LegalCopyright/CompanyName, `NOTICE.md`); còn `tsudev` chỉ ở nhật ký cập nhật đã phát hành (`UpdateLog/*` dòng 140, 183) - giữ theo phiếu. Không có PR treo.

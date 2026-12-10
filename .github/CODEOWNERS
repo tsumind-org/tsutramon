@@ -1,8 +1,8 @@
 # Mọi thay đổi vào main cần chủ dự án xem xét.
-* @tsumind-org/chu-so-huu
+* @tsumind-org/maintainers
 # Kênh ủng hộ (số tài khoản, mã QR) và bước kiểm: chỉ chủ dự án duyệt - chống tráo tài khoản nhận tiền (phiếu 20261112-01).
-/website/src/data/ung-ho.json @tsumind-org/chu-so-huu
-/website/src/lib/ung-ho.ts @tsumind-org/chu-so-huu
-/website/public/ung-ho/ @tsumind-org/chu-so-huu
-/.github/FUNDING.yml @tsumind-org/chu-so-huu
-/tsutramon/ForkConfig.h @tsumind-org/chu-so-huu
+/website/src/data/ung-ho.json @tsumind-org/maintainers
+/website/src/lib/ung-ho.ts @tsumind-org/maintainers
+/website/public/ung-ho/ @tsumind-org/maintainers
+/.github/FUNDING.yml @tsumind-org/maintainers
+/tsutramon/ForkConfig.h @tsumind-org/maintainers

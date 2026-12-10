@@ -22,6 +22,7 @@ const tenX64 = ban.goi.find((g) => g.kienTruc === 'x64')?.ten ?? `tsutramon_${ba
     <article class="van-ban">
       <h1>Tải TsuTramon {ban.phienBan}</h1>
       <p>Phát hành ngày {ban.ngay}. Mọi gói đều được build tự động trên GitHub Actions từ mã nguồn công khai; trang này chỉ dẫn tới <a href={ban.url} target="_blank" rel="noopener noreferrer">trang phát hành trên GitHub</a>, không lưu bản sao.</p>
+      <p><strong>Nền tảng:</strong> có trên Windows 10/11. Linux, macOS: tạm dừng phát triển. Android, iOS: không áp dụng (ứng dụng gắn thanh tác vụ Windows).</p>
 
       <h2 id="cai-bang-lenh">Cài bằng lệnh</h2>
       <p>Cách nhanh nhất, tự cập nhật về sau. Gói được ký - trình quản lý gói tự kiểm SHA-256 và chữ ký trước khi cài.

@@ -56,10 +56,13 @@ production hiện favicon/og mới, thử thật Windows ĐẠT.
 
 > TM5 (đổi issuer OIDC) **THAY bằng NB1** - ADR-0008 bỏ tài khoản/đăng nhập (phiếu NB1R); phiếu TM5B chỉ còn là thông tin.
 
-- [ ] **Phase QU1 - Đồng bộ bộ quy ước** v10.11.0 → bản mới nhất (`scripts/sync-standards.sh --ref <nhãn>`, hai lượt, đọc
+- [x] **Phase QU1 - Đồng bộ bộ quy ước** v10.11.0 → **v13.74.0** (10/12/2026; v13.75.0 của HD-0119 chưa phát hành) (`scripts/sync-standards.sh --ref <nhãn>`, hai lượt, đọc
       "Hướng dẫn nâng cấp" từng bản) + áp quy trình: HD3, KN9R, HD-0025, HD-0059 (tự duyệt/gộp, 4 rào chắn), DP-0001 (mã phiếu),
       DP-0002 (team `maintainers`, CODEOWNERS), DP-0004 (kho bí mật `tsu-kv`), CT0 (bố cục thư mục), WR1 (an toàn ổ đĩa), NN1/UT1
       (khai nền tảng: website → Windows; Linux/macOS dừng), LO-0023 (link-check đỏ theo lịch). Điền "Kết quả" từng phiếu.
+- [ ] **Phase HD-0119 - Logo không nền, không chữ** (khi bộ quy ước `13.75.0` phát hành): sync, cổng `check-logo-nen.py` trong CI,
+      logo giao diện từ nguồn trong suốt (hiện `logo-tsutramon.png` còn ô bo góc xanh lam ⇒ cần ảnh cú không ô nền; hỏi chủ dự án nếu
+      phải vẽ lại), icon hệ điều hành giữ nền đặc; phiếu `WEB` tới `tsumind-org/tsumind`.
 - [ ] **Phase NB1 - Dữ liệu tuyệt đối ở thiết bị** (NB1R, CAO): kiểm kê đường mạng; gỡ đăng nhập OIDC/JWS quyền lợi/Credential
       Manager (`ProAuth.h`, `ProAccount`, thẻ "Tài khoản", màn đăng nhập/QR); Pro = ủng hộ tự nguyện/mã `.tsulic` ngoại tuyến;
       `network-egress.json` + `check-network-egress.sh`; chế độ máy bay; PRIVACY. **Gộp HD-0098** (bộ quy ước 13.73.0, ADR-0030):
@@ -71,8 +74,12 @@ production hiện favicon/og mới, thử thật Windows ĐẠT.
       vào `TsuMIND`, `install_scope`, `silent_update`), HD-0083 (`version_raise` CI), HD9R (huy hiệu bản cũ `update_gate.badge`),
       KN5R (một target x64, ARM64 chạy tay - đổi từ `arm64ec`, ADR repo).
 - [ ] **Phase VI1 - Chỉ tiếng Việt** (HD-0018, ADR-0021): gỡ gói ngôn ngữ khác/tài liệu `*_en-us` ở lần phát hành kế.
-- [ ] **Phase HH1 - Huy hiệu + rà quét bảo mật**: HH1 + HD4R (kế hoạch huy hiệu chi phí 0), RQ1 (rà quét sâu, dọn cảnh báo
+- [ ] **Phase HH1 - Huy hiệu + rà quét bảo mật**: HH1 + HD4R (kế hoạch huy hiệu chi phí 0, mục `## Kế hoạch huy hiệu`),
+      `docs/THREAT_MODEL.md` (khoảng trống NN1), RQ1 (rà quét sâu, dọn cảnh báo
       Code scanning #13...).
+- [ ] **Phase WR1 - Cảnh báo ổ đĩa** (phiếu `20261128-WR1-TRAMON`, `DISK_AND_WSL_SAFETY.md` D1-D3): cảnh báo khi ổ hệ thống trống
+      < 15% (ngưỡng cấu hình được) và `ext4.vhdx` tăng nhanh; hiện `MSFT_PhysicalDisk.HealthStatus` qua CIM/WMI, không cần Admin; logic
+      ngưỡng tách header thuần + test bộ đọc giả lập. Thử thật trong Sandbox, KHÔNG `wsl --shutdown` trên máy agent.
 - [ ] **Phát hành kế** sau CN1 + NB1 + VI1 (thử thật Windows; TM11 theo phiếu riêng).
 
 ## Phase TM7b - Phần chờ của TM7 (làm ngay khi điều kiện đạt, không chờ phiếu mới)

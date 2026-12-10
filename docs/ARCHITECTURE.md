@@ -32,3 +32,21 @@ Không có tài khoản, không thu thập, không gửi dữ liệu người d�
 ## Chuỗi tin cậy bản phát hành
 
 Tag có chữ ký SSH → `release.yml` (duyệt environment `release`) build → `SHA256SUMS.txt` + chứng thực build (attest-build-provenance) + `version_signed.xml` ký bằng secret `UPDATE_SIGNING_KEY`. Chi tiết: [SECURITY.md](../SECURITY.md).
+
+## Nền tảng theo giai đoạn (LANGUAGE_SELECTION 5.3, ADR-0009)
+
+- **Loại**: phần mềm desktop gắn thanh tác vụ Windows (đọc bộ đếm mạng/CPU/RAM của Windows).
+- **Thứ tự**: Website → Windows. Giai đoạn hiện tại: **Windows** (website `tramon.tsumind.com` đã chạy; gói `.zip` + Scoop, winget chờ duyệt bản kê).
+- **Android, iOS**: không áp dụng - sản phẩm là phần mở rộng thanh tác vụ Windows, không có bản tương đương trên điện thoại.
+- **Linux, macOS**: dừng, chưa có lịch (chờ chủ dự án ấn định, ADR-0009 mục 4). Chưa từng phát hành, không có job CI cho hai nền tảng này.
+- **Cổng sang giai đoạn kế**: không có - Windows là nền tảng duy nhất áp dụng.
+- **Ngôn ngữ (5.2)**: giữ C++/MFC kế thừa (mục 8 điểm 5, không viết lại). Mã đọc dữ liệu không tin cậy (XML cập nhật, `skin.xml`) có fuzz
+  (`tests/fuzz/`) + ASan; `/WX` có chọn lọc. Khoảng trống: `docs/THREAT_MODEL.md` chưa có (Phase HH1).
+
+## Website sản phẩm (PRODUCT_POLICY 5.1)
+
+- **Host**: `tramon.tsumind.com` (Astro tĩnh, Cloudflare Pages, `website/`).
+- **Kiểu hero**: bố cục `trinh-dien` - ảnh chụp ứng dụng thật xếp lớp (cửa sổ chính, cửa sổ nổi, khay) trên hoạ tiết `duong-bieu-do` tĩnh.
+- **Thứ tự khối trang chủ**: mở đầu `trinh-dien` → Tính năng → Ảnh chụp → An toàn từ khâu build tới cập nhật → Mã nguồn và giấy phép.
+- **Trang riêng**: Tải về (nền tảng, cài bằng lệnh có nút chép, SHA-256, chứng thực), Hướng dẫn, Nhật ký, Bảo mật, Quyền riêng tư,
+  Bản quyền, Ủng hộ. Không biểu mẫu gửi dữ liệu.

@@ -34,8 +34,14 @@ Bản quy ước repo này đang dùng: xem [`.standards-version`](.standards-ve
 - **Loại**: phần mềm desktop Windows (C++/MFC) + website sản phẩm tĩnh (Astro, `website/`).
 - **Hình trạng**: A (ứng dụng đơn), giữ bố cục thư mục của mã kế thừa - xem B.4.
 - **Stack**: C++17/20, MFC, Win32, MSBuild (VS 2022 v143); website Astro + Cloudflare Pages. Chi tiết: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md).
+- **Thứ tự nền tảng** (ADR-0009, `LANGUAGE_SELECTION.md` 5.3): Website → Windows (`.zip` + Scoop/winget); Linux/macOS dừng - chưa có
+  lịch; Android/iOS không áp dụng (phần mở rộng thanh tác vụ Windows); đang ở Windows. Chi tiết `docs/ARCHITECTURE.md`.
+- **Đường mạng** (ADR-0008): mục tiêu chỉ E1-E5 khai ở `network-egress.json` - còn đăng nhập OIDC/quyền lợi Pro phải gỡ (Phase NB1).
+- **Website sản phẩm** (`PRODUCT_POLICY.md` 5.1): `tramon.tsumind.com`; bố cục khai ở `docs/ARCHITECTURE.md`.
+- **Token nền tảng** (`SECURITY_BASELINE.md` 12.6): tầng 0 workflow "Website deploy" + Environment `production`; khẩn cấp từ máy
+  `scripts/deploy-website.sh` (tầng 1, `--kiem` chỉ đọc trước); chuyển token sang kho `tsu-kv` theo DP-0004 khi chủ dự án nhập kho.
 - **Mức phân loại dữ liệu cao nhất**: D1 (cấu hình và lịch sử lưu lượng cục bộ trên máy người dùng; không gửi đi đâu).
-- **Người liên hệ khi có sự cố**: chủ dự án TsuMIND (repo thuộc Organization `tsumind-org`, quản trị qua team `@tsumind-org/chu-so-huu`).
+- **Người liên hệ khi có sự cố**: chủ dự án TsuMIND (repo thuộc Organization `tsumind-org`, quản trị qua team `@tsumind-org/maintainers`).
 
 ### B.2. Chạy trong 5 phút
 
@@ -74,5 +80,6 @@ cd website && npm ci && npm run build
 
 - Giấy phép Anti 996: mọi bản phân phối kèm `LICENSE`, `LICENSE_CN`, `NOTICE.md` (release.yml đóng gói sẵn).
 - `tsutramon/tsutramon.rc`, `OpenHardwareMonitorApi/app.rc` là **UTF-16 LE có BOM**; script `.ps1` có tiếng Việt lưu UTF-8 có BOM.
-- Không push thẳng `main`: nhánh → PR → CI → squash merge. Phát hành: README mục "Phát hành (người bảo trì)".
+- Không push thẳng `main`: nhánh → PR → CI → squash merge. PR của máy tự duyệt + gộp theo `.standards/docs/AGENT_PROTOCOL.md`
+  mục 6.3.1 (công cụ `duyet-pr.py --gop` chạy đứng riêng; tệp nhạy cảm thêm `--ra-doc-lap`, ADR-0024). Phát hành: README mục "Phát hành (người bảo trì)".
 - Bật hook chặn secret: `git config core.hooksPath .githooks` (cần `gitleaks`).

@@ -1,0 +1,45 @@
+{
+  "$schema": "./product.schema.json",
+  "id": "tmylink",
+  "name": "Tsu Tmy LINK",
+  "repo": "TsuTmyLINK/tsutmylink",
+  "seed": {
+    "hex": "#8A5D66",
+    "source": "chủ dự án chọn 05/12/2026 (phiếu HD-0037): bỏ đồng thau trầm vì kém sạch; muốn tông nữ tính theo ý tưởng của Tmy156. Hồng san hô #C9304F đề xuất ban đầu trượt cổng (cách danger tối 13° < 15°, sát TsuContact) ⇒ chủ dự án chọn hồng phấn trầm",
+    "note": "vòng trầm (ADR-0016): hồng phấn H 7, C 0.06 - sắc duy nhất ở vùng hồng-đỏ đạt mọi luật (quét H 0-15, C 0.06-0.26); cách danger >= 15° và TsuContact theo ngưỡng vòng trầm nhờ độ bão hoà thấp hơn >= 0.04",
+    "measured": "05/12/2026"
+  },
+  "hue": 7,
+  "chroma": 0.06,
+  "layout": "tai-lieu",
+  "shape": "chuan",
+  "motif": "song-cheo",
+  "fontDisplay": "Inter",
+  "fontMono": "Chivo Mono",
+  "colors": {
+    "light": {
+      "text-link": "#784C55",
+      "primary": "#8A5D66",
+      "primary-hover": "#784C55",
+      "primary-active": "#663C45",
+      "on-primary": "#FFFFFF",
+      "focus-ring": "#8A5D66",
+      "accent": "#6B4049",
+      "glow": "rgba(138, 93, 102, 0.1)",
+      "icon-info": "#8A5D66",
+      "icon-nav": "#784C55"
+    },
+    "dark": {
+      "text-link": "#D5AAB2",
+      "primary": "#CA98A1",
+      "primary-hover": "#D9AEB5",
+      "primary-active": "#B3838C",
+      "on-primary": "#0A0A0A",
+      "focus-ring": "#CA98A1",
+      "accent": "#E7C3C9",
+      "glow": "rgba(202, 152, 161, 0.14)",
+      "icon-info": "#CA98A1",
+      "icon-nav": "#D5AAB2"
+    }
+  }
+}
