@@ -72,7 +72,7 @@ int main()
         L"https://github.com/tsumind-org/a%2f..%2fb",
         L"https://github.com/leethomason/tinyxml2-gia",
         L"https://github.com.evil.vn/tsumind-org/",
-        L"https://tsudev.com/pro",
+        L"https://tsudev.com/pro",   // TMNC-EXCEPTION: ca kiểm tên miền cũ phải bị chặn
         L"javascript:alert(1)",
         L"intent://x",
         L"file:///c:/windows",
@@ -85,7 +85,7 @@ int main()
 
     //Mở đúng chuỗi đã tuần tự hoá lại
     Expect(Check(L"HTTPS://TSUMIND.COM:443").url == L"https://tsumind.com/", L"HTTPS://TSUMIND.COM:443", "chuoi chuan hoa");
-    Expect(Check(L"https://Tsumind.com?x=1").url == L"https://tsumind.com/?x=1", L"https://Tsumind.com?x=1", "chuoi chuan hoa co tham so");
+    Expect(Check(L"https://TSUmind.COM?x=1").url == L"https://tsumind.com/?x=1", L"https://TSUmind.COM?x=1", "chuoi chuan hoa co tham so");
 
     Expect(Check(L"https://tsumind.com/").kind == Kind::Home, L"home", "loai dich");
     Expect(Check(L"https://tsumind.com/ung-ho?app=tsutramon").kind == Kind::Support, L"ung-ho", "loai dich");

@@ -1,0 +1,34 @@
+# THREAT_MODEL - TsuTramon
+
+Cập nhật 10/12/2026 (ADR-0003). Chi tiết biện pháp: [SECURITY.md](../SECURITY.md), kiến trúc: [ARCHITECTURE.md](ARCHITECTURE.md).
+
+## 1. Tài sản và ranh giới tin cậy
+
+| Tài sản | Ranh giới |
+| --- | --- |
+| Máy người dùng (ứng dụng chạy quyền người dùng; bản đầy đủ chạy quyền Quản trị) | Tệp skin, plugin, cấu hình, tệp ngôn ngữ là đầu vào không tin cậy |
+| Kênh cập nhật | Máy chủ GitHub và đường truyền không được tin: chỉ tin chữ ký ECDSA + SHA-256 |
+| Khoá ký phát hành | Chỉ ở secret environment `release` |
+
+## 2. Mối đe doạ và biện pháp
+
+| Mối đe doạ | Biện pháp | Còn lại |
+| --- | --- | --- |
+| Bản cập nhật giả | Bản kê ký ECDSA P-256, SHA-256, danh sách máy chủ ở mọi bước chuyển hướng, không tự chạy gói | Lộ khoá ký |
+| Liên kết dẫn người dùng tới trang giả (skin, plugin, bản kê) | Danh sách trắng ghim trong mã + hộp thoại xác nhận (ADR-0003); test và fuzz | Plugin tự mở trình duyệt |
+| Skin XML độc hại | Giới hạn kích thước, kiểm giá trị, fuzz | Lỗi trong GDI+/tinyxml2 |
+| DLL hijacking, plugin lạ | `SetDefaultDllDirectories`, nạp bằng đường dẫn tuyệt đối | Plugin chạy cùng quyền, không kiểm chữ ký |
+| Rò dữ liệu người dùng | Không tài khoản, không telemetry; chỉ E1, E2 (`network-egress.json`); chế độ ngoại tuyến hoàn toàn | Plugin bên thứ ba |
+| Token cũ sót trên máy sau khi gỡ tài khoản | `LegacyAccountCleanup.h` xoá mỗi lần khởi động | Phiên trên máy chủ tự hết hạn |
+
+## 3. Rủi ro chấp nhận ở mức repo (cảnh báo OpenSSF Scorecard #7-#11)
+
+Đây là điểm chấm cấu trúc, không phải lỗ hổng trong mã:
+
+| Cảnh báo | Lý do không sửa được trong repo |
+| --- | --- |
+| #7 BranchProtection | `main` đã bắt PR + CI; điểm còn thiếu đòi nhiều người duyệt, dự án một người bảo trì |
+| #8 BinaryArtifacts | `LibreHardwareMonitorLib.dll` là thư viện kế thừa của bản đầy đủ (không phát hành), giữ nguyên bản quyền |
+| #9 Maintained | Tính theo tuổi repo sau khi chuyển tổ chức |
+| #10 CodeReview | Như #7: không có người duyệt thứ hai |
+| #11 CIIBestPractices | Giấy phép Anti 996 không phải FLOSS nên không đăng ký được (phiếu 15-01) |

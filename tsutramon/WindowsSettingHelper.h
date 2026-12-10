@@ -4,7 +4,7 @@ class CWindowsSettingHelper
 public:
     static bool IsWindows10LightTheme();				//Kiểm tra Windows có đang dùng chủ đề sáng không
     static void CheckWindows10LightTheme();
-    static bool IsDotNetFramework4Point5Installed();	//Kiểm tra đã cài .NET Framework 4.5 chưa (https://learn.microsoft.com/dotnet/framework/migration-guide/how-to-determine-which-versions-are-installed)
+    static bool IsDotNetFramework4Point5Installed();	//Kiểm tra đã cài .NET Framework 4.5 chưa (xem Microsoft Learn: "How to determine which .NET Framework versions are installed")
     static bool IsTaskbarShowingInAllDisplays();        //Có hiển thị thanh tác vụ trên mọi màn hình hay không
 
     //Thiết lập liên quan đến Windows 11

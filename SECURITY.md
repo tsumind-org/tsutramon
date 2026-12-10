@@ -102,9 +102,9 @@ TsuTramon là ứng dụng desktop chạy với quyền người dùng (bản Li
 
 ### 2. Truy cập mạng
 * `CCommon::GetURL` chỉ chấp nhận URL `https://`, đặt timeout 15 giây, giới hạn phản hồi 1 MB, không dùng cache và cookie.
-* Sau khi theo chuyển hướng (redirect), URL cuối cùng phải là HTTPS và thuộc danh sách máy chủ cho phép (`FORK_TRUSTED_HOSTS` trong `ForkConfig.h`: GitHub, máy chủ tệp của GitHub, `tramon.tsumind.com`, ipify); nếu không, dữ liệu bị bỏ.
+* Sau khi theo chuyển hướng (redirect), URL cuối cùng phải là HTTPS và thuộc danh sách máy chủ cho phép (`FORK_TRUSTED_HOSTS` trong `ForkConfig.h`: GitHub, máy chủ tệp của GitHub, `tramon.tsumind.com`); nếu không, dữ liệu bị bỏ.
 * Mọi URL ứng dụng dùng chỉ khai báo trong `ForkConfig.h`; `tools/check_urls.py` chạy trong CI chặn `http://`, URL ngoài danh sách cho phép và URL viết thẳng trong mã C++.
-* Tra cứu IP công cộng chỉ chạy khi người dùng bấm trong hộp thoại **Chi tiết kết nối mạng**, dùng [ipify](https://www.ipify.org/) (mã nguồn mở, chỉ trả về địa chỉ IP); kết quả được kiểm tra định dạng trước khi hiển thị.
+* Mọi liên kết mở trang web đi qua danh sách trắng ghim trong mã (`ExternalLink.h`) và hộp thoại xác nhận ([ADR-0003](./docs/adr/0003-du-lieu-o-thiet-bi-go-tai-khoan-pro.md)). Ứng dụng không tra cứu IP công cộng.
 * Chương trình **không gửi dữ liệu thống kê/telemetry** nào.
 
 ### 3. Nạp DLL và plugin
@@ -150,4 +150,4 @@ Khi cập nhật DLL bên thứ ba, chỉ lấy từ nguồn chính thức (NuGe
 
 ## Phạm vi
 
-Ngoài phạm vi: lỗi chỉ tái hiện được khi kẻ tấn công **đã có** quyền Quản trị viên hoặc quyền ghi vào thư mục chương trình; plugin/skin của bên thứ ba; dịch vụ ipify và GitHub.
+Ngoài phạm vi: lỗi chỉ tái hiện được khi kẻ tấn công **đã có** quyền Quản trị viên hoặc quyền ghi vào thư mục chương trình; plugin/skin của bên thứ ba; dịch vụ GitHub.

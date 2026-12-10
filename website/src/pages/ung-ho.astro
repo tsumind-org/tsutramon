@@ -6,29 +6,23 @@ import Trang from '../layouts/Trang.astro';
 import { REPO_URL } from '../lib/noi-dung';
 
 const UNG_HO_URL = 'https://tsumind.com/ung-ho?app=tsutramon';
-const PRO_URL = 'https://tsumind.com/pro?app=tsutramon';
 ---
-<Trang tieuDe="Ủng hộ" moTa="Cách ủng hộ TsuTramon, phần mềm miễn phí, mã nguồn mở của TsuMIND: ủng hộ trên tsumind.com, TsuMIND Pro tuỳ chọn và cách đóng góp không tốn tiền." duongDan="/ung-ho/">
+<Trang tieuDe="Ủng hộ" moTa="Cách ủng hộ TsuTramon, phần mềm miễn phí, mã nguồn mở của TsuMIND: ủng hộ tự nguyện trên tsumind.com và cách đóng góp không tốn tiền." duongDan="/ung-ho/">
   <div class="khung tai-lieu">
     <nav class="tai-lieu__menu" aria-label="Ủng hộ">
       <p>Ủng hộ</p>
       <ul>
         <li><a href="#ung-ho">Ủng hộ tác giả</a></li>
-        <li><a href="#pro">TsuMIND Pro</a></li>
         <li><a href="#khong-ton-tien">Không tốn tiền</a></li>
       </ul>
     </nav>
     <article class="van-ban">
       <h1>Ủng hộ TsuTramon</h1>
-      <p>TsuTramon miễn phí, mã nguồn mở, không quảng cáo và không gửi dữ liệu của bạn đi đâu. Mọi tính năng đều dùng được mà không cần tài khoản hay trả tiền.</p>
+      <p>TsuTramon miễn phí, mã nguồn mở, không quảng cáo và không gửi dữ liệu của bạn đi đâu. Mọi tính năng đều miễn phí cho tất cả mọi người, không có tài khoản.</p>
 
       <h2 id="ung-ho">Ủng hộ tác giả</h2>
-      <p>Mọi khoản ủng hộ cho các sản phẩm <a href="https://tsumind.com" target="_blank" rel="noopener noreferrer">TsuMIND</a> chỉ nhận ở <strong>tsumind.com</strong> - trang này và ứng dụng TsuTramon không chứa số tài khoản hay mã QR. Ủng hộ không cần tài khoản và không mở khoá gì; nếu đăng nhập, tài khoản có thêm huy hiệu Ủng hộ (ẩn được).</p>
+      <p>Mọi khoản ủng hộ cho các sản phẩm <a href="https://tsumind.com" target="_blank" rel="noopener noreferrer">TsuMIND</a> chỉ nhận ở <strong>tsumind.com</strong> - trang này và ứng dụng TsuTramon không chứa số tài khoản hay mã QR. Ủng hộ là tự nguyện và không mở khoá gì thêm.</p>
       <p><a class="nut nut--chinh" href={UNG_HO_URL} target="_blank" rel="noopener noreferrer">Ủng hộ trên tsumind.com</a></p>
-
-      <h2 id="pro">TsuMIND Pro - tuỳ chọn</h2>
-      <p>TsuMIND Pro là gói dịch vụ không bắt buộc, kỳ 1 năm, không tự gia hạn: bạn chọn Pro để ủng hộ tác giả duy trì và phát triển dự án, đổi lại tài khoản TsuMIND có huy hiệu Pro và giao diện Pro. Pro không mở khoá tính năng nào của TsuTramon - bản miễn phí đã có tất cả. Giá, quyền lợi và điều khoản xem ở trang Pro.</p>
-      <p><a class="nut nut--phu" href={PRO_URL} target="_blank" rel="noopener noreferrer">Xem TsuMIND Pro trên tsumind.com</a></p>
 
       <h2 id="khong-ton-tien">Ủng hộ không tốn tiền</h2>
       <ul>

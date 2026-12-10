@@ -1,0 +1,22 @@
+{
+  "v": 1,
+  "product": "tsutramon",
+  "update_hosts": [
+    "github.com",
+    "objects.githubusercontent.com",
+    "release-assets.githubusercontent.com"
+  ],
+  "store": [],
+  "local_network": false,
+  "allow_open_in_browser": [
+    "tsumind.com"
+  ],
+  "exceptions": [],
+  "os_components": [],
+  "scan_exclude": [
+    "tools/*",
+    "website/*",
+    "tsutramon/tinyxml2/*"
+  ],
+  "_ghi_chu": "tools/: danh sách URL cho phép của cổng check_urls (không phải mã chạy trên máy người dùng). website/: trang tĩnh, liên kết do trình duyệt mở. Host tên miền cũ trong FORK_TRUSTED_HOSTS và tiền tố tải: chuyển hướng của kênh cập nhật (ADR-0001), gỡ ở TM11."
+}

@@ -21,6 +21,8 @@ jobs:
         run: bash scripts/sync-standards.sh --check
       - name: check-standards.sh
         run: bash scripts/check-standards.sh
+      - name: Cổng dữ liệu ở thiết bị (network-egress.json, ADR-0008)
+        run: bash .standards/scripts/check-network-egress.sh
       # Phiếu TM7 mục B7: chặn tên cũ TsuDEV/tsudev (ngoại lệ ở allowlist-legacy.txt hoặc TMNC-EXCEPTION tại chỗ).
       - name: Cổng tên TsuMIND (check-naming, nghiêm)
         run: NAMING_LEGACY=full NAMING_STRICT=1 bash .standards/scripts/check-naming.sh
