@@ -11,6 +11,11 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [x] **10/12/2026 - Dependabot #40** (#146): override `css-what` 8.1.0 + `wrangler` 4.172.1 (vá `ws`); 0 cảnh báo mở.
+- [x] **10/12/2026 - Phase HD-0119** (bộ quy ước v13.76.1): logo = chú cú viền trắng nền trong suốt (chủ dự án chốt), sửa tai cú
+      bị cắt (ô cắt phóng to + `border-radius` website), cổng `check-logo-nen.py`. Phiếu `HD-0137` ở `tsumind-standards`, `WEB`
+      ở `tsudev` (phiên bên đó xử lý). **Kế: Phase NB1** (`docs/PLAN.md`).
+
 - [ ] **Ngay sau QU1**: cảnh báo Dependabot #40 (css-what, trung bình, `website/package-lock.json`, vá ở 8.1.0) - chưa có PR
       Dependabot; nâng phụ thuộc bắc cầu ở PR riêng, CI xanh rồi kiểm cảnh báo tự đóng.
 

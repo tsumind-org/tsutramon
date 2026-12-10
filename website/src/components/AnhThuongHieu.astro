@@ -1,8 +1,8 @@
 ---
 // Ảnh thương hiệu TsuTramon: AVIF -> WebP -> PNG (trình duyệt chọn định dạng tốt nhất nó hỗ trợ).
 // Ảnh sinh bởi tools/brand/build_brand.py vào public/brand/ (không sửa tay).
-//   loai="mark": dấu hiệu thu gọn (mặt cú, không chữ), 128x128 - dùng cho cỡ nhỏ (đầu trang, chân trang)
-//   loai="logo": logo đầy đủ, nền trong suốt, 512x512
+//   loai="mark": nguyên chú cú không lề, không chữ, 128x128 - dùng cho cỡ nhỏ (đầu trang, chân trang)
+//   loai="logo": chú cú có lề mảnh, nền trong suốt, 512x512 (cả hai: không đặt border-radius, sẽ cắt tai)
 // Đi kèm chữ dựng bằng text thì để alt="" (BRAND_ASSETS mục 8).
 interface Props { loai: 'mark' | 'logo'; co: number; alt?: string; class?: string; uuTien?: boolean }
 const { loai, co, alt = '', class: lop, uuTien = false } = Astro.props;

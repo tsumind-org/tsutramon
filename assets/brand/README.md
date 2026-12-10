@@ -5,11 +5,11 @@ Một ảnh gốc, một script, mọi logo/icon/favicon sinh ra từ đó. **Kh
 | Tệp | Là gì |
 | --- | --- |
 | `source/raw/logo-tsutramon-raw.png` | **Ảnh thô** chủ dự án đưa (10/12/2026, SK1): ô vuông bo góc chú cú xanh lam trên nền sáng có bóng đổ, 1408x768. Giữ nguyên để truy nguồn và làm lại. |
-| `source/logo-tsutramon.png` | **Ảnh gốc** 1024x1024 RGBA nền trong suốt, sinh từ ảnh thô bằng `tools/brand/prepare_source.py` (khớp hình học ô bo góc + siêu phân giải EDSR x4). Nguồn duy nhất của mọi sản phẩm bên dưới. |
+| `source/logo-tsutramon.png` | **Ảnh gốc** 1024x1024 RGBA: **chú cú giữ viền trắng, nền trong suốt, không ô nền** (HD-0119, 10/12/2026), sinh từ ảnh thô bằng `tools/brand/prepare_source.py` (khớp hình học ô bo góc + siêu phân giải EDSR x4 + tách cú theo viền trắng). Nguồn duy nhất của mọi sản phẩm bên dưới. |
 | `brand.json` | Cấu hình: ô cắt dấu hiệu thu gọn, màu nền đặc/màu nhấn, tham số tách nền (chỉ cho ảnh gốc kiểu cũ nền đen) |
 | `fonts/BeVietnamPro-*.ttf` | Phông vẽ chữ lên og-image và ảnh hộp thoại Giới thiệu (SIL OFL 1.1, `fonts/OFL.txt`) |
-| `logo-tsutramon.{png,webp,avif}` | Logo đầy đủ, **nền trong suốt**, 1024x1024 (sinh ra) |
-| `mark-tsutramon.{png,webp,avif}` | Dấu hiệu thu gọn: mặt cú phóng to cắt từ logo, ô bo góc 512x512 - dùng cho icon <= 40 px (sinh ra) |
+| `logo-tsutramon.{png,webp,avif}` | Logo giao diện: nền trong suốt, 1024x1024 (sinh ra) |
+| `mark-tsutramon.{png,webp,avif}` | Nguyên chú cú không lề, 512x512 - dùng cho cỡ nhỏ (đầu trang, skin đồ thị) (sinh ra) |
 
 ## Sinh lại
 
@@ -22,11 +22,16 @@ cd tools/skin_assets && ../../.venv/bin/python make_skins.py --font /mnt/c/Windo
   && ../../.venv/bin/python make_skins_dothi.py --font /mnt/c/Windows/Fonts/segoeui.ttf
 ```
 
-Sản phẩm: icon ứng dụng `tsutramon/res/tsutramon.ico` (16-256; <= 40 px dùng dấu hiệu thu gọn, <= 20 px ô cắt
-chặt hơn cho mắt to), icon vùng thông báo (khay) `notifyicon{,2,3,4,5}.ico` (16-64: mặt cú màu cho taskbar tối/sáng, cú khoét
-trắng/đen đơn sắc, cú tròn viền xanh lơ - các kiểu trong "Đổi Icon khay hệ thống"), ảnh đầu hộp thoại Giới thiệu `about_background_hd.bmp`, và trong `website/public/`: `favicon.ico`
-(16-256), `favicon-{16,32,96}x*.png`, `apple-touch-icon.png` (180, nền đặc), `android-chrome[-maskable]-{192,512}x*.png`
-(maskable chừa vùng an toàn 80%), `og-image.png` (1200x630), `brand/{logo,mark}-tsutramon.{png,webp,avif}`.
+**Quy tắc hiển thị** (chủ dự án 10/12/2026): không cắt vào chú cú ở bất kỳ cỡ nào (tai là một phần của logo); không đặt
+`border-radius`/mặt nạ tròn lên logo trong suốt. Logo giao diện không nền (BRAND_ASSETS 15.1, cổng `check-logo-nen.py` trong
+`standards.yml`). Icon hệ điều hành đặt nguyên chú cú trên ô xanh đặc (`colors.tile_*` trong `brand.json`).
+
+Sản phẩm: icon ứng dụng `tsutramon/res/tsutramon.ico` (16-256, ô xanh), icon vùng thông báo (khay)
+`notifyicon{,2,3,4,5}.ico` (16-64: cú màu viền sáng/đậm cho taskbar tối/sáng, bóng cú khoét đơn sắc trắng/đen, cú trong đĩa
+tròn - các kiểu trong "Đổi Icon khay hệ thống"), ảnh đầu hộp thoại Giới thiệu `about_background_hd.bmp`, và trong
+`website/public/`: `favicon.ico` (16-256), `favicon-{16,32,96}x*.png`, `apple-touch-icon.png` (180),
+`android-chrome[-maskable]-{192,512}x*.png` (maskable: cú nằm trọn trong vùng an toàn tròn 80%, đo theo điểm đục xa tâm
+nhất), `og-image.png` (1200x630), `brand/{logo,mark}-tsutramon.{png,webp,avif}`.
 
 ## Đổi logo
 
@@ -40,8 +45,8 @@ trắng/đen đơn sắc, cú tròn viền xanh lơ - các kiểu trong "Đổi 
    ```
 
    Script kiểm SHA-256 ghim của mô hình (không commit, 38 MB); EDSR trên CPU mất ~7 phút. Bỏ `--sr-model` thì phóng LANCZOS.
-   Logo dạng khác (không phải ô bo góc) ⇒ thay ảnh gốc trực tiếp bằng PNG vuông >= 1024 px nền trong suốt.
-2. Đo lại `mark_box` / `mark_small_box` trong `brand.json` (ô vuông quanh mặt cú; ô nhỏ chặt hơn cho mắt to ở 16-20 px).
+   `prepare_source.py` giả định cú có viền trắng khép kín trên ô xanh; logo dạng khác ⇒ thay ảnh gốc trực tiếp bằng PNG vuông >= 1024 px nền trong suốt.
+2. Không có ô cắt nào cần đo: `build_brand.py` luôn dùng nguyên logo.
 3. Chạy `build_brand.py` + sinh lại skin như trên, xem icon ở 16/32/48 px, `tools/check_tray_icons.py` (>= 3:1) và og-image,
    rồi commit ảnh thô, ảnh gốc lẫn sản phẩm.
 

@@ -60,9 +60,10 @@ production hiện favicon/og mới, thử thật Windows ĐẠT.
       "Hướng dẫn nâng cấp" từng bản) + áp quy trình: HD3, KN9R, HD-0025, HD-0059 (tự duyệt/gộp, 4 rào chắn), DP-0001 (mã phiếu),
       DP-0002 (team `maintainers`, CODEOWNERS), DP-0004 (kho bí mật `tsu-kv`), CT0 (bố cục thư mục), WR1 (an toàn ổ đĩa), NN1/UT1
       (khai nền tảng: website → Windows; Linux/macOS dừng), LO-0023 (link-check đỏ theo lịch). Điền "Kết quả" từng phiếu.
-- [ ] **Phase HD-0119 - Logo không nền, không chữ** (khi bộ quy ước `13.75.0` phát hành): sync, cổng `check-logo-nen.py` trong CI,
-      logo giao diện từ nguồn trong suốt (hiện `logo-tsutramon.png` còn ô bo góc xanh lam ⇒ cần ảnh cú không ô nền; hỏi chủ dự án nếu
-      phải vẽ lại), icon hệ điều hành giữ nền đặc; phiếu `WEB` tới `tsumind-org/tsumind`.
+- [x] **Phase HD-0119 - Logo không nền, không chữ** (10/12/2026, bộ quy ước **v13.76.1**): chủ dự án chốt giữ viền trắng và yêu
+      cầu không cắt tai cú ở đâu; cổng `check-logo-nen.py` trong CI; icon hệ điều hành trên ô xanh đặc; ảnh "Cửa sổ nổi" trên
+      website/README thay bằng ảnh dựng skin 02; phiếu `WEB` gửi website chính, `HD-0137` gửi bộ quy ước. Còn: xem icon thật
+      trên Windows ở lần thử bản phát hành kế (kèm chụp lại ảnh cửa sổ nổi thật).
 - [ ] **Phase NB1 - Dữ liệu tuyệt đối ở thiết bị** (NB1R, CAO): kiểm kê đường mạng; gỡ đăng nhập OIDC/JWS quyền lợi/Credential
       Manager (`ProAuth.h`, `ProAccount`, thẻ "Tài khoản", màn đăng nhập/QR); Pro = ủng hộ tự nguyện/mã `.tsulic` ngoại tuyến;
       `network-egress.json` + `check-network-egress.sh`; chế độ máy bay; PRIVACY. **Gộp HD-0098** (bộ quy ước 13.73.0, ADR-0030):

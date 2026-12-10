@@ -43,6 +43,12 @@ jobs:
             test -f "$f" || { echo "Thiếu tài sản bắt buộc: $f (BRAND_ASSETS.md mục 12)"; exit 1; }
           done
 
+      - name: Logo giao diện không nền, không chữ (BRAND_ASSETS 15.1)
+        # Chỉ soát PNG: WebP/AVIF cùng ảnh, do build_brand.py ghi cùng lượt. Bản web nhỏ hơn 512 px là bản phục vụ.
+        run: |
+          python3 -I .standards/scripts/check-logo-nen.py assets/brand/source/logo-tsutramon.png assets/brand/*.png
+          python3 -I .standards/scripts/check-logo-nen.py --min-px 32 website/public/brand/*.png
+
   clean-codebase:
     name: Clean Codebase (Python)
     runs-on: ubuntu-latest
