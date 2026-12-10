@@ -5,7 +5,7 @@
 #   scripts/deploy-website.sh          kiểm như trên, build (npm run build) rồi deploy nhánh main
 #
 # Thông tin xác thực theo tầng (SECURITY_BASELINE mục 12.6, ADR-0003 bộ quy ước, phiếu TK1):
-#   - Tầng 0 (đích chuẩn): CI - workflow website-deploy.yml, environment `production`, secret CLOUDFLARE_API_TOKEN của
+#   - Tầng 0 (đích chuẩn): CI - job `deploy` của workflow website.yml, environment `production`, secret CLOUDFLARE_API_TOKEN của
 #     repo này; script nhận token qua biến môi trường khi chạy trong GitHub Actions.
 #   - Tầng 1 (máy agent, xem trước/khẩn cấp) - bó `cloudflare-tsumind-pages` (Account API token "Cloudflare Pages: Edit"
 #     + CLOUDFLARE_ACCOUNT_ID). Ưu tiên lấy từ kho, không ghi đĩa (ADR-0007, DP-0004):
