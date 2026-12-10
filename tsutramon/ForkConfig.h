@@ -15,7 +15,6 @@
 #define FORK_REPO_URL               L"https://github.com/tsumind-org/tsutramon"
 
 // Tệp thông tin phiên bản dùng để kiểm tra cập nhật (định dạng XML, xem version_utf8.info)
-#define FORK_VERSION_INFO_RAW_URL   L"https://raw.githubusercontent.com/tsumind-org/tsutramon/main/version_utf8.info"
 
 // Tiền tố bắt buộc của mọi liên kết tải bản cập nhật.
 // Bản cập nhật chỉ được chấp nhận khi liên kết tải trỏ đúng vào trang Releases của repo này,
@@ -43,7 +42,7 @@
 
 // Máy chủ được phép trả dữ liệu cho GetURL sau khi theo chuyển hướng (redirect).
 // URL cuối cùng phải là HTTPS và có host nằm trong danh sách này, phân tách bằng dấu "|".
-#define FORK_TRUSTED_HOSTS          L"github.com|objects.githubusercontent.com|release-assets.githubusercontent.com|raw.githubusercontent.com|tramon.tsumind.com|tramon.tsudev.com|trafficmonitor.tsudev.com|api.ipify.org|api6.ipify.org"   // TMNC-EXCEPTION: host cũ giữ tới TM11
+#define FORK_TRUSTED_HOSTS          L"github.com|objects.githubusercontent.com|release-assets.githubusercontent.com|raw.githubusercontent.com|tramon.tsumind.com|tramon.tsudev.com|trafficmonitor.tsudev.com"   // TMNC-EXCEPTION: host cũ giữ tới TM11
 // Máy chủ được phép ở MỌI bước chuyển hướng khi ứng dụng tự tải gói cập nhật (CUpdateHelper::DownloadPackage).
 // Hẹp hơn FORK_TRUSTED_HOSTS: chỉ trang Releases của GitHub và máy chủ lưu tệp đính kèm của GitHub.
 #define FORK_UPDATE_DOWNLOAD_HOSTS  L"github.com|objects.githubusercontent.com|release-assets.githubusercontent.com"
@@ -77,31 +76,6 @@
 #define THIRD_PARTY_LIBREHARDWAREMONITOR_URL L"https://github.com/LibreHardwareMonitor/LibreHardwareMonitor"
 #define THIRD_PARTY_TINYXML2_URL    L"https://github.com/leethomason/tinyxml2"
 
-// Dịch vụ tra cứu IP công cộng (chỉ trả về IP, chỉ gọi khi người dùng yêu cầu)
-#define PUBLIC_IP_V4_URL            L"https://api.ipify.org/?format=json"
-#define PUBLIC_IP_V6_URL            L"https://api6.ipify.org/?format=json"
-
 // Ngôn ngữ mặc định khi chưa có cấu hình (lần chạy đầu tiên).
 // Định dạng: "<BCP-47>|<DISPLAY_NAME>|<TRANSLATOR>" - phải khớp với phần [general] của language\Vietnamese.ini
 #define DEFAULT_LANGUAGE_CONFIG     L"vi-VN|Tiếng Việt|TsuMIND"
-
-// Đăng nhập tài khoản TsuMIND và quyền lợi TsuMIND Pro (P9, ProAuth.h; AUTH_AND_ACCOUNT mục 4, PRODUCT_POLICY mục 7.4).
-// Chép từ discovery của máy chủ đăng nhập (đo 25/11/2026; 01/12/2026 tsumind.com vẫn trả issuer tsudev.com - TMNC-EXCEPTION) và GHI CỨNG: discovery
-// bị giả mạo không đổi được điểm cuối token/JWKS. Chuỗi hẹp (UTF-8) vì dùng trong URL/JSON, không qua giao diện.
-#define FORK_TSUMIND_OIDC_ISSUER         "https://tsudev.com/oidc"   // TMNC-EXCEPTION: máy chủ OIDC đổi ở TM5
-#define FORK_TSUMIND_OIDC_AUTHORIZE_URL  "https://tsudev.com/oidc/auth"   // TMNC-EXCEPTION: máy chủ OIDC đổi ở TM5
-#define FORK_TSUMIND_OIDC_TOKEN_URL      "https://tsudev.com/oidc/token"   // TMNC-EXCEPTION: máy chủ OIDC đổi ở TM5
-#define FORK_TSUMIND_OIDC_REVOKE_URL     "https://tsudev.com/oidc/token/revocation"   // TMNC-EXCEPTION: máy chủ OIDC đổi ở TM5
-#define FORK_TSUMIND_OIDC_JWKS_URL       "https://tsudev.com/oidc/jwks"   // TMNC-EXCEPTION: máy chủ OIDC đổi ở TM5
-#define FORK_TSUMIND_ENTITLEMENTS_URL    "https://tsudev.com/api/me/entitlements"   // TMNC-EXCEPTION: máy chủ OIDC đổi ở TM5
-// Trang mua/gia hạn Pro cho bản ngoài cửa hàng (PRODUCT_POLICY 7.3 "Kênh"), nối thêm client_id
-#define FORK_TSUMIND_PRO_URL_PREFIX      "https://tsudev.com/pro?app="   // TMNC-EXCEPTION: máy chủ OIDC đổi ở TM5
-// Cổng quay về loopback của app desktop (AUTH mục 4): http://127.0.0.1:<cổng ngẫu nhiên>/callback
-#define FORK_TSUMIND_LOOPBACK_PREFIX     "http://127.0.0.1:"
-#define FORK_TSUMIND_HTTPS_ORIGIN        "https://tsudev.com/"   // ProNet.h chỉ gọi HTTPS tới gốc này   // TMNC-EXCEPTION: máy chủ OIDC đổi ở TM5
-// Điều khoản dịch vụ và Chính sách quyền riêng tư chung của TsuMIND (AUTH 13.4: liên kết trên màn đăng nhập).
-// Chuỗi rộng vì hiện trên giao diện (tsumind.com trả 200, đo 01/12/2026).
-#define FORK_TSUMIND_TERMS_URL           L"https://tsumind.com/terms"
-#define FORK_TSUMIND_PRIVACY_URL         L"https://tsumind.com/privacy"
-// Chính sách thanh toán, hoàn tiền và khiếu nại (PRODUCT_POLICY 3.7.3 mục 3: liên kết trên màn TsuMIND Pro)
-#define FORK_TSUMIND_PAYMENT_POLICY_URL  L"https://tsumind.com/chinh-sach-thanh-toan"

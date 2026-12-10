@@ -6,6 +6,7 @@
 
 BEGIN_MESSAGE_MAP(CAboutDlg, CBaseDialog)
     ON_MESSAGE(WM_LINK_CLICKED, &CAboutDlg::OnLinkClicked)
+    ON_BN_CLICKED(IDC_SUPPORT_BUTTON, &CAboutDlg::OnBnClickedSupportButton)
     ON_WM_PAINT()
     ON_WM_ERASEBKGND()
     ON_WM_CTLCOLOR()
@@ -25,7 +26,6 @@ void CAboutDlg::DoDataExchange(CDataExchange* pDX)
     DDX_Control(pDX, IDC_OPENHARDWAREMONITOR_LINK, m_openhardwaremonitor_link);
     DDX_Control(pDX, IDC_TINYXML2_LINK, m_tinyxml2_link);
     DDX_Control(pDX, IDC_STATIC_TSUMIND, m_tsumind);
-    DDX_Control(pDX, IDC_STATIC_DONATE, m_donate);
 }
 
 CString CAboutDlg::GetDialogName() const
@@ -40,7 +40,7 @@ bool CAboutDlg::InitializeControls()
         { CtrlTextInfo::L3, IDC_STATIC_GITHUB },
         { CtrlTextInfo::L2, IDC_STATIC_TSUMIND },
         { CtrlTextInfo::L4, IDC_STATIC_LICENSE },             //Dòng "Giấy phép": mở LICENSE (nơi giữ thông báo bản quyền bắt buộc)
-        { CtrlTextInfo::L3, IDC_STATIC_DONATE }               //"Ủng hộ TsuMIND": mở trang ủng hộ chung của hệ sinh thái
+        { CtrlTextInfo::L3, IDC_SUPPORT_BUTTON, CtrlTextInfo::W16 }
         });
     return true;
 }
@@ -69,7 +69,6 @@ BOOL CAboutDlg::OnInitDialog()
     m_mail.SetURL(CString(FORK_REPO_URL) + _T("/issues"));   //Thiết lập siêu liên kết
     m_github.SetURL(FORK_REPO_URL);
     m_tsumind.SetURL(TSUMIND_HOME_URL);
-    m_donate.SetURL(TSUTRAMON_DONATE_URL);   //Chỉ trỏ về trang, không nhúng số tài khoản/QR vào chương trình
     m_license.SetLinkIsURL(false);
 
     m_openhardwaremonitor_link.SetURL(THIRD_PARTY_LIBREHARDWAREMONITOR_URL);
@@ -79,7 +78,6 @@ BOOL CAboutDlg::OnInitDialog()
     m_mail.SetBackgroundColor(GetSysColor(COLOR_WINDOW));
     m_github.SetBackgroundColor(GetSysColor(COLOR_WINDOW));
     m_tsumind.SetBackgroundColor(GetSysColor(COLOR_WINDOW));
-    m_donate.SetBackgroundColor(GetSysColor(COLOR_WINDOW));
     m_license.SetBackgroundColor(GetSysColor(COLOR_WINDOW));
 
     //Thiết lập thông tin phiên bản
@@ -118,7 +116,6 @@ BOOL CAboutDlg::OnInitDialog()
     m_tool_tip.AddTool(&m_mail, CCommon::LoadText(IDS_SEND_EMAIL_TO_ATHOUR, _T("\r\n")) + m_mail.GetURL());
     m_tool_tip.AddTool(&m_github, CCommon::LoadText(IDS_GOTO_GITHUB, _T("\r\n")) + FORK_REPO_URL);
     m_tool_tip.AddTool(&m_tsumind, TSUMIND_HOME_URL);
-    m_tool_tip.AddTool(&m_donate, TSUTRAMON_DONATE_URL);
     m_tool_tip.AddTool(&m_openhardwaremonitor_link, m_openhardwaremonitor_link.GetURL());
     m_tool_tip.AddTool(&m_tinyxml2_link, m_tinyxml2_link.GetURL());
 
@@ -133,18 +130,6 @@ BOOL CAboutDlg::OnInitDialog()
         m_translator_static.ShowWindow(SW_HIDE);
     }
     m_translator_static.SetWindowTextW(theApp.m_str_table.LoadTextFormat(L"TXT_ABOUT_TRANSLATOR", { language_info.display_name, language_info.translator }).c_str());
-    std::wstring translator_url{ language_info.translator_url };
-    if (!translator_url.empty())     //Hiển thị thông tin người dịch
-    {
-        //Nếu url chứa “@” nhưng phía trước chưa có “mailto:” thì thêm “mailto:” vào đầu
-        if (translator_url.find(L'@') != std::wstring::npos && (translator_url.size() < 7 || translator_url.substr(0, 7) != L"mailto:"))
-            translator_url = L"mailto:" + translator_url;
-        m_translator_static.SetURL(translator_url.c_str());
-        CString str_tool_tip = CCommon::LoadText(IDS_CONTACT_TRANSLATOR);
-        str_tool_tip += _T("\r\n");
-        str_tool_tip += translator_url.c_str();
-        m_tool_tip.AddTool(&m_translator_static, str_tool_tip);
-    }
     m_translator_static.SetBackgroundColor(GetSysColor(COLOR_WINDOW));
 
     //Tải ảnh
@@ -240,4 +225,9 @@ HBRUSH CAboutDlg::OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor)
 
     // TODO:  Nếu bút vẽ mặc định không phù hợp thì trả về bút vẽ khác
     return hbr;
+}
+
+void CAboutDlg::OnBnClickedSupportButton()
+{
+    CCommon::ShowSupportDialog(GetSafeHwnd());
 }

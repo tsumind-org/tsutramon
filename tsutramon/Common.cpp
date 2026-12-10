@@ -1,5 +1,6 @@
 ﻿#include "stdafx.h"
 #include "Common.h"
+#include "ExternalLink.h"
 #include "AdapterCommon.h"
 #include "TsuTramon.h"
 #include "UpdateSecurity.h"
@@ -795,26 +796,6 @@ bool CCommon::CopyStringToClipboard(const wstring& str)
     else return false;
 }
 
-
-wstring CCommon::GetJsonValueSimple(const wstring& json_str, const wstring& name)
-{
-    wstring str_name{ L"\"" };
-    str_name += name;
-    str_name += L'\"';
-    size_t index = json_str.find(str_name);
-    if (index == wstring::npos)
-        return wstring();
-    index = json_str.find(L':', index + 1);
-    if (index == wstring::npos)
-        return wstring();
-    index = json_str.find_first_not_of(L"\" ", index + 1);
-    if (index == wstring::npos)     //Bảo mật: dữ liệu không hợp lệ/bị cắt cụt thì trả về rỗng thay vì ném ngoại lệ out_of_range
-        return wstring();
-    size_t index_end = json_str.find_first_of(L"\",]}\r\n", index);
-    wstring result = json_str.substr(index, index_end - index);
-    return result;
-}
-
 //Phòng khi biên dịch với _WIN32_WINNT cũ (ví dụ cấu hình Windows XP) mà SDK không định nghĩa các cờ này
 #ifndef LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR
 #define LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR 0x00000100
@@ -1009,79 +990,63 @@ bool CCommon::GetURL(const wstring& url, wstring& result, bool utf8, const wstri
 }
 
 
-void CCommon::GetInternetIp(wstring& ip_address, wstring& ip_location, bool global)
+//TaskDialog hai nút, mặc định ở nút phụ (Huỷ/Đóng); Esc và nút đóng cửa sổ cũng là nút phụ. Trả về true khi chọn nút chính.
+static bool ConfirmDialog(HWND parent, const CString& title, const CString& content, const CString& primary, const CString& secondary)
 {
-    //Bản Việt hóa: không còn trích xuất dữ liệu từ trang web ip.cn (phụ thuộc giao diện HTML của bên thứ ba).
-    //Dùng chung dịch vụ với GetInternetIp2 (IPv4).
-    UNREFERENCED_PARAMETER(global);
-    GetInternetIp2(ip_address, ip_location, false);
+    const int ID_PRIMARY = 100;
+    TASKDIALOG_BUTTON buttons[] = { { ID_PRIMARY, primary.GetString() }, { IDCANCEL, secondary.GetString() } };
+    TASKDIALOGCONFIG cfg{};
+    cfg.cbSize = sizeof(cfg);
+    cfg.hwndParent = parent;
+    cfg.hInstance = AfxGetInstanceHandle();
+    cfg.dwFlags = TDF_ALLOW_DIALOG_CANCELLATION | TDF_SIZE_TO_CONTENT;
+    cfg.pszWindowTitle = APP_NAME;
+    cfg.pszMainInstruction = title.GetString();
+    cfg.pszContent = content.GetString();
+    cfg.pButtons = buttons;
+    cfg.cButtons = ARRAYSIZE(buttons);
+    cfg.nDefaultButton = IDCANCEL;
+    int pressed = 0;
+    if (FAILED(TaskDialogIndirect(&cfg, &pressed, nullptr, nullptr)))
+        return ::MessageBoxW(parent, title + _T("\r\n\r\n") + content, APP_NAME, MB_OKCANCEL | MB_DEFBUTTON2) == IDOK;
+    return pressed == ID_PRIMARY;
 }
 
-bool CCommon::IsValidIpAddressString(const wstring& ip)
+bool CCommon::OpenExternal(const wchar_t* url, HWND parent)
 {
-    //Chỉ chấp nhận chuỗi giống địa chỉ IPv4/IPv6: chữ số thập lục phân, '.', ':' và độ dài hợp lý
-    if (ip.size() < 2 || ip.size() > 45)
-        return false;
-    for (wchar_t ch : ip)
-    {
-        if (!iswxdigit(ch) && ch != L'.' && ch != L':')
-            return false;
-    }
-    return true;
-}
-
-wstring CCommon::ParseIpServiceResponse(const wstring& response)
-{
-    wstring ip;
-    if (response.find(L"\"ip\"") != wstring::npos)
-    {
-        ip = GetJsonValueSimple(response, L"ip");     //Dạng JSON: {"ip":"1.2.3.4"}
-    }
-    else
-    {
-        //Dạng văn bản thuần: bỏ khoảng trắng/xuống dòng ở hai đầu
-        const wchar_t* whitespace = L" \t\r\n";
-        size_t first = response.find_first_not_of(whitespace);
-        if (first != wstring::npos)
+    if (parent == nullptr)
+        parent = ::GetActiveWindow();
+    return ExternalLink::Open(url != nullptr ? url : L"",
+        [parent](const ExternalLink::Result& r)
         {
-            size_t last = response.find_last_not_of(whitespace);
-            ip = response.substr(first, last - first + 1);
-        }
-    }
-    if (!IsValidIpAddressString(ip))
-        ip.clear();
-    return ip;
+            const wchar_t* id = IDS_OPEN_DEST_HOME;
+            switch (r.kind)
+            {
+            case ExternalLink::Kind::Product: id = IDS_OPEN_DEST_PRODUCT; break;
+            case ExternalLink::Kind::Support: id = IDS_OPEN_DEST_SUPPORT; break;
+            case ExternalLink::Kind::Releases: id = IDS_OPEN_DEST_RELEASES; break;
+            case ExternalLink::Kind::Source: id = IDS_OPEN_DEST_SOURCE; break;
+            default: break;
+            }
+            const CString dest = LoadText(id);
+            const CString content = LoadText(IDS_OPEN_EXTERNAL_BODY) + _T("\r\n\r\n") + r.url.c_str();
+            return ConfirmDialog(parent, LoadTextFormat(IDS_OPEN_EXTERNAL_TITLE, { dest, r.host.c_str() }), content,
+                LoadTextFormat(IDS_OPEN_EXTERNAL_BUTTON, { dest }), LoadText(IDS_CANCEL_BUTTON));
+        },
+        [parent](const std::wstring& checked_url)
+        {
+            ShellExecuteW(parent, L"open", checked_url.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
+        },
+        [](const std::wstring& label)
+        {
+            WriteLog((L"OpenExternal: blocked " + label).c_str(), theApp.m_log_path.c_str());
+        });
 }
 
-CCommon::PublicIpResult CCommon::GetInternetIp2(wstring& ip_address, wstring& ip_location, bool ipv6)
+void CCommon::ShowSupportDialog(HWND parent)
 {
-    //Bảo mật & quyền riêng tư: dùng dịch vụ mã nguồn mở ipify (HTTPS, chỉ trả về địa chỉ IP, không trả về vị trí)
-    //thay cho dịch vụ bên thứ ba trước đây. Chỉ được gọi khi người dùng chủ động yêu cầu trong hộp thoại "Chi tiết kết nối".
-    ip_address.clear();
-    ip_location.clear();
-
-    //Máy không có địa chỉ IPv6 toàn cầu (nhà mạng/router không cấp IPv6) thì không thể có IP công cộng IPv6:
-    //báo "không có kết nối IPv6" thay vì gửi truy vấn chắc chắn thất bại rồi báo lỗi.
-    if (ipv6 && !CAdapterCommon::HasGlobalIpv6Address())
-        return PublicIpResult::NO_CONNECTION;
-
-    wstring raw_string;
-    wstring user_agent{ L"TsuTramon/" };
-    user_agent += VERSION;
-    //Lưu ý: phải có "/" trước "?". Với "https://api.ipify.org?format=json", WinINet làm mất phần query
-    //nên ipify trả về văn bản thuần thay vì JSON.
-    if (!GetURL((ipv6 ? PUBLIC_IP_V6_URL : PUBLIC_IP_V4_URL), raw_string, true, user_agent))
-        return PublicIpResult::FAILED;
-
-    //Phân tích phản hồi và kiểm tra định dạng trước khi hiển thị
-    ip_address = ParseIpServiceResponse(raw_string);
-    if (ip_address.empty())
-    {
-        if (theApp.m_debug_log)
-            CCommon::WriteLog((L"GetInternetIp2: invalid response: " + raw_string.substr(0, 200)).c_str(), theApp.m_log_path.c_str());
-        return PublicIpResult::FAILED;
-    }
-    return PublicIpResult::OK;
+    if (ConfirmDialog(parent, LoadText(IDS_SUPPORT_TITLE), LoadText(IDS_SUPPORT_BODY), LoadText(IDS_SUPPORT_OPEN_BUTTON), LoadText(IDS_CLOSE_BUTTON)))
+        OpenExternal(TSUTRAMON_DONATE_URL, parent);
 }
 
 

@@ -4,8 +4,6 @@
 #include "AdapterCommon.h"
 #include "BaseDialog.h"
 #include "ListCtrlEx.h"
-#include <memory>
-#include <mutex>
 
 // Hộp thoại CNetworkInfoDlg
 
@@ -38,18 +36,6 @@ protected:
     CString m_selected_string;
     CFont m_font_bold;		//Kiểu in đậm của phông chữ mặc định
 
-    //Kết quả tra cứu IP công cộng, dùng chung giữa hộp thoại và luồng làm việc.
-    //Luồng giữ một shared_ptr riêng nên vẫn an toàn khi hộp thoại đã đóng trước khi luồng kết thúc.
-    struct PublicIpState
-    {
-        std::mutex mutex;
-        CCommon::PublicIpResult result[2]{ CCommon::PublicIpResult::FAILED, CCommon::PublicIpResult::FAILED };
-        wstring ip_address[2];
-        wstring ip_location[2];
-    };
-    std::shared_ptr<PublicIpState> m_ip_state;
-    bool m_ip_acquiring{ false };       //Đang lấy địa chỉ IP công cộng (tránh tạo nhiều luồng khi nhấp đúp liên tục)
-
     //void GetIPAddress();	//Lấy địa chỉ IP
     void ShowInfo();
     void ShowTrafficInfo();     //Hiển thị số byte đã nhận/gửi (bộ đếm 64-bit, cập nhật mỗi giây)
@@ -58,9 +44,6 @@ protected:
     NetWorkConection GetConnection(int connection_index); //Lấy đối tượng NetWorkConection của kết nối mạng đang chọn. connection_index là chỉ số trong m_connections
     bool IsConnectionActive(int connection_index);      //Kết nối có đang hoạt động không (card bị tắt, rút cáp... trả về false)
     int FindBusiestActiveConnection();                  //Chỉ số kết nối đang hoạt động có tổng lưu lượng lớn nhất; -1 nếu không có
-
-    //Hàm luồng lấy IP công cộng
-    static UINT GetInternetIPThreadFunc(LPVOID lpParam);
 
     virtual CString GetDialogName() const override;
 
@@ -78,7 +61,5 @@ public:
     virtual BOOL PreTranslateMessage(MSG* pMsg);
     afx_msg void OnTimer(UINT_PTR nIDEvent);
     afx_msg BOOL OnMouseWheel(UINT nFlags, short zDelta, CPoint pt);
-    afx_msg void OnNMDblclkInfoList1(NMHDR* pNMHDR, LRESULT* pResult);
-    afx_msg LRESULT OnPublicIpAcquired(WPARAM wParam, LPARAM lParam);
     afx_msg void OnNMCustomdrawInfoList1(NMHDR* pNMHDR, LRESULT* pResult);
 };

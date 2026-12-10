@@ -117,7 +117,7 @@ static void TestUrls()
     CHECK(IsTrustedHostUrl(L"https://github.com/tsudev-tsudev/tsudev-trafficmonitor"));
     CHECK(IsTrustedHostUrl(L"https://GitHub.com/x"));
     CHECK(IsTrustedHostUrl(L"https://trafficmonitor.tsudev.com"));
-    CHECK(IsTrustedHostUrl(L"https://api.ipify.org?format=json"));
+    CHECK(!IsTrustedHostUrl(L"https://api.ipify.org/?format=json"));   // đã gỡ tra cứu IP công cộng (ADR-0008)
     CHECK(!IsTrustedHostUrl(L"https://github.com.evil.example/x"));
     CHECK(!IsTrustedHostUrl(L"https://evil.example/github.com"));
     CHECK(!IsTrustedHostUrl(L"https://github.com@evil.example/x"));
@@ -136,7 +136,6 @@ static void TestUrls()
     CHECK(IsTrustedHostUrl(L"https://objects.githubusercontent.com/x", dl));
     CHECK(!IsTrustedHostUrl(L"https://raw.githubusercontent.com/tsudev-org/tsudev-trafficmonitor/main/x.zip", dl));
     CHECK(!IsTrustedHostUrl(L"https://trafficmonitor.tsudev.com/x.zip", dl));
-    CHECK(!IsTrustedHostUrl(L"https://api.ipify.org/", dl));
     CHECK(!IsTrustedHostUrl(L"http://release-assets.githubusercontent.com/x", dl));
 
     // IsTrustedDownloadUrl (tiền tố trang Releases của repo)

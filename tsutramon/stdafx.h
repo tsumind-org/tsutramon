@@ -75,12 +75,10 @@ using std::ofstream;
 #define WM_REOPEN_TASKBAR_WND (WM_USER+1008)        //Mở lại cửa sổ thanh tác vụ
 #define WM_SETTINGS_APPLIED (WM_USER+1009)          //Đã nhấn nút “Áp dụng” trong Tùy chọn
 
-#define WM_PUBLIC_IP_ACQUIRED (WM_USER+1011)        //Luồng lấy IP công cộng đã có kết quả (wParam: 0 = IPv4, 1 = IPv6)
 #define WM_REINIT_CONNECTION (WM_USER+1012)         //Luồng giám sát yêu cầu khởi tạo lại kết nối mạng trên luồng giao diện (wParam: lý do)
 
 #define WM_EDGE_HANDLE_ACTION (WM_USER+1013)        //Tay nắm mũi tên ở mép màn hình được bấm/kéo (wParam: EdgeHandleAction, lParam: độ dịch khi kéo)
 
-#define WM_PRO_ACCOUNT_CHANGED (WM_USER+1014)       //Trạng thái tài khoản TsuMIND / TsuMIND Pro đổi (luồng nền CProAccount gửi)
 
 #define WM_NEXT_USER_MSG (WM_USER+1015)
 

@@ -65,9 +65,6 @@ ALLOWED_PREFIXES = [
     "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor",
     "https://github.com/leethomason/tinyxml2",
     # Tra cứu IP công cộng
-    "https://api.ipify.org/",
-    "https://api6.ipify.org/",
-    "https://www.ipify.org/",
     # Tài liệu tham khảo, huy hiệu README
     "https://learn.microsoft.com/",
     "https://docs.microsoft.com/",

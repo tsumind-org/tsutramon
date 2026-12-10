@@ -141,4 +141,48 @@ namespace ExternalLink
         r.url = scheme + host + rest;
         return r;
     }
+
+    //Nhãn ghi log cho liên kết bị chặn: chỉ scheme + host (cắt 100 ký tự), không đường dẫn/tham số
+    inline std::wstring LogLabel(const std::wstring& raw)
+    {
+        const size_t colon = raw.find(L':');
+        if (colon == std::wstring::npos)
+            return L"(không rõ)";
+        size_t end = colon + 1;
+        if (raw.compare(end, 2, L"//") == 0)
+        {
+            end = raw.find_first_of(L"/\\?#", end + 2);
+            if (end == std::wstring::npos)
+                end = raw.size();
+        }
+        std::wstring label = raw.substr(0, end);
+        const size_t at = label.rfind(L'@');
+        if (at != std::wstring::npos)
+        {
+            const size_t slashes = label.find(L"//");
+            label.erase(slashes == std::wstring::npos ? 0 : slashes + 2, at + 1 - (slashes == std::wstring::npos ? 0 : slashes + 2));
+        }
+        for (wchar_t& c : label)
+        {
+            if (c < 0x20 || c > 0x7E)
+                c = L'?';
+        }
+        return label.substr(0, 100);
+    }
+
+    //Một lối ra duy nhất: kiểm danh sách trắng -> hỏi người dùng -> mở đúng chuỗi đã kiểm. Trả về true khi đã gọi mở.
+    template <class Confirm, class Launch, class Blocked>
+    bool Open(const std::wstring& raw, Confirm confirm, Launch launch, Blocked blocked)
+    {
+        const Result r = Check(raw);
+        if (!r.allowed)
+        {
+            blocked(LogLabel(raw));
+            return false;
+        }
+        if (!confirm(r))
+            return false;
+        launch(r.url);
+        return true;
+    }
 }

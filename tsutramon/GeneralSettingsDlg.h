@@ -79,6 +79,8 @@ public:
     afx_msg void OnBnClickedMemoryUsageTipCheck();
     afx_msg void OnBnClickedOpenConfigPathButton();
     afx_msg void OnBnClickedShowAllConnectionCheck();
+    afx_msg void OnBnClickedOfflineModeCheck();
+    afx_msg void OnBnClickedSupportButton();
     virtual BOOL PreTranslateMessage(MSG* pMsg);
     afx_msg void OnBnClickedUseCpuTimeRadio();
     afx_msg void OnBnClickedUsePdhRadio();

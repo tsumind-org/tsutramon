@@ -198,75 +198,6 @@ int CNetworkInfoDlg::FindBusiestActiveConnection()
     return result;
 }
 
-namespace
-{
-    struct GetIpThreadParam
-    {
-        HWND hwnd;
-        std::shared_ptr<void> state;
-    };
-}
-
-UINT CNetworkInfoDlg::GetInternetIPThreadFunc(LPVOID lpParam)
-{
-    //Luồng làm việc chỉ dùng HWND và trạng thái dùng chung, không truy cập đối tượng hộp thoại hay điều khiển
-    //(đối tượng hộp thoại có thể đã bị hủy; điều khiển chỉ được thao tác trên luồng giao diện).
-    std::unique_ptr<GetIpThreadParam> param(static_cast<GetIpThreadParam*>(lpParam));
-    auto state = std::static_pointer_cast<PublicIpState>(param->state);
-    CCommon::SetThreadLanguage(theApp.m_general_data.language.language_id);		//Thiết lập ngôn ngữ cho luồng
-
-    for (int i = 0; i < 2; i++)     //0: IPv4, 1: IPv6
-    {
-        wstring ip_address, ip_location;
-        CCommon::PublicIpResult result = CCommon::GetInternetIp2(ip_address, ip_location, i == 1);
-        {
-            std::lock_guard<std::mutex> lock(state->mutex);
-            state->result[i] = result;
-            state->ip_address[i] = ip_address;
-            state->ip_location[i] = ip_location;
-        }
-        //Gửi kết quả về luồng giao diện. Hộp thoại đã đóng thì PostMessage thất bại và luồng kết thúc.
-        if (!::IsWindow(param->hwnd) || !::PostMessage(param->hwnd, WM_PUBLIC_IP_ACQUIRED, i, 0))
-            break;
-    }
-    return 0;
-}
-
-LRESULT CNetworkInfoDlg::OnPublicIpAcquired(WPARAM wParam, LPARAM lParam)
-{
-    int i = static_cast<int>(wParam);
-    if (i < 0 || i > 1 || m_ip_state == nullptr)
-        return 0;
-    CCommon::PublicIpResult result;
-    wstring ip_address, ip_location;
-    {
-        std::lock_guard<std::mutex> lock(m_ip_state->mutex);
-        result = m_ip_state->result[i];
-        ip_address = m_ip_state->ip_address[i];
-        ip_location = m_ip_state->ip_location[i];
-    }
-    CString info;
-    if (result == CCommon::PublicIpResult::OK && !ip_address.empty())
-    {
-        if (ip_location.empty())
-            info = ip_address.c_str();
-        else
-            info.Format(_T("%s (%s)"), ip_address.c_str(), ip_location.c_str());
-    }
-    else if (result == CCommon::PublicIpResult::NO_CONNECTION)
-    {
-        info = CCommon::LoadText(IDS_NO_IPV6_CONNECTION);
-    }
-    else
-    {
-        info = CCommon::LoadText(IDS_GET_FAILED);
-    }
-    m_info_list.SetItemText(14 + i, 1, info);
-    if (i == 1)
-        m_ip_acquiring = false;     //Đã xong cả hai; cho phép nhấp đúp để lấy lại
-    return 0;
-}
-
 CString CNetworkInfoDlg::GetDialogName() const
 {
     return _T("NetworkInfoDlg");
@@ -287,8 +218,6 @@ BEGIN_MESSAGE_MAP(CNetworkInfoDlg, CBaseDialog)
     ON_BN_CLICKED(IDC_NEXT_BUTTON, &CNetworkInfoDlg::OnBnClickedNextButton)
     ON_WM_TIMER()
     ON_WM_MOUSEWHEEL()
-    ON_NOTIFY(NM_DBLCLK, IDC_INFO_LIST1, &CNetworkInfoDlg::OnNMDblclkInfoList1)
-    ON_MESSAGE(WM_PUBLIC_IP_ACQUIRED, &CNetworkInfoDlg::OnPublicIpAcquired)
     ON_NOTIFY(NM_CUSTOMDRAW, IDC_INFO_LIST1, &CNetworkInfoDlg::OnNMCustomdrawInfoList1)
 END_MESSAGE_MAP()
 
@@ -331,19 +260,6 @@ BOOL CNetworkInfoDlg::OnInitDialog()
     m_info_list.InsertItem(11, CCommon::LoadText(IDS_BYTES_RECEIVED_SINCE_START));
     m_info_list.InsertItem(12, CCommon::LoadText(IDS_BYTES_SENT_SINCE_START));
     m_info_list.InsertItem(13, CCommon::LoadText(IDS_PROGRAM_ELAPSED_TIME));
-    m_info_list.InsertItem(14, CCommon::LoadText(IDS_INTERNET_IP_ADDRESS, _T(" (ipv4)")));
-    m_info_list.InsertItem(15, CCommon::LoadText(IDS_INTERNET_IP_ADDRESS, _T(" (ipv6)")));
-    //if (theApp.m_cfg_data.m_show_internet_ip)
-    //{
-    //	m_info_list.SetItemText(14, 1, CCommon::LoadText(IDS_ACQUIRING, _T("...")));
-    //	m_info_list.SetItemText(15, 1, CCommon::LoadText(IDS_ACQUIRING, _T("...")));
-    //}
-    //else
-    //{
-    m_info_list.SetItemText(14, 1, CCommon::LoadText(IDS_DOUBLE_CLICK_TO_ACQUIRE));
-    m_info_list.SetItemText(15, 1, CCommon::LoadText(IDS_DOUBLE_CLICK_TO_ACQUIRE));
-    //}
-
     //Trang mở đầu: khi đang “Chọn tất cả” hoặc kết nối đang chọn không hoạt động (ví dụ card bị tắt),
     //mở trang của kết nối đang hoạt động có lưu lượng lớn nhất thay vì một trang toàn số 0.
     //m_current_connection vẫn giữ kết nối đang giám sát để in đậm chỉ báo khi lật tới trang đó.
@@ -361,10 +277,6 @@ BOOL CNetworkInfoDlg::OnInitDialog()
     m_font_bold.CreateFontIndirect(&lf);
     ShowInfo();
     GetProgramElapsedTime();
-
-    //CCommon::GetInternetIp();
-    //if (theApp.m_cfg_data.m_show_internet_ip)
- //       m_pGetIPThread = AfxBeginThread(GetInternetIPThreadFunc, this);		//Khởi động luồng lấy IP công cộng
 
     //SetWindowPos(&wndNoTopMost, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE);		//Bỏ ghim trên cùng
     m_info_list.GetToolTips()->SetWindowPos(&wndTopMost, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE);
@@ -489,34 +401,6 @@ BOOL CNetworkInfoDlg::OnMouseWheel(UINT nFlags, short zDelta, CPoint pt)
     return CBaseDialog::OnMouseWheel(nFlags, zDelta, pt);
 }
 
-
-void CNetworkInfoDlg::OnNMDblclkInfoList1(NMHDR* pNMHDR, LRESULT* pResult)
-{
-    LPNMITEMACTIVATE pNMItemActivate = reinterpret_cast<LPNMITEMACTIVATE>(pNMHDR);
-    // TODO: Thêm mã xử lý thông báo của điều khiển tại đây
-    if (!m_ip_acquiring && (pNMItemActivate->iItem == 14 || pNMItemActivate->iItem == 15) && theApp.m_general_data.offline_mode)
-    {
-        //Chế độ ngoại tuyến hoàn toàn: không hỏi ipify (AUTH_AND_ACCOUNT 14.1)
-        m_info_list.SetItemText(14, 1, CCommon::LoadText(IDS_OFFLINE_MODE_BLOCKED));
-        m_info_list.SetItemText(15, 1, CCommon::LoadText(IDS_OFFLINE_MODE_BLOCKED));
-    }
-    else if (!m_ip_acquiring && (pNMItemActivate->iItem == 14 || pNMItemActivate->iItem == 15))		//Khi nhấp đúp vào dòng địa chỉ IP
-    {
-        m_ip_state = std::make_shared<PublicIpState>();
-        auto* param = new GetIpThreadParam{ GetSafeHwnd(), m_ip_state };
-        if (AfxBeginThread(GetInternetIPThreadFunc, param) != nullptr)
-        {
-            m_ip_acquiring = true;
-            m_info_list.SetItemText(14, 1, CCommon::LoadText(IDS_ACQUIRING, _T("...")));
-            m_info_list.SetItemText(15, 1, CCommon::LoadText(IDS_ACQUIRING, _T("...")));
-        }
-        else
-        {
-            delete param;
-        }
-    }
-    *pResult = 0;
-}
 
 void CNetworkInfoDlg::OnNMCustomdrawInfoList1(NMHDR* pNMHDR, LRESULT* pResult)
 {

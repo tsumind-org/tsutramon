@@ -137,7 +137,6 @@ public:
     //Lưu một chuỗi vào clipboard
     static bool CopyStringToClipboard(const wstring& str);
 
-    static wstring GetJsonValueSimple(const wstring& json_str, const wstring& name);
 
     //Lấy nội dung của URL
     //Bảo mật: giới hạn thứ tự tìm DLL của tiến trình (bỏ thư mục hiện hành và PATH) để chống DLL hijacking.
@@ -152,27 +151,13 @@ public:
     //Kiểm tra URL là HTTPS và host nằm trong danh sách máy chủ được phép (FORK_TRUSTED_HOSTS)
     static bool IsTrustedHostUrl(const wstring& url);
 
-    //Kiểm tra chuỗi có đúng dạng địa chỉ IPv4/IPv6 hay không
-    static bool IsValidIpAddressString(const wstring& ip);
-
-    //Lấy địa chỉ IP từ phản hồi của dịch vụ tra cứu IP: chấp nhận cả dạng JSON {"ip":"..."} lẫn văn bản thuần "1.2.3.4".
-    //Trả về chuỗi rỗng nếu không hợp lệ.
-    static wstring ParseIpServiceResponse(const wstring& response);
-
     static bool GetURL(const wstring& url, std::string& result, const wstring& user_agent = wstring());
     static bool GetURL(const wstring& url, wstring& result, bool utf8 = false, const wstring& user_agent = wstring());
 
-    //Lấy địa chỉ IP công cộng (Internet) và vị trí địa lý của IP
-    static void GetInternetIp(wstring& ip_address, wstring& ip_location, bool global);
-
-    //Kết quả tra cứu IP công cộng
-    enum class PublicIpResult
-    {
-        OK,                 //Lấy được địa chỉ IP
-        NO_CONNECTION,      //Máy không có kết nối loại này (ví dụ: không có địa chỉ IPv6 toàn cầu) nên không cần truy vấn
-        FAILED              //Có kết nối nhưng truy vấn thất bại (mạng lỗi, dịch vụ không phản hồi, dữ liệu không hợp lệ)
-    };
-    static PublicIpResult GetInternetIp2(wstring& ip_address, wstring& ip_location, bool ipv6);
+    //MỌI lối mở trang web ra ngoài ứng dụng đi qua đây: danh sách trắng (ExternalLink.h) + hộp thoại xác nhận (ADR-0003)
+    static bool OpenExternal(const wchar_t* url, HWND parent = nullptr);
+    //Hộp thoại "Ủng hộ tính năng mới"; chỉ gọi từ Cài đặt chung và Giới thiệu
+    static void ShowSupportDialog(HWND parent);
 
     static void SetRect(CRect& rect, int x, int y, int width, int height);
 

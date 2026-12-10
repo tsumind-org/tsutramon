@@ -15,11 +15,6 @@
 ^tests/UpdateDownloadTests.cpp:
 ^tests/fixtures/
 ^version_utf8.info:
-# 4. Máy chủ đăng nhập OIDC vẫn là tsudev.com tới TM5 (issuer/scope/khoá Credential Manager do máy chủ quy định)
-^tests/ProNetTests.cpp:
-^tests/ProAuthTests.cpp:
-^tests/ProAccountTests.cpp:
-^tests/fuzz/
 # 5. Tệp đồng bộ từ bộ quy ước (đổi ở trung tâm)
 ^scripts/sync-standards.sh:
 ^scripts/check-standards.sh:
@@ -32,18 +27,11 @@
 [^:]*:[0-9]*:.*tsudev-org/
 [^:]*:[0-9]*:.*trafficmonitor\.tsudev\.com
 [^:]*:[0-9]*:.*security@tsudev\.com
-[^:]*:[0-9]*:.*tsudev\.com/oidc
-[^:]*:[0-9]*:.*tsudev\.entitlements
 [^:]*:[0-9]*:.*pkg\.tsudev\.com
 [^:]*:[0-9]*:.*ITsudevTrafficMonitor
-# 7. Định danh cục bộ gắn với máy chủ đăng nhập - đổi cùng TM5 (issuer mới làm phiên cũ vô hiệu, đổi một lần):
-#    mục config.ini [tsudev_account], tệp đệm JWS/JWKS, mục Credential Manager; và câu mô tả máy chủ OIDC tsudev.com
-[^:]*:[0-9]*:.*tsudev_account
-[^:]*:[0-9]*:.*tsudev_entitlement
-[^:]*:[0-9]*:.*tsudev_jwks
-[^:]*:[0-9]*:.*tsudev/tsutramon/refresh_token
-^\(tsutramon/\(Pro\(Net\|Auth\|Account\)\|SignInDlg\)\.\(h\|cpp\)\|PRIVACY\(_en-us\)\?\.md\):[0-9]*:.*tsudev\.com
-^tsutramon/language/[^:]*:[0-9]*:IDS_\(ACCOUNT\|SIGNIN\|PRO\|OFFLINE\)[A-Z_]* = .*tsudev\.com
+# 7. Định danh do bản <= 26.12.0101 ghi trên máy người dùng - giữ để xoá đúng dữ liệu (LegacyAccountCleanup.h)
+^tsutramon/LegacyAccountCleanup.h:
+^tests/fuzz/
 # 8. Tên tệp ADR lịch sử, winget ID chờ B10 (TM7b)
 [^:]*:[0-9]*:.*0002-tsudev-pro-ban-mien-phi-cuc-bo
 [^:]*:[0-9]*:.*tsudev\.TrafficMonitor

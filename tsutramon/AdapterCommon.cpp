@@ -154,43 +154,6 @@ string CAdapterCommon::GetIfRowDescription(const MIB_IFROW& row)
 	return string(descr, strnlen(descr, sizeof(row.bDescr)));
 }
 
-bool CAdapterCommon::HasGlobalIpv6Address()
-{
-	const ULONG flags = GAA_FLAG_SKIP_ANYCAST | GAA_FLAG_SKIP_MULTICAST | GAA_FLAG_SKIP_DNS_SERVER | GAA_FLAG_SKIP_FRIENDLY_NAME;
-	ULONG size = 16 * 1024;
-	std::vector<BYTE> buffer;
-	ULONG rtn = ERROR_BUFFER_OVERFLOW;
-	for (int i = 0; i < 3 && rtn == ERROR_BUFFER_OVERFLOW; i++)		//Số card mạng có thể thay đổi giữa hai lần gọi nên thử lại vài lần
-	{
-		buffer.resize(size);
-		rtn = GetAdaptersAddresses(AF_INET6, flags, nullptr, reinterpret_cast<PIP_ADAPTER_ADDRESSES>(buffer.data()), &size);
-	}
-	if (rtn != ERROR_SUCCESS)
-		return false;
-	for (auto p = reinterpret_cast<PIP_ADAPTER_ADDRESSES>(buffer.data()); p != nullptr; p = p->Next)
-	{
-		if (p->OperStatus != IfOperStatusUp || p->IfType == IF_TYPE_SOFTWARE_LOOPBACK)
-			continue;
-		for (auto addr = p->FirstUnicastAddress; addr != nullptr; addr = addr->Next)
-		{
-			if (addr->Address.lpSockaddr == nullptr || addr->Address.lpSockaddr->sa_family != AF_INET6)
-				continue;
-			if (addr->DadState != IpDadStatePreferred && addr->DadState != IpDadStateDeprecated)
-				continue;
-			if (addr->Address.iSockaddrLength < 24)
-				continue;
-			//Cấu trúc sockaddr_in6: family(2) + port(2) + flowinfo(4) + địa chỉ 16 byte. Đọc theo offset để không phụ thuộc winsock2/ws2ipdef.
-			const BYTE* b = reinterpret_cast<const BYTE*>(addr->Address.lpSockaddr) + 8;
-			bool link_local = (b[0] == 0xfe && (b[1] & 0xc0) == 0x80);
-			bool unique_local = ((b[0] & 0xfe) == 0xfc);
-			bool loopback_or_unspecified = std::all_of(b, b + 15, [](BYTE v) { return v == 0; }) && (b[15] == 0 || b[15] == 1);
-			if (!link_local && !unique_local && !loopback_or_unspecified)
-				return true;
-		}
-	}
-	return false;
-}
-
 int CAdapterCommon::FindConnectionInIfTable(string connection, MIB_IFTABLE* pIfTable)
 {
 	for (size_t i{}; i < pIfTable->dwNumEntries; i++)

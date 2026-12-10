@@ -4,6 +4,7 @@
 
 #include "stdafx.h"
 #include "TsuTramon.h"
+#include "LegacyAccountCleanup.h"
 #include "TsuTramonDlg.h"
 #include "crashtool.h"
 #include "UpdateHelper.h"
@@ -158,27 +159,12 @@ void CTsuTramonApp::LoadConfig()
     m_general_data.check_update_when_start = ini.GetBool(_T("general"), _T("check_update_when_start"), true);
     m_general_data.offline_mode = ini.GetBool(L"general", L"offline_mode", false);
 
-    //Tài khoản TsuMIND (P9): mã cài đặt ngẫu nhiên 128 bit sinh ở lần chạy đầu, lưu cùng cấu hình (AUTH_AND_ACCOUNT 14.3)
+    //Bản <= 26.12.0101 có đăng nhập tài khoản: xoá dữ liệu còn sót trên máy (không gọi mạng)
+    LegacyAccountCleanup::RemoveData(m_config_dir);
     {
-        const std::wstring id_w = ini.GetString(L"tsudev_account", L"installation_id", L"");
-        std::string id;
-        bool ascii = true;
-        for (wchar_t c : id_w)
-        {
-            if (c >= 0x80)
-                ascii = false;
-            id += static_cast<char>(c);
-        }
-        if (!ascii || !ProAuth::IsValidInstallationId(id))
-        {
-            id = ProAuth::NewInstallationId();
-            CIniHelper writer{ m_config_path };
-            writer.WriteString(L"tsudev_account", L"installation_id", std::wstring(id.begin(), id.end()));
+        CIniHelper writer{ m_config_path };
+        if (writer.RemoveSection(LegacyAccountCleanup::kIniSection))
             writer.Save();
-        }
-        m_installation_id = id;
-        m_pro_notified_until = _wtoi64(ini.GetString(L"tsudev_account", L"tsu.pro_expired.notified_until", L"0").c_str());
-        m_last_sign_in_method = ini.GetString(L"tsudev_account", L"last_sign_in_method", L"");
     }
     //m_general_data.allow_skin_cover_font = ini.GetBool(_T("general"), _T("allow_skin_cover_font"), true);
     //m_general_data.allow_skin_cover_text = ini.GetBool(_T("general"), _T("allow_skin_cover_text"), true);
@@ -407,9 +393,6 @@ void CTsuTramonApp::SaveConfig()
     //Thiết lập chung
     ini.WriteBool(_T("general"), _T("check_update_when_start"), m_general_data.check_update_when_start);
     ini.WriteBool(L"general", L"offline_mode", m_general_data.offline_mode);
-    ini.WriteString(L"tsudev_account", L"installation_id", std::wstring(m_installation_id.begin(), m_installation_id.end()));
-    ini.WriteString(L"tsudev_account", L"tsu.pro_expired.notified_until", std::to_wstring(m_pro_notified_until));
-    ini.WriteString(L"tsudev_account", L"last_sign_in_method", m_last_sign_in_method);
     //ini.WriteBool(_T("general"), _T("allow_skin_cover_font"), m_general_data.allow_skin_cover_font);
     //ini.WriteBool(_T("general"), _T("allow_skin_cover_text"), m_general_data.allow_skin_cover_text);
     ini.WriteString(_T("general"), _T("language"), m_general_data.language.toConfigString());
@@ -731,7 +714,7 @@ void CTsuTramonApp::CheckUpdate(bool message)
             if (UpdateSecurity::IsSha256Hex(sha256) && !UpdateSecurity::SafeFileNameFromUrl(link).empty())
                 open_browser = DownloadUpdatePackage(version, link, sha256);
             if (open_browser)
-                ShellExecute(NULL, _T("open"), link.c_str(), NULL, NULL, SW_SHOW);      //Chuyển tới liên kết tải về
+                CCommon::OpenExternal(FORK_REPO_URL L"/releases/latest");      //Trang Releases ghim trong mã, không lấy liên kết từ bản kê
         }
     }
     else
@@ -1570,29 +1553,26 @@ const wchar_t* CTsuTramonApp::DocUrl(const wchar_t* vi_url, const wchar_t* en_ur
 void CTsuTramonApp::OnHelp()
 {
     //Bản Việt hóa: mục Hướng dẫn trên website tramon.tsumind.com; ngôn ngữ khác dùng README tiếng Anh
-    ShellExecute(NULL, _T("open"), DocUrl(FORK_WIKI_URL, FORK_WIKI_EN_URL), NULL, NULL, SW_SHOW);
+    CCommon::OpenExternal(DocUrl(FORK_WIKI_URL, FORK_WIKI_EN_URL));
 }
 
 
 void CTsuTramonApp::OnFrequentyAskedQuestions()
 {
     //Bản Việt hóa: Hỏi đáp tiếng Việt; ngôn ngữ khác dùng bản tiếng Anh
-    ShellExecute(NULL, _T("open"), DocUrl(FORK_HELP_URL, FORK_HELP_EN_URL), NULL, NULL, SW_SHOW);
+    CCommon::OpenExternal(DocUrl(FORK_HELP_URL, FORK_HELP_EN_URL));
 }
 
 
 void CTsuTramonApp::OnUpdateLog()
 {
     //Bản Việt hóa: nhật ký cập nhật tiếng Việt; ngôn ngữ khác dùng bản tiếng Anh của dự án gốc
-    ShellExecute(NULL, _T("open"), DocUrl(FORK_UPDATE_LOG_URL, FORK_UPDATE_LOG_EN_URL), NULL, NULL, SW_SHOW);
+    CCommon::OpenExternal(DocUrl(FORK_UPDATE_LOG_URL, FORK_UPDATE_LOG_EN_URL));
 }
 
 
 int CTsuTramonApp::ExitInstance()
 {
-    //Dừng luồng tài khoản TsuMIND (chờ tối đa 2 giây nếu đang giữa một lượt HTTPS)
-    m_pro_account.Shutdown();
-
     // Giải phóng GDI+
     Gdiplus::GdiplusShutdown(m_gdiplusToken);
 
@@ -1716,38 +1696,4 @@ void* CTsuTramonApp::GetTaskbarWindowHwnd()
 const wchar_t* CTsuTramonApp::GetStringRes(const wchar_t* key, const wchar_t* section)
 {
     return m_str_table.LoadText(key, section).c_str();
-}
-
-void CTsuTramonApp::SignOutTsuMindAccount()
-{
-    m_pro_account.SignOutAndClear();
-    //Mã cài đặt cũ mất cùng dữ liệu cục bộ; mã mới chỉ được gửi đi khi đăng nhập lại (AUTH_AND_ACCOUNT 14.3)
-    m_installation_id = ProAuth::NewInstallationId();
-    m_pro_account.SetInstallationId(m_installation_id);
-    m_pro_notified_until = 0;
-    m_last_sign_in_method.clear();
-    SaveConfig();
-}
-
-CString CTsuTramonApp::FormatProDate(int64_t unix_time) const
-{
-    __time64_t t = static_cast<__time64_t>(unix_time);
-    tm lt{};
-    if (_localtime64_s(&lt, &t) != 0)
-        return CString();
-    CString str;
-    if (m_str_table.GetLanguageInfo().bcp_47 == L"vi-VN")
-    {
-        str.Format(_T("%02d/%02d/%04d"), lt.tm_mday, lt.tm_mon + 1, lt.tm_year + 1900);
-        return str;
-    }
-    SYSTEMTIME st{};
-    st.wYear = static_cast<WORD>(lt.tm_year + 1900);
-    st.wMonth = static_cast<WORD>(lt.tm_mon + 1);
-    st.wDay = static_cast<WORD>(lt.tm_mday);
-    wchar_t buf[64]{};
-    if (GetDateFormatEx(L"en-US", 0, &st, L"MMMM d, yyyy", buf, 64, nullptr) > 0)
-        return CString(buf);
-    str.Format(_T("%04d-%02d-%02d"), lt.tm_year + 1900, lt.tm_mon + 1, lt.tm_mday);
-    return str;
 }

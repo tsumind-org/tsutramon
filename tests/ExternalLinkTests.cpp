@@ -96,6 +96,26 @@ int main()
     std::wstring long_url = L"https://tsumind.com/" + std::wstring(ExternalLink::kMaxUrlLength, L'a');
     Expect(!Check(long_url).allowed, L"url qua dai", "phai truot");
 
+    //Luồng mở (mẫu mục 3 điểm 9): bị chặn thì không hỏi, Huỷ thì không mở, đồng ý thì mở đúng một lần chuỗi đã kiểm
+    {
+        int asked = 0, launched = 0;
+        std::wstring opened, logged;
+        bool answer = false;
+        auto confirm = [&](const ExternalLink::Result&) { ++asked; Expect(launched == 0, L"hoi truoc khi mo", "thu tu"); return answer; };
+        auto launch = [&](const std::wstring& u) { ++launched; opened = u; };
+        auto blocked_log = [&](const std::wstring& l) { logged = l; };
+
+        Expect(!ExternalLink::Open(L"https://tsumind.com", confirm, launch, blocked_log) && asked == 1 && launched == 0, L"huy", "khong mo");
+        answer = true;
+        Expect(ExternalLink::Open(L"HTTPS://TSUMIND.COM", confirm, launch, blocked_log) && asked == 2 && launched == 1, L"dong y", "mo mot lan");
+        Expect(opened == L"https://tsumind.com/", L"dong y", "mo chuoi da kiem");
+        Expect(!ExternalLink::Open(L"https://user:mk@evil.vn/duong?du=lieu", confirm, launch, blocked_log) && asked == 2 && launched == 1, L"chan", "khong hoi, khong mo");
+        Expect(logged == L"https://evil.vn", L"nhan log", "chi scheme + host");
+        Expect(ExternalLink::LogLabel(L"file:///C:/bi-mat.txt") == L"file://", L"nhan log file", "khong lo duong dan");
+        Expect(ExternalLink::LogLabel(L"mailto:a@b.vn") == L"mailto:", L"nhan log mailto", "khong lo dia chi");
+        Expect(ExternalLink::LogLabel(L"https://" + std::wstring(500, L'a')).size() == 100, L"nhan log dai", "cat 100");
+    }
+
     std::printf("ExternalLinkTests: %d phep kiem, %d loi\n", g_checks, g_failed);
     return g_failed == 0 ? 0 : 1;
 }
