@@ -39,7 +39,7 @@ Bản quy ước repo này đang dùng: xem [`.standards-version`](.standards-ve
 - **Đường mạng** (ADR-0008): mục tiêu chỉ E1-E5 khai ở `network-egress.json` - còn đăng nhập OIDC/quyền lợi Pro phải gỡ (Phase NB1).
 - **Website sản phẩm** (`PRODUCT_POLICY.md` 5.1): `tramon.tsumind.com`; bố cục khai ở `docs/ARCHITECTURE.md`.
 - **Token nền tảng** (`SECURITY_BASELINE.md` 12.6): tầng 0 workflow "Website deploy" + Environment `production`; khẩn cấp từ máy
-  `scripts/deploy-website.sh` (tầng 1, `--kiem` chỉ đọc trước); chuyển token sang kho `tsu-kv` theo DP-0004 khi chủ dự án nhập kho.
+  `scripts/deploy-website.sh` (tầng 1 bó `cloudflare-tsumind-pages`, có trong kho `tsu-kv`; `--kiem` chỉ đọc trước); không có tầng 2.
 - **Mức phân loại dữ liệu cao nhất**: D1 (cấu hình và lịch sử lưu lượng cục bộ trên máy người dùng; không gửi đi đâu).
 - **Người liên hệ khi có sự cố**: chủ dự án TsuMIND (repo thuộc Organization `tsumind-org`, quản trị qua team `@tsumind-org/maintainers`).
 
