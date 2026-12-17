@@ -1,4 +1,4 @@
-# PHÂN PHỐI TIN CẬY - CÀI ĐẶT KHÔNG BỊ CHẶN (v1.8.0)
+# PHÂN PHỐI TIN CẬY - CÀI ĐẶT KHÔNG BỊ CHẶN (v1.8.1)
 
 > Mọi sản phẩm TsuMIND phát hành thành tệp cài `MUST` đến tay người dùng qua kênh mà hệ điều hành, trình duyệt và
 > phần mềm diệt virus đã tin, với chữ ký và nguồn gốc kiểm chứng được. Tài liệu này quy định kênh theo từng nền tảng
@@ -60,7 +60,7 @@ cho tới khi có Apple Developer Program:
 - Công cụ dòng lệnh `SHOULD` phát hành qua **Homebrew formula** (dựng từ mã nguồn hoặc bottle) thay vì cask - formula
   không bị gắn cờ quarantine.
 - App có giao diện: tối thiểu ký ad-hoc (`codesign -s -`, bắt buộc để chạy trên Apple Silicon), giữ cask ở tap riêng,
-  trang tải về ghi rõ "bản macOS chưa notarize - Apple sẽ hỏi khi mở lần đầu" và hướng dẫn chính thức của Apple
+  trang tải về (chỉ khi macOS là nền tảng đang phát triển - `PRODUCT_POLICY.md` 5.1 điểm 4a) ghi rõ "bản macOS chưa notarize - Apple sẽ hỏi khi mở lần đầu" và hướng dẫn chính thức của Apple
   (System Settings > Privacy & Security > Open Anyway). KHÔNG hướng dẫn `xattr -cr` hay tắt Gatekeeper.
 - Chuẩn bị sẵn để ngày có tài khoản chỉ cần nạp bí mật: workflow có bước `codesign --options runtime --timestamp` +
   `xcrun notarytool submit --wait` + `xcrun stapler staple`, bật **Hardened Runtime**, entitlements tối thiểu; bước đó
@@ -146,7 +146,7 @@ là của cùng chủ dự án (rủi ro RK-07), mỗi sản phẩm có khoá k�
 
 1. Tệp `<ma-san-pham>.json` theo khuôn [`templates/lien-tuc-khoa/`](../templates/lien-tuc-khoa/README.md) (`v: 1`,
    `type: tsumind-key-continuity`): tên cũ/mới, repo cũ/mới, ngày hiệu lực, câu tuyên bố, và MỌI khoá ký công khai
-   đang dùng (`minisign` - updater Tauri, `ed25519` - khoá thô, `openpgp` - kho gói) kèm vân tay, `changed: false`.
+   đang dùng (`minisign` - updater Tauri, `ed25519` - khoá thô, `ecdsa-p256` - updater .NET ghim SubjectPublicKeyInfo P-256, XD-0045, `openpgp` - kho gói) kèm vân tay, `changed: false`.
 2. Tệp được ký bằng **chính từng khoá** nó liệt kê (chữ ký tách `<ma>.json.<id-khoá>.sig`), chạy trong CI với
    Environment `production` (chủ dự án duyệt) hoặc do chủ dự án ký bằng khoá ngoại tuyến. Agent `MUST NOT` chạm khoá riêng.
 3. Công bố tại `https://tsumind.com/.well-known/tsumind/key-continuity/` (tên cũ `tsudev.com` chuyển hướng 301 giữ đường

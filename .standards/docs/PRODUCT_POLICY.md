@@ -1,7 +1,15 @@
-# CHÍNH SÁCH SẢN PHẨM TOÀN HỆ TSUMIND (v7.0.0)
+# CHÍNH SÁCH SẢN PHẨM TOÀN HỆ TSUMIND (v7.2.0)
 
 > Áp dụng cho MỌI phần mềm / tool / app / trò chơi / website sản phẩm của hệ sinh thái TsuMIND, ở mọi giai đoạn xây
 > dựng và phát triển. Quyết định của chủ dự án ngày **19/11/2026**. Tài liệu này nói **sản phẩm phải như thế nào**;
+> **v7.2.0** (11/12/2026, bộ quy ước v13.85.0, phiếu `XD-0047` từ tsutmylink): mục 3.9 điểm 5 MỚI - ngoại lệ có điều kiện cho liên kết là
+> DỮ LIỆU của người dùng/đơn vị mà mở liên kết là chức năng chính của sản phẩm (danh bạ liên kết, dấu trang, trình đọc RSS): miễn danh sách
+> trắng tên miền + modal, giữ kiểm cú pháp, bắt buộc ADR; mẫu `UNG_HO_VA_MO_NGOAI_APP.md` mục 3.1.
+>
+> **v7.1.0** (10/12/2026, bộ quy ước v13.79.0, phiếu `HD-0151` từ tsutmylink, chủ dự án yêu cầu trực tiếp 10/12/2026): mục 5.1 điểm 4a
+> MỚI - website, app, README, hồ sơ cửa hàng chỉ hiện nền tảng đang phát triển; không thẻ/modal/ghi chú "Tạm dừng phát triển" của
+> Linux/macOS/iOS đã dừng; cổng `scripts/check-nen-tang-dung.py`. ADR-0009 mục 2.4 điểm 2a.
+>
 > **v7.0.0** (10/12/2026, bộ quy ước v13.73.0, [ADR-0030](adr/0030-go-pro-chi-ung-ho-mo-ngoai-app-qua-modal.md), phiếu `HD-0090` +
 > `HD-0091`): **gỡ hẳn TsuMIND Pro** - không bán gì, không quyền lợi đổi lấy tiền, không huy hiệu; chỉ còn nút "Ủng hộ" mở modal "Ủng hộ
 > tính năng mới" dẫn tới `tsumind.com/ung-ho` (bản Play/App Store không có nút); mục 3.9 MỚI - mọi lối ra ngoài app qua modal xác nhận +
@@ -234,6 +242,14 @@ trong website.
    không thêm modal; nếu nó mở trình duyệt tới trang tải thì vẫn phải qua danh sách trắng ở điểm 2.
 4. Nội dung nguyên văn, hành vi, bảng ca test và thành phần dùng chung (Flutter `tsumind_ui`, Tauri, C#):
    [`templates/UNG_HO_VA_MO_NGOAI_APP.md`](templates/UNG_HO_VA_MO_NGOAI_APP.md) mục 3-4 (ca test ở mục 3 điểm 9). Test là `MUST`.
+5. **Ngoại lệ: liên kết là dữ liệu của người dùng/đơn vị** (v7.2.0, phiếu `XD-0047`). Điểm 1-2 áp cho lối ra do CHÍNH app quyết định (đích
+   cố định). Khi mở liên kết do người dùng/đơn vị nhập là chức năng chính của sản phẩm (danh bạ liên kết, dấu trang, trình đọc RSS) và URL
+   không thể ghim tên miền, sản phẩm được miễn danh sách trắng tên miền và modal cho đúng các liên kết đó, với đủ ba điều kiện `MUST`:
+   (a) hành động mở là thao tác chủ động của người dùng trên chính liên kết đó (bấm "Mở" trên thẻ), không bao giờ tự mở; (b) vẫn qua đủ kiểm
+   cú pháp ở mẫu mục 3 điểm 5 (chuỗi gốc ASCII, không `\`, authority không `%`, chỉ `https`, không `userinfo` kể cả `@` rỗng, không dấu chấm
+   cuối, không `xn--`, mở chuỗi tuần tự hoá lại) và có ca test; (c) repo `MUST` có ADR ghi phạm vi ngoại lệ. Lối ra của chính app (cập nhật,
+   tải bản chính thức, Ủng hộ, trang sản phẩm) vẫn đúng điểm 1-2; liên kết nhập từ nguồn ngoài chưa được người dùng xác nhận (tệp nhập, QR,
+   bản kê) vẫn qua danh sách trắng hoặc phải được người dùng chấp nhận trước khi lưu.
 
 ## 4. (Bỏ từ v7.0.0) Huy hiệu Pro / Ủng hộ
 
@@ -271,14 +287,29 @@ nội bộ và repo hạ tầng không bắt buộc (giới thiệu trên trang 
    `<ten>.tsudev.com` cũ giữ chuyển hướng theo `TSUMIND_MIGRATION.md`).
 2. **Dùng chung lớp nền, riêng phần bản sắc.** Chung: token nền + lớp bản sắc `tokens/products/<ten>`, khối "Thuộc hệ sinh thái TsuMIND" (4.4), chân trang pháp lý, header bảo mật. Riêng:
    bố cục trang chủ - kiểu hero (ảnh lớn / thiết bị đặt nghiêng / bản chạy thử tương tác / video nền...), thứ tự và hình
-   thức các khối, ảnh minh hoạ, chuyển động đặc trưng.
+   thức các khối, ảnh minh hoạ, chuyển động đặc trưng. Màu, phông, bo góc được trùng sản phẩm khác (ADR-0033); bố cục thì không.
 3. `MUST NOT` sao chép trang chủ của sản phẩm khác rồi đổi chữ/ảnh. Hai website `MUST` khác nhau ít nhất ở kiểu hero
    **và** bố cục khối tính năng. Mỗi repo khai bố cục trong `docs/ARCHITECTURE.md` mục "Website sản phẩm" (kiểu hero,
    thứ tự khối, điểm nhấn); phiên điều phối đối chiếu toàn hệ ở `logs/NN1_TRACKER.md` của bộ quy ước.
-4. Khối bắt buộc: hero có hình (mục 5) · tính năng · nền tảng + tải về (ghi đúng trạng thái: "Có trên Windows" / "Android: sắp có" /
-   "Linux, macOS, iOS: tạm dừng phát triển"; tệp `.exe` + lệnh `winget`/`scoop` có nút sao chép; không thu email chờ) · bảo mật và
+4. Khối bắt buộc: hero có hình (mục 5) · tính năng · nền tảng + tải về (chỉ nền tảng đang phát triển, ghi đúng trạng thái: "Có trên
+   Windows" / "Android: sắp có" - điểm 4a; tệp `.exe` + lệnh `winget`/`scoop` có nút sao chép; không thu email chờ) · bảo mật và
    quyền riêng tư (dữ liệu tuyệt đối ở thiết bị, ADR-0008) · câu hỏi
    thường gặp · nhật ký phiên bản · `/privacy`, `/terms` (`LEGAL_COMPLIANCE.md`) · khối hệ sinh thái.
+4a. **Không hiện nền tảng đã dừng** (`MUST`, từ v7.1.0, chủ dự án yêu cầu trực tiếp 10/12/2026, phiếu `HD-0151`, ADR-0009 mục 2.4
+   điểm 2a). Áp cho website chính và website sản phẩm, giao diện app (Giới thiệu, Cài đặt, modal cập nhật/tải về), README, hồ sơ cửa hàng,
+   ảnh chụp màn hình, ghi chú phát hành mới:
+   - chỉ liệt kê nền tảng đang phát triển hoặc đã có bản đang bảo trì (ADR-0009: Windows, Android; Linux riêng Lotus Share);
+   - `MUST NOT` có thẻ, bảng, biểu tượng, modal, ghi chú, câu hỏi thường gặp, nút tải hay lệnh cài (`brew`, `apt`, `dnf`...) của
+     Linux/macOS/iOS đã dừng - kể cả dòng "Tạm dừng phát triển", "Sắp có", "Coming soon" cho các nền tảng đó;
+   - danh sách nền tảng là **một mảng trong mã** (một nguồn), chỉ thêm phần tử khi nền tảng bắt đầu được làm (ADR-0009 mục 2.4 điểm 4) -
+     không khai sẵn rồi đánh dấu "tạm dừng";
+   - giữ: bản kê phiên bản `paused: true` (dữ liệu máy đọc - `APP_INTEGRITY.md` 2.1.1), Release/gói đã phát hành (người dùng cũ tìm ở trang
+     Releases GitHub, giao diện không dẫn tới), nhật ký phiên bản đã viết (lịch sử, không sửa);
+   - **cổng**: repo có website/app `MUST` chạy trong CI `python3 -I .standards/scripts/check-nen-tang-dung.py <mã website> <tệp chuỗi app>
+     README.md` (Lotus Share thêm `--cho-phep linux`); ngoại lệ ⇒ `--bo-qua <glob>` kèm một dòng lý do trong README/ARCHITECTURE. Cổng dò
+     cụm "tạm dừng/ngừng phát triển" và tên Linux/macOS/iOS cùng dòng với "tạm dừng", "sắp có", "coming soon", "paused"; bỏ qua bản kê
+     phiên bản, CHANGELOG, test, bộ đệm build. Chỉ truyền mã nguồn giao diện, tệp chuỗi, README (không `docs/`, ADR, `dist/` minified);
+     ghi chú phát hành mới trong CHANGELOG rà bằng mắt.
 5. Kỹ thuật: tĩnh trước (Astro hoặc tương đương) trên Cloudflare Pages/Workers 0 đồng; ngân sách tốc độ
    `LANGUAGE_SELECTION.md` 5.1 (LCP ≤ 2,5 giây, JS ≤ 170 KB); CSP không `unsafe-inline` cho script, HSTS, `nosniff`,
    `frame-ancestors 'none'`, `Permissions-Policy` tối thiểu; SEO: `canonical`, Open Graph `/og-image.png` (1200×630, `BRAND_ASSETS.md` mục 12), `sitemap.xml`

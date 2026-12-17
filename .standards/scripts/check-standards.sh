@@ -922,7 +922,7 @@ if [[ $IS_CENTRAL == 1 ]]; then
     fi
     if [[ -f scripts/check-products.mjs ]]; then
       if node scripts/check-products.mjs >/dev/null 2>&1; then
-        pass "lớp bản sắc sản phẩm: WCAG, không trùng màu/hoạ tiết, khớp bản sinh"
+        pass "lớp bản sắc sản phẩm: WCAG, không trùng bố cục website, khớp bản sinh"
       else
         fail "lớp bản sắc sản phẩm lỗi - chạy: node scripts/check-products.mjs"
       fi
@@ -1038,6 +1038,14 @@ if [[ $IS_CENTRAL == 1 ]]; then
     fi
   else
     warn "thiếu python3 - bỏ qua kiểm thử hook"
+  fi
+
+  if [[ -f scripts/sao-luu/test-sao-luu-github.sh ]]; then
+    if bash scripts/sao-luu/test-sao-luu-github.sh >/dev/null 2>&1; then
+      pass "sao-luu-github.sh: mirror lớp 1 không prune, giữ commit bị đè, lỗi một repo không dừng lượt, không thông tin xác thực trong config - mọi ca đạt (ADR-0034 3.5)"
+    else
+      fail "sao-luu-github.sh trượt kiểm thử - chạy: bash scripts/sao-luu/test-sao-luu-github.sh"
+    fi
   fi
 
   echo
