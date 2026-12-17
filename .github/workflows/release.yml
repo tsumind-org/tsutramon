@@ -165,6 +165,34 @@ jobs:
           python3 -I tools/version_manifest.py der2raw "$RUNNER_TEMP/sig.der" > dist/version_signed.xml.sig
           cat dist/version_signed.xml
 
+      - name: Ký tuyên bố liên tục khoá (DP-0005.tsutramon, DISTRIBUTION_TRUST 2.1)
+        # Một lần: ký docs/key-continuity/tsutramon.json bằng CHÍNH khoá updater (không tạo/xoay khoá - D-06), đính kèm
+        # Release để website chính công bố. Repo đã có .sig thì bỏ qua. Tệp phải đúng SHA-256 đã chốt (sửa là chữ ký hỏng).
+        env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+          SHA_CHOT: ee950ede3551663931c8d70916af2bc5267dcb3a549fbadc7ead48c5bc976aa8
+        run: |
+          set -euo pipefail
+          tep=docs/key-continuity/tsutramon.json
+          if [[ ! -f "$tep" || -f "$tep.tsutramon-updater.sig" ]]; then echo "Không cần ký tuyên bố (chưa có tệp hoặc đã có chữ ký)"; exit 0; fi
+          that="$(sha256sum "$tep" | cut -d' ' -f1)"
+          [[ "$that" == "$SHA_CHOT" ]] || { echo "::error::$tep lệch SHA-256 đã chốt - không ký"; exit 1; }
+          umask 077
+          key="$RUNNER_TEMP/update_key.pem"
+          printf '%s\n' "$UPDATE_SIGNING_KEY" > "$key"
+          openssl dgst -sha256 -sign "$key" -out "$RUNNER_TEMP/tuyen-bo.der" "$tep"
+          rm -f "$key"
+          openssl dgst -sha256 -verify tools/keys/update_signing_pub.pem -signature "$RUNNER_TEMP/tuyen-bo.der" "$tep"
+          cp "$tep" dist/tsutramon.json
+          python3 -I tools/version_manifest.py der2raw "$RUNNER_TEMP/tuyen-bo.der" > dist/tsutramon.json.tsutramon-updater.sig
+          python3 -I .standards/scripts/kiem-lien-tuc-khoa.py dist/tsutramon.json
+          {
+            echo "### Chữ ký \`tsutramon.json.tsutramon-updater.sig\` (công khai, đã đính kèm Release)"
+            echo '```'
+            cat dist/tsutramon.json.tsutramon-updater.sig
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Tạo Release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -172,7 +200,9 @@ jobs:
         run: |
           # VERSIONING 2.2: tiêu đề "{Tên sản phẩm} {phiên bản}"; thẻ cũ giữ tiêu đề cũ
           case "$TAG" in v*) TITLE="TsuTramon ${TAG#v}" ;; *) TITLE="tsudev-trafficmonitor $TAG" ;; esac
-          gh release create "$TAG" dist/*.zip dist/*.spdx.json dist/SHA256SUMS.txt dist/version_signed.xml dist/version_signed.xml.sig \
+          them=()
+          [[ -f dist/tsutramon.json.tsutramon-updater.sig ]] && them=(dist/tsutramon.json dist/tsutramon.json.tsutramon-updater.sig)
+          gh release create "$TAG" dist/*.zip dist/*.spdx.json dist/SHA256SUMS.txt dist/version_signed.xml dist/version_signed.xml.sig "${them[@]}" \
             --repo "$GITHUB_REPOSITORY" \
             --title "$TITLE" \
             --notes "Xem nhật ký thay đổi: https://github.com/$GITHUB_REPOSITORY/blob/main/UpdateLog/update_log_vi.md
