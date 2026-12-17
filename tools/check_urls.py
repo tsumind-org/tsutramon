@@ -59,7 +59,9 @@ ALLOWED_PREFIXES = [
     "https://raw.githubusercontent.com/tsumind-org/homebrew-tap/",
     "https://github.com/tsumind-org/homebrew-tap",
     "https://api.github.com/repos/microsoft/winget-pkgs/",
-    # Kho manifest winget (theo dõi PR nộp gói tsudev.TrafficMonitor)
+    # Dòng `$schema` ở đầu manifest winget (packaging/winget/manifests/)
+    "https://aka.ms/winget-manifest.",
+    # Kho manifest winget (theo dõi PR nộp gói, DP-0006)
     "https://github.com/microsoft/winget-pkgs/",
     # Ghi công thư viện bên thứ ba
     "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor",
