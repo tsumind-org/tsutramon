@@ -39,3 +39,6 @@
 # 9. Kế hoạch mô tả việc đổi tên; dữ liệu sinh lúc build từ catalog chính thức của kho gói (tên bucket do catalog quy định)
 ^docs/PLAN.md:
 ^website/src/data/cai-bang-lenh.json:
+
+# Tuyên bố liên tục khoá ký (DP-0005, DISTRIBUTION_TRUST 2.1): tệp đã ký, PHẢI ghi tên cũ để chứng minh đổi tên
+^docs/key-continuity/tsutramon\.json:[0-9]*:
