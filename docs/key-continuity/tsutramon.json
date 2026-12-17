@@ -1,0 +1,28 @@
+{
+  "v": 1,
+  "type": "tsumind-key-continuity",
+  "product": "tsutramon",
+  "effective_date": "2026-11-30",
+  "rename": {
+    "brand_from": "TsuDEV",
+    "brand_to": "TsuMIND",
+    "names_from": [
+      "tsudev-trafficmonitor"
+    ],
+    "name_to": "tsutramon",
+    "repo_from": "https://github.com/tsudev-org/tsudev-trafficmonitor",
+    "repo_to": "https://github.com/tsumind-org/tsutramon"
+  },
+  "keys": [
+    {
+      "id": "tsutramon-updater",
+      "alg": "ecdsa-p256",
+      "purpose": "updater",
+      "public_key": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE2HJcCW+8rCQgQn74uNQN7gm9deoO3TPPbL3ultT2l1IEWogP3r3MQgdrAbLYrLgqtlRXgH+twkGmgCd05WHGhQ==",
+      "fingerprint": "sha256:08db05309ff8bcb369d98749104b39c8d857b349a0c392450ac757a0bd61ab2d",
+      "changed": false,
+      "note": "Khoá ký version_signed.xml (ECDSA P-256/SHA-256, chữ ký r||s 64 byte base64) mà updater kiểm trước khi tin thông tin phiên bản. Ghim trong tsutramon/ForkConfig.h (FORK_UPDATE_PUBLIC_KEY_HEX) và tools/keys/update_signing_pub.pem từ bản V1.88-vn (09/11/2026), cùng giá trị ở mọi bản sau."
+    }
+  ],
+  "statement": "TsuDEV đổi tên thành TsuMIND (ngày hiệu lực ở trên); repo tsudev-org/tsudev-trafficmonitor nay là tsumind-org/tsutramon. Tsu Tramon vẫn do cùng chủ dự án phát triển và phát hành; mọi khoá ký liệt kê trong tệp này GIỮ NGUYÊN, không đổi theo tên. Tệp này được ký bằng chính từng khoá đó: bản phát hành ký bằng khoá khác, hoặc tuyên bố không kèm đủ chữ ký hợp lệ, là KHÔNG chính thức."
+}
