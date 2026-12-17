@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "tsutramon",
-  "winget": "tsudev.TrafficMonitor",
+  "winget": "tsumind.TsuTramon",
   "homepage": "https://tramon.tsumind.com",
   "license": "LicenseRef-Anti-996",
   "description": {

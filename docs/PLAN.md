@@ -106,8 +106,8 @@ production hiện favicon/og mới, thử thật Windows ĐẠT.
       đổi chữ), đọc tên cũ khi tên mới trống, chép refresh token sang đích mới (giữ đích cũ tới TM11), test nâng cấp từ 26.12.0101.
 - [x] **Đo lại bằng chứng `/security/` trên host mới** (01/12/2026): `tramon.tsumind.com` SSL Labs A+ 4/4 địa chỉ,
       Observatory A+ 140 (12/12); `trust.json` trỏ host mới, bỏ `^docs/security/trust.json:` khỏi allowlist.
-- [ ] **B10 gói**: winget ID mới `tsumind.TsuTramon` (PR winget-pkgs mới khi #477193 `tsudev.TrafficMonitor` đã gộp; giữ ID
-      cũ), `packaging/package.json`; Scoop `tsutramon` (phiếu TM1 ở `scoop-bucket`). Updater: kênh vẫn là GitHub Releases
+- [ ] **B10 gói**: winget ID mới `tsumind.TsuTramon` (manifest đã soạn 17/12/2026, DP-0006; chờ 👤 G8 để nộp PR mới rồi đóng #477193
+      `tsudev.TrafficMonitor`), `packaging/package.json`; Scoop `tsutramon` (phiếu TM1 ở `scoop-bucket`). Updater: kênh vẫn là GitHub Releases
       (`version_signed.xml` ký ECDSA) - không cần kênh `*.tsumind.com`, không cần bản cầu nối.
 - [ ] **Email** `security@tsudev.com` → `security@tsumind.com` (`SECURITY.md`, `security.txt`, trang `/security/`) khi TM10 báo xong
       (01/12/2026 23:10: Email Routing `tsumind.com` đã khai địa chỉ `security`, nhưng tsumind-infra chưa báo TM10 xong).
