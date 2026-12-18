@@ -10,7 +10,7 @@ Không sửa tay bất kỳ sản phẩm sinh ra nào; muốn đổi logo thì t
 
 Sinh ra (xem assets/brand/README.md):
   assets/brand/logo-tsutramon.{png,webp,avif}  logo đầy đủ, nền trong suốt, 1024x1024
-  assets/brand/mark-tsutramon.{png,webp,avif}  NGUYÊN chú cú, không lề (dùng cho cỡ nhỏ), 512x512
+  assets/brand/mark-tsutramon.{png,webp,avif}  NGUYÊN chú cú, lề 1% (dùng cho cỡ nhỏ), 512x512
   tsutramon/res/tsutramon.ico                    icon exe/cửa sổ/khay kiểu 4: 16..256 (chú cú trọn trong ô xanh đặc)
   tsutramon/res/about_background_hd.bmp               ảnh đầu hộp thoại Giới thiệu 479x92, 24-bit
   tsutramon/res/notifyicon{,2,3,4,5}.ico              icon vùng thông báo (khay) 16..64, các kiểu chọn trong
@@ -346,7 +346,8 @@ def main() -> int:
     # ảnh nguồn đã trong suốt (tools/brand/prepare_source.py) thì dùng thẳng; nền đen đặc kiểu cũ thì tách nền
     cut = src.convert("RGBA") if "A" in src.getbands() else remove_background(src, cfg["background"])
     logo = trim_square(cut, 1024)
-    mark = trim_square(cut, 512, pad=0.0)
+    tight = trim_square(cut, 512, pad=0.0)   # sát mép: chỉ để dựng icon khay (cỡ rất nhỏ)
+    mark = trim_square(cut, 512, pad=0.01)   # logo giao diện: chừa lề trong suốt (BRAND_ASSETS 15.2)
 
     # bản gốc đã xử lý (dùng cho mọi nơi khác: skin, tài liệu, ảnh đại diện)
     out.triple(BRAND / "logo-tsutramon.png", logo)
@@ -354,7 +355,7 @@ def main() -> int:
 
     # ứng dụng Windows
     make_ico(out, RES / "tsutramon.ico", logo, c, ICO_SIZES)
-    make_notify_icons(out, mark, c)
+    make_notify_icons(out, tight, c)
     make_about(out, logo, c)
 
     # website

@@ -271,7 +271,7 @@ nội bộ và repo hạ tầng không bắt buộc (giới thiệu trên trang 
    `<ten>.tsudev.com` cũ giữ chuyển hướng theo `TSUMIND_MIGRATION.md`).
 2. **Dùng chung lớp nền, riêng phần bản sắc.** Chung: token nền + lớp bản sắc `tokens/products/<ten>`, khối "Thuộc hệ sinh thái TsuMIND" (4.4), chân trang pháp lý, header bảo mật. Riêng:
    bố cục trang chủ - kiểu hero (ảnh lớn / thiết bị đặt nghiêng / bản chạy thử tương tác / video nền...), thứ tự và hình
-   thức các khối, ảnh minh hoạ, chuyển động đặc trưng.
+   thức các khối, ảnh minh hoạ, chuyển động đặc trưng. Màu, phông, bo góc được trùng sản phẩm khác (ADR-0033); bố cục thì không.
 3. `MUST NOT` sao chép trang chủ của sản phẩm khác rồi đổi chữ/ảnh. Hai website `MUST` khác nhau ít nhất ở kiểu hero
    **và** bố cục khối tính năng. Mỗi repo khai bố cục trong `docs/ARCHITECTURE.md` mục "Website sản phẩm" (kiểu hero,
    thứ tự khối, điểm nhấn); phiên điều phối đối chiếu toàn hệ ở `logs/NN1_TRACKER.md` của bộ quy ước.
