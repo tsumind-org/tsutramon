@@ -113,7 +113,7 @@ export function renderMd(tepMd: string, opts: { boTieuDeDau?: boolean; boDongNgo
   return { html, tieuDe };
 }
 
-interface GoiTai { kienTruc: string; ten: string; url: string; sha256: string; kichThuoc: number }
+interface GoiTai { loai: 'cai' | 'nen'; kienTruc: string; ten: string; url: string; sha256: string; kichThuoc: number }
 export interface BanPhatHanh { tag: string; phienBan: string; ngay: string; urlBam: string; goi: GoiTai[] }
 
 // Đường tải trên website; functions/_middleware.js chuyển 302 tới tệp đính kèm Release.
@@ -139,20 +139,17 @@ export function banMoiNhat(): Promise<BanPhatHanh> {
         if (m) bang.set(m[2], m[1]);
       }
     }
+    // Bộ cài tsutramon_{v}_windows-x64-setup.exe đứng đầu; gói .zip di động theo sau. Bản <= 26.12.0101 chưa có bộ cài và còn gói
+    // x86, ARM64EC; bản sao tên cũ {..}_{arch}_Lite.zip không hiện.
     const thuTu = ['x64', 'x86', 'arm64ec'];
-    // Tên tệp V1 (VERSIONING 2.2): tsutramon_{v}_windows-{arch}.zip; tên cũ {..}_{arch}_Lite.zip phát hành song song
-    // một bản cho Scoop/liên kết cũ (ADR-0001 mục 3.2) - mỗi kiến trúc chỉ hiện MỘT gói, ưu tiên tên mới.
-    const kienTrucCua = (ten: string) =>
-      ten.match(/_windows-(x64|x86|arm64ec)\.zip$/)?.[1] ?? ten.match(/_(x64|x86|arm64ec)_Lite\.zip$/)?.[1] ?? '';
-    const theoKienTruc = new Map<string, GoiTai>();
-    for (const a of r.assets.filter((x) => x.name.endsWith('.zip'))) {
-      const kienTruc = kienTrucCua(a.name);
-      const moi = /_windows-/.test(a.name);
-      const cu = theoKienTruc.get(kienTruc);
-      if (cu && (/_windows-/.test(cu.ten) || !moi)) continue;
-      theoKienTruc.set(kienTruc, { kienTruc, ten: a.name, url: taiQua(r.tag_name, a.name), sha256: bang.get(a.name) ?? '', kichThuoc: a.size });
+    const goi: GoiTai[] = [];
+    for (const a of r.assets) {
+      const m = a.name.match(/_windows-(x64|x86|arm64ec)(-setup\.exe|\.zip)$/);
+      if (!m) continue;
+      goi.push({ loai: m[2] === '.zip' ? 'nen' : 'cai', kienTruc: m[1], ten: a.name, url: taiQua(r.tag_name, a.name), sha256: bang.get(a.name) ?? '', kichThuoc: a.size });
     }
-    const goi = [...theoKienTruc.values()].sort((a, b) => thuTu.indexOf(a.kienTruc) - thuTu.indexOf(b.kienTruc));
+    goi.sort((a, b) => a.loai.localeCompare(b.loai) || thuTu.indexOf(a.kienTruc) - thuTu.indexOf(b.kienTruc));
+    if (!goi.length) throw new Error(`Bản ${r.tag_name} không có gói Windows nào`);
     return {
       tag: r.tag_name,
       phienBan: r.tag_name.replace(/^[Vv]/, '').replace(/-vn$/, ''),   // V26.11.1202-vn (cũ) và v26.11.DDNN (VERSIONING 2.2)
@@ -164,8 +161,9 @@ export function banMoiNhat(): Promise<BanPhatHanh> {
   return boNho;
 }
 
-export const TEN_KIEN_TRUC: Record<string, string> = {
-  x64: 'Windows 64-bit (x64) - phổ biến nhất',
+const TEN_KIEN_TRUC: Record<string, string> = {
+  x64: 'Windows 64-bit (x64)',
   x86: 'Windows 32-bit (x86)',
   arm64ec: 'Windows trên ARM (ARM64EC)',
 };
+export const tenGoi = (g: GoiTai): string => `${g.loai === 'cai' ? 'Bộ cài' : 'Bản di động (.zip)'} cho ${TEN_KIEN_TRUC[g.kienTruc]}`;

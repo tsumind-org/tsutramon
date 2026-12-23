@@ -1,14 +1,15 @@
 ---
 import Trang from '../layouts/Trang.astro';
-import { banMoiNhat, TEN_KIEN_TRUC } from '../lib/noi-dung';
+import { banMoiNhat, tenGoi } from '../lib/noi-dung';
 // Sinh lúc build bởi scripts/cai-bang-lenh.mjs từ catalog chính thức của các kho gói (phiếu 20261114-02).
 import caiBangLenh from '../data/cai-bang-lenh.json';
 
 const ban = await banMoiNhat();
 const mb = (b: number) => `${(b / 1024 / 1024).toFixed(1)} MB`;
-const tenX64 = ban.goi.find((g) => g.kienTruc === 'x64')?.ten ?? `tsutramon_${ban.phienBan}_windows-x64.zip`;
+const goiChinh = ban.goi[0];   // bộ cài nếu có, không thì gói .zip x64
+const coBoCai = goiChinh.loai === 'cai';
 ---
-<Trang tieuDe="Tải về" moTa="Tải TsuTramon cho Windows x64, x86, ARM64EC; kèm lệnh cài bằng Scoop, mã SHA-256 của từng gói và cách kiểm tra tệp trước khi chạy." duongDan="/download/">
+<Trang tieuDe="Tải về" moTa="Tải TsuTramon cho Windows 10 và Windows 11; kèm lệnh cài bằng Scoop, mã SHA-256 của từng tệp và cách kiểm tra tệp trước khi chạy." duongDan="/download/">
   <div class="khung tai-lieu">
     <nav class="tai-lieu__menu" aria-label="Tải về">
       <p>Tải về</p>
@@ -47,19 +48,21 @@ const tenX64 = ban.goi.find((g) => g.kienTruc === 'x64')?.ten ?? `tsutramon_${ba
         {ban.goi.map((g) => (
           <div class="goi__muc">
             <div>
-              <h3>{TEN_KIEN_TRUC[g.kienTruc] ?? g.kienTruc}</h3>
+              <h3>{tenGoi(g)}{g === goiChinh && ' - nên dùng'}</h3>
               <p class="goi__ten">{g.ten} · {mb(g.kichThuoc)}</p>
             </div>
-            <a class={`nut ${g.kienTruc === 'x64' ? 'nut--chinh' : 'nut--phu'}`} href={g.url}>Tải về</a>
+            <a class={`nut ${g === goiChinh ? 'nut--chinh' : 'nut--phu'}`} href={g.url}>Tải về</a>
             {g.sha256 && <p class="goi__bam">SHA-256: {g.sha256}</p>}
           </div>
         ))}
       </div>
-      <p>Không chắc máy mình dùng bản nào? Mở <strong>Cài đặt → Hệ thống → Giới thiệu</strong>, xem dòng <em>Loại hệ thống</em>. Phần lớn máy hiện nay dùng bản <strong>x64</strong>.</p>
+      {coBoCai
+        ? <p>TsuTramon cần Windows 64-bit; máy Windows 11 trên ARM cũng chạy được bản này. Bộ cài chưa có chữ ký số của nhà phát hành nên Windows có thể hiện cảnh báo SmartScreen: hãy đối chiếu SHA-256 ở mục dưới trước khi chọn <strong>Thông tin thêm → Vẫn chạy</strong>.</p>
+        : <p>Không chắc máy mình dùng bản nào? Mở <strong>Cài đặt → Hệ thống → Giới thiệu</strong>, xem dòng <em>Loại hệ thống</em>. Phần lớn máy hiện nay dùng bản <strong>x64</strong>.</p>}
 
       <h2 id="kiem-tra">Kiểm tra tệp trước khi chạy</h2>
       <p>So mã SHA-256 của tệp tải về với mã ở trên{ban.urlBam && <> (hoặc tệp <a href={ban.urlBam}>SHA256SUMS.txt</a>)</>}. Trong PowerShell:</p>
-      <pre tabindex="0"><code>Get-FileHash .\{tenX64} -Algorithm SHA256</code></pre>
+      <pre tabindex="0"><code>Get-FileHash .\{goiChinh.ten} -Algorithm SHA256</code></pre>
       <div class="chu-y">
         <p><strong>Chỉ tải từ trang này hoặc bằng lệnh cài ở trên.</strong> Mọi trang khác tự xưng là "trang chính thức" đều không liên quan.</p>
         <p>Ứng dụng tự kiểm tra bản cập nhật: thông tin phiên bản được ký số. Khi bạn đồng ý cập nhật, ứng dụng tự tải gói và chỉ dùng khi mã SHA-256 khớp giá trị đã ký. Xem <a href="/security/">Bảo mật</a>.</p>
@@ -67,10 +70,11 @@ const tenX64 = ban.goi.find((g) => g.kienTruc === 'x64')?.ten ?? `tsutramon_${ba
 
       <h2 id="cai-dat">Cài đặt</h2>
       <ol>
-        <li>Giải nén tệp zip vào một thư mục cố định, ví dụ <code>C:\Tools\TsuTramon</code>.</li>
-        <li>Chạy <code>TsuTramon.exe</code>. Giao diện mặc định là tiếng Việt.</li>
+        {coBoCai && <li>Chạy tệp <code>-setup.exe</code> rồi mở TsuTramon từ Start Menu. Không cần quyền Quản trị viên. Lần sau chạy bộ cài mới đè lên thì cấu hình và lịch sử được giữ nguyên.</li>}
+        {coBoCai && <li>Đang dùng bản di động mà chuyển sang bộ cài: thoát TsuTramon, chép <code>config.ini</code> và <code>history_traffic.dat</code> (nếu nằm cạnh <code>TsuTramon.exe</code> cũ) vào <code>%APPDATA%\tsutramon</code>, rồi mở bản mới và bật lại tự khởi động nếu có dùng.</li>}
+        <li>{coBoCai && 'Dùng bản di động: '}Giải nén tệp zip vào một thư mục cố định, ví dụ <code>C:\Tools\TsuTramon</code>, rồi chạy <code>TsuTramon.exe</code>.</li>
         <li>Muốn hiện tốc độ trên thanh tác vụ: nhấp chuột phải vào cửa sổ nổi, chọn <strong>Hiện ở dưới Taskbar</strong>.</li>
-        <li>Nếu báo thiếu <code>MSVC*.dll</code> hoặc <code>mfc*.dll</code>, cài <a href="https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist" target="_blank" rel="noopener noreferrer">Microsoft Visual C++ Redistributable</a>.</li>
+        {!coBoCai && <li>Nếu báo thiếu <code>MSVC*.dll</code> hoặc <code>mfc*.dll</code>, cài <a href="https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist" target="_blank" rel="noopener noreferrer">Microsoft Visual C++ Redistributable</a>.</li>}
       </ol>
       <p>Câu hỏi thường gặp ở trang <a href="/docs/faq/">Hỏi đáp</a>.</p>
     </article>

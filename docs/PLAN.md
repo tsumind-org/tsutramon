@@ -71,7 +71,7 @@ production hiện favicon/og mới, thử thật Windows ĐẠT.
 - [ ] **Phase TM9 - TsuDEV → TsuMIND phần còn lại**: HD-0007, HD-0009 (tên TrafficMonitor còn sót), HD-0062 (tài nguyên nền
       tảng), HD-0027 (đường miễn 301 `tsudev.com`), DP-0005 (tuyên bố liên tục khoá ký, hạn 18/12), DP-0006 (winget/Scoop
       `tsumind`, = B10), email `security@tsumind.com` (TM10).
-- [~] **Phase CN1 - Cài đặt + cập nhật một chạm** (mã đã vào `main` qua #175; còn #173 chờ secret, thử thật Windows, KN5R chờ 👤): HD-0071 + DP-0003 (cài theo người dùng
+- [~] **Phase CN1 - Cài đặt + cập nhật một chạm** (mã đã vào `main` qua #175; bộ cài `.exe` + chỉ x64: ADR-0005; còn #173 chờ secret, thử thật Windows): HD-0071 + DP-0003 (cài theo người dùng
       vào `TsuMIND`, `install_scope`, `silent_update`), HD-0083 (`version_raise` CI), HD9R (huy hiệu bản cũ `update_gate.badge`),
       KN5R (một target x64, ARM64 chạy tay - đổi từ `arm64ec`, ADR repo).
 - [x] **Phase VI1 - Chỉ tiếng Việt** (#175, chờ phát hành) (HD-0018, ADR-0021): gỡ gói ngôn ngữ khác/tài liệu `*_en-us` ở lần phát hành kế.

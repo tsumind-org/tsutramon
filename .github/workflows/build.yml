@@ -1,4 +1,4 @@
-# Build kiểm tra cho mỗi lần push/PR: bản Lite cho x86, x64, ARM64EC + kiểm tra bản Việt hóa
+# Build kiểm tra cho mỗi lần push/PR: bản Lite x64, bộ cài, kiểm thử C++, bản Việt hóa. x86 và ARM64EC chỉ chạy tay (ADR-0005)
 name: Build
 
 on:
@@ -7,6 +7,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      kien_truc_phu:
+        description: "Dựng thử cả x86 và ARM64EC (không phát hành)"
+        type: boolean
+        default: false
 
 # Quyền tối thiểu: chỉ đọc mã nguồn
 permissions:
@@ -196,19 +201,9 @@ jobs:
           if-no-files-found: ignore
 
   build:
-    name: Build ${{ matrix.platform }}
+    name: Build x64
     needs: i18n-check
     runs-on: windows-2022   # Ghim VS 2022 (v143 + MFC); windows-latest dùng VS 2026 chưa có MFC cho v143
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - platform: x64
-            outdir: Bin/x64/Release (lite)
-          - platform: x86
-            outdir: Bin/Release (lite)
-          - platform: ARM64EC
-            outdir: Bin/ARM64EC/Release (lite)
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -221,16 +216,15 @@ jobs:
         env:
           # Coi các cảnh báo ép kiểu số / cắt con trỏ / ký tự ngoài code page là lỗi để không phát sinh lại
           CL: /we4244 /we4267 /we4018 /we4302 /we4311 /we4566
-        run: msbuild tsutramon_Lite.sln -m -p:Configuration="Release (lite)" -p:Platform=${{ matrix.platform }} -p:PlatformToolset=v143
+        run: msbuild tsutramon_Lite.sln -m -p:Configuration="Release (lite)" -p:Platform=x64 -p:PlatformToolset=v143
 
       - name: Kiểm tra cờ bảo mật của tệp thực thi
         shell: pwsh
         run: |
-          $exe = Join-Path "${{ matrix.outdir }}" "TsuTramon.exe"
+          $exe = Join-Path "Bin/x64/Release (lite)" "TsuTramon.exe"
           $dumpbin = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -find "VC\Tools\MSVC\**\bin\Hostx64\x64\dumpbin.exe" | Select-Object -First 1
           $headers = & $dumpbin /headers /loadconfig $exe | Out-String
-          $required = @("Dynamic base", "NX compatible", "Guard")
-          if ("${{ matrix.platform }}" -ne "ARM64EC") { $required += "CET compatible" }
+          $required = @("Dynamic base", "NX compatible", "Guard", "CET compatible")
           $missing = $required | Where-Object { $headers -notmatch [regex]::Escape($_) }
           if ($missing) { Write-Error "Thiếu cờ bảo mật: $($missing -join ', ')"; exit 1 }
           Write-Host "Đủ cờ bảo mật: $($required -join ', ')"
@@ -241,10 +235,10 @@ jobs:
           CL: /we4244 /we4267 /we4018 /we4302 /we4311 /we4566   # giống bước Build ở trên
         run: |
           $ErrorActionPreference = 'Stop'
-          $out = "${{ matrix.outdir }}"
+          $out = "Bin/x64/Release (lite)"
           $exe = Join-Path $out "TsuTramon.exe"
           $epoch = [long](git log -1 --format=%ct)
-          $name = "tsutramon_0.0_windows-${{ matrix.platform }}"
+          $name = "tsutramon_0.0_windows-x64"
           $dumpbin = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -find "VC\Tools\MSVC\**\bin\Hostx64\x64\dumpbin.exe" | Select-Object -First 1
           $stamp1 = (& $dumpbin /headers $exe | Select-String "time date stamp").Line.Trim()
           $exe1 = (Get-FileHash $exe -Algorithm SHA256).Hash
@@ -252,7 +246,7 @@ jobs:
           $zip1 = (Get-FileHash goi1.zip -Algorithm SHA256).Hash
 
           # Build lại từ đầu (Rebuild) và đóng gói ở thư mục tạm khác
-          msbuild tsutramon_Lite.sln -m -t:Rebuild -p:Configuration="Release (lite)" -p:Platform=${{ matrix.platform }} -p:PlatformToolset=v143 -v:minimal -nologo
+          msbuild tsutramon_Lite.sln -m -t:Rebuild -p:Configuration="Release (lite)" -p:Platform=x64 -p:PlatformToolset=v143 -v:minimal -nologo
           if ($LASTEXITCODE -ne 0) { throw "Build lại thất bại" }
           $stamp2 = (& $dumpbin /headers $exe | Select-String "time date stamp").Line.Trim()
           $exe2 = (Get-FileHash $exe -Algorithm SHA256).Hash
@@ -267,16 +261,55 @@ jobs:
           if ($stamp1 -ne $stamp2 -or $exe1 -ne $exe2 -or $zip1 -ne $zip2) { exit 1 }
           "Build tái lập: exe và zip giống nhau từng byte"
 
+      - name: Dựng bộ cài, cài thử, mở app, gỡ (tools/test_installer.ps1)
+        shell: pwsh
+        run: |
+          $v = [regex]::Match((Get-Content tsutramon/stdafx.h -Raw), '#define VERSION L"([^"]+)"').Groups[1].Value
+          ./tools/test_installer.ps1 -SourceDir (Join-Path $env:RUNNER_TEMP 'goi2/tsutramon_0.0_windows-x64/TsuTramon') -Version $v -OutDir bo-cai
+
+      - name: Tải lên bộ cài thử và ảnh chụp
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: tsutramon_bo-cai-thu_${{ github.sha }}
+          path: bo-cai
+          if-no-files-found: ignore
+          retention-days: 14
+
       - name: Tải lên artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          name: tsutramon_${{ matrix.platform }}_Lite_${{ github.sha }}
+          name: tsutramon_x64_Lite_${{ github.sha }}
           path: |
-            ${{ matrix.outdir }}/TsuTramon.exe
-            ${{ matrix.outdir }}/*.dll
-            ${{ matrix.outdir }}/*.pdb
+            Bin/x64/Release (lite)/TsuTramon.exe
+            Bin/x64/Release (lite)/*.dll
+            Bin/x64/Release (lite)/*.pdb
           if-no-files-found: error
           retention-days: 14
+
+  build-x86:
+    # Chỉ chạy tay (KN5R, ADR-0005). Giữ tên job: ruleset của main còn đòi check này, job bị bỏ qua được tính là đạt.
+    name: Build x86
+    if: ${{ inputs.kien_truc_phu }}
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57  # v3.0.0
+      - run: msbuild tsutramon_Lite.sln -m -p:Configuration="Release (lite)" -p:Platform=x86 -p:PlatformToolset=v143
+
+  build-arm64ec:
+    # Chỉ chạy tay (KN5R, ADR-0005). Giữ tên job: ruleset của main còn đòi check này, job bị bỏ qua được tính là đạt.
+    name: Build ARM64EC
+    if: ${{ inputs.kien_truc_phu }}
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57  # v3.0.0
+      - run: msbuild tsutramon_Lite.sln -m -p:Configuration="Release (lite)" -p:Platform=ARM64EC -p:PlatformToolset=v143
 
   build-full:
     # Bản đầy đủ (có đo nhiệt độ qua OpenHardwareMonitorApi C++/CLI) không phát hành, nhưng vẫn build để

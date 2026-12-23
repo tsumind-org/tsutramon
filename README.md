@@ -42,13 +42,13 @@ Chi tiết xem [SECURITY.md](./SECURITY.md).
 ## Tải về
 
 * Bản phát hành: [trang Tải về](https://tramon.tsumind.com/download/) hoặc [Releases](https://github.com/tsumind-org/tsutramon/releases/latest). Mỗi bản phát hành kèm tệp `SHA256SUMS.txt` và chứng thực nguồn gốc build - hãy đối chiếu mã băm trước khi chạy (xem [SECURITY.md](./SECURITY.md#kiểm-tra-tính-toàn-vẹn-tệp-tải-về)).
-* Gói phát hành là tệp `.zip` giải nén là chạy (`tsutramon_<phiên bản>_windows-<kiến trúc>.zip`; bản ≤ 26.11.1202: `tsudev-trafficmonitor_<phiên bản>_<kiến trúc>_Lite.zip`), không có bộ cài `-setup.exe` như mẫu tên trong chuẩn VERSIONING của TsuMIND; kiến trúc là `x64`, `x86` hoặc `arm64ec` (ghi đúng kiểu build ARM64EC thay cho `arm64`).
+* Mỗi bản có hai tệp cho Windows 64-bit: bộ cài `tsutramon_<phiên bản>_windows-x64-setup.exe` (nên dùng, không cần quyền Quản trị viên) và gói di động `tsutramon_<phiên bản>_windows-x64.zip` giải nén là chạy. Bản 26.12.0101 trở về trước chỉ có gói `.zip`, kèm `x86` và `arm64ec`.
 * Kiểm tra cập nhật trong ứng dụng chỉ tin thông tin phiên bản có **chữ ký số** (ECDSA P-256). Khi bạn bấm **Có**, ứng dụng tự tải gói, kiểm SHA-256 với giá trị đã ký, thay tệp chương trình rồi tự mở lại (bản sau 26.12.0101); lỗi giữa chừng thì trả lại bản đang dùng, SHA-256 lệch thì xóa gói và báo lỗi. Bản 26.11.0905 đến 26.12.0101, hoặc khi thư mục chương trình không ghi được: gói đã kiểm được lưu vào thư mục Tải về để bạn tự giải nén.
 * Bản build thử nghiệm: tab [Actions](https://github.com/tsumind-org/tsutramon/actions/workflows/build.yml) (cần đăng nhập GitHub).
 
 TsuTramon **chỉ** được phát hành qua repo GitHub trên. Mọi trang web khác tự xưng là “trang chính thức” đều không liên quan.
 
-Chương trình cần **Microsoft Visual C++ Redistributable**. Nếu khi chạy báo thiếu `MSVC*.dll`/`mfc*.dll`, hãy cài từ trang của Microsoft: [Latest supported Visual C++ Redistributable](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist).
+Các tệp chạy của Visual C++ đã nằm sẵn trong bộ cài và gói `.zip`. Riêng bản 26.12.0101 trở về trước, nếu báo thiếu `MSVC*.dll`/`mfc*.dll` thì cài [Visual C++ Redistributable](https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist) của Microsoft.
 
 ## Phiên bản
 
@@ -121,7 +121,7 @@ Tính năng đo nhiệt độ (chỉ có ở bản đầy đủ) dựa trên th�
 
 ## Build từ mã nguồn
 
-Yêu cầu: Windows 10/11, **Visual Studio 2022** với workload *Desktop development with C++*, thành phần **C++ MFC for latest v143 build tools** (x86 & x64, và ARM64EC nếu cần), cùng **.NET Framework 4.7.2 targeting pack** (cho bản đầy đủ).
+Yêu cầu: Windows 10/11, **Visual Studio 2022** với workload *Desktop development with C++*, thành phần **C++ MFC for latest v143 build tools**, cùng **.NET Framework 4.7.2 targeting pack** (cho bản đầy đủ).
 
 ```bat
 :: Bản Lite (khuyến nghị)

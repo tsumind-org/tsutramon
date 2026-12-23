@@ -12,7 +12,7 @@ Ví dụ đầy đủ: [`PluginDemo`](./PluginDemo) - 2 mục văn bản (ngày,
 
 1. Visual Studio 2022 → **Dynamic-Link Library (DLL)** (C++). Dùng MFC hay không tùy bạn; `PluginDemo` dùng MFC dạng DLL dùng chung.
 2. Thêm `include/PluginInterface.h` vào dự án.
-3. Build đủ các kiến trúc người dùng cần: **x86**, **x64**, **ARM64EC**. Plugin phải cùng kiến trúc với `TsuTramon.exe`.
+3. Build bản **x64**. Plugin phải cùng kiến trúc với `TsuTramon.exe`.
 
 ## 2. Ba thành phần bắt buộc
 

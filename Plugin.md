@@ -10,7 +10,7 @@ Plugin là tệp `.dll` bổ sung mục hiển thị mới (ngày giờ, thời 
 
 ## Cài plugin
 
-1. Tải tệp plugin `.dll` **đúng kiến trúc** với bản TsuTramon bạn dùng (x86, x64 hoặc ARM64EC - xem trong **Giới thiệu**).
+1. Tải tệp plugin `.dll` bản **x64**, cùng kiến trúc với TsuTramon (bản 26.12.0101 trở về trước còn có x86 và ARM64EC - xem trong **Giới thiệu**).
 2. Thoát TsuTramon.
 3. Chép tệp `.dll` vào thư mục `plugins` cạnh `TsuTramon.exe` (tạo thư mục nếu chưa có).
 4. Mở lại TsuTramon. Plugin được nạp khi khởi động.
