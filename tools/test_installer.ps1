@@ -13,7 +13,6 @@ $OutDir = (Resolve-Path $OutDir).Path
 
 $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
 if (-not (Test-Path $iscc)) { throw "Không thấy Inno Setup 6 ở $iscc" }
-"Inno Setup $((Get-Item $iscc).VersionInfo.ProductVersion)"
 & $iscc /Qp "/DAppVersion=$Version" "/DSourceDir=$SourceDir" "/DOutDir=$OutDir" packaging\windows\tsutramon.iss
 if ($LASTEXITCODE -ne 0) { throw 'Dựng bộ cài thất bại' }
 $setup = "$OutDir\tsutramon_${Version}_windows-x64-setup.exe"
@@ -63,7 +62,7 @@ Kiem 'phiên bản trong danh sách ứng dụng' ((Get-ItemProperty $goKey).Dis
 
 # 3. Mở app thật
 $p = MoApp 'sau-khi-cai'
-Kiem 'app đang chạy' (-not $p.HasExited)
+'ĐẠT  app đang chạy sau 8 giây'    # MoApp ném lỗi nếu app đã thoát
 
 # 4. Cài đè khi app đang chạy: app phải tự thoát theo đường bình thường và lưu cấu hình vào %APPDATA%
 Set-ItemProperty $goKey -Name DisplayVersion -Value '0.0'
@@ -81,11 +80,23 @@ Kiem 'app sửa số phiên bản trong danh sách ứng dụng' ((Get-ItemPrope
 
 # 6. Gỡ khi app đang chạy: sạch chương trình, lối tắt, tự khởi động; giữ dữ liệu người dùng
 Set-ItemProperty $runKey -Name TsuTramon -Value "`"$exe`""
+$tacVu = @{ TaskPath = '\TsuTramon\'; Trigger = (New-ScheduledTaskTrigger -AtLogOn) }
+Register-ScheduledTask @tacVu -TaskName 'Autorun for thu' -Action (New-ScheduledTaskAction -Execute $exe) | Out-Null
+Register-ScheduledTask @tacVu -TaskName 'Autorun for khac' -Action (New-ScheduledTaskAction -Execute 'C:\Cho khac\TsuTramon.exe') | Out-Null
+#    Tệp do bản cập nhật tại chỗ thêm (có tên trong danh sách) và giao diện người dùng tự chép (không có tên)
+New-Item -ItemType Directory -Force "$app\skins\99_BanSau", "$app\skins\cua-toi" | Out-Null
+'<skin/>' | Set-Content "$app\skins\99_BanSau\skin.xml"
+'<skin/>' | Set-Content "$app\skins\cua-toi\skin.xml"
+Kiem 'gói có danh sách tệp' (Test-Path "$app\danh-sach-tep.txt")
+Add-Content "$app\danh-sach-tep.txt" "skins\99_BanSau\skin.xml"
 $go = (Get-ItemProperty $goKey).UninstallString.Trim('"')
 Kiem 'gỡ: mã thoát 0' ((Chay $go $im) -eq 0)
-for ($i = 0; $i -lt 50 -and (Test-Path $app); $i++) { Start-Sleep -Milliseconds 200 }    # trình gỡ tự xoá mình sau khi thoát
-if (Test-Path $app) { Get-ChildItem $app -Recurse -Force | ForEach-Object FullName }
-Kiem 'thư mục chương trình đã xoá' (-not (Test-Path $app))
+for ($i = 0; $i -lt 50 -and (Test-Path $go); $i++) { Start-Sleep -Milliseconds 200 }    # trình gỡ tự xoá mình sau khi thoát
+$con = @(Get-ChildItem $app -Recurse -Force -File | ForEach-Object FullName)
+$con
+Kiem 'chỉ còn giao diện người dùng tự chép' ($con.Count -eq 1 -and $con[0] -eq "$app\skins\cua-toi\skin.xml")
+Kiem 'thư mục của bản sau đã xoá' (-not (Test-Path "$app\skins\99_BanSau"))
+Kiem 'tác vụ tự khởi động đã xoá, tác vụ của bản khác còn' ((@(Get-ScheduledTask -TaskPath '\TsuTramon\').TaskName -join ',') -eq 'Autorun for khac')
 Kiem 'lối tắt đã xoá' (-not (Test-Path $lnk))
 Kiem 'mục ứng dụng đã xoá' (-not (Test-Path $goKey))
 Kiem 'tự khởi động đã xoá' ($null -eq (Get-ItemProperty $runKey -Name TsuTramon -ErrorAction SilentlyContinue))

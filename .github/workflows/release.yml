@@ -134,14 +134,19 @@ jobs:
             python -I -c "import json,sys; d=json.load(open(sys.argv[1],encoding='utf-8')); assert d['spdxVersion']=='SPDX-2.3'" "$z.spdx.json"
           done
 
-      - name: Chứng thực SBOM
+      - name: Chứng thực SBOM của gói .zip
         if: ${{ !github.event.repository.private }}
         uses: actions/attest-sbom@c604332985a26aa8cf1bdc465b92731239ec6b9e  # v4.1.0
         with:
-          subject-path: |
-            ${{ steps.pkg.outputs.zip }}
-            ${{ steps.pkg.outputs.setup }}
+          subject-path: ${{ steps.pkg.outputs.zip }}
           sbom-path: ${{ steps.pkg.outputs.zip }}.spdx.json
+
+      - name: Chứng thực SBOM của bộ cài
+        if: ${{ !github.event.repository.private }}
+        uses: actions/attest-sbom@c604332985a26aa8cf1bdc465b92731239ec6b9e  # v4.1.0
+        with:
+          subject-path: ${{ steps.pkg.outputs.setup }}
+          sbom-path: ${{ steps.pkg.outputs.setup }}.spdx.json
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:

@@ -70,7 +70,8 @@ const coBoCai = goiChinh.loai === 'cai';
 
       <h2 id="cai-dat">Cài đặt</h2>
       <ol>
-        {coBoCai && <li>Chạy tệp <code>-setup.exe</code> rồi mở TsuTramon từ Start Menu. Không cần quyền Quản trị viên. Cài bản mới đè lên bản cũ thì cấu hình và lịch sử được giữ nguyên.</li>}
+        {coBoCai && <li>Chạy tệp <code>-setup.exe</code> rồi mở TsuTramon từ Start Menu. Không cần quyền Quản trị viên. Lần sau chạy bộ cài mới đè lên thì cấu hình và lịch sử được giữ nguyên.</li>}
+        {coBoCai && <li>Đang dùng bản di động mà chuyển sang bộ cài: thoát TsuTramon, chép <code>config.ini</code> và <code>history_traffic.dat</code> (nếu nằm cạnh <code>TsuTramon.exe</code> cũ) vào <code>%APPDATA%\tsutramon</code>, rồi mở bản mới và bật lại tự khởi động nếu có dùng.</li>}
         <li>{coBoCai && 'Dùng bản di động: '}Giải nén tệp zip vào một thư mục cố định, ví dụ <code>C:\Tools\TsuTramon</code>, rồi chạy <code>TsuTramon.exe</code>.</li>
         <li>Muốn hiện tốc độ trên thanh tác vụ: nhấp chuột phải vào cửa sổ nổi, chọn <strong>Hiện ở dưới Taskbar</strong>.</li>
         {!coBoCai && <li>Nếu báo thiếu <code>MSVC*.dll</code> hoặc <code>mfc*.dll</code>, cài <a href="https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist" target="_blank" rel="noopener noreferrer">Microsoft Visual C++ Redistributable</a>.</li>}

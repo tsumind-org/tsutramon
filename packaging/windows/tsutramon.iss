@@ -145,8 +145,33 @@ begin
   end;
 end;
 
+// Trình gỡ của Inno chỉ biết tệp do bộ cài chép. Tệp do cập nhật tại chỗ thêm nằm trong danh-sach-tep.txt của gói: xoá đúng tệp có
+// tên, rồi thư mục đã rỗng. Giao diện và plugin người dùng tự chép vào không có tên nên còn nguyên.
+procedure RemovePackageFiles();
+var
+  Files: TArrayOfString;
+  Name, Dir: String;
+  I: Integer;
+begin
+  if not LoadStringsFromFile(ExpandConstant('{app}\danh-sach-tep.txt'), Files) then
+    exit;
+  for I := 0 to GetArrayLength(Files) - 1 do
+  begin
+    Name := Trim(Files[I]);
+    if (Name = '') or (Name[1] = '\') or (Pos('..', Name) > 0) or (Pos(':', Name) > 0) or (Pos('/', Name) > 0) then
+      continue;
+    DeleteFile(ExpandConstant('{app}\') + Name);
+    Dir := ExtractFileDir(Name);
+    while (Dir <> '') and RemoveDir(ExpandConstant('{app}\') + Dir) do
+      Dir := ExtractFileDir(Dir);
+  end;
+end;
+
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
   if CurUninstallStep = usUninstall then
+  begin
     RemoveAutoStart();
+    RemovePackageFiles();
+  end;
 end;

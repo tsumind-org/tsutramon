@@ -27,5 +27,9 @@ foreach ($dll in 'mfc140u.dll', 'msvcp140.dll', 'vcruntime140.dll', 'vcruntime14
 }
 Copy-Item 'tsutramon\skins' $stage -Recurse
 Copy-Item LICENSE, LICENSE_CN, LICENSE_VI.md, NOTICE.md, README.md, SECURITY.md $stage
+# Danh sách tệp của gói (UTF-8 có BOM): cập nhật tại chỗ thay luôn tệp này, nên trình gỡ biết cả tệp do bản sau thêm vào
+$ds = @(Get-ChildItem $stage -Recurse -File | ForEach-Object { [IO.Path]::GetRelativePath($stage, $_.FullName) }) + 'danh-sach-tep.txt'
+[Array]::Sort($ds, [StringComparer]::Ordinal)
+[IO.File]::WriteAllText((Join-Path $stage 'danh-sach-tep.txt'), ($ds -join "`r`n") + "`r`n", [Text.UTF8Encoding]::new($true))
 python -I -X utf8 tools/make_zip.py --root $root --entry TsuTramon --out $OutZip --epoch $Epoch
 if ($LASTEXITCODE -ne 0) { throw "make_zip.py thất bại" }

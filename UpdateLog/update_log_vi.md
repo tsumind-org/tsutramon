@@ -6,7 +6,8 @@ Bản 26.11.1201-1202 mang tên **tsudev-trafficmonitor**, các bản trước �
 ## Chưa phát hành
 
 ### Bộ cài .exe
-* Có bộ cài cho Windows 64-bit: chạy tệp `-setup.exe`, mở TsuTramon từ Start Menu, gỡ trong Cài đặt của Windows. Không cần quyền Quản trị viên; cài đè lên bản cũ giữ nguyên cấu hình và lịch sử. Gói `.zip` di động vẫn có.
+* Có bộ cài cho Windows 64-bit: chạy tệp `-setup.exe`, mở TsuTramon từ Start Menu, gỡ trong Cài đặt của Windows. Không cần quyền Quản trị viên. Gói `.zip` di động vẫn có.
+* Đang dùng bản di động mà chuyển sang bộ cài: thoát TsuTramon, chép `config.ini` và `history_traffic.dat` (nếu nằm cạnh `TsuTramon.exe` cũ) vào `%APPDATA%\tsutramon` trước khi mở bản mới.
 * Bộ cài và gói `.zip` kèm sẵn tệp chạy của Visual C++, không còn lỗi thiếu `MSVC*.dll` hay `mfc*.dll` trên máy mới.
 * Chỉ còn bản 64-bit. Máy Windows 11 trên ARM dùng bản này; Windows 32-bit dừng ở bản 26.12.0101. Plugin 32-bit cần đổi sang bản 64-bit.
 
