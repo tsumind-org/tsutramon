@@ -41,7 +41,7 @@ const tenX64 = ban.goi.find((g) => g.kienTruc === 'x64')?.ten ?? `tsutramon_${ba
           ))}
         </section>
       ))}
-      <p>Cập nhật: <code>scoop update tsudev-trafficmonitor</code>. Gỡ: <code>scoop uninstall tsudev-trafficmonitor</code>. Mã nguồn gói:
+      <p>Cập nhật: <code>scoop update tsutramon</code>. Gỡ: <code>scoop uninstall tsutramon</code>. Mã nguồn gói:
         {caiBangLenh.nhom.flatMap((n) => n.kenh).filter((k) => k.nguon).map((k, i) => <>{i > 0 && ', '}<a href={k.nguon} target="_blank" rel="noopener noreferrer">{k.kenh}</a></>)}.{!caiBangLenh.nhom.some((n) => n.kenh.some((k) => k.kenh === 'winget')) && ' Gói winget đang chờ Microsoft duyệt.'}</p>
 
       <h2 id="chon-goi">Chọn gói</h2>
