@@ -63,4 +63,4 @@ Tag có chữ ký SSH → `release.yml` (duyệt environment `release`) build �
 - **Kiểu hero**: bố cục `trinh-dien` - ảnh chụp ứng dụng thật xếp lớp (cửa sổ chính, cửa sổ nổi, khay) trên hoạ tiết `duong-bieu-do` tĩnh.
 - **Thứ tự khối trang chủ**: mở đầu `trinh-dien` → Tính năng → Ảnh chụp → An toàn từ khâu build tới cập nhật → Mã nguồn và giấy phép.
 - **Trang riêng**: Tải về (nền tảng, cài bằng lệnh có nút chép, SHA-256, chứng thực), Hướng dẫn, Nhật ký, Bảo mật, Quyền riêng tư,
-  Bản quyền, Ủng hộ. Không biểu mẫu gửi dữ liệu.
+  Giấy phép, Góp ý. Không biểu mẫu gửi dữ liệu.
