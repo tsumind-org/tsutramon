@@ -344,6 +344,40 @@ static void TestBuiltPackage(const std::wstring& zip, const wchar_t* version)
     CheckUserData();
 }
 
+static void TestInstalledVersion()
+{
+    std::wcout << L"So phien ban trong danh sach ung dung\n";
+    const wchar_t* path = L"Software\\TsuMIND\\TsuTramonTest";
+    const std::wstring dir = L"C:\\Ung dung\\TsuTramon\\";
+    RegDeleteTreeW(HKEY_CURRENT_USER, path);
+    CHECK(!UpdateInstall::SyncInstalledVersion(dir, L"2.0", path));         //ban di dong: khong co muc, khong tu tao
+    HKEY key{};
+    CHECK(RegOpenKeyExW(HKEY_CURRENT_USER, path, 0, KEY_READ, &key) == ERROR_FILE_NOT_FOUND);
+    CHECK(RegCreateKeyExW(HKEY_CURRENT_USER, path, 0, nullptr, 0, KEY_ALL_ACCESS, nullptr, &key, nullptr) == ERROR_SUCCESS);
+    auto set = [key](const wchar_t* name, const std::wstring& value)
+    {
+        RegSetValueExW(key, name, 0, REG_SZ, reinterpret_cast<const BYTE*>(value.c_str()), static_cast<DWORD>((value.size() + 1) * sizeof(wchar_t)));
+    };
+    auto version = [key]
+    {
+        wchar_t buffer[64]{};
+        DWORD size = sizeof(buffer);
+        RegGetValueW(key, nullptr, L"DisplayVersion", RRF_RT_REG_SZ, nullptr, buffer, &size);
+        return std::wstring(buffer);
+    };
+    set(L"DisplayVersion", L"1.0");
+    CHECK(!UpdateInstall::SyncInstalledVersion(dir, L"2.0", path));         //khong biet cai o dau
+    set(L"InstallLocation", L"C:\\Cho khac\\");
+    CHECK(!UpdateInstall::SyncInstalledVersion(dir, L"2.0", path));         //muc cua ban khac
+    CHECK(version() == L"1.0");
+    set(L"InstallLocation", L"c:\\ung DUNG\\TsuTramon");
+    CHECK(UpdateInstall::SyncInstalledVersion(dir, L"2.0", path));
+    CHECK(version() == L"2.0");
+    CHECK(!UpdateInstall::SyncInstalledVersion(dir, L"2.0", path));         //da dung thi khong ghi lai
+    RegCloseKey(key);
+    RegDeleteTreeW(HKEY_CURRENT_USER, path);
+}
+
 static void TestPackageManaged()
 {
     CHECK(UpdateInstall::IsScoopManaged(L"C:\\Users\\a\\scoop\\apps\\tsutramon\\current\\TsuTramon\\"));
@@ -419,6 +453,7 @@ int wmain(int argc, wchar_t** argv)
         if (argc > 3)
             TestBuiltPackage(argv[2], argv[3]);
         TestPackageManaged();
+    TestInstalledVersion();
         TestRelaunch(self);
     }
     UpdateInstall::Detail::RemoveTree(g_root);

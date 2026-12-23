@@ -5,7 +5,7 @@
       "kenh": [
         {
           "kenh": "Scoop",
-          "ghiChu": "không cần quyền quản trị, tự chọn bản x64/x86/ARM64",
+          "ghiChu": "không cần quyền quản trị",
           "lenh": [
             "scoop bucket add tsumind https://tsumind.com/git/scoop-bucket",
             "scoop install tsumind/tsutramon"

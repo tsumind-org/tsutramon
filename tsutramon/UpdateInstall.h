@@ -27,6 +27,7 @@
 
 #pragma comment(lib, "version.lib")
 #pragma comment(lib, "user32.lib")      //CharLowerBuffW
+#pragma comment(lib, "advapi32.lib")    //Registry
 
 namespace UpdateInstall
 {
@@ -59,6 +60,8 @@ namespace UpdateInstall
     inline constexpr const wchar_t* WAIT_ARGUMENT = L"--cho-thoat";
     inline constexpr DWORD WAIT_PREVIOUS_MS = 600000;     //Bản cũ có thể đang chờ người dùng đóng một hộp thoại; có trần phòng pid bị dùng lại
     inline constexpr size_t MAX_PACKAGE_FILES = 5000;
+    //Mục của bộ cài trong danh sách ứng dụng của Windows; mã là AppId trong packaging/windows/tsutramon.iss
+    inline constexpr const wchar_t* UNINSTALL_KEY = L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{A3D7C1E4-52B8-4F0E-9B6D-1C8E47F2A905}_is1";
 
     //Mọi đường dẫn thư mục trong tệp này kết thúc bằng '\'
     inline std::wstring WorkDir(const std::wstring& app_dir) { return app_dir + L".tsutramon-cap-nhat\\"; }
@@ -548,6 +551,33 @@ namespace UpdateInstall
         }
         g_swapping = false;
         return Result::Ok;
+    }
+
+    //Bản cài bằng bộ cài mà tự cập nhật tại chỗ thì số phiên bản trong danh sách ứng dụng của Windows còn cũ: ghi lại cho đúng.
+    //Chỉ khi mục đó trỏ tới chính thư mục này; bản di động không có mục nên không làm gì. Trả về true nếu có sửa.
+    inline bool SyncInstalledVersion(const std::wstring& app_dir, const std::wstring& version, const wchar_t* key_path = UNINSTALL_KEY)
+    {
+        HKEY key{};
+        if (RegOpenKeyExW(HKEY_CURRENT_USER, key_path, 0, KEY_QUERY_VALUE | KEY_SET_VALUE, &key) != ERROR_SUCCESS)
+            return false;
+        auto read = [key](const wchar_t* name)
+        {
+            wchar_t buffer[1024]{};
+            DWORD size = sizeof(buffer);
+            const bool ok = RegGetValueW(key, nullptr, name, RRF_RT_REG_SZ, nullptr, buffer, &size) == ERROR_SUCCESS;
+            return ok ? std::wstring(buffer) : std::wstring();
+        };
+        std::wstring location = read(L"InstallLocation");
+        if (!location.empty() && location.back() != L'\\')
+            location += L'\\';
+        bool changed = false;
+        if (!location.empty() && Detail::ToLower(location) == Detail::ToLower(app_dir) && read(L"DisplayVersion") != version)
+        {
+            const DWORD bytes = static_cast<DWORD>((version.size() + 1) * sizeof(wchar_t));
+            changed = RegSetValueExW(key, L"DisplayVersion", 0, REG_SZ, reinterpret_cast<const BYTE*>(version.c_str()), bytes) == ERROR_SUCCESS;
+        }
+        RegCloseKey(key);
+        return changed;
     }
 
     //Mở exe kèm "--cho-thoat <pid của tiến trình này>"

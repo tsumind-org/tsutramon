@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0083
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối, KN-0050) - **Đến**: `tsumind-org/tsutramon`
 - **Thời điểm**: 22:43 09/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: MỞ - chờ XD-0090
 - **Ưu tiên / hạn**: cao - trước bản phát hành kế tiếp; `check-standards.sh` 5e TRƯỢT từ 01/01/2027 khi thiếu `version_raise`
 - **Phiếu liên quan**: KN-0050 (tsufiles), HD-0065 (tsumind - token nâng riêng từng sản phẩm), đợt HD-0066..HD-0077 (cổng cài đặt)
 
@@ -43,6 +43,7 @@ Bộ quy ước 13.71.0 bắt buộc CI tự nâng: Environment riêng `versions
 
 ## 7. Kết quả (phiên nhận điền)
 
+- **24/12/2026 (tsutramon)**: Mã ở PR nháp #173; Environment `versions` đã có, chưa có secret. Thứ tự: đặt secret, gộp #173, chạy tay "Kenh phat hanh", thấy bản trên bản kê, rồi mới đẩy thẻ phát hành.
 - **Đã làm**:
 - **Ngày**:
 - **Ghi chú cho phiên gửi**:

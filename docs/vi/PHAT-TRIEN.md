@@ -2,8 +2,9 @@
 
 ## 1. Target phát hành
 
-- Windows: `x64` là gói chính. Bản phát hành hiện còn kèm `x86` và `arm64ec` vì các bản đã cài tự cập nhật đúng kiến trúc của mình.
-- Bỏ hai gói phụ là việc chủ dự án quyết (phiếu KN5R): bản đã cài trên `x86` không chạy được gói `x64`.
+- Windows: chỉ `x64` (ADR-0005). `x86` và `ARM64EC` chỉ dựng thử bằng tay: workflow "Build", ô `kien_truc_phu`.
+- Bộ cài: `packaging/windows/tsutramon.iss`. `tools/test_installer.ps1` dựng và cài thử, chỉ chạy trên GitHub Actions; ảnh chụp màn hình ở artifact
+  `tsutramon_bo-cai-thu_*`.
 
 ## 2. Vòng lặp nhanh (Debug, tiến trình x64)
 

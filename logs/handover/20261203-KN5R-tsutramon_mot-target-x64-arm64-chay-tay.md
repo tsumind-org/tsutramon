@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-KN5R-tsutramon (`HD` - quy tắc dùng chung mọi repo có bản Windows)
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối, Phase KN5) - **Đến**: repo `tsutramon`
 - **Thời điểm**: 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG
 - **Ưu tiên / hạn**: cao - chủ dự án yêu cầu MUST; sync bộ quy ước `13.10.0` và xử lý trong 7 ngày (10/12/2026)
 - **Chuẩn**: bộ quy ước `v13.10.0` - ADR-0009 mục 2.2.1, `TESTING_QUALITY.md` v2.1.0 mục 9-11, `PRODUCT_POLICY.md` v5.4.0 mục 2.2,
   cổng `check-standards.sh` 5j (`scripts/check-kien-truc-phu.py`); nguồn: phiếu `20261203-KN5` (tsufiles)
@@ -40,6 +40,7 @@ Chủ dự án chốt 03/12/2026: ưu tiên thời gian xây dựng, không hạ
 
 ## 7. Kết quả (phiên nhận điền)
 
+- **24/12/2026 (tsutramon)**: `docs/vi/PHAT-TRIEN.md` đã có. Chủ dự án uỷ quyền chọn 24/12/2026: chỉ phát hành `x64`, hai kiến trúc phụ chỉ dựng tay (ADR-0005).
 - **Đã làm**:
 - **Ngày**:
 - **Ghi chú cho phiên gửi**:

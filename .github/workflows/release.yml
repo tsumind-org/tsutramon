@@ -1,10 +1,10 @@
-# Phát hành: khi đẩy thẻ v26.11.DDNN (khuôn V1, VERSIONING 2.2; thẻ từ 26.12.0101 trở về trước không dựng lại được: thiếu tệp kiểm thử cập nhật), build bản Lite cho 3 nền tảng, đóng gói zip,
-# tạo SHA256SUMS.txt, chứng thực nguồn gốc build (provenance) và tạo GitHub Release.
+# Phát hành: khi đẩy thẻ v26.11.DDNN (khuôn V1, VERSIONING 2.2; thẻ từ 26.12.0101 trở về trước không dựng lại được: thiếu tệp kiểm thử cập nhật), build bản Lite x64 (ADR-0005), đóng gói bộ cài .exe
+# và .zip, tạo SHA256SUMS.txt, chứng thực nguồn gốc build (provenance) và tạo GitHub Release.
 #
 # Quy trình phát hành:
 #   Phiên bản theo khuôn {YY}.{M}.{DD}{NN} (VERSIONING.md của TsuMIND), ví dụ thẻ v26.11.2401, gói
-#   tsutramon_26.11.2401_windows-x64.zip + bản sao tên cũ tsudev-trafficmonitor_26.11.2401_x64_Lite.zip (ADR-0001 mục 3.2,
-#   cho Scoop/liên kết cũ; bỏ khi kênh gói đã chuyển). Manifest trỏ tệp tên mới, tiền tố repo cũ (mục 3.1).
+#   tsutramon_26.11.2401_windows-x64-setup.exe (bộ cài) và ..._windows-x64.zip (di động, Scoop, cập nhật trong ứng dụng).
+#   Bản kê trỏ gói .zip, tiền tố repo cũ (ADR-0001 mục 3.1).
 #   1. Cập nhật VERSION trong tsutramon/stdafx.h và version_utf8.info (liên kết tải cho bản cũ V1.86/V1.87,
 #      nội dung cập nhật - cũng được đưa vào version_signed.xml có chữ ký mà bản V1.88+ đọc).
 #   2. git tag -s v<phiên bản> -m "TsuTramon <phiên bản>" && git push origin v<phiên bản>
@@ -12,7 +12,7 @@ name: Release
 
 on:
   push:
-    tags: ["v*", "V*-vn"]
+    tags: ["v*"]
   workflow_dispatch:
     inputs:
       tag:
@@ -46,7 +46,7 @@ jobs:
           UpdateGateTests.exe
 
   build:
-    name: Build ${{ matrix.arch }}
+    name: Build x64
     runs-on: windows-2022   # Ghim VS 2022 (v143 + MFC); windows-latest dùng VS 2026 chưa có MFC cho v143
     permissions:
       contents: read
@@ -54,18 +54,6 @@ jobs:
       attestations: write
     outputs:
       version: ${{ steps.ver.outputs.version }}
-    strategy:
-      matrix:
-        include:
-          - platform: x64
-            arch: x64
-            outdir: Bin/x64/Release (lite)
-          - platform: x86
-            arch: x86
-            outdir: Bin/Release (lite)
-          - platform: ARM64EC
-            arch: arm64ec
-            outdir: Bin/ARM64EC/Release (lite)
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -79,12 +67,9 @@ jobs:
         shell: pwsh
         run: |
           $tag = "${{ github.event.inputs.tag || github.ref_name }}"
-          if ($tag -cmatch '^v(\d{2}\.[1-9]\d?\.\d{4})$') { $moi = $true }
-          elseif ($tag -cmatch '^V(\d+(\.\d+){0,3})-vn$') { $moi = $false }
-          else { Write-Error "Thẻ không hợp lệ: $tag"; exit 1 }
+          if ($tag -cnotmatch '^v(\d{2}\.[1-9]\d?\.\d{4})$') { Write-Error "Thẻ không hợp lệ: $tag"; exit 1 }
           "tag=$tag" >> $env:GITHUB_OUTPUT
           "version=$($Matches[1])" >> $env:GITHUB_OUTPUT
-          "moi=$($moi.ToString().ToLower())" >> $env:GITHUB_OUTPUT
 
       - name: Phiên bản trong mã khớp thẻ
         shell: bash
@@ -93,26 +78,30 @@ jobs:
         run: python -I -X utf8 tools/check_version.py --version "$VERSION"
 
       - name: Build
-        run: msbuild tsutramon_Lite.sln -m -p:Configuration="Release (lite)" -p:Platform=${{ matrix.platform }} -p:PlatformToolset=v143
+        run: msbuild tsutramon_Lite.sln -m -p:Configuration="Release (lite)" -p:Platform=x64 -p:PlatformToolset=v143
 
       - name: Đóng gói (zip tất định, tools/make_package.ps1 - cùng script với bước thử trong build.yml)
         id: pkg
         shell: pwsh
         run: |
           $v = "${{ steps.ver.outputs.version }}"
-          $cu = "tsudev-trafficmonitor_${v}_${{ matrix.arch }}_Lite"
-          $name = if ("${{ steps.ver.outputs.moi }}" -eq "true") { "tsutramon_${v}_windows-${{ matrix.arch }}" } else { $cu }
-          $zip = "$name.zip"
+          $name = "tsutramon_${v}_windows-x64"
           $epoch = [long](git log -1 --format=%ct)
-          ./tools/make_package.ps1 -Name $name -BinDir "${{ matrix.outdir }}" -WorkDir $env:RUNNER_TEMP -OutZip $zip -Epoch $epoch
-          "zip=$zip" >> $env:GITHUB_OUTPUT
-          # Bản sao tên cũ, CÙNG nội dung (cùng SHA-256), một bản chuyển tiếp cho Scoop/liên kết cũ (ADR-0001 mục 3.2)
-          $zipCu = ""
-          if ($name -ne $cu) { $zipCu = "$cu.zip"; Copy-Item $zip $zipCu }
-          "zip_cu=$zipCu" >> $env:GITHUB_OUTPUT
+          ./tools/make_package.ps1 -Name $name -BinDir "Bin/x64/Release (lite)" -WorkDir $env:RUNNER_TEMP -OutZip "$name.zip" -Epoch $epoch
+          "zip=$name.zip" >> $env:GITHUB_OUTPUT
+          "setup=$name-setup.exe" >> $env:GITHUB_OUTPUT
+          "nguon=$env:RUNNER_TEMP\$name\TsuTramon" >> $env:GITHUB_OUTPUT
+
+      - name: Dựng bộ cài, cài thử, mở app, gỡ (tools/test_installer.ps1)
+        shell: pwsh
+        env:
+          NGUON: ${{ steps.pkg.outputs.nguon }}
+          VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          ./tools/test_installer.ps1 -SourceDir $env:NGUON -Version $env:VERSION -OutDir (Join-Path $env:RUNNER_TEMP 'bo-cai')
+          Copy-Item (Join-Path $env:RUNNER_TEMP 'bo-cai\*-setup.exe') .
 
       - name: Cài thử gói vừa dựng đè lên bản đã phát hành (UpdateInstall.h)
-        if: matrix.arch == 'x64'
         shell: cmd
         env:
           ZIP: ${{ steps.pkg.outputs.zip }}
@@ -130,38 +119,44 @@ jobs:
         with:
           subject-path: |
             ${{ steps.pkg.outputs.zip }}
-            ${{ steps.pkg.outputs.zip_cu }}
+            ${{ steps.pkg.outputs.setup }}
 
       - name: Sinh SBOM (SPDX 2.3)
         # bash + "-X utf8": stdout của Python trên runner Windows mặc định cp1252; chuyển hướng của bash giữ nguyên từng byte
         shell: bash
         env:
           ZIP: ${{ steps.pkg.outputs.zip }}
-          ZIP_CU: ${{ steps.pkg.outputs.zip_cu }}
+          SETUP: ${{ steps.pkg.outputs.setup }}
           VERSION: ${{ steps.ver.outputs.version }}
           TAG: ${{ steps.ver.outputs.tag }}
         run: |
           set -euo pipefail
-          for z in "$ZIP" ${ZIP_CU:+"$ZIP_CU"}; do
+          for z in "$ZIP" "$SETUP"; do
             python -I -X utf8 tools/make_sbom.py --zip "$z" --version "$VERSION" --tag "$TAG" --commit "$(git rev-parse HEAD)" > "$z.spdx.json"
             python -I -c "import json,sys; d=json.load(open(sys.argv[1],encoding='utf-8')); assert d['spdxVersion']=='SPDX-2.3'" "$z.spdx.json"
           done
 
-      - name: Chứng thực SBOM
+      - name: Chứng thực SBOM của gói .zip
         if: ${{ !github.event.repository.private }}
         uses: actions/attest-sbom@c604332985a26aa8cf1bdc465b92731239ec6b9e  # v4.1.0
         with:
-          subject-path: |
-            ${{ steps.pkg.outputs.zip }}
-            ${{ steps.pkg.outputs.zip_cu }}
+          subject-path: ${{ steps.pkg.outputs.zip }}
           sbom-path: ${{ steps.pkg.outputs.zip }}.spdx.json
+
+      - name: Chứng thực SBOM của bộ cài
+        if: ${{ !github.event.repository.private }}
+        uses: actions/attest-sbom@c604332985a26aa8cf1bdc465b92731239ec6b9e  # v4.1.0
+        with:
+          subject-path: ${{ steps.pkg.outputs.setup }}
+          sbom-path: ${{ steps.pkg.outputs.setup }}.spdx.json
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          name: ${{ matrix.arch }}
+          name: x64
           path: |
             *.zip
-            *.zip.spdx.json
+            *-setup.exe
+            *.spdx.json
           if-no-files-found: error
 
   publish:
@@ -193,7 +188,7 @@ jobs:
 
       - name: Tạo SHA256SUMS.txt
         working-directory: dist
-        run: sha256sum *.zip | tee SHA256SUMS.txt
+        run: sha256sum *.zip *.exe | tee SHA256SUMS.txt
 
       - name: Tạo và ký thông tin phiên bản (version_signed.xml)
         # Ứng dụng (từ V1.88-vn) chỉ tin thông tin phiên bản khi chữ ký ECDSA P-256 hợp lệ với khóa công khai
@@ -252,18 +247,17 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.inputs.tag || github.ref_name }}
         run: |
-          # VERSIONING 2.2: tiêu đề "{Tên sản phẩm} {phiên bản}"; thẻ cũ giữ tiêu đề cũ
-          case "$TAG" in v*) TITLE="TsuTramon ${TAG#v}" ;; *) TITLE="tsudev-trafficmonitor $TAG" ;; esac
+          TITLE="TsuTramon ${TAG#v}"   # VERSIONING 2.2: "{Tên sản phẩm} {phiên bản}"
           them=()
           [[ -f dist/tsutramon.json.tsutramon-updater.sig ]] && them=(dist/tsutramon.json dist/tsutramon.json.tsutramon-updater.sig)
-          gh release create "$TAG" dist/*.zip dist/*.spdx.json dist/SHA256SUMS.txt dist/version_signed.xml dist/version_signed.xml.sig "${them[@]}" \
+          gh release create "$TAG" dist/*.zip dist/*.exe dist/*.spdx.json dist/SHA256SUMS.txt dist/version_signed.xml dist/version_signed.xml.sig "${them[@]}" \
             --repo "$GITHUB_REPOSITORY" \
             --title "$TITLE" \
             --notes "Xem nhật ký thay đổi: https://github.com/$GITHUB_REPOSITORY/blob/main/UpdateLog/update_log_vi.md
 
           Kiểm tra mã băm SHA-256 trong SHA256SUMS.txt và chứng thực nguồn gốc build (gh attestation verify) trước khi sử dụng - xem SECURITY.md. Mỗi gói kèm SBOM SPDX (*.spdx.json) có chứng thực."
 
-  # DISTRIBUTION_TRUST.md mục 3: mọi gói .zip của Release được gửi lên VirusTotal, link báo cáo ghi vào Release
+  # DISTRIBUTION_TRUST.md mục 3: bộ cài và gói .zip của Release được gửi lên VirusTotal, link báo cáo ghi vào Release
   # notes; có engine gắn cờ ⇒ Release về nháp + job đỏ (mở phiếu báo nhầm, hạn 48 giờ) - bản đã cài sẽ không thấy
   # bản mới cho tới khi gỡ cờ, đúng ý đồ. Chưa có VT_API_KEY của tổ chức ⇒ job xanh, bỏ qua. Phiếu 20261120-TR1, TR1-b.
   virustotal:
@@ -274,8 +268,7 @@ jobs:
     uses: tsumind-org/.github/.github/workflows/virustotal.yml@8a393ebd89349300637c8c57e89c12492b174e4d
     with:
       tag: ${{ github.event.inputs.tag || github.ref_name }}
-      # Tệp tên cũ là bản sao cùng SHA-256 của tệp tên mới - quét một lần là đủ
-      patterns: ${{ startsWith(github.event.inputs.tag || github.ref_name, 'v') && 'tsutramon_*.zip' || 'tsudev-trafficmonitor_*.zip' }}
+      patterns: tsutramon_*.zip tsutramon_*-setup.exe
     secrets:
       VT_API_KEY: ${{ secrets.VT_API_KEY }}
 
@@ -283,7 +276,6 @@ jobs:
   # không làm đỏ việc phát hành; kenh-phat-hanh.yml bù mỗi 6 giờ.
   nang-latest:
     needs: [build, publish, virustotal]   # VirusTotal gắn cờ thì Release về nháp: không được nâng latest trước đó
-    if: startsWith(needs.build.outputs.version, '2')   # thẻ cũ V1.x không có trên bản kê
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment: versions

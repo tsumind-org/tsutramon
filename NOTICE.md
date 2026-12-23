@@ -22,7 +22,7 @@ Copyright (c) <2019> <copyright zhongyang219>
 |---|---|---|
 | [TinyXML-2](https://github.com/leethomason/tinyxml2) 11.0.0 (`tsutramon/tinyxml2`, nguyên văn bản phát hành) | Lee Thomason | zlib |
 | [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) (`OpenHardwareMonitorApi/LibreHardwareMonitorLib.dll`, chỉ bản đầy đủ) | Những người đóng góp LibreHardwareMonitor | MPL-2.0 |
-| Microsoft Foundation Classes (MFC), Windows SDK | Microsoft Corporation | Theo giấy phép Visual Studio / Windows SDK |
+| Microsoft Foundation Classes (MFC), Visual C++ Runtime (kèm gói: `mfc140u.dll`, `msvcp140.dll`, `vcruntime140.dll`, `vcruntime140_1.dll`), Windows SDK | Microsoft Corporation | Theo giấy phép Visual Studio / Windows SDK |
 
 ## Nhãn hiệu
 

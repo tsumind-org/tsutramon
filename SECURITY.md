@@ -11,7 +11,7 @@ Chỉ **bản phát hành mới nhất** trên trang [Tải về](https://tramon
 
 Gửi thư tới **security@tsudev.com**, hoặc dùng tính năng **[Private vulnerability reporting](https://github.com/tsumind-org/tsutramon/security/advisories/new)** của GitHub (tab *Security* → *Report a vulnerability*). Vui lòng cung cấp:
 
-* Phiên bản, kiến trúc (x86/x64/ARM64EC), phiên bản Windows.
+* Phiên bản, cách cài (bộ cài, bản di động, Scoop), phiên bản Windows.
 * Mô tả lỗ hổng, mức ảnh hưởng và các bước tái hiện (PoC tối thiểu nếu có).
 
 Cam kết phản hồi: xác nhận đã nhận trong **5 ngày làm việc**; đánh giá và kế hoạch khắc phục trong **30 ngày**. Người báo cáo sẽ được ghi công (nếu đồng ý) khi công bố bản vá.
@@ -21,7 +21,7 @@ Cam kết phản hồi: xác nhận đã nhận trong **5 ngày làm việc**; �
 Mỗi bản phát hành kèm tệp `SHA256SUMS.txt` do quy trình CI tự tạo. Trước khi chạy, hãy kiểm tra mã băm trong PowerShell:
 
 ```powershell
-Get-FileHash .\tsudev-trafficmonitor_26.11.0901_x64_Lite.zip -Algorithm SHA256
+Get-FileHash .\tsutramon_<phiên bản>_windows-x64-setup.exe -Algorithm SHA256
 ```
 
 So sánh kết quả với dòng tương ứng trong `SHA256SUMS.txt`. Nếu không khớp, **không chạy** tệp và báo cho chúng tôi.

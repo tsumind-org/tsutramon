@@ -1,16 +1,20 @@
 # STATE.md - Trạng thái project
 
-> **Phiên kế tiếp:** đọc `docs/PLAN.md`. **Phase NB1 XONG 10/12/2026 (PR #149). Kế: Phase TM9** (hạn DP-0005: 18/12).
-> TM5 không còn (đã gỡ đăng nhập); TM7b còn chờ winget #477193 và email TM10. Bản Latest: 26.12.0101. Repo
-> `tsumind-org/tsutramon`. Deploy website: job `deploy` của workflow "Website"; từ máy chỉ khẩn cấp
-> `scripts/deploy-website.sh`. Việc khó đảo ngược (phát hành, xoá, đổi khoá) hỏi chủ dự án.
+> **Phiên kế tiếp:** đọc `docs/PLAN.md`. **Mã của CN1, HH1, VI1, WR1 đã vào `main` 24/12/2026 (PR #175), chưa phát hành.** Kế: thử thật
+> trên Windows, rồi phát hành bản kế (hỏi chủ dự án). Bản Latest: 26.12.0101. Repo `tsumind-org/tsutramon`. Deploy website: job `deploy`
+> của workflow "Website"; từ máy chỉ khẩn cấp `scripts/deploy-website.sh`. Việc khó đảo ngược (phát hành, xoá, đổi khoá) hỏi chủ dự án.
 
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
 > Quy trình: `.standards/docs/AGENT_PROTOCOL.md`.
 
 ## Chờ chủ dự án
 
-- 👤 TK1 secret CI `production`; TM1 scoop-bucket; VT arm64ec (Malwarebytes ticket 8706403) - chi tiết ở hàng đợi dưới.
+- 👤 **Thử thật bản mới**: Windows trên máy phát triển chặn exe chưa ký (Application Control), agent không chạy được app. Cần xem: modal cập nhật,
+  "Thoát" ở khay khi modal đang mở, huy hiệu khay, nhóm Ổ đĩa trong Cài đặt Chung, tự mở lại sau cập nhật; rồi điền
+  `update_gate.relaunch.device_check` (`app-integrity.json`, hạn 01/02/2027).
+- 👤 **Phát hành bản kế** (thẻ `v26.12.DDNN`, duyệt environment `release`).
+- 👤 **Ký mã bộ cài** (Authenticode): chưa ký nên SmartScreen cảnh báo, Application Control chặn. Cần chọn đường miễn phí hoặc chấp nhận.
+- Phiên tsumind: secret cho Environment `versions` (XD-0090), rồi mới gộp #173.
 
 ## Hàng đợi task (làm từ trên xuống)
 
@@ -62,6 +66,12 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 24/12/2026 - **Bộ cài .exe, chỉ x64** (ADR-0005, KN5R; chủ dự án uỷ quyền): Inno Setup theo người dùng, kèm DLL Visual C++, `tools/test_installer.ps1` cài
+  và mở app thật trên CI. Lúc phát hành: PR `scoop-bucket` bỏ `32bit`/`arm64` khỏi `tsutramon.json` (tệp không còn, autoupdate sẽ lỗi); nộp winget (DP-0006).
+- 24/12/2026 - **Dọn sau CN1**: codeql-action 4.39.7 (thay #159, #160, #161, #170); đưa 12 phiếu lên kho và điền kết quả (thay #163, #164);
+  bảy tệp `*_en-us.md` dẫn về website cho bản 26.12.0101 đang cài. Rà quét định kỳ: 0 bí mật lộ, 4 lỗ hổng `domutils` đã vá ở #175.
+- 24/12/2026 - **CN1, HH1, VI1, WR1, website đường dẫn chuẩn** (PR #175, làn C (deploy/updater/ký, cổng bản quyền), rà độc lập: opus, 2 lượt, ĐƯỢC
+  GỘP tại `ce22812` sau khi sửa 2 lỗi chặn): gộp một lần chuỗi #165-#169, #171, #172, #174. CI xanh trọn. Chưa thử giao diện trên Windows thật.
 - 10/12/2026 - **Khoá ký commit + deploy qua kho**: chủ dự án đăng ký Signing key `may-agent-ky-commit-20261210` trên `nguyentrangtinhsu` (repo ký bằng `~/.ssh/tsumind_ky_commit_ed25519`, ADR-0032 + XD-0049) ⇒ commit Verified; gộp #143 (DP-0004), #144 (`deploy-website.sh` nhận xác thực từ `tsu-kv chay`).
 - 10/12/2026 - **DP-0004 ĐÓNG**: chủ dự án thu hồi user token Cloudflare `tsutramon-cloudflare` (tầng 2 thừa từ PR #133); verify 401, xoá tệp `.env` + dòng sổ hạn; `deploy-website.sh --kiem` tầng 1 ĐẠT. Không nhập kho (tầng 0 + bó `cloudflare-tsumind-pages` trong kho đã đủ).
 - 10/12/2026 13:31 - **DP-0002 ĐÓNG**: chủ dự án đổi tên 3 ruleset (`main-protection`, `release-tags`, `release-tags-admin-only`; trước: `Bảo vệ main`, `Tag phát hành bất biến`, `Tag phát hành: chỉ quản trị tạo`), luật giữ nguyên.

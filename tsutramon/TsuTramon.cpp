@@ -1332,6 +1332,7 @@ BOOL CTsuTramonApp::InitInstance()
         if (lock.Held())
             UpdateInstall::RecoverInterrupted(m_module_dir);
     }
+    UpdateInstall::SyncInstalledVersion(m_module_dir, VERSION);
 #endif
 
     //Chuyển tự khởi động cùng Windows của các thế hệ tên cũ sang tên mới
