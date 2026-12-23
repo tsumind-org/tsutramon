@@ -13,7 +13,7 @@ Network speed, CPU and RAM monitor for Windows - the Vietnamese-localized, secur
 
 A [TsuMIND](https://tsumind.com) product. Product page: [tramon.tsumind.com](https://tramon.tsumind.com). Product class **C** (works offline, no account needed; the network is used only to check for updates, to look up your public IP when you ask for it and - if you choose to sign in to an optional TsuMIND account - to check TsuMIND Pro).
 
-**Free, open source, no ads, no accounts.** Supporting the author is voluntary and unlocks nothing: [tramon.tsumind.com/ung-ho](https://tramon.tsumind.com/ung-ho/).
+**Free, open source, no ads, no accounts.**
 
 **TsuTramon** monitors network speed and CPU/RAM/GPU/disk usage on Windows, with a floating window and an embedded display on the taskbar.
 
@@ -42,7 +42,7 @@ Details: [SECURITY.md](./SECURITY.md) (Vietnamese).
 
 ## Download
 
-* Releases: [Download page](https://tramon.tsumind.com/tai-ve/) or [GitHub Releases](https://github.com/tsumind-org/tsutramon/releases/latest). Each release includes `SHA256SUMS.txt` and a GitHub build provenance attestation - check the hash before running.
+* Releases: [Download page](https://tramon.tsumind.com/download/) or [GitHub Releases](https://github.com/tsumind-org/tsutramon/releases/latest). Each release includes `SHA256SUMS.txt` and a GitHub build provenance attestation - check the hash before running.
 * Packages are ready-to-run `.zip` files (`tsutramon_<version>_windows-<arch>.zip`; up to 26.11.1202: `tsudev-trafficmonitor_<version>_<arch>_Lite.zip`); there is no `-setup.exe` installer as in TsuMIND's VERSIONING naming template, and the architecture is `x64`, `x86` or `arm64ec` (named after the actual ARM64EC build instead of `arm64`).
 * The in-app update check only trusts **signed** version information. When you click **Yes**, the app downloads the package, checks its SHA-256 against the signed value, replaces its own files and reopens (releases after 26.12.0101); if anything fails, the version you are using is restored, and on a SHA-256 mismatch the package is deleted and an error is shown. Releases 26.11.0905 to 26.12.0101, or when the program folder is not writable: the verified package is saved to your Downloads folder for you to extract.
 * CI test builds: [Actions](https://github.com/tsumind-org/tsutramon/actions/workflows/build.yml) (GitHub sign-in required).

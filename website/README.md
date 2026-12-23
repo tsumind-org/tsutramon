@@ -10,6 +10,9 @@ host trên Cloudflare Pages (dự án `tsutramon`).
 * Thông tin bản phát hành (phiên bản, liên kết, SHA-256) lấy từ GitHub Releases lúc build.
 * Tài sản thương hiệu (`public/favicon*`, `apple-touch-icon.png`, `android-chrome-*`, `og-image.png`, `brand/`) sinh bằng
   `tools/brand/build_brand.py` từ ảnh gốc `assets/brand/source/`; không sửa tay. Trang dùng `<AnhThuongHieu>` (AVIF -> WebP -> PNG).
+* Đường dẫn cũ và nút tải `/tai/<thẻ>/<tệp>`: quy tắc ở `src/lib/chuyen-huong.mjs`, chạy trong `functions/_middleware.js`. Chỉ thêm, không xoá.
+* Trang không được lộ địa chỉ kho mã (PRODUCT_POLICY 3.10): đoạn chỉ dành cho người đọc trong repo bọc bằng `<!-- web:bo -->` ... `<!-- /web:bo -->`
+  (đặt dấu mở ở cuối dòng trước nếu dòng sau là mục danh sách). `check-dist.mjs` chặn nếu còn sót, và kiểm liên kết nội bộ, neo, sitemap, chuyển hướng.
 * Font Be Vietnam Pro tự host (SIL OFL 1.1), token màu sao nguyên văn từ `tsumind-standards/tokens/tokens.css`.
 * Header bảo mật (HSTS, CSP chặt, `X-Frame-Options: DENY`...) ở `public/_headers`; `security.txt` ở `public/.well-known/`.
   `scripts/check-dist.mjs` chạy sau mỗi lần build để kiểm tra title, `og:site_name`, canonical, độ dài mô tả và chặn CSS/JS nội tuyến.

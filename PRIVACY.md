@@ -20,7 +20,7 @@ hệ sinh thái TsuMIND: [tsumind.com/privacy](https://tsumind.com/privacy).
 | --- | --- | --- | --- |
 | GitHub: thông tin phiên bản có chữ ký (`version_signed.xml` + `.sig`) | Khi khởi động (tuỳ chọn "Tự động kiểm tra bản cập nhật mới") hoặc bấm "Kiểm tra phiên bản mới" | Không có dữ liệu của bạn (yêu cầu GET thông thường) | Số phiên bản, liên kết tải, SHA-256 - chỉ tin khi chữ ký hợp lệ |
 | GitHub: gói cập nhật `.zip` | Chỉ khi bạn đồng ý cập nhật | Không | Gói zip, chỉ dùng khi SHA-256 khớp |
-| Trang web (Trợ giúp, Nhật ký, Ủng hộ, Kho giao diện...) | Chỉ khi bạn bấm liên kết **và đồng ý** ở hộp thoại hiện địa chỉ | Mở trình duyệt mặc định của bạn | - |
+| Trang web (Trợ giúp, Nhật ký thay đổi, Kho giao diện...) | Chỉ khi bạn bấm liên kết **và đồng ý** ở hộp thoại hiện địa chỉ | Mở trình duyệt mặc định của bạn | - |
 
 **Chế độ ngoại tuyến hoàn toàn chặn mọi dòng trên** (trừ việc bạn tự bấm liên kết mở trình duyệt).
 
@@ -32,7 +32,8 @@ nhập trong Windows Credential Manager, hai tệp trạng thái Pro trong thư 
 
 ## Kiểm chứng
 
-Mã nguồn mở tại [tsumind-org/tsutramon](https://github.com/tsumind-org/tsutramon): đường mạng khai ở
-[`network-egress.json`](./network-egress.json) và được CI kiểm; quyết định ở
-[ADR-0003](./docs/adr/0003-du-lieu-o-thiet-bi-go-tai-khoan-pro.md). Cách kiểm bản tải về là bản thật:
+Mọi kết nối của ứng dụng được khai trong mã nguồn và kiểm tự động ở mỗi lần thay đổi.<!-- web:bo --> Mã nguồn mở tại
+[tsumind-org/tsutramon](https://github.com/tsumind-org/tsutramon): đường mạng khai ở
+[`network-egress.json`](./network-egress.json); quyết định ở
+[ADR-0003](./docs/adr/0003-du-lieu-o-thiet-bi-go-tai-khoan-pro.md).<!-- /web:bo --> Cách kiểm bản tải về là bản thật:
 [Bảo mật](./SECURITY.md).

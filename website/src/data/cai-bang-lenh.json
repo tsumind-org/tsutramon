@@ -1,9 +1,4 @@
 {
-  "nguon": {
-    "pkg": "https://pkg.tsudev.com/catalog.json",
-    "scoop": "https://raw.githubusercontent.com/tsumind-org/scoop-bucket/main/catalog.json",
-    "brew": "https://raw.githubusercontent.com/tsumind-org/homebrew-tap/main/catalog.json"
-  },
   "nhom": [
     {
       "heDieuHanh": "Windows",
@@ -15,8 +10,7 @@
             "scoop bucket add tsumind https://tsumind.com/git/scoop-bucket",
             "scoop install tsumind/tsutramon"
           ],
-          "lenhTao": [],
-          "nguon": "https://tsumind.com/git/scoop-bucket"
+          "lenhTao": []
         }
       ]
     }

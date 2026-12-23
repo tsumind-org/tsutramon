@@ -1,4 +1,4 @@
-// Chụp số liệu GitHub cho trang /ban-quyen/ (phiếu 20261125-BQ1): tác giả, đồng tác giả, contributors của repo gốc
+// Chụp số liệu GitHub cho trang /license/ (phiếu 20261125-BQ1): tác giả, đồng tác giả, contributors của repo gốc
 // TrafficMonitor + repo tsutramon, danh sách phiên bản (Release).
 //
 //   node scripts/ban-quyen-github.mjs           # tải, ghi src/data/ban-quyen.json + ảnh đại diện public/ban-quyen/anh/
@@ -20,7 +20,9 @@ const WEB = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(WEB, 'src', 'data', 'ban-quyen.json');
 const ANH = join(WEB, 'public', 'ban-quyen', 'anh');
 
+// GHLINK-MAY: gọi API chụp số liệu; tệp dữ liệu chỉ ghi TEN, không ghi địa chỉ kho (PRODUCT_POLICY 3.10)
 const REPO = 'tsumind-org/tsutramon';
+const TEN = 'TsuTramon';
 const REPO_GOC = 'zhongyang219/TrafficMonitor';
 const TAC_GIA_GOC = 'zhongyang219';
 /** Tài khoản GitHub của chủ dự án (TsuMIND) - hiện chung một chữ "Tác giả", không tính là contributor. */
@@ -69,7 +71,7 @@ const laNguoi = (c) => {
 
 async function contributors(repo) {
   const ds = await layHet(`https://api.github.com/repos/${repo}/contributors?per_page=100`);
-  return ds.map((c) => ({ login: String(c.login || ''), id: Number(c.id), type: c.type, commit: Number(c.contributions) || 0 }));
+  return ds.map((c) => ({ login: String(c.login || ''), id: Number(c.id), type: c.type, hoSo: String(c.html_url || ''), commit: Number(c.contributions) || 0 }));
 }
 
 /** Tên hiển thị trên hồ sơ GitHub (có thể trống). */
@@ -94,7 +96,6 @@ async function phienBan() {
       return {
         tag,
         ngay: ngayVN(r.published_at),
-        url: `https://github.com/${REPO}/releases/tag/${encodeURIComponent(tag)}`,
         moiNhat: tag === latest.tag_name,
         thuNghiem: Boolean(r.prerelease),
       };
@@ -132,17 +133,17 @@ async function main() {
     h.ten = await tenHienThi(login);
     h.anh = check ? '' : await taiAnh(h.id);
   }
-  const the = (c) => ({ login: c.login, ten: hoSo.get(c.login).ten, commit: c.commit, anh: hoSo.get(c.login).anh });
+  const the = (c) => ({ login: c.login, hoSo: c.hoSo, ten: hoSo.get(c.login).ten, commit: c.commit, anh: hoSo.get(c.login).anh });
 
   const noiDung = {
     nguon: `GitHub REST /repos/{owner}/{repo}/contributors + /releases; scripts/ban-quyen-github.mjs`,
-    tacGia: { ten: 'TsuMIND', repo: REPO, commit: chu.reduce((s, c) => s + c.commit, 0) },
+    tacGia: { ten: 'TsuMIND', repo: TEN, commit: chu.reduce((s, c) => s + c.commit, 0) },
     dongTacGia: { repo: REPO_GOC, ...the(tacGiaGoc) },
     // N trong "Author: TsuMIND + N Contributors" = mọi người KHÁC chủ dự án, đếm cả repo gốc (kể cả tác giả gốc).
     soContributors: hoSo.size,
     contributors: [
       { repo: REPO_GOC, ds: dongGopGoc.map(the) },
-      { repo: REPO, ds: dongGopMinh.map(the) },
+      { repo: TEN, ds: dongGopMinh.map(the) },
     ],
     phienBan: dsPhienBan,
   };

@@ -13,7 +13,7 @@ Theo dõi tốc độ mạng, CPU, RAM trên Windows - bản Việt hóa và gia
 
 Một sản phẩm của [TsuMIND](https://tsumind.com). Trang sản phẩm: [tramon.tsumind.com](https://tramon.tsumind.com). Hạng sản phẩm **C** (chạy ngoại tuyến, không tài khoản; mạng chỉ dùng để kiểm tra bản cập nhật).
 
-**Miễn phí, mã nguồn mở, không quảng cáo, không tài khoản.** Ủng hộ tác giả là tự nguyện và không mở khoá gì: [tramon.tsumind.com/ung-ho](https://tramon.tsumind.com/ung-ho/).
+**Miễn phí, mã nguồn mở, không quảng cáo, không tài khoản.**.
 
 **TsuTramon** là bản Việt hóa và gia cố bảo mật của TrafficMonitor - phần mềm giám sát tốc độ mạng, mức sử dụng CPU/RAM/GPU/ổ cứng trên Windows với cửa sổ nổi và hiển thị trực tiếp trên thanh tác vụ (Taskbar).
 
@@ -43,7 +43,7 @@ Chi tiết xem [SECURITY.md](./SECURITY.md).
 
 ## Tải về
 
-* Bản phát hành: [trang Tải về](https://tramon.tsumind.com/tai-ve/) hoặc [Releases](https://github.com/tsumind-org/tsutramon/releases/latest). Mỗi bản phát hành kèm tệp `SHA256SUMS.txt` và chứng thực nguồn gốc build - hãy đối chiếu mã băm trước khi chạy (xem [SECURITY.md](./SECURITY.md#kiểm-tra-tính-toàn-vẹn-tệp-tải-về)).
+* Bản phát hành: [trang Tải về](https://tramon.tsumind.com/download/) hoặc [Releases](https://github.com/tsumind-org/tsutramon/releases/latest). Mỗi bản phát hành kèm tệp `SHA256SUMS.txt` và chứng thực nguồn gốc build - hãy đối chiếu mã băm trước khi chạy (xem [SECURITY.md](./SECURITY.md#kiểm-tra-tính-toàn-vẹn-tệp-tải-về)).
 * Gói phát hành là tệp `.zip` giải nén là chạy (`tsutramon_<phiên bản>_windows-<kiến trúc>.zip`; bản ≤ 26.11.1202: `tsudev-trafficmonitor_<phiên bản>_<kiến trúc>_Lite.zip`), không có bộ cài `-setup.exe` như mẫu tên trong chuẩn VERSIONING của TsuMIND; kiến trúc là `x64`, `x86` hoặc `arm64ec` (ghi đúng kiểu build ARM64EC thay cho `arm64`).
 * Kiểm tra cập nhật trong ứng dụng chỉ tin thông tin phiên bản có **chữ ký số** (ECDSA P-256). Khi bạn bấm **Có**, ứng dụng tự tải gói, kiểm SHA-256 với giá trị đã ký, thay tệp chương trình rồi tự mở lại (bản sau 26.12.0101); lỗi giữa chừng thì trả lại bản đang dùng, SHA-256 lệch thì xóa gói và báo lỗi. Bản 26.11.0905 đến 26.12.0101, hoặc khi thư mục chương trình không ghi được: gói đã kiểm được lưu vào thư mục Tải về để bạn tự giải nén.
 * Bản build thử nghiệm: tab [Actions](https://github.com/tsumind-org/tsutramon/actions/workflows/build.yml) (cần đăng nhập GitHub).

@@ -7,6 +7,10 @@ Bản 26.11.1201-1202 mang tên **tsudev-trafficmonitor**, các bản trước �
 
 ## Chưa phát hành
 
+### Website
+* Đường dẫn trang đổi sang dạng chuẩn (`/download/`, `/docs/`, `/changelog/`, `/security/`, `/privacy/`, `/license/`); mọi đường dẫn cũ tự chuyển tới trang mới.
+* Thêm trang [Góp ý](https://tramon.tsumind.com/feedback/): báo lỗi, chia sẻ skin và plugin qua thư. Nút tải chạy trên chính tramon.tsumind.com.
+
 ### Cập nhật một chạm
 * Khi có bản mới, bấm Có là TsuTramon tự tải, kiểm SHA-256 theo thông tin phiên bản có chữ ký số, thay tệp chương trình rồi tự mở lại. Không cần giải nén tay; cấu hình, lịch sử, skin riêng và plugin được giữ nguyên.
 * Có lỗi giữa chừng thì bản đang dùng được trả lại như cũ. Thư mục chương trình không ghi được thì gói vẫn được tải về thư mục Tải về như trước.
@@ -41,7 +45,7 @@ Bản 26.11.1201-1202 mang tên **tsudev-trafficmonitor**, các bản trước �
 ### Khác
 * Sửa lỗi hộp thoại chọn tệp (nút Duyệt trong Tùy chọn) có thể làm ứng dụng không phản hồi trên Windows 11.
 * Liên kết trong ứng dụng (mã nguồn, báo lỗi, tài liệu) trỏ kho mã **tsumind-org/tsutramon**. Từ bản này, chứng thực build của gói phát hành mang tên `tsumind-org/tsutramon` (xem trang [Bảo mật](https://tramon.tsumind.com/security/)).
-* Website có trang [Bản quyền](https://tramon.tsumind.com/ban-quyen/): tác giả, đồng tác giả (tác giả gốc TrafficMonitor), người đóng góp và danh sách phiên bản.
+* Website có trang [Bản quyền](https://tramon.tsumind.com/license/): tác giả, đồng tác giả (tác giả gốc TrafficMonitor), người đóng góp và danh sách phiên bản.
 
 ## 26.11.2502 (25/11/2026)
 
@@ -135,7 +139,7 @@ Bản 26.11.1201-1202 mang tên **tsudev-trafficmonitor**, các bản trước �
 ### Bảo mật
 * Nâng thư viện đọc XML tinyxml2 lên 11.0.0 (trước là bản 9.0 chưa phát hành chính thức), vá CVE-2024-50614 và CVE-2024-50615: tệp `skin.xml` độc hại có thể làm ứng dụng dừng đột ngột.
 * Kiểm tra cập nhật chấp nhận liên kết tải từ cả địa chỉ cũ (`tsudev-tsudev`) và địa chỉ mới (`tsudev-org`) của kho mã; vẫn chỉ tin thông tin phiên bản có chữ ký hợp lệ.
-* Mỗi gói phát hành kèm SBOM chuẩn SPDX 2.3 (`*.spdx.json`) có chứng thực của GitHub (`gh attestation verify <tệp.zip> -R tsudev-org/tsudev-trafficmonitor --predicate-type https://spdx.dev/Document/v2.3`).
+* Mỗi gói phát hành kèm SBOM chuẩn SPDX 2.3 (`*.spdx.json`) có chứng thực của GitHub<!-- web:bo --> (`gh attestation verify <tệp.zip> -R tsudev-org/tsudev-trafficmonitor --predicate-type https://spdx.dev/Document/v2.3`)<!-- /web:bo -->.
 * Logic kiểm tra cập nhật có kiểm thử tự động, chạy thêm AddressSanitizer và fuzzing trong CI; CodeQL quét cả website, script và workflow.
 
 ### Kho mã

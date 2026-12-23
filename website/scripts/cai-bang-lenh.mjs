@@ -1,4 +1,4 @@
-// Sinh khối "Cài bằng lệnh" của trang /tai-ve/ LÚC BUILD từ catalog chính thức của các kho gói (phiếu 20261114-02).
+// Sinh khối "Cài bằng lệnh" của trang /download/ LÚC BUILD từ catalog chính thức của các kho gói (phiếu 20261114-02).
 //
 //   node scripts/cai-bang-lenh.mjs          # tải catalog, ghi src/data/cai-bang-lenh.json
 //
@@ -21,7 +21,9 @@ const SITE_CU = 'https://trafficmonitor.tsudev.com';
 const VAN_TAY_PKG = '388310F47FA8224D76C0A9C79745B6AF3EA33C74';
 const NGUON = {
   pkg: 'https://pkg.tsudev.com/catalog.json',
+  // GHLINK-MAY: tải danh mục kho gói lúc build, không hiện trên trang
   scoop: 'https://raw.githubusercontent.com/tsumind-org/scoop-bucket/main/catalog.json',
+  // GHLINK-MAY: tải danh mục kho gói lúc build, không hiện trên trang
   brew: 'https://raw.githubusercontent.com/tsumind-org/homebrew-tap/main/catalog.json',
 };
 
@@ -79,7 +81,6 @@ if (wingetCo) {
     kenh: 'winget',
     ghiChu: 'bộ cài, có sẵn trên Windows 10/11',
     lenh: [`winget install --id ${goiCauHinh.winget} -e`],
-    nguon: `https://github.com/microsoft/winget-pkgs/tree/master/${duong}`,
   });
 }
 for (const p of scoop.goi) {
@@ -88,12 +89,11 @@ for (const p of scoop.goi) {
     ghiChu: 'không cần quyền quản trị, tự chọn bản x64/x86/ARM64',
     lenh: [...(scoop.cat.setup || []), p.install],
     lenhTao: p.commands || [],
-    nguon: scoop.cat.bucket?.url || 'https://github.com/tsumind-org/scoop-bucket',
   });
 }
 if (windows.length) nhom.push({ heDieuHanh: 'Windows', kenh: windows });
 
-const mac = brew.goi.map((p) => ({ kenh: 'Homebrew', ghiChu: 'macOS', lenh: [p.install], nguon: brew.cat.tap?.url }));
+const mac = brew.goi.map((p) => ({ kenh: 'Homebrew', ghiChu: 'macOS', lenh: [p.install] }));
 if (mac.length) nhom.push({ heDieuHanh: 'macOS', kenh: mac });
 
 const linux = [];
@@ -103,7 +103,6 @@ for (const p of pkg.goi) {
     linux.push({
       kenh: k === 'apt' ? 'APT (Debian, Ubuntu)' : 'DNF (Fedora, RHEL)',
       lenh: [...(pkg.cat.setup?.[k] || []), p.install[k]],
-      nguon: 'https://pkg.tsudev.com',
     });
   }
 }
@@ -112,5 +111,5 @@ if (linux.length) nhom.push({ heDieuHanh: 'Linux', kenh: linux });
 if (!nhom.length) loi(`không kênh nào khớp homepage ${SITE} - kiểm packaging/package.json và catalog các kho`);
 
 mkdirSync(dirname(OUT), { recursive: true });
-writeFileSync(OUT, JSON.stringify({ nguon: NGUON, nhom }, null, 2) + '\n');
+writeFileSync(OUT, JSON.stringify({ nhom }, null, 2) + '\n');
 console.log(`[cai-bang-lenh] ${nhom.map((n) => `${n.heDieuHanh}: ${n.kenh.map((k) => k.kenh).join(', ')}`).join(' | ')}`);

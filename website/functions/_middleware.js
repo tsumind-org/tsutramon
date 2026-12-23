@@ -1,16 +1,12 @@
-// Tên miền cũ trafficmonitor.tsudev.com chuyển hướng 301 VĨNH VIỄN sang tramon.tsumind.com, giữ đường dẫn + truy vấn
-// (ADR-0001 mục 3.6). Cả hai tên miền gắn vào cùng dự án Cloudflare Pages; _redirects không lọc theo host nên dùng
-// middleware. KHÔNG gỡ: bản app <= 26.11.1202, README cũ, kết quả tìm kiếm còn trỏ tên miền cũ.
-const CU = 'trafficmonitor.tsudev.com';
-const MOI = 'tramon.tsumind.com';
+// Mọi chuyển hướng 301/302 của website; quy tắc và lý do ở src/lib/chuyen-huong.mjs. Dùng middleware vì _redirects không lọc theo
+// tên miền và không gộp được đổi tên miền + đổi đường dẫn vào một chặng.
+import { chuyenHuong } from '../src/lib/chuyen-huong.mjs';
 
 export async function onRequest({ request, next }) {
-  const url = new URL(request.url);
-  if (url.hostname === CU) {
-    url.hostname = MOI;
-    url.protocol = 'https:';
-    url.port = '';
-    return new Response(null, { status: 301, headers: { Location: url.toString(), 'Cache-Control': 'public, max-age=86400' } });
-  }
-  return next();
+  const ch = chuyenHuong(request.url);
+  if (!ch) return next();
+  return new Response(null, {
+    status: ch.status,
+    headers: { Location: ch.location, 'Cache-Control': ch.status === 301 ? 'public, max-age=86400' : 'no-store' },
+  });
 }

@@ -1,331 +1,377 @@
 {
-  "chupNgay": "01/12/2026",
+  "chupNgay": "23/12/2026",
   "nguon": "GitHub REST /repos/{owner}/{repo}/contributors + /releases; scripts/ban-quyen-github.mjs",
   "tacGia": {
     "ten": "TsuMIND",
-    "repo": "tsumind-org/tsutramon",
-    "commit": 111
+    "repo": "TsuTramon",
+    "commit": 134
   },
   "dongTacGia": {
     "repo": "zhongyang219/TrafficMonitor",
     "login": "zhongyang219",
+    "hoSo": "https://github.com/zhongyang219",
     "ten": "",
     "commit": 1155,
     "anh": "30562462.jpg"
   },
-  "soContributors": 53,
+  "soContributors": 52,
   "contributors": [
     {
       "repo": "zhongyang219/TrafficMonitor",
       "ds": [
         {
           "login": "BombaxCeiba",
+          "hoSo": "https://github.com/BombaxCeiba",
           "ten": "Dusk",
           "commit": 83,
           "anh": "31007907.jpg"
         },
         {
           "login": "Hiraeth-Wave",
+          "hoSo": "https://github.com/Hiraeth-Wave",
           "ten": "Hiraeth",
           "commit": 15,
           "anh": "151742581.png"
         },
         {
           "login": "josStorer",
+          "hoSo": "https://github.com/josStorer",
           "ten": "josc146",
           "commit": 13,
           "anh": "13366013.jpg"
         },
         {
           "login": "bovirus",
+          "hoSo": "https://github.com/bovirus",
           "ten": "",
           "commit": 11,
           "anh": "1262554.png"
         },
         {
           "login": "xgdgsc",
+          "hoSo": "https://github.com/xgdgsc",
           "ten": "",
           "commit": 10,
           "anh": "1189869.jpg"
         },
         {
           "login": "kulaLin",
+          "hoSo": "https://github.com/kulaLin",
           "ten": "",
           "commit": 7,
           "anh": "17091825.jpg"
         },
         {
           "login": "GZTimeWalker",
+          "hoSo": "https://github.com/GZTimeWalker",
           "ten": "GZTime",
           "commit": 6,
           "anh": "28180262.png"
         },
         {
           "login": "ksfreitas",
+          "hoSo": "https://github.com/ksfreitas",
           "ten": "Cássio Freitas",
           "commit": 6,
           "anh": "1704500.jpg"
         },
         {
           "login": "triqadafi",
+          "hoSo": "https://github.com/triqadafi",
           "ten": "Adin Okta Triqadafi",
           "commit": 6,
           "anh": "32867833.png"
         },
         {
           "login": "0nahid",
+          "hoSo": "https://github.com/0nahid",
           "ten": "Nahid Hassan Bulbul",
           "commit": 4,
           "anh": "41489906.png"
         },
         {
           "login": "bege10",
+          "hoSo": "https://github.com/bege10",
           "ten": "",
           "commit": 4,
           "anh": "1184237.jpg"
         },
         {
           "login": "bhz6344",
+          "hoSo": "https://github.com/bhz6344",
           "ten": "",
           "commit": 3,
           "anh": "12996236.jpg"
         },
         {
           "login": "frankfoxy",
+          "hoSo": "https://github.com/frankfoxy",
           "ten": "",
           "commit": 3,
           "anh": "7473093.png"
         },
         {
           "login": "Haojia521",
+          "hoSo": "https://github.com/Haojia521",
           "ten": "Haojia Yu",
           "commit": 3,
           "anh": "17401678.png"
         },
         {
           "login": "5idereal",
+          "hoSo": "https://github.com/5idereal",
           "ten": "",
           "commit": 2,
           "anh": "30827929.jpg"
         },
         {
           "login": "hberkayaktas",
+          "hoSo": "https://github.com/hberkayaktas",
           "ten": "Hami Berkay Aktaş",
           "commit": 2,
           "anh": "45573382.jpg"
         },
         {
           "login": "incorzz",
+          "hoSo": "https://github.com/incorzz",
           "ten": "",
           "commit": 2,
           "anh": "350679151.png"
         },
         {
           "login": "pasha-zzz",
+          "hoSo": "https://github.com/pasha-zzz",
           "ten": "",
           "commit": 2,
           "anh": "8224786.jpg"
         },
         {
           "login": "ukhwaja",
+          "hoSo": "https://github.com/ukhwaja",
           "ten": "Usman Khwaja",
           "commit": 2,
           "anh": "1133572.jpg"
         },
         {
           "login": "wzv5",
+          "hoSo": "https://github.com/wzv5",
           "ten": "",
           "commit": 2,
           "anh": "5294431.jpg"
         },
         {
           "login": "abiJellyFish",
+          "hoSo": "https://github.com/abiJellyFish",
           "ten": "",
           "commit": 1,
           "anh": "282807785.png"
         },
         {
           "login": "anderlli0053",
+          "hoSo": "https://github.com/anderlli0053",
           "ten": "Andrew Poženel",
           "commit": 1,
           "anh": "22171451.jpg"
         },
         {
           "login": "Arriv9l",
+          "hoSo": "https://github.com/Arriv9l",
           "ten": "",
           "commit": 1,
           "anh": "43286088.png"
         },
         {
           "login": "deftoner",
+          "hoSo": "https://github.com/deftoner",
           "ten": "Javier Bruno",
           "commit": 1,
           "anh": "5200414.jpg"
         },
         {
           "login": "EugeneWong2002",
+          "hoSo": "https://github.com/EugeneWong2002",
           "ten": "",
           "commit": 1,
           "anh": "101274342.jpg"
         },
         {
           "login": "felixonmars",
+          "hoSo": "https://github.com/felixonmars",
           "ten": "Felix Yan",
           "commit": 1,
           "anh": "1006477.jpg"
         },
         {
           "login": "jakubdriver",
+          "hoSo": "https://github.com/jakubdriver",
           "ten": "Jakub",
           "commit": 1,
           "anh": "43933312.jpg"
         },
         {
           "login": "jiangyi1985",
+          "hoSo": "https://github.com/jiangyi1985",
           "ten": "Ivan Jiang",
           "commit": 1,
           "anh": "11713383.jpg"
         },
         {
           "login": "JohnFowler58",
+          "hoSo": "https://github.com/JohnFowler58",
           "ten": "John Fowler",
           "commit": 1,
           "anh": "182429115.png"
         },
         {
           "login": "JunesuChoi",
+          "hoSo": "https://github.com/JunesuChoi",
           "ten": "TRSY",
           "commit": 1,
           "anh": "48346578.png"
         },
         {
           "login": "KevinZonda",
+          "hoSo": "https://github.com/KevinZonda",
           "ten": "Xiang Shi",
           "commit": 1,
           "anh": "33132228.jpg"
         },
         {
           "login": "lingyired",
+          "hoSo": "https://github.com/lingyired",
           "ten": "",
           "commit": 1,
           "anh": "804785.jpg"
         },
         {
           "login": "Linmson",
+          "hoSo": "https://github.com/Linmson",
           "ten": "",
           "commit": 1,
           "anh": "9434537.jpg"
         },
         {
           "login": "M52-A",
+          "hoSo": "https://github.com/M52-A",
           "ten": "",
           "commit": 1,
           "anh": "75481582.png"
         },
         {
           "login": "mhqschen",
+          "hoSo": "https://github.com/mhqschen",
           "ten": "",
           "commit": 1,
           "anh": "9138710.png"
         },
         {
-          "login": "mmtsd2026",
-          "ten": "mmtsd",
-          "commit": 1,
-          "anh": "29147728.jpg"
-        },
-        {
           "login": "mooondark",
+          "hoSo": "https://github.com/mooondark",
           "ten": "",
           "commit": 1,
           "anh": "40036185.png"
         },
         {
           "login": "nickname263",
+          "hoSo": "https://github.com/nickname263",
           "ten": "",
           "commit": 1,
           "anh": "8230375.png"
         },
         {
           "login": "ooker777",
+          "hoSo": "https://github.com/ooker777",
           "ten": "Ooker",
           "commit": 1,
           "anh": "6695517.jpg"
         },
         {
           "login": "podipod",
+          "hoSo": "https://github.com/podipod",
           "ten": "",
           "commit": 1,
           "anh": "35362368.jpg"
         },
         {
           "login": "qwertyue",
+          "hoSo": "https://github.com/qwertyue",
           "ten": "",
           "commit": 1,
           "anh": "55386398.png"
         },
         {
           "login": "sdttttt",
+          "hoSo": "https://github.com/sdttttt",
           "ten": "SoR",
           "commit": 1,
           "anh": "42728902.jpg"
         },
         {
           "login": "Shakil-Shahadat",
+          "hoSo": "https://github.com/Shakil-Shahadat",
           "ten": "Shakil Shahadat",
           "commit": 1,
           "anh": "8978625.jpg"
         },
         {
           "login": "shellqiqi",
+          "hoSo": "https://github.com/shellqiqi",
           "ten": "",
           "commit": 1,
           "anh": "16190456.jpg"
         },
         {
           "login": "wh201906",
+          "hoSo": "https://github.com/wh201906",
           "ten": "Self Not Found",
           "commit": 1,
           "anh": "62299611.png"
         },
         {
           "login": "wisdommen",
+          "hoSo": "https://github.com/wisdommen",
           "ten": "Ling Bao",
           "commit": 1,
           "anh": "41609381.jpg"
         },
         {
           "login": "Y-PLONI",
+          "hoSo": "https://github.com/Y-PLONI",
           "ten": "Y-Ploni",
           "commit": 1,
           "anh": "116633732.png"
         },
         {
           "login": "ymmt07039",
+          "hoSo": "https://github.com/ymmt07039",
           "ten": "",
           "commit": 1,
           "anh": "49381624.png"
         },
         {
           "login": "Yundi339",
+          "hoSo": "https://github.com/Yundi339",
           "ten": "",
           "commit": 1,
           "anh": "38252824.png"
         },
         {
           "login": "yzgyyang",
+          "hoSo": "https://github.com/yzgyyang",
           "ten": "Guangyuan Yang",
           "commit": 1,
           "anh": "16748524.jpg"
         },
         {
           "login": "zetaloop",
+          "hoSo": "https://github.com/zetaloop",
           "ten": "",
           "commit": 1,
           "anh": "36418285.jpg"
         },
         {
           "login": "zhtw2013",
+          "hoSo": "https://github.com/zhtw2013",
           "ten": "zhtw",
           "commit": 1,
           "anh": "9501406.jpg"
@@ -333,7 +379,7 @@
       ]
     },
     {
-      "repo": "tsumind-org/tsutramon",
+      "repo": "TsuTramon",
       "ds": []
     }
   ],
@@ -341,112 +387,96 @@
     {
       "tag": "v26.12.0101",
       "ngay": "01/12/2026",
-      "url": "https://github.com/tsumind-org/tsutramon/releases/tag/v26.12.0101",
       "moiNhat": true,
       "thuNghiem": false
     },
     {
       "tag": "v26.11.2502",
       "ngay": "25/11/2026",
-      "url": "https://github.com/tsumind-org/tsutramon/releases/tag/v26.11.2502",
       "moiNhat": false,
       "thuNghiem": false
     },
     {
       "tag": "v26.11.2501",
       "ngay": "25/11/2026",
-      "url": "https://github.com/tsumind-org/tsutramon/releases/tag/v26.11.2501",
       "moiNhat": false,
       "thuNghiem": false
     },
     {
       "tag": "v26.11.2401",
       "ngay": "24/11/2026",
-      "url": "https://github.com/tsumind-org/tsutramon/releases/tag/v26.11.2401",
       "moiNhat": false,
       "thuNghiem": false
     },
     {
       "tag": "V26.11.1202-vn",
       "ngay": "12/11/2026",
-      "url": "https://github.com/tsumind-org/tsutramon/releases/tag/V26.11.1202-vn",
       "moiNhat": false,
       "thuNghiem": false
     },
     {
       "tag": "V26.11.1201-vn",
       "ngay": "12/11/2026",
-      "url": "https://github.com/tsumind-org/tsutramon/releases/tag/V26.11.1201-vn",
       "moiNhat": false,
       "thuNghiem": false
     },
     {
       "tag": "V26.11.1001-vn",
       "ngay": "10/11/2026",
-      "url": "https://github.com/tsumind-org/tsutramon/releases/tag/V26.11.1001-vn",
       "moiNhat": false,
       "thuNghiem": false
     },
     {
       "tag": "V26.11.0905-vn",
       "ngay": "09/11/2026",
-      "url": "https://github.com/tsumind-org/tsutramon/releases/tag/V26.11.0905-vn",
       "moiNhat": false,
       "thuNghiem": false
     },
     {
       "tag": "V26.11.0904-vn",
       "ngay": "09/11/2026",
-      "url": "https://github.com/tsumind-org/tsutramon/releases/tag/V26.11.0904-vn",
       "moiNhat": false,
       "thuNghiem": false
     },
     {
       "tag": "V26.11.0902-vn",
       "ngay": "09/11/2026",
-      "url": "https://github.com/tsumind-org/tsutramon/releases/tag/V26.11.0902-vn",
       "moiNhat": false,
       "thuNghiem": false
     },
     {
       "tag": "V26.11.0901-vn",
       "ngay": "09/11/2026",
-      "url": "https://github.com/tsumind-org/tsutramon/releases/tag/V26.11.0901-vn",
       "moiNhat": false,
       "thuNghiem": false
     },
     {
       "tag": "V1.91-vn",
       "ngay": "09/11/2026",
-      "url": "https://github.com/tsumind-org/tsutramon/releases/tag/V1.91-vn",
       "moiNhat": false,
       "thuNghiem": false
     },
     {
       "tag": "V1.90-vn",
       "ngay": "09/11/2026",
-      "url": "https://github.com/tsumind-org/tsutramon/releases/tag/V1.90-vn",
       "moiNhat": false,
       "thuNghiem": false
     },
     {
       "tag": "V1.89-vn",
       "ngay": "09/11/2026",
-      "url": "https://github.com/tsumind-org/tsutramon/releases/tag/V1.89-vn",
       "moiNhat": false,
       "thuNghiem": false
     },
     {
       "tag": "V1.88-vn",
       "ngay": "09/11/2026",
-      "url": "https://github.com/tsumind-org/tsutramon/releases/tag/V1.88-vn",
       "moiNhat": false,
       "thuNghiem": false
     },
     {
       "tag": "V1.87-vn",
       "ngay": "09/11/2026",
-      "url": "https://github.com/tsumind-org/tsutramon/releases/tag/V1.87-vn",
       "moiNhat": false,
       "thuNghiem": false
     }

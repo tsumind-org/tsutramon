@@ -1,21 +1,21 @@
 ---
 // Khung trang tài liệu: menu bên trái + nội dung HTML sinh từ Markdown của repo.
 import Trang from '../layouts/Trang.astro';
-import { REPO_URL } from '../lib/noi-dung';
 
-interface Props { tieuDe: string; moTa: string; duongDan: string; html: string; nguon?: string }
-const { tieuDe, moTa, duongDan, html, nguon } = Astro.props;
+interface Props { tieuDe: string; moTa: string; duongDan: string; html: string }
+const { tieuDe, moTa, duongDan, html } = Astro.props;
 const MENU = [
-  { href: '/huong-dan/', ten: 'Tổng quan' },
-  { href: '/huong-dan/hoi-dap/', ten: 'Hỏi đáp' },
-  { href: '/huong-dan/kho-giao-dien/', ten: 'Kho giao diện' },
-  { href: '/huong-dan/tu-lam-giao-dien/', ten: 'Tự làm giao diện' },
-  { href: '/huong-dan/plugin/', ten: 'Plugin' },
-  { href: '/huong-dan/phat-trien-plugin/', ten: 'Phát triển plugin' },
-  { href: '/nhat-ky/', ten: 'Nhật ký cập nhật' },
-  { href: '/bao-mat/', ten: 'Bảo mật' },
-  { href: '/quyen-rieng-tu/', ten: 'Quyền riêng tư' },
-  { href: '/ban-quyen/', ten: 'Bản quyền' },
+  { href: '/docs/', ten: 'Tổng quan' },
+  { href: '/docs/faq/', ten: 'Hỏi đáp' },
+  { href: '/docs/skins/', ten: 'Kho giao diện' },
+  { href: '/docs/create-skin/', ten: 'Tự làm giao diện' },
+  { href: '/docs/plugins/', ten: 'Plugin' },
+  { href: '/docs/plugin-development/', ten: 'Phát triển plugin' },
+  { href: '/changelog/', ten: 'Nhật ký thay đổi' },
+  { href: '/security/', ten: 'Bảo mật' },
+  { href: '/privacy/', ten: 'Quyền riêng tư' },
+  { href: '/license/', ten: 'Giấy phép' },
+  { href: '/feedback/', ten: 'Góp ý' },
 ];
 ---
 <Trang tieuDe={tieuDe} moTa={moTa} duongDan={duongDan}>
@@ -29,7 +29,6 @@ const MENU = [
     <article class="van-ban">
       <Fragment set:html={html} />
       <slot />
-      {nguon && <p class="goi__ten">Nguồn trang: <a href={`${REPO_URL}/blob/main/${nguon}`} target="_blank" rel="noopener noreferrer">{nguon}</a> trên GitHub.</p>}
     </article>
   </div>
 </Trang>

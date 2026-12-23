@@ -149,7 +149,7 @@ Install the latest Microsoft Visual C++ Redistributable from Microsoft:
 
 A checkbox in **General Settings**. When it is on, TsuTramon **makes no connections on its own**: no update check. All monitoring keeps working. Links you click (and confirm) still open your browser; third-party plugins manage their own connections.
 
-With this mode on, **check for new versions yourself** on the [download page](https://tramon.tsumind.com/tai-ve/) so you do not miss security fixes.
+With this mode on, **check for new versions yourself** on the [download page](https://tramon.tsumind.com/download/) so you do not miss security fixes.
 
 ### Plugins
 
@@ -159,7 +159,7 @@ How to install plugins and troubleshoot them: [Plugins](./Plugin_en-us.md); writ
 
 ### How do I check that a download is genuine?
 
-Download only from [tramon.tsumind.com](https://tramon.tsumind.com/tai-ve/) or the repository's [Releases](https://github.com/tsumind-org/tsutramon/releases/latest). Compare the zip's SHA-256 with `SHA256SUMS.txt` (PowerShell: `Get-FileHash <file>.zip`); when updating from within the app (26.11.0905 and later), the app downloads the package itself and only saves it to your Downloads folder if its SHA-256 matches the signed version information; if it reports a SHA-256 mismatch, do not fetch the package another way - report it on GitHub Issues. Full steps, including build attestation: [SECURITY.md](./SECURITY.md).
+Download only from [tramon.tsumind.com](https://tramon.tsumind.com/download/) or the repository's [Releases](https://github.com/tsumind-org/tsutramon/releases/latest). Compare the zip's SHA-256 with `SHA256SUMS.txt` (PowerShell: `Get-FileHash <file>.zip`); when updating from within the app (26.11.0905 and later), the app downloads the package itself and only saves it to your Downloads folder if its SHA-256 matches the signed version information; if it reports a SHA-256 mismatch, do not fetch the package another way - report it on GitHub Issues. Full steps, including build attestation: [SECURITY.md](./SECURITY.md).
 
 ### The program crashes
 

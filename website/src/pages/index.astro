@@ -1,6 +1,6 @@
 ---
 import Trang from '../layouts/Trang.astro';
-import { banMoiNhat, REPO_URL } from '../lib/noi-dung';
+import { banMoiNhat } from '../lib/noi-dung';
 
 const ban = await banMoiNhat();
 const x64 = ban.goi.find((g) => g.kienTruc === 'x64');
@@ -15,7 +15,7 @@ const tinhNang = [
 ];
 const baoMat = [
   { t: 'Bản cập nhật có chữ ký', d: 'Thông tin phiên bản được ký ECDSA và xác minh trong ứng dụng; kèm SHA-256 của từng gói.' },
-  { t: 'Chứng thực nguồn gốc build', d: 'Mỗi gói được GitHub Actions build từ mã nguồn công khai và chứng thực, kiểm tra được bằng gh attestation verify.' },
+  { t: 'Chứng thực nguồn gốc build', d: 'Mỗi gói do máy build tự động dựng từ đúng mã nguồn của bản phát hành, kèm chứng thực và danh mục thành phần (SBOM).' },
   { t: 'Chỉ HTTPS, máy chủ cho phép', d: 'Mọi kết nối chỉ qua HTTPS tới danh sách máy chủ cố định, có giới hạn thời gian và kích thước.' },
   { t: 'Không tài khoản, không gửi dữ liệu', d: 'Ứng dụng không gửi dữ liệu nào của bạn; Chế độ ngoại tuyến hoàn toàn chặn cả việc kiểm tra bản cập nhật.' },
   { t: 'Gia cố tệp chương trình', d: 'Bật Control Flow Guard, ASLR, DEP, CET; chống nạp DLL giả mạo khi khởi động và khi nạp plugin.' },
@@ -30,7 +30,7 @@ const baoMat = [
         <p class="mo-dau__phu">TsuTramon hiện tốc độ mạng, mức dùng CPU, RAM ngay trên thanh tác vụ Windows. Nhẹ, miễn phí, mã nguồn mở và được gia cố bảo mật.</p>
         <div class="mo-dau__nut">
           {x64 && <a class="nut nut--chinh" href={x64.url}>Tải bản 64-bit (x64)</a>}
-          <a class="nut nut--phu" href="/tai-ve/">Bản khác và kiểm tra tệp</a>
+          <a class="nut nut--phu" href="/download/">Bản khác và kiểm tra tệp</a>
         </div>
         <p class="mo-dau__ghi-chu">Windows 10 và 11 · bản Lite, không cần quyền Quản trị viên · giải nén là chạy</p>
       </div>
@@ -96,7 +96,7 @@ const baoMat = [
   <section class="muc" aria-labelledby="bao-mat">
     <div class="khung">
       <h2 id="bao-mat">An toàn từ khâu build tới khâu cập nhật</h2>
-      <p class="muc__dan">Chi tiết và cách tự kiểm tra ở trang <a href="/bao-mat/">Bảo mật</a> và <a href="/quyen-rieng-tu/">Quyền riêng tư</a>.</p>
+      <p class="muc__dan">Chi tiết và cách tự kiểm tra ở trang <a href="/security/">Bảo mật</a> và <a href="/privacy/">Quyền riêng tư</a>.</p>
       <ul class="the-luoi">
         {baoMat.map((x) => <li class="the"><h3>{x.t}</h3><p>{x.d}</p></li>)}
       </ul>
@@ -105,11 +105,11 @@ const baoMat = [
 
   <section class="muc" aria-labelledby="nguon-goc">
     <div class="khung">
-      <h2 id="nguon-goc">Mã nguồn và giấy phép</h2>
-      <p class="muc__dan">TsuTramon là bản phái sinh của TrafficMonitor, phát hành theo giấy phép Anti 996; giấy phép và thông báo bản quyền bắt buộc có tại trang Bản quyền. Mã nguồn công khai tại <a href={REPO_URL} target="_blank" rel="noopener noreferrer">GitHub</a>. Hạng sản phẩm C theo quy ước TsuMIND: chạy ngoại tuyến, không tài khoản.</p>
+      <h2 id="nguon-goc">Nguồn gốc và giấy phép</h2>
+      <p class="muc__dan">TsuTramon là bản phái sinh của TrafficMonitor, phát hành theo giấy phép Anti 996; giấy phép và thông báo bản quyền bắt buộc có tại trang Giấy phép. Hạng sản phẩm C theo quy ước TsuMIND: chạy ngoại tuyến, không tài khoản.</p>
       <div class="mo-dau__nut">
-        <a class="nut nut--phu" href="/huong-dan/">Đọc hướng dẫn</a>
-        <a class="nut nut--phu" href="/ban-quyen/">Bản quyền</a>
+        <a class="nut nut--phu" href="/docs/">Đọc hướng dẫn</a>
+        <a class="nut nut--phu" href="/license/">Giấy phép</a>
       </div>
     </div>
   </section>

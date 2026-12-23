@@ -41,7 +41,7 @@ Releases 26.11.1201-1202 were called **tsudev-trafficmonitor** and earlier ones 
 ### Other
 * Fixed the file picker (Browse buttons in Options) that could make the app stop responding on Windows 11.
 * In-app links (source code, issues, documentation) point to the **tsumind-org/tsutramon** repository. From this release, build attestations of release packages carry the identity `tsumind-org/tsutramon` (see the [Security](https://tramon.tsumind.com/security/) page).
-* The website has a [Copyright](https://tramon.tsumind.com/ban-quyen/) page: author, co-author (the original TrafficMonitor author), contributors and the list of versions.
+* The website has a [Copyright](https://tramon.tsumind.com/license/) page: author, co-author (the original TrafficMonitor author), contributors and the list of versions.
 
 ## 26.11.2502 (25/11/2026)
 
