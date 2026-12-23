@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "product": "tsutramon",
+  "channels": [
+    "github",
+    "scoop"
+  ],
+  "platforms": [
+    "windows"
+  ],
+  "update_gate": {
+    "test": "tests/UpdateSecurityTests.cpp",
+    "silent_test": "tests/UpdateInstallTests.cpp",
+    "unofficial_test": {
+      "na": "Bản Windows chưa ký Authenticode (chi phí 0, SECURITY.md) nên chưa có cơ chế cục bộ để so chữ ký tệp chạy"
+    },
+    "relaunch": {
+      "test": "tests/UpdateInstallTests.cpp",
+      "device_check": ""
+    }
+  },
+  "legacy_mechanism": "https://github.com/tsumind-org/tsutramon/releases/latest/download/version_signed.xml",
+  "install_scope": "per-user",
+  "silent_update": true
+}

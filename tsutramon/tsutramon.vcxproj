@@ -868,6 +868,7 @@
     <ClInclude Include="TsuTramon.h" />
     <ClInclude Include="TsuTramonDlg.h" />
     <ClInclude Include="UpdateDownload.h" />
+    <ClInclude Include="UpdateInstall.h" />
     <ClInclude Include="EdgeDock.h" />
     <ClInclude Include="HistoryCsv.h" />
     <ClInclude Include="LegacyNames.h" />

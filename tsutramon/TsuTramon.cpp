@@ -8,6 +8,7 @@
 #include "TsuTramonDlg.h"
 #include "crashtool.h"
 #include "UpdateHelper.h"
+#include "UpdateInstall.h"
 #include "Test.h"
 #include "WIC.h"
 #include "auto_start_helper.h"
@@ -41,6 +42,29 @@ namespace
         return true;
     }
 
+    //Hộp thoại tiến độ của Windows, có nút Hủy; trả về nullptr nếu không tạo được (việc tải vẫn chạy)
+    IProgressDialog* StartUpdateProgress(const wstring& version, const wstring& link)
+    {
+        IProgressDialog* dialog = nullptr;
+        if (FAILED(CoCreateInstance(CLSID_ProgressDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&dialog))) || dialog == nullptr)
+            return nullptr;
+        CString line;
+        line.Format(CCommon::LoadText(IDS_UPDATE_DOWNLOADING), version.c_str());
+        dialog->SetTitle(CCommon::LoadText(IDS_UPDATE_DOWNLOAD_TITLE).GetString());
+        dialog->SetLine(1, line.GetString(), FALSE, nullptr);
+        dialog->SetLine(2, UpdateSecurity::SafeFileNameFromUrl(link).c_str(), TRUE, nullptr);
+        dialog->StartProgressDialog(nullptr, nullptr, PROGDLG_NORMAL | PROGDLG_AUTOTIME | PROGDLG_NOMINIMIZE, nullptr);
+        return dialog;
+    }
+
+    void StopUpdateProgress(IProgressDialog* dialog)
+    {
+        if (dialog == nullptr)
+            return;
+        dialog->StopProgressDialog();
+        dialog->Release();
+    }
+
     //Mở thư mục chứa tệp và chọn sẵn tệp bằng "explorer.exe /select,<tệp>" (đường dẫn tuyệt đối trong thư mục Windows).
     //Không dùng SHOpenFolderAndSelectItems: gọi từ luồng nền rồi CoUninitialize ngay thì cửa sổ thường không mở (thử 26.11.0905).
     void OpenFolderAndSelectFile(const wstring& path)
@@ -58,30 +82,77 @@ namespace
         ShellExecuteW(NULL, L"open", folder.c_str(), NULL, NULL, SW_SHOWNORMAL);
     }
 
+#ifdef WITHOUT_TEMPERATURE
+    //Cập nhật một chạm (UpdateInstall.h): tải vào thư mục tạm cạnh chương trình, kiểm, thay tệp rồi mở lại bản mới.
+    //Trả về false nếu không cài tại chỗ được (thư mục chỉ đọc, thiếu tar.exe...): nơi gọi dùng đường tải về Downloads.
+    //Chỉ bản Lite: gói phát hành là bản Lite, bản đầy đủ chạy quyền quản trị nên không tự thay tệp.
+    bool InstallUpdateInPlace(const wstring& version, const wstring& link, const wstring& sha256)
+    {
+        const wstring& app_dir = theApp.m_module_dir;
+        if (!UpdateInstall::PrepareWorkDir(app_dir))
+            return false;
+
+        HRESULT co_result = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
+        IProgressDialog* dialog = StartUpdateProgress(version, link);
+        wstring saved_path, actual_sha256;
+        UpdateDownload::Result download = CUpdateHelper::DownloadPackage(link, sha256, saved_path, actual_sha256, UpdateDownloadProgress, dialog,
+            UpdateInstall::WorkDir(app_dir));
+        UpdateInstall::Result install = UpdateInstall::Result::ExtractFailed;
+        if (download == UpdateDownload::Result::Ok)
+        {
+            install = UpdateInstall::Install(app_dir, saved_path.substr(saved_path.find_last_of(L'\\') + 1), version, sha256, VERSION, theApp.m_module_path);
+            if (theApp.m_debug_log)
+                CCommon::WriteLog((wstring(L"InstallUpdate: ") + UpdateInstall::ResultName(install)).c_str(), theApp.m_log_path.c_str());
+        }
+        StopUpdateProgress(dialog);
+        if (SUCCEEDED(co_result))
+            CoUninitialize();
+
+        if (download != UpdateDownload::Result::Ok)
+        {
+            UpdateInstall::RecoverInterrupted(app_dir);     //Chưa thay tệp nào: chỉ dọn thư mục tạm
+            if (download == UpdateDownload::Result::Cancelled)
+                return true;
+            if (download == UpdateDownload::Result::HashMismatch)
+            {
+                CString info;
+                info.Format(CCommon::LoadText(IDS_UPDATE_SHA256_MISMATCH), sha256.c_str(), actual_sha256.c_str());
+                AfxMessageBox(info, MB_OK | MB_ICONERROR);
+                return true;
+            }
+            return false;
+        }
+        if (install == UpdateInstall::Result::ExtractFailed)
+            return false;
+        if (install == UpdateInstall::Result::Ok)
+        {
+            if (UpdateInstall::LaunchNewVersion(app_dir + UpdateInstall::EXE_NAME, app_dir))
+            {
+                //Bản mới đang chờ tiến trình này thoát; thoát theo đường bình thường để cấu hình và lịch sử được lưu
+                if (theApp.m_pMainWnd != nullptr)
+                    ::PostMessage(theApp.m_pMainWnd->GetSafeHwnd(), WM_COMMAND, ID_APP_EXIT, 0);
+                return true;
+            }
+            UpdateInstall::Rollback(app_dir);
+        }
+        if (AfxMessageBox(CCommon::LoadText(IDS_UPDATE_INSTALL_FAILED), MB_YESNO | MB_ICONWARNING) == IDYES)
+            CCommon::OpenExternal(FORK_DOWNLOAD_PAGE_URL);
+        return true;
+    }
+#endif
+
     //Tự tải gói cập nhật, kiểm SHA-256 với giá trị trong thông tin phiên bản có chữ ký rồi lưu vào thư mục Downloads.
     //Chạy ở luồng kiểm tra cập nhật (luồng nền), không chặn giao diện; hộp thoại tiến độ có nút Hủy.
     //Trả về true nếu cần dùng đường dự phòng: mở liên kết tải trong trình duyệt (người dùng đã đồng ý).
     bool DownloadUpdatePackage(const wstring& version, const wstring& link, const wstring& sha256)
     {
         HRESULT co_result = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
-        IProgressDialog* dialog = nullptr;
-        if (SUCCEEDED(CoCreateInstance(CLSID_ProgressDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&dialog))) && dialog != nullptr)
-        {
-            CString line;
-            line.Format(CCommon::LoadText(IDS_UPDATE_DOWNLOADING), version.c_str());
-            dialog->SetTitle(CCommon::LoadText(IDS_UPDATE_DOWNLOAD_TITLE).GetString());
-            dialog->SetLine(1, line.GetString(), FALSE, nullptr);
-            dialog->SetLine(2, UpdateSecurity::SafeFileNameFromUrl(link).c_str(), TRUE, nullptr);
-            dialog->StartProgressDialog(nullptr, nullptr, PROGDLG_NORMAL | PROGDLG_AUTOTIME | PROGDLG_NOMINIMIZE, nullptr);
-        }
+        IProgressDialog* dialog = StartUpdateProgress(version, link);
 
         wstring saved_path, actual_sha256;
-        UpdateDownload::Result result = CUpdateHelper::DownloadPackage(link, sha256, saved_path, actual_sha256, UpdateDownloadProgress, dialog);
-        if (dialog != nullptr)
-        {
-            dialog->StopProgressDialog();
-            dialog->Release();
-        }
+        UpdateDownload::Result result = CUpdateHelper::DownloadPackage(link, sha256, saved_path, actual_sha256, UpdateDownloadProgress, dialog,
+            UpdateDownload::GetDownloadsFolder());
+        StopUpdateProgress(dialog);
 
         bool open_browser = false;
         CString info;
@@ -712,7 +783,21 @@ void CTsuTramonApp::CheckUpdate(bool message)
             //hoặc liên kết không phải gói .zip: dùng đường cũ (mở liên kết trong trình duyệt).
             bool open_browser = true;
             if (UpdateSecurity::IsSha256Hex(sha256) && !UpdateSecurity::SafeFileNameFromUrl(link).empty())
+            {
+#ifdef WITHOUT_TEMPERATURE
+                //Cài qua Scoop/winget thì trình quản lý gói giữ tệp: chỉ đưa lệnh, không tự ghi đè
+                if (UpdateInstall::IsPackageManaged(m_module_dir))
+                {
+                    info.Format(CCommon::LoadText(IDS_UPDATE_PACKAGE_MANAGED),
+                        UpdateInstall::IsScoopManaged(m_module_dir) ? L"scoop update tsutramon" : L"winget upgrade --id tsumind.TsuTramon");
+                    AfxMessageBox(info, MB_OK | MB_ICONINFORMATION);
+                    return;
+                }
+                if (InstallUpdateInPlace(version, link, sha256))
+                    return;
+#endif
                 open_browser = DownloadUpdatePackage(version, link, sha256);
+            }
             if (open_browser)
                 CCommon::OpenExternal(FORK_REPO_URL L"/releases/latest");      //Trang Releases ghim trong mã, không lấy liên kết từ bản kê
         }
@@ -1103,6 +1188,9 @@ BOOL CTsuTramonApp::InitInstance()
     //Bảo mật: chống DLL hijacking - giới hạn thứ tự tìm DLL ngay khi khởi động
     CCommon::HardenDllSearchOrder();
 
+    //Vừa được bản cũ mở sau khi cập nhật: chờ bản cũ lưu cấu hình và thoát trước khi đọc bất kỳ tệp nào
+    UpdateInstall::WaitForPreviousInstance(UpdateInstall::ParseWaitPid(__argc, __wargv));
+
     //Thay tên lớp mặc định của chương trình dạng hộp thoại
     WNDCLASS wc;
     ::GetClassInfo(AfxGetInstanceHandle(), _T("#32770"), &wc);       //Tên lớp mặc định của mọi hộp thoại MFC là #32770
@@ -1223,6 +1311,9 @@ BOOL CTsuTramonApp::InitInstance()
             return FALSE;
         }
     }
+
+    //Không còn bản nào khác đang chạy: dọn thư mục tạm của lần cập nhật trước, dở dang thì trả tệp cũ
+    UpdateInstall::RecoverInterrupted(m_module_dir);
 
     //Chuyển tự khởi động cùng Windows của các thế hệ tên cũ sang tên mới
     MigrateLegacyAutoRun();

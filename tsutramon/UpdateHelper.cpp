@@ -50,7 +50,7 @@ bool CUpdateHelper::VerifySignature(const std::string& data, const std::string& 
 }
 
 UpdateDownload::Result CUpdateHelper::DownloadPackage(const std::wstring& url, const std::wstring& expected_sha256,
-    std::wstring& saved_path, std::wstring& actual_sha256, UpdateDownload::ProgressFn progress, void* context)
+    std::wstring& saved_path, std::wstring& actual_sha256, UpdateDownload::ProgressFn progress, void* context, const std::wstring& dest_dir)
 {
     //Kiểm lại liên kết ngay trước khi tải (phòng thủ nhiều lớp)
     if (!IsTrustedDownloadUrl(url))
@@ -61,7 +61,7 @@ UpdateDownload::Result CUpdateHelper::DownloadPackage(const std::wstring& url, c
     options.context = context;
     std::wstring log;
     options.log = &log;
-    UpdateDownload::Result result = UpdateDownload::DownloadPackage(url, expected_sha256, UpdateDownload::GetDownloadsFolder(),
+    UpdateDownload::Result result = UpdateDownload::DownloadPackage(url, expected_sha256, dest_dir,
         options, saved_path, actual_sha256);
     if (theApp.m_debug_log)
     {

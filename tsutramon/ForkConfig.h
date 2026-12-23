@@ -71,6 +71,7 @@
 // thông tin chuyển khoản. Bản <= 26.11.2502 mở tramon.tsumind.com/ung-ho/, trang đó nay chỉ dẫn sang đây.
 #define TSUTRAMON_DONATE_URL        L"https://tsumind.com/ung-ho?app=tsutramon"
 #define FORK_PRODUCT_URL            L"https://tramon.tsumind.com"
+#define FORK_DOWNLOAD_PAGE_URL      L"https://tramon.tsumind.com/tai-ve/"
 
 // Ghi công thư viện bên thứ ba (hộp thoại Giới thiệu)
 #define THIRD_PARTY_LIBREHARDWAREMONITOR_URL L"https://github.com/LibreHardwareMonitor/LibreHardwareMonitor"

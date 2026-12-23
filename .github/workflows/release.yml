@@ -23,6 +23,26 @@ permissions:
   contents: read
 
 jobs:
+  kiem-thu-cap-nhat:
+    name: Bản cũ thấy và cài được bản mới (APP_INTEGRITY 8.1)
+    runs-on: windows-2022
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+          persist-credentials: false
+      - name: Kiểm thử bản kê đã ký, cập nhật một chạm, tự mở lại
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set VSDIR=%%i
+          call "%VSDIR%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
+          cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /sdl /I tsutramon tests\UpdateSecurityTests.cpp /Fe:UpdateSecurityTests.exe || exit /b 1
+          UpdateSecurityTests.exe tests\fixtures || exit /b 1
+          cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /sdl /I tsutramon tests\UpdateInstallTests.cpp /Fe:UpdateInstallTests.exe || exit /b 1
+          UpdateInstallTests.exe tests\fixtures
+
   build:
     name: Build ${{ matrix.arch }}
     runs-on: windows-2022   # Ghim VS 2022 (v143 + MFC); windows-latest dùng VS 2026 chưa có MFC cho v143
@@ -124,7 +144,7 @@ jobs:
 
   publish:
     name: Tạo GitHub Release
-    needs: build
+    needs: [build, kiem-thu-cap-nhat]
     runs-on: ubuntu-latest
     environment: release   # cần chủ dự án duyệt trước khi tạo Release (thiết lập ở Settings → Environments)
     permissions:
@@ -134,6 +154,9 @@ jobs:
         with:
           ref: ${{ github.event.inputs.tag || github.ref }}
           persist-credentials: false
+
+      - name: Cổng cài đặt + cập nhật một chạm (APP_INTEGRITY 8.1)
+        run: bash .standards/scripts/check-install-update.sh
 
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
         with:
