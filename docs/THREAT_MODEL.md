@@ -25,9 +25,9 @@ Cập nhật 24/12/2026 (ADR-0003, ADR-0004). Chi tiết biện pháp: [SECURITY
 | Rò dữ liệu người dùng | Không tài khoản, không telemetry; chỉ E1, E2 (`network-egress.json`); chế độ ngoại tuyến hoàn toàn | Plugin bên thứ ba |
 | Token cũ sót trên máy sau khi gỡ tài khoản | `LegacyAccountCleanup.h` xoá mỗi lần khởi động | Phiên trên máy chủ tự hết hạn |
 
-## 3. Rủi ro chấp nhận ở mức repo (cảnh báo OpenSSF Scorecard #7-#11)
+## 3. Rủi ro chấp nhận ở mức repo (cảnh báo Code scanning #7-#11, #13)
 
-Đây là điểm chấm cấu trúc, không phải lỗ hổng trong mã:
+#7-#11 là điểm chấm cấu trúc của OpenSSF Scorecard, không phải lỗ hổng trong mã:
 
 | Cảnh báo | Lý do không sửa được trong repo |
 | --- | --- |
@@ -36,3 +36,4 @@ Cập nhật 24/12/2026 (ADR-0003, ADR-0004). Chi tiết biện pháp: [SECURITY
 | #9 Maintained | Tính theo tuổi repo sau khi chuyển tổ chức |
 | #10 CodeReview | Như #7: không có người duyệt thứ hai |
 | #11 CIIBestPractices | Giấy phép Anti 996 không phải FLOSS nên không đăng ký được (phiếu 15-01) |
+| #13 `js/http-to-file-access` | `ban-quyen-github.mjs` lưu ảnh đại diện từ máy chủ cố định của GitHub: tên tệp là id số nguyên đã kiểm, tối đa 200 kB, chỉ nhận PNG/JPEG theo byte đầu; không chạy lúc build |
