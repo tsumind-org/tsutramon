@@ -27,7 +27,6 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Tiền tố URL được phép (chỉ HTTPS). So khớp theo tiền tố chuỗi, phân biệt hoa thường ở phần đường dẫn.
 ALLOWED_PREFIXES = [
-    "https://schema.org",   # từ vựng JSON-LD ở trang chủ, không phải liên kết
     # Sản phẩm
     "https://github.com/tsudev-org/tsudev-trafficmonitor",
     # Địa chỉ cũ trước khi chuyển sang Organization tsudev-org (11/2026), GitHub chuyển hướng.
@@ -174,6 +173,8 @@ def clean(url: str) -> str:
 
 
 def is_allowed(url: str) -> bool:
+    if url == "https://schema.org":     # từ vựng JSON-LD ở trang chủ, không phải liên kết
+        return True
     return any(url.startswith(p) for p in ALLOWED_PREFIXES)
 
 
