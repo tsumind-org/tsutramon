@@ -13,11 +13,14 @@
 //   4. Đổi từng tệp: tệp cũ chuyển vào thư mục lùi, tệp mới chuyển vào chỗ cũ (Windows cho đổi tên exe đang chạy).
 //      TsuTramon.exe đổi sau cùng. Lỗi giữa chừng thì hoàn tác toàn bộ.
 //   5. Mở bản mới kèm "--cho-thoat <pid>": bản mới chờ bản cũ thoát hẳn rồi mới chạy, và dọn thư mục tạm.
-// Mất điện giữa bước 4: lần mở sau RecoverInterrupted() trả lại các tệp cũ.
+// Mất điện giữa bước 4: lần mở sau RecoverInterrupted() trả lại các tệp cũ. TsuTramon.exe đã đổi nghĩa là mọi tệp đã đổi (nó luôn
+// sau cùng): khi đó chỉ dọn thư mục tạm, không trả tệp cũ đè lên bản mới đang chạy.
+// InstallLock: chỉ một tiến trình được cài hoặc khôi phục trong một thư mục, kể cả khác phiên Windows hay khác quyền.
 // Bản do Scoop/winget quản lý KHÔNG tự ghi đè (IsPackageManaged).
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
 #include <windows.h>
+#include <atomic>
 #include <string>
 #include <vector>
 #include "UpdateSecurity.h"
@@ -54,7 +57,7 @@ namespace UpdateInstall
     inline constexpr const wchar_t* EXE_NAME = L"TsuTramon.exe";
     inline constexpr const wchar_t* PACKAGE_ROOT = L"TsuTramon";            //Thư mục gốc trong gói zip
     inline constexpr const wchar_t* WAIT_ARGUMENT = L"--cho-thoat";
-    inline constexpr DWORD WAIT_PREVIOUS_MS = 30000;
+    inline constexpr DWORD WAIT_PREVIOUS_MS = 600000;     //Bản cũ có thể đang chờ người dùng đóng một hộp thoại; có trần phòng pid bị dùng lại
     inline constexpr size_t MAX_PACKAGE_FILES = 5000;
 
     //Mọi đường dẫn thư mục trong tệp này kết thúc bằng '\'
@@ -278,7 +281,26 @@ namespace UpdateInstall
             return _wcsnicmp(rel.c_str(), L"plugins\\", 8) == 0;
         }
 
-        //Trả lại mọi tệp trong thư mục lùi về chỗ cũ, ghi đè tệp mới đã đặt vào
+        //Đã thay đủ mọi tệp: có dấu, hoặc TsuTramon.exe (luôn đổi sau cùng) có mặt ở cả hai nơi
+        inline bool SwapCompleted(const std::wstring& app_dir)
+        {
+            return Exists(DoneMark(app_dir)) || (Exists(BackupDir(app_dir) + EXE_NAME) && Exists(app_dir + EXE_NAME));
+        }
+
+        inline bool CreateDoneMark(const std::wstring& app_dir)
+        {
+            HANDLE mark = CreateFileW(DoneMark(app_dir).c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
+            if (mark == INVALID_HANDLE_VALUE)
+                return false;
+            CloseHandle(mark);
+            return true;
+        }
+
+        //Đang đổi tệp: thoát ứng dụng lúc này sẽ để lại bản cài dở
+        inline std::atomic<bool> g_swapping{ false };
+
+        //Trả lại mọi tệp trong thư mục lùi về chỗ cũ, ghi đè tệp mới đã đặt vào. Install không bao giờ lùi tệp dữ liệu người dùng,
+        //nên tệp như vậy trong thư mục lùi là lạ: không chép ra.
         inline bool RestoreBackup(const std::wstring& app_dir)
         {
             const std::wstring backup = BackupDir(app_dir);
@@ -287,9 +309,17 @@ namespace UpdateInstall
             std::vector<std::wstring> files;
             if (!ListTree(backup, L"", files))
                 return false;
+            //Trả TsuTramon.exe trước: đứt giữa chừng thì SwapCompleted() vẫn thấy là chưa xong và lần sau trả tiếp
+            for (auto& rel : files)
+            {
+                if (_wcsicmp(rel.c_str(), EXE_NAME) == 0)
+                    std::swap(rel, files.front());
+            }
             bool ok = true;
             for (const auto& rel : files)
             {
+                if (IsUserDataFile(rel))
+                    continue;
                 if (!MakeParents(app_dir, rel) || !MoveWithRetry(backup + rel, app_dir + rel, MOVEFILE_REPLACE_EXISTING))
                     ok = false;
             }
@@ -307,7 +337,38 @@ namespace UpdateInstall
     inline bool IsPackageManaged(const std::wstring& app_dir)
     {
         const std::wstring lower = Detail::ToLower(app_dir);
-        return IsScoopManaged(app_dir) || lower.find(L"\\winget\\packages\\") != std::wstring::npos;
+        return IsScoopManaged(app_dir) || lower.find(L"\\winget\\packages\\") != std::wstring::npos
+            || lower.find(L"\\winget\\links\\") != std::wstring::npos;
+    }
+
+    //Giữ một tệp mở độc quyền trong thư mục chương trình suốt lúc cài hoặc khôi phục; Windows tự xoá tệp khi tiến trình kết thúc
+    class InstallLock
+    {
+    public:
+        explicit InstallLock(const std::wstring& app_dir)
+        {
+            m_file = CreateFileW((app_dir + L".tsutramon-cap-nhat.khoa").c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS,
+                FILE_ATTRIBUTE_HIDDEN | FILE_FLAG_DELETE_ON_CLOSE, nullptr);
+        }
+        ~InstallLock()
+        {
+            if (m_file != INVALID_HANDLE_VALUE)
+                CloseHandle(m_file);
+        }
+        InstallLock(const InstallLock&) = delete;
+        InstallLock& operator=(const InstallLock&) = delete;
+        //false: tiến trình khác đang giữ, hoặc thư mục không ghi được (khi đó cũng không có gì để cài hay khôi phục)
+        bool Held() const { return m_file != INVALID_HANDLE_VALUE; }
+
+    private:
+        HANDLE m_file{ INVALID_HANDLE_VALUE };
+    };
+
+    //Gọi trước khi thoát ứng dụng: chờ luồng cài đổi xong tệp (thường dưới một giây)
+    inline void WaitForSwap(DWORD timeout_ms = 15000)
+    {
+        for (DWORD waited = 0; Detail::g_swapping && waited < timeout_ms; waited += 50)
+            Sleep(50);
     }
 
     //Tạo thư mục tạm trống trong thư mục chương trình; false nếu không ghi được (nơi gọi dùng đường tải về Downloads)
@@ -320,7 +381,7 @@ namespace UpdateInstall
         {
             //Bản lùi của lần trước chưa trả xong thì không được xoá
             if (!Detail::IsRealDirectory(Detail::WithoutSlash(work))
-                || (Detail::Exists(Detail::WithoutSlash(Detail::BackupDir(app_dir))) && !Detail::Exists(Detail::DoneMark(app_dir))))
+                || (Detail::Exists(Detail::WithoutSlash(Detail::BackupDir(app_dir))) && !Detail::SwapCompleted(app_dir)))
                 return false;
             Detail::RemoveTree(work);
         }
@@ -337,17 +398,32 @@ namespace UpdateInstall
         const std::wstring work = WorkDir(app_dir);
         if (app_dir.empty() || !Detail::IsRealDirectory(Detail::WithoutSlash(work)))
             return true;
-        if (!Detail::Exists(Detail::DoneMark(app_dir)) && !Detail::RestoreBackup(app_dir))
+        if (Detail::SwapCompleted(app_dir))
+        {
+            //Đặt dấu trước rồi dọn thư mục lùi: còn sót tệp nào (diệt virus đang giữ) thì lần sau vẫn biết là đã xong
+            const std::wstring backup = Detail::BackupDir(app_dir);
+            if (!Detail::Exists(Detail::DoneMark(app_dir)) && !Detail::CreateDoneMark(app_dir))
+                return false;
+            for (int attempt = 0; attempt < 5 && Detail::Exists(Detail::WithoutSlash(backup)) && !Detail::RemoveTree(backup); attempt++)
+                Sleep(100);
+            if (Detail::Exists(Detail::WithoutSlash(backup)))
+                return true;
+        }
+        else if (!Detail::RestoreBackup(app_dir))
+        {
             return false;
+        }
         Detail::RemoveTree(work);
         return true;
     }
 
-    //Hoàn tác một lần cài đã xong (dùng khi không mở được bản mới)
+    //Hoàn tác một lần cài đã xong (dùng khi không mở được bản mới, nên TsuTramon.exe mới không bị giữ)
     inline bool Rollback(const std::wstring& app_dir)
     {
-        DeleteFileW(Detail::DoneMark(app_dir).c_str());
-        return RecoverInterrupted(app_dir);
+        if (!Detail::RestoreBackup(app_dir))
+            return false;
+        Detail::RemoveTree(WorkDir(app_dir));
+        return true;
     }
 
     //Cài gói work_dir\zip_name vào app_dir. signed_version, signed_sha256: từ version_signed.xml đã kiểm chữ ký.
@@ -405,8 +481,13 @@ namespace UpdateInstall
                 break;
             }
         }
+        //Chuyển exe mới ra cạnh trước: phần chờ diệt virus nhả tệp nằm ở đây, nên lúc đổi exe chỉ còn hai lần đổi tên liền nhau
+        const std::wstring ready_exe = work + EXE_NAME;
+        if (!MoveWithRetry(new_exe, ready_exe))
+            return fail(Result::SwapFailed);
         std::vector<std::wstring> added;    //Tệp mới không có bản cũ: hoàn tác là xoá
         bool ok = true;
+        g_swapping = true;
         for (const auto& rel : files)
         {
             const std::wstring target = app_dir + rel;
@@ -414,25 +495,21 @@ namespace UpdateInstall
                 ok = MakeParents(backup, rel) && MoveWithRetry(target, backup + rel);
             else
                 added.push_back(rel);
-            ok = ok && MakeParents(app_dir, rel) && MoveWithRetry(source + rel, target);
+            ok = ok && MakeParents(app_dir, rel) && MoveWithRetry(&rel == &files.back() ? ready_exe : source + rel, target);
             if (!ok)
                 break;
         }
-        if (ok)
-        {
-            HANDLE mark = CreateFileW(DoneMark(app_dir).c_str(), GENERIC_WRITE, 0, nullptr, CREATE_ALWAYS, FILE_ATTRIBUTE_NORMAL, nullptr);
-            ok = mark != INVALID_HANDLE_VALUE;
-            if (ok)
-                CloseHandle(mark);
-        }
+        ok = ok && CreateDoneMark(app_dir);
         if (!ok)
         {
             for (const auto& rel : added)
                 DeleteFileW((app_dir + rel).c_str());
             if (RestoreBackup(app_dir))
                 RemoveTree(work);
+            g_swapping = false;
             return Result::SwapFailed;
         }
+        g_swapping = false;
         return Result::Ok;
     }
 

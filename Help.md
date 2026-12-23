@@ -160,7 +160,11 @@ Cách cài plugin và khắc phục sự cố: trang [Plugin](./Plugin.md); tự
 
 ### Làm sao biết tệp tải về là bản thật?
 
+<<<<<<< HEAD
 Chỉ tải từ [tramon.tsumind.com](https://tramon.tsumind.com/download/) hoặc cài bằng Scoop. Đối chiếu SHA-256 của tệp zip với `SHA256SUMS.txt` (PowerShell: `Get-FileHash <tệp>.zip`); khi cập nhật trong ứng dụng, gói chỉ được dùng khi SHA-256 khớp thông tin phiên bản có chữ ký; nếu báo SHA-256 không khớp, đừng tải lại bằng cách khác mà hãy [báo cho chúng tôi](https://tramon.tsumind.com/feedback/). Các bước đầy đủ: [SECURITY.md](./SECURITY.md).
+=======
+Chỉ tải từ [tramon.tsumind.com](https://tramon.tsumind.com/tai-ve/) hoặc [Releases](https://github.com/tsumind-org/tsutramon/releases/latest) của repo. Đối chiếu SHA-256 của tệp zip với `SHA256SUMS.txt` (PowerShell: `Get-FileHash <tệp>.zip`); khi cập nhật trong ứng dụng (từ 26.11.0905), ứng dụng tự tải gói và chỉ dùng khi SHA-256 khớp thông tin phiên bản có chữ ký; nếu báo SHA-256 không khớp, đừng tải lại bằng cách khác mà hãy báo qua GitHub Issues. Các bước đầy đủ, gồm chứng thực build: [SECURITY.md](./SECURITY.md).
+>>>>>>> feat/cn1-cai-dat-cap-nhat-mot-cham
 
 ### Chương trình bị đóng đột ngột (crash)
 

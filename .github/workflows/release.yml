@@ -1,4 +1,4 @@
-# Phát hành: khi đẩy thẻ v26.11.DDNN (khuôn V1, VERSIONING 2.2; thẻ cũ V*-vn vẫn nhận để dựng lại bản cũ), build bản Lite cho 3 nền tảng, đóng gói zip,
+# Phát hành: khi đẩy thẻ v26.11.DDNN (khuôn V1, VERSIONING 2.2; thẻ trước 26.12.0101 không dựng lại được: thiếu tệp kiểm thử cập nhật), build bản Lite cho 3 nền tảng, đóng gói zip,
 # tạo SHA256SUMS.txt, chứng thực nguồn gốc build (provenance) và tạo GitHub Release.
 #
 # Quy trình phát hành:
@@ -82,6 +82,12 @@ jobs:
           "version=$($Matches[1])" >> $env:GITHUB_OUTPUT
           "moi=$($moi.ToString().ToLower())" >> $env:GITHUB_OUTPUT
 
+      - name: Phiên bản trong mã khớp thẻ
+        shell: bash
+        env:
+          VERSION: ${{ steps.ver.outputs.version }}
+        run: python -I -X utf8 tools/check_version.py --version "$VERSION"
+
       - name: Build
         run: msbuild tsutramon_Lite.sln -m -p:Configuration="Release (lite)" -p:Platform=${{ matrix.platform }} -p:PlatformToolset=v143
 
@@ -100,6 +106,18 @@ jobs:
           $zipCu = ""
           if ($name -ne $cu) { $zipCu = "$cu.zip"; Copy-Item $zip $zipCu }
           "zip_cu=$zipCu" >> $env:GITHUB_OUTPUT
+
+      - name: Cài thử gói vừa dựng đè lên bản đã phát hành (UpdateInstall.h)
+        if: matrix.arch == 'x64'
+        shell: cmd
+        env:
+          ZIP: ${{ steps.pkg.outputs.zip }}
+          VERSION: ${{ steps.ver.outputs.version }}
+        run: |
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set VSDIR=%%i
+          call "%VSDIR%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
+          cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /sdl /I tsutramon tests\UpdateInstallTests.cpp /Fe:%RUNNER_TEMP%\UpdateInstallTests.exe /Fo:%RUNNER_TEMP%\ || exit /b 1
+          %RUNNER_TEMP%\UpdateInstallTests.exe tests\fixtures "%ZIP%" %VERSION%
 
       - name: Chứng thực nguồn gốc build
         # Artifact attestation miễn phí cho repo công khai; repo riêng tư cần GitHub Enterprise Cloud

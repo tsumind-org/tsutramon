@@ -195,6 +195,8 @@ static void TestFailureHandling()
     CHECK(StagePackage(L"moi.zip"));
     CHECK(RunInstall() == Result::Ok);
     CHECK(DeleteFileW(UpdateInstall::Detail::DoneMark(g_app).c_str()) != FALSE);
+    CHECK(MoveFileExW((UpdateInstall::Detail::BackupDir(g_app) + UpdateInstall::EXE_NAME).c_str(), (g_app + UpdateInstall::EXE_NAME).c_str(),
+        MOVEFILE_REPLACE_EXISTING) != FALSE);           //đúng trạng thái ngay trước khi đổi exe (tệp đổi sau cùng)
     CHECK(!UpdateInstall::PrepareWorkDir(g_app));       //không được xoá bản lùi chưa trả
     CHECK(UpdateInstall::RecoverInterrupted(g_app));
     CheckUntouched();
@@ -210,10 +212,88 @@ static void TestFailureHandling()
     HMODULE image = LoadLibraryExW((g_app + UpdateInstall::EXE_NAME).c_str(), nullptr, DONT_RESOLVE_DLL_REFERENCES);    //giữ ảnh như tiến trình đang chạy
     CHECK(image != nullptr);
     CHECK(RunInstall() == Result::Ok);
+    if (image != nullptr)
+        FreeLibrary(image);     //trước khi đọc phiên bản: GetFileVersionInfo theo đường dẫn trả thông tin của mô-đun đang nạp
     CHECK(VersionOf(g_app + UpdateInstall::EXE_NAME) == L"26.12.101.0");
+    CHECK(UpdateInstall::RecoverInterrupted(g_app));
+}
+
+//Bản mới đang chạy (exe đang được nạp) là tiến trình gọi RecoverInterrupted: không được trả tệp cũ đè lên nó
+static void TestRecoverWhileNewVersionRuns()
+{
+    const std::wstring exe = g_app + UpdateInstall::EXE_NAME;
+    const std::wstring backup = UpdateInstall::Detail::BackupDir(g_app);
+    const std::wstring work = UpdateInstall::Detail::WithoutSlash(UpdateInstall::WorkDir(g_app));
+
+    std::wcout << L"Chet sau khi doi exe, truoc khi dat dau\n";
+    CHECK(FreshInstall());
+    CHECK(StagePackage(L"moi.zip"));
+    CHECK(RunInstall() == Result::Ok);
+    const std::string new_readme = ReadText(g_app + L"README.md");
+    CHECK(ReadText(backup + L"README.md") != new_readme);
+    CHECK(DeleteFileW(UpdateInstall::Detail::DoneMark(g_app).c_str()) != FALSE);
+    HMODULE image = LoadLibraryExW(exe.c_str(), nullptr, DONT_RESOLVE_DLL_REFERENCES);
+    CHECK(image != nullptr);
+    CHECK(UpdateInstall::RecoverInterrupted(g_app));
     if (image != nullptr)
         FreeLibrary(image);
+    CHECK(VersionOf(exe) == L"26.12.101.0");
+    CHECK(ReadText(g_app + L"README.md") == new_readme);
+    CHECK(!Exists(work));
+    CheckUserData();
+
+    std::wcout << L"Tep trong ban lui bi giu luc don\n";
+    CHECK(FreshInstall());
+    CHECK(StagePackage(L"moi.zip"));
+    CHECK(RunInstall() == Result::Ok);
+    HANDLE locked = CreateFileW((backup + L"README.md").c_str(), GENERIC_READ, 0, nullptr, OPEN_EXISTING, 0, nullptr);
+    CHECK(locked != INVALID_HANDLE_VALUE);
     CHECK(UpdateInstall::RecoverInterrupted(g_app));
+    CHECK(Exists(backup + L"README.md"));
+    CHECK(Exists(UpdateInstall::Detail::DoneMark(g_app)));
+    CHECK(UpdateInstall::RecoverInterrupted(g_app));    //lần mở sau, tệp vẫn bị giữ: vẫn không trả tệp cũ
+    CHECK(ReadText(g_app + L"README.md") == new_readme);
+    CloseHandle(locked);
+    CHECK(UpdateInstall::PrepareWorkDir(g_app));        //lần cập nhật kế không bị khoá
+    CHECK(UpdateInstall::RecoverInterrupted(g_app));
+    CHECK(!Exists(work));
+    CHECK(VersionOf(exe) == L"26.12.101.0");
+
+    std::wcout << L"Khoa thu muc\n";
+    {
+        UpdateInstall::InstallLock first(g_app);
+        UpdateInstall::InstallLock second(g_app);
+        CHECK(first.Held());
+        CHECK(!second.Held());
+    }
+    CHECK(UpdateInstall::InstallLock(g_app).Held());
+    CHECK(!Exists(g_app + L".tsutramon-cap-nhat.khoa"));
+
+    std::wcout << L"Tep du lieu nguoi dung la trong ban lui: khong chep ra\n";
+    CHECK(FreshInstall());
+    CHECK(UpdateInstall::PrepareWorkDir(g_app));
+    CHECK(CreateDirectoryW(UpdateInstall::Detail::WithoutSlash(backup).c_str(), nullptr) != FALSE);
+    CHECK(CreateDirectoryW((backup + L"plugins").c_str(), nullptr) != FALSE);
+    WriteText(backup + L"plugins\\la.dll", "la");
+    CHECK(UpdateInstall::RecoverInterrupted(g_app));
+    CHECK(!Exists(g_app + L"plugins\\la.dll"));
+    CheckUntouched();
+}
+
+//Cổng phát hành: cài gói VỪA DỰNG đè lên bản đã phát hành (release.yml, job build x64)
+static void TestBuiltPackage(const std::wstring& zip, const wchar_t* version)
+{
+    std::wcout << L"Goi vua dung\n";
+    std::ifstream file(zip.c_str(), std::ios::binary);
+    const std::string bytes((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
+    CHECK(!bytes.empty());
+    CHECK(CopyFileW(zip.c_str(), (g_root + L"vua-dung.zip").c_str(), FALSE) != FALSE);
+    CHECK(FreshInstall());
+    CHECK(StagePackage(L"vua-dung.zip"));
+    CHECK(RunInstall(version, UpdateSecurity::Sha256Hex(bytes.data(), bytes.size()).c_str()) == Result::Ok);
+    CHECK(UpdateSecurity::CompareVersion(VersionOf(g_app + UpdateInstall::EXE_NAME), version) == 0);
+    CHECK(UpdateInstall::RecoverInterrupted(g_app));
+    CheckUserData();
 }
 
 static void TestPackageManaged()
@@ -221,6 +301,7 @@ static void TestPackageManaged()
     CHECK(UpdateInstall::IsScoopManaged(L"C:\\Users\\a\\scoop\\apps\\tsutramon\\current\\TsuTramon\\"));
     CHECK(UpdateInstall::IsPackageManaged(L"D:\\Scoop\\Apps\\tsutramon\\26.12.0101\\"));
     CHECK(UpdateInstall::IsPackageManaged(L"C:\\Users\\a\\AppData\\Local\\Microsoft\\WinGet\\Packages\\tsumind.TsuTramon\\"));
+    CHECK(UpdateInstall::IsPackageManaged(L"C:\\Users\\a\\AppData\\Local\\Microsoft\\WinGet\\Links\\"));
     CHECK(!UpdateInstall::IsPackageManaged(L"C:\\Users\\a\\TsuTramon\\"));
     CHECK(!UpdateInstall::PrepareWorkDir(L""));
     CHECK(!UpdateInstall::PrepareWorkDir(g_root + L"khong-co\\"));
@@ -286,6 +367,9 @@ int wmain(int argc, wchar_t** argv)
     {
         TestSixCases(argc > 1 ? argv[1] : L"tests\\fixtures");
         TestFailureHandling();
+        TestRecoverWhileNewVersionRuns();
+        if (argc > 3)
+            TestBuiltPackage(argv[2], argv[3]);
         TestPackageManaged();
         TestRelaunch(self);
     }

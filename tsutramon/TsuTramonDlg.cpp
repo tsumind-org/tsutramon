@@ -5,6 +5,7 @@
 #include "stdafx.h"
 #include "TsuTramon.h"
 #include "TsuTramonDlg.h"
+#include "UpdateInstall.h"
 #include "afxdialogex.h"
 #include "Test.h"
 #include "PluginManagerDlg.h"
@@ -2272,6 +2273,7 @@ void CTsuTramonDlg::OnTransparency40()
 void CTsuTramonDlg::OnClose()
 {
     // TODO: Thêm mã xử lý thông điệp và/hoặc gọi giá trị mặc định tại đây
+    UpdateInstall::WaitForSwap();       //Không thoát giữa lúc đang thay tệp chương trình
     theApp.m_cannot_save_config_warning = true;
     theApp.m_cannot_save_global_config_warning = true;
     theApp.SaveConfig();    //Lưu thiết lập vào tệp ini trước khi thoát
@@ -2910,7 +2912,7 @@ BOOL CTsuTramonDlg::OnQueryEndSession()
     if (!CDialog::OnQueryEndSession())
         return FALSE;
 
-    // TODO:  Thêm mã chuyên biệt xử lý truy vấn kết thúc phiên tại đây
+    UpdateInstall::WaitForSwap(4000);   //Windows chờ tối đa 5 giây
     theApp.SaveConfig();
     theApp.SaveGlobalConfig();
     SaveHistoryTrafficFull();  // Khi tắt máy thì dùng lưu đầy đủ, đảm bảo mọi dữ liệu đều được lưu

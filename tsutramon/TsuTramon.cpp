@@ -89,7 +89,11 @@ namespace
     bool InstallUpdateInPlace(const wstring& version, const wstring& link, const wstring& sha256)
     {
         const wstring& app_dir = theApp.m_module_dir;
-        if (!UpdateInstall::PrepareWorkDir(app_dir))
+        //Người dùng đã đổi tên exe: gói mới sẽ nằm cạnh exe cũ thay vì thay nó
+        if (_wcsicmp(theApp.m_module_path.c_str(), (app_dir + UpdateInstall::EXE_NAME).c_str()) != 0)
+            return false;
+        UpdateInstall::InstallLock lock(app_dir);
+        if (!lock.Held() || !UpdateInstall::PrepareWorkDir(app_dir))
             return false;
 
         HRESULT co_result = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
@@ -1312,8 +1316,15 @@ BOOL CTsuTramonApp::InitInstance()
         }
     }
 
-    //Không còn bản nào khác đang chạy: dọn thư mục tạm của lần cập nhật trước, dở dang thì trả tệp cũ
-    UpdateInstall::RecoverInterrupted(m_module_dir);
+#ifdef WITHOUT_TEMPERATURE
+    //Dọn thư mục tạm của lần cập nhật trước, dở dang thì trả tệp cũ. Chỉ khi chắc chắn là bản duy nhất: giữ được mutex và khoá thư mục.
+    if (hMutex != NULL)
+    {
+        UpdateInstall::InstallLock lock(m_module_dir);
+        if (lock.Held())
+            UpdateInstall::RecoverInterrupted(m_module_dir);
+    }
+#endif
 
     //Chuyển tự khởi động cùng Windows của các thế hệ tên cũ sang tên mới
     MigrateLegacyAutoRun();
