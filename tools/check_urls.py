@@ -66,6 +66,7 @@ ALLOWED_PREFIXES = [
     # Ghi công thư viện bên thứ ba
     "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor",
     "https://github.com/leethomason/tinyxml2",
+    "https://github.com/zhongyang219/TrafficMonitor",   # ghi công dự án gốc (trang /license/)
     # Tra cứu IP công cộng
     # Tài liệu tham khảo, huy hiệu README
     "https://learn.microsoft.com/",
@@ -115,6 +116,8 @@ EXCLUDE = [
     re.compile(r"^tests/"),                # kiểm thử cố ý chứa URL giả mạo/không tin cậy để thử bộ lọc
     re.compile(r"^website/package-lock\.json$"),
     re.compile(r"^website/public/fonts/"),
+    # Hồ sơ người đóng góp do script chụp từ API; website/src/lib/ban-quyen.ts kiểm từng địa chỉ lúc build
+    re.compile(r"^website/src/data/ban-quyen\.json$"),
     re.compile(r"^assets/brand/fonts/"),            # giấy phép phông (nguyên văn SIL OFL)
 ]
 
