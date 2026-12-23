@@ -11,7 +11,7 @@ Theo dõi tốc độ mạng, CPU, RAM trên Windows - bản Việt hóa và gia
 
 Một sản phẩm của [TsuMIND](https://tsumind.com). Trang sản phẩm: [tramon.tsumind.com](https://tramon.tsumind.com). Hạng sản phẩm **C** (chạy ngoại tuyến, không tài khoản; mạng chỉ dùng để kiểm tra bản cập nhật).
 
-**Miễn phí, mã nguồn mở, không quảng cáo, không tài khoản.**.
+**Miễn phí, mã nguồn mở, không quảng cáo, không tài khoản.**
 
 **TsuTramon** là bản Việt hóa và gia cố bảo mật của TrafficMonitor - phần mềm giám sát tốc độ mạng, mức sử dụng CPU/RAM/GPU/ổ cứng trên Windows với cửa sổ nổi và hiển thị trực tiếp trên thanh tác vụ (Taskbar).
 
@@ -79,9 +79,9 @@ TsuTramon phát hành bản **Lite** (không cần quyền Quản trị viên). 
 Khi khởi động, một **cửa sổ nổi** hiển thị tốc độ mạng xuất hiện trên màn hình. Nhấp chuột phải vào cửa sổ để mở menu.
 
 * **Hiển thị trên thanh tác vụ:** menu chuột phải → **Hiện ở dưới Taskbar**.
-* **Chọn mục hiển thị trên thanh tác vụ:** nhấp chuột phải vào cửa sổ Taskbar → **Sắp xếp hiển thị...**.
+* **Chọn mục hiển thị trên thanh tác vụ:** nhấp chuột phải vào cửa sổ Taskbar → **Sắp xếp hiển thị...**
 * **Hiện CPU/RAM trên cửa sổ nổi:** menu chuột phải → **Hiện thêm thông số**.
-* **Đổi skin:** menu chuột phải → **Chức năng khác** → **Đổi giao diện...**.
+* **Đổi skin:** menu chuột phải → **Chức năng khác** → **Đổi giao diện...**
 * **Tùy chọn:** menu chuột phải → **Cài đặt...** (màu chữ, phông chữ, đơn vị tốc độ, cảnh báo lưu lượng, tự khởi động...).
 
 Gặp sự cố? Xem [Câu hỏi thường gặp](./Help.md).
@@ -106,7 +106,7 @@ Chi tiết mạng (nhấp đúp vào cửa sổ nổi; địa chỉ MAC, IP và 
 
 ## Plugin
 
-Plugin là tệp `.dll` đặt trong thư mục `plugins` cạnh `TsuTramon.exe`, được nạp khi chương trình khởi động; quản lý tại **Cài đặt Chung** → **Nâng cao** → **Quản lý Plugin...**.
+Plugin là tệp `.dll` đặt trong thư mục `plugins` cạnh `TsuTramon.exe`, được nạp khi chương trình khởi động; quản lý tại **Cài đặt Chung** → **Nâng cao** → **Quản lý Plugin...**
 
 * Cài plugin: [Plugin](./Plugin.md).
 * Phát triển plugin: [Phát triển plugin](./PhatTrienPlugin.md); giao diện lập trình (đã chú thích tiếng Việt) ở [`include/PluginInterface.h`](./include/PluginInterface.h), ví dụ ở [`PluginDemo`](./PluginDemo).

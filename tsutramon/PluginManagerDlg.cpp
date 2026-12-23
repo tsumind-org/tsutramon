@@ -172,7 +172,7 @@ BOOL CPluginManagerDlg::OnInitDialog()
         m_list_ctrl.SetItemText(index, COL_STATUS, status);
     }
 
-    //Bản Việt hóa: trang Plugin và Phát triển plugin trên website (tiếng Việt); ngôn ngữ khác dùng bản tiếng Anh
+    //Bản Việt hóa: trang Plugin và Phát triển plugin trên website
     m_plugin_download_lnk.SetURL(FORK_PLUGIN_DOWNLOAD_URL);
     m_plugin_dev_guide_lnk.SetURL(FORK_PLUGIN_DEV_GUIDE_URL);
     m_open_plugin_dir_lnk.SetLinkIsURL(false);
