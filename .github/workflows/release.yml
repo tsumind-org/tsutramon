@@ -1,4 +1,4 @@
-# Phát hành: khi đẩy thẻ v26.11.DDNN (khuôn V1, VERSIONING 2.2; thẻ trước 26.12.0101 không dựng lại được: thiếu tệp kiểm thử cập nhật), build bản Lite cho 3 nền tảng, đóng gói zip,
+# Phát hành: khi đẩy thẻ v26.11.DDNN (khuôn V1, VERSIONING 2.2; thẻ từ 26.12.0101 trở về trước không dựng lại được: thiếu tệp kiểm thử cập nhật), build bản Lite cho 3 nền tảng, đóng gói zip,
 # tạo SHA256SUMS.txt, chứng thực nguồn gốc build (provenance) và tạo GitHub Release.
 #
 # Quy trình phát hành:

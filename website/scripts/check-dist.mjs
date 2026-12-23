@@ -10,7 +10,7 @@ const dist = join(dirname(fileURLToPath(import.meta.url)), '../dist');
 const loi = [];
 const GOC = 'https://tramon.tsumind.com';
 // GHLINK-MAY: mẫu dò địa chỉ kho mã của hệ trong bản dựng, không hiện trên trang
-const KHO_HE = /github(?:usercontent)?\.com\/(?:orgs\/)?(?:tsumind-|tsudev-|nguyentrangtinhsu)[\w./-]*|(?<![\w./@-])(?:tsumind-(?:org|dev|tsudev)|tsudev-(?:org|tsudev))\/[\w.-]+/i;
+const KHO_HE = /github(?:usercontent)?\.com\/(?:orgs\/)?(?:tsumind-|tsudev-|nguyentrangtinhsu)[\w./-]*|(?<![\w./@-])(?:tsumind-(?:org|dev|tsudev)|tsudev-(?:org|tsudev))\/[\w.-]+/i; // TMNC-EXCEPTION: mẫu dò liên kết tới kho tên cũ
 function duyet(thuMuc) {
   for (const e of readdirSync(thuMuc, { withFileTypes: true })) {
     const p = join(thuMuc, e.name);
