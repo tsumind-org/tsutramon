@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-HD4R-tsutramon (`HD` - phiếu con của `20261203-HD4`, chủ dự án 03/12/2026)
 - **Từ**: `tsumind-org/tsumind-standards` (phiên `tsudev-standards`) - **Đến**: `tsumind-org/tsutramon` (`~/projects/tsutramon`)
 - **Thời điểm**: 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG
 - **Ưu tiên / hạn**: vừa - gộp vào cùng đợt với phiếu `HH1-tsutramon` (hạn 10/12/2026)
 - **Chuẩn**: bộ quy ước `13.5.0` - `docs/CERTIFICATION.md` v1.1.0, ADR-0012 mục 2.8 (trước khi phát hành đọc trên nhánh `hd4-xd4-chi-phi-0-nhan-dien`)
 
@@ -35,6 +35,7 @@ Kế hoạch huy hiệu khớp mục 2; website (nếu có) đạt mục 2.2 đi
 
 ## 7. Kết quả (phiên nhận điền)
 
+- **24/12/2026 (tsutramon)**: C10, C11 ghi "không áp dụng: có phí"; website có sitemap, robots, canonical, og và JSON-LD `SoftwareApplication`. PR #175.
 - **Đã làm**:
 - **Ngày**:
 - **Ghi chú cho phiên gửi**:
