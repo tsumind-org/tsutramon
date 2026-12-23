@@ -139,6 +139,8 @@ namespace
             }
             UpdateInstall::Rollback(app_dir);
         }
+        if (UpdateInstall::Detail::g_exiting)
+            return true;        //Người dùng đã thoát ứng dụng giữa chừng
         if (AfxMessageBox(CCommon::LoadText(IDS_UPDATE_INSTALL_FAILED), MB_YESNO | MB_ICONWARNING) == IDYES)
             CCommon::OpenExternal(FORK_DOWNLOAD_PAGE_URL);
         return true;
