@@ -1,6 +1,6 @@
 # ADR-0004: Cổng phiên bản dùng bản kê đã ký của chính repo
 
-- **Trạng thái**: ĐỀ XUẤT (chờ chủ dự án xác nhận điểm lệch ở mục 2)
+- **Trạng thái**: ĐANG DÙNG - phiên điều phối bộ quy ước chấp nhận điểm lệch ở mục 2, chỉ cho repo này (XD-0090, 23/12/2026)
 - **Ngày**: 23/12/2026
 - **Liên quan**: `.standards/docs/APP_INTEGRITY.md` 2.1, 2.2, 2.6; phiếu HD9R, HD-0083; phiếu HD-0071
 
@@ -14,10 +14,15 @@
 4. Kiểm khi mở và mỗi 6 giờ. Lần kiểm định kỳ chỉ gửi một thông báo, không tự bật modal. Người dùng tắt "Tự động kiểm tra bản cập nhật
    mới" hoặc bật chế độ ngoại tuyến thì không kiểm, nên không khoá.
 
+5. Bản cài qua Scoop hoặc winget không bị khoá, chỉ mang huy hiệu và hiện lệnh cập nhật. Bản kê này chỉ biết bản trên GitHub, còn kho gói lên bản
+   sau vài giờ; khoá lúc đó thì người dùng không có gì để cài.
+
 ## 2. Điểm lệch chuẩn
 
 - Chuẩn yêu cầu đọc bản kê chung `versions.json` ở tsumind.com. Chưa làm vì `tsutramon` chưa có mục nào trong bản kê đó (đo 23/12/2026), và
   chữ ký của nó là Ed25519, thứ CNG của Windows không kiểm được nếu không thêm thư viện mật mã.
+- Điều kiện của XD-0090, ứng dụng đều đã có: kiểm chữ ký trước khi đọc nội dung (`UpdateSecurity.h`), kiểm SHA-256 của gói, từ chối bản không
+  mới hơn bản đang chạy (`UpdateInstall.h`). Bản kê chung vẫn được nâng `latest` sau mỗi lần phát hành (HD-0083).
 - Không đệm bản kê khi mất mạng: `version_signed.xml` không có hạn dùng nên không biết bản đệm còn đáng tin hay không. Mất mạng thì không khoá.
 
 ## 3. Hệ quả

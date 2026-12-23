@@ -59,7 +59,7 @@ static void TestHealth()
     const Settings settings;
     Sample s = Space(50, 100);
     CHECK(WorstHealth(s) == Health::Unknown);
-    s.disks = { { L"A", Health::Healthy }, { L"B", Health::Unknown } };
+    s.disks = { { L"A", Health::Healthy, L"" }, { L"B", Health::Unknown, L"" } };
     CHECK(WorstHealth(s) == Health::Healthy);
     CHECK(tracker.Evaluate(s, 0, settings).empty());
     s.disks[0].health = Health::Warning;
@@ -73,6 +73,12 @@ static void TestHealth()
     CHECK(tracker.Evaluate(s, 4, settings).empty());
     s.disks[0].health = Health::Unhealthy;
     CHECK(tracker.Evaluate(s, 5, settings).empty());                    //đọc hụt một lần không làm báo lại
+
+    Tracker twins;                                                      //hai ổ cùng mẫu, một lỗi một tốt: chỉ báo một lần
+    s.disks = { { L"SSD", Health::Warning, L"1" }, { L"SSD", Health::Healthy, L"2" } };
+    CHECK(twins.Evaluate(s, 0, settings).size() == 1);
+    CHECK(twins.Evaluate(s, 1, settings).empty());
+    CHECK(twins.Evaluate(s, 2, settings).empty());
 }
 
 static void TestVhdxGrowth()

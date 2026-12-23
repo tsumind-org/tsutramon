@@ -2,7 +2,7 @@
 
 Từ bản sau 26.11.2502 tên viết liền TsuTramon, thuộc hệ sinh thái TsuMIND (trước là TsuDEV); từ 26.11.2401 phần mềm mang tên Tsu Tramon; trước đó là tsudev-trafficmonitor (26.11.1201-1202) và TrafficMonitor-VN (các dòng cũ giữ nguyên).
 
-Mỗi bản phát hành một dòng, mới nhất trên cùng. Chi tiết: [UpdateLog/update_log_vi.md](./UpdateLog/update_log_vi.md) ([English](./UpdateLog/update_log_en-us.md)).
+Mỗi bản phát hành một dòng, mới nhất trên cùng. Chi tiết: [UpdateLog/update_log_vi.md](./UpdateLog/update_log_vi.md).
 
 ```
 26.12.0101 - 01/12/2026 - Đổi tên viết liền TsuTramon thuộc hệ sinh thái TsuMIND (logo, icon, website tramon.tsumind.com); skin tsudev_* thành tsumind_* (tự chuyển skin đang dùng); xuất lịch sử lưu lượng ra tệp CSV; màn TsuMIND Pro rõ ràng hơn (gói tự nguyện ủng hộ tác giả, xác nhận điều khoản trước khi mua); Ủng hộ qua tsumind.com

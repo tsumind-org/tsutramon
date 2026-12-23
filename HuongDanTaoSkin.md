@@ -1,4 +1,4 @@
-**Tiếng Việt | [English](./SkinTutorial_en-us.md)** · [Trang chủ](./README.md) · [Kho giao diện](./KhoGiaoDien.md)
+[Trang chủ](./README.md) · [Kho giao diện](./KhoGiaoDien.md)
 
 # Hướng dẫn tạo skin (giao diện) cho TsuTramon
 

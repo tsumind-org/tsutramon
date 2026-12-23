@@ -29,13 +29,13 @@ namespace
         if (FAILED(locator.CoCreateInstance(CLSID_WbemLocator, nullptr, CLSCTX_INPROC_SERVER)))
             return;
         CComPtr<IWbemServices> services;
-        if (FAILED(locator->ConnectServer(CComBSTR(L"ROOT\\Microsoft\\Windows\\Storage"), nullptr, nullptr, nullptr, 0, nullptr, nullptr, &services)))
+        if (FAILED(locator->ConnectServer(CComBSTR(L"ROOT\\Microsoft\\Windows\\Storage"), nullptr, nullptr, nullptr, WBEM_FLAG_CONNECT_USE_MAX_WAIT, nullptr, nullptr, &services)))
             return;
         if (FAILED(CoSetProxyBlanket(services, RPC_C_AUTHN_WINNT, RPC_C_AUTHZ_NONE, nullptr, RPC_C_AUTHN_LEVEL_CALL, RPC_C_IMP_LEVEL_IMPERSONATE,
             nullptr, EOAC_NONE)))
             return;
         CComPtr<IEnumWbemClassObject> rows;
-        if (FAILED(services->ExecQuery(CComBSTR(L"WQL"), CComBSTR(L"SELECT FriendlyName, HealthStatus FROM MSFT_PhysicalDisk"),
+        if (FAILED(services->ExecQuery(CComBSTR(L"WQL"), CComBSTR(L"SELECT FriendlyName, HealthStatus, ObjectId FROM MSFT_PhysicalDisk"),
             WBEM_FLAG_FORWARD_ONLY | WBEM_FLAG_RETURN_IMMEDIATELY, nullptr, &rows)))
             return;
         for (int i = 0; i < 64; ++i)
@@ -45,11 +45,13 @@ namespace
             if (rows->Next(10000, 1, &row, &returned) != WBEM_S_NO_ERROR || returned == 0)
                 break;
             DiskHealth::Disk disk;
-            CComVariant name, health;
+            CComVariant name, health, id;
             if (SUCCEEDED(row->Get(L"FriendlyName", 0, &name, nullptr, nullptr)) && name.vt == VT_BSTR && name.bstrVal != nullptr)
                 disk.name = name.bstrVal;
             if (SUCCEEDED(row->Get(L"HealthStatus", 0, &health, nullptr, nullptr)) && SUCCEEDED(health.ChangeType(VT_I4)))
                 disk.health = DiskHealth::HealthFromCode(health.lVal);
+            if (SUCCEEDED(row->Get(L"ObjectId", 0, &id, nullptr, nullptr)) && id.vt == VT_BSTR && id.bstrVal != nullptr)
+                disk.id = id.bstrVal;
             sample.disks.push_back(disk);
         }
     }

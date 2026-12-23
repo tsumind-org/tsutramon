@@ -144,7 +144,7 @@ BOOL CSkinDlg::OnInitDialog()
     EnableDlgCtrl(IDC_SKIN_AUTO_ADAPT_BUTTON, theApp.m_cfg_data.skin_auto_adapt);
 
     //Thiết lập siêu liên kết
-    //Bản Việt hóa: hướng dẫn tạo skin và kho giao diện trên website (tiếng Việt); ngôn ngữ khác dùng bản tiếng Anh
+    //Bản Việt hóa: hướng dẫn tạo skin và kho giao diện trên website
     m_skin_course.SetURL(FORK_SKIN_TUTORIAL_URL);
     m_skin_download.SetURL(FORK_SKIN_DOWNLOAD_URL);
     m_open_skin_dir_lnk.SetLinkIsURL(false);

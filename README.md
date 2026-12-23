@@ -1,5 +1,3 @@
-**Tiếng Việt | [English](./README_en-us.md)**
-
 [![Build](https://img.shields.io/github/actions/workflow/status/tsumind-org/tsutramon/build.yml?branch=main&label=Build&logo=github&style=flat-square)](https://github.com/tsumind-org/tsutramon/actions/workflows/build.yml)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/tsumind-org/tsutramon/codeql.yml?branch=main&label=CodeQL&logo=github&style=flat-square)](https://github.com/tsumind-org/tsutramon/actions/workflows/codeql.yml)
 [![Release](https://img.shields.io/github/v/release/tsumind-org/tsutramon?style=flat-square)](https://github.com/tsumind-org/tsutramon/releases/latest)
@@ -13,14 +11,14 @@ Theo dõi tốc độ mạng, CPU, RAM trên Windows - bản Việt hóa và gia
 
 Một sản phẩm của [TsuMIND](https://tsumind.com). Trang sản phẩm: [tramon.tsumind.com](https://tramon.tsumind.com). Hạng sản phẩm **C** (chạy ngoại tuyến, không tài khoản; mạng chỉ dùng để kiểm tra bản cập nhật).
 
-**Miễn phí, mã nguồn mở, không quảng cáo, không tài khoản.**.
+**Miễn phí, mã nguồn mở, không quảng cáo, không tài khoản.**
 
 **TsuTramon** là bản Việt hóa và gia cố bảo mật của TrafficMonitor - phần mềm giám sát tốc độ mạng, mức sử dụng CPU/RAM/GPU/ổ cứng trên Windows với cửa sổ nổi và hiển thị trực tiếp trên thanh tác vụ (Taskbar).
 
 ## Điểm khác biệt so với bản gốc
 
 ### Việt hóa
-* **Giao diện tiếng Việt mặc định** ngay lần chạy đầu tiên (vẫn chọn được ngôn ngữ khác hoặc “Theo hệ thống” trong **Cài đặt Chung**).
+* **Giao diện tiếng Việt**, kể cả khi Windows đang dùng ngôn ngữ khác.
 * Gói ngôn ngữ tiếng Việt **đầy đủ 100%** chuỗi giao diện, được **nhúng sẵn** trong tệp chương trình (không cần thư mục `language`).
 * Hộp thoại chọn màu, plugin mẫu, tài liệu Hỏi đáp, hướng dẫn tạo skin, mẫu báo lỗi... đều bằng tiếng Việt.
 * Toàn bộ chú thích mã nguồn (≈2.800 đoạn trong 186 tệp) được dịch sang tiếng Việt, thuận tiện cho lập trình viên Việt Nam phát triển tiếp.
@@ -81,9 +79,9 @@ TsuTramon phát hành bản **Lite** (không cần quyền Quản trị viên). 
 Khi khởi động, một **cửa sổ nổi** hiển thị tốc độ mạng xuất hiện trên màn hình. Nhấp chuột phải vào cửa sổ để mở menu.
 
 * **Hiển thị trên thanh tác vụ:** menu chuột phải → **Hiện ở dưới Taskbar**.
-* **Chọn mục hiển thị trên thanh tác vụ:** nhấp chuột phải vào cửa sổ Taskbar → **Sắp xếp hiển thị...**.
+* **Chọn mục hiển thị trên thanh tác vụ:** nhấp chuột phải vào cửa sổ Taskbar → **Sắp xếp hiển thị...**
 * **Hiện CPU/RAM trên cửa sổ nổi:** menu chuột phải → **Hiện thêm thông số**.
-* **Đổi skin:** menu chuột phải → **Chức năng khác** → **Đổi giao diện...**.
+* **Đổi skin:** menu chuột phải → **Chức năng khác** → **Đổi giao diện...**
 * **Tùy chọn:** menu chuột phải → **Cài đặt...** (màu chữ, phông chữ, đơn vị tốc độ, cảnh báo lưu lượng, tự khởi động...).
 
 Gặp sự cố? Xem [Câu hỏi thường gặp](./Help.md).
@@ -108,7 +106,7 @@ Chi tiết mạng (nhấp đúp vào cửa sổ nổi; địa chỉ MAC, IP và 
 
 ## Plugin
 
-Plugin là tệp `.dll` đặt trong thư mục `plugins` cạnh `TsuTramon.exe`, được nạp khi chương trình khởi động; quản lý tại **Cài đặt Chung** → **Nâng cao** → **Quản lý Plugin...**.
+Plugin là tệp `.dll` đặt trong thư mục `plugins` cạnh `TsuTramon.exe`, được nạp khi chương trình khởi động; quản lý tại **Cài đặt Chung** → **Nâng cao** → **Quản lý Plugin...**
 
 * Cài plugin: [Plugin](./Plugin.md).
 * Phát triển plugin: [Phát triển plugin](./PhatTrienPlugin.md); giao diện lập trình (đã chú thích tiếng Việt) ở [`include/PluginInterface.h`](./include/PluginInterface.h), ví dụ ở [`PluginDemo`](./PluginDemo).
@@ -140,7 +138,7 @@ Cấu hình riêng của bản Việt hóa (repo, URL cập nhật, ngôn ngữ 
 ### Phát hành (người bảo trì)
 
 1. Cập nhật số phiên bản `{YY}.{M}.{DD}{NN}` ở `VERSION` (`tsutramon/stdafx.h`), VERSIONINFO trong `tsutramon/tsutramon.rc` và `version_utf8.info`.
-2. Thêm một dòng vào [CHANGELOG.md](./CHANGELOG.md) và phần chi tiết vào `UpdateLog/update_log_vi.md` + `UpdateLog/update_log_en-us.md`.
+2. Thêm một dòng vào [CHANGELOG.md](./CHANGELOG.md) và phần chi tiết vào `UpdateLog/update_log_vi.md`.
 3. PR → CI đạt → gộp; gắn thẻ có chữ ký `v<phiên bản>` (thẻ cũ `V*-vn` giữ nguyên, ADR-0001 mục 3.3); duyệt environment `release`; kiểm SHA-256, chứng thực build và chữ ký `version_signed.xml`; deploy website.
 
 Khóa bí mật ký thông tin cập nhật chỉ nằm trong secret `UPDATE_SIGNING_KEY` của environment `release` (chủ repo TsuMIND giữ; người bảo trì khác xin quyền duyệt environment qua chủ repo). Khóa công khai: `tools/keys/update_signing_pub.pem`.

@@ -4,7 +4,7 @@
 Chạy:  python3 tools/check_i18n.py   (từ thư mục gốc repo)
 
 Các kiểm tra:
-  1. Vietnamese.ini có đủ mọi key của English.ini (và không thừa key).
+  1. Vietnamese.ini có đủ mọi key của English.ini (chuỗi mới chỉ viết tiếng Việt, HD-0018) và ứng dụng luôn mở bằng tiếng Việt.
   2. Các tham số định dạng (<%1%>, %s, %d...) trong bản dịch khớp với bản tiếng Anh,
      tránh lỗi hiển thị hoặc lỗi định dạng chuỗi khi chạy.
   3. Phần [general] của Vietnamese.ini khớp với DEFAULT_LANGUAGE_CONFIG trong ForkConfig.h.
@@ -49,8 +49,6 @@ def check_language_pack():
     vi_keys = {k for k in vi if k[0] != "general"}
     for k in sorted(en_keys - vi_keys):
         errors.append(f"Vietnamese.ini thiếu key [{k[0]}] {k[1]}")
-    for k in sorted(vi_keys - en_keys):
-        errors.append(f"Vietnamese.ini thừa key [{k[0]}] {k[1]} (không có trong English.ini)")
     for k in sorted(en_keys & vi_keys):
         a = sorted(FMT_RE.findall(en[k]))
         b = sorted(FMT_RE.findall(vi[k]))
@@ -67,6 +65,10 @@ def check_default_language(vi):
     if not m:
         errors.append("Không tìm thấy DEFAULT_LANGUAGE_CONFIG trong ForkConfig.h")
         return
+    with open(os.path.join(ROOT, "tsutramon", "TsuTramon.cpp"), encoding="utf-8-sig") as f:
+        app = f.read()
+    if "language.fromConfigString(DEFAULT_LANGUAGE_CONFIG)" not in app or re.search(r'GetString\(_T\("general"\), _T\("language"\)', app):
+        errors.append("TsuTramon.cpp phải luôn dùng DEFAULT_LANGUAGE_CONFIG, không đọc ngôn ngữ đã lưu (HD-0018)")
     unq = lambda s: s.strip().strip('"')
     expected = "|".join(unq(vi.get(("general", k), "")) for k in ("BCP_47", "DISPLAY_NAME", "TRANSLATOR"))
     if m.group(1) != expected:

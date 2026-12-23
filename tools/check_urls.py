@@ -173,6 +173,8 @@ def clean(url: str) -> str:
 
 
 def is_allowed(url: str) -> bool:
+    if url == "https://schema.org":     # từ vựng JSON-LD ở trang chủ, không phải liên kết
+        return True
     return any(url.startswith(p) for p in ALLOWED_PREFIXES)
 
 

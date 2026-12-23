@@ -1,5 +1,3 @@
-**Tiếng Việt | [English](./update_log_en-us.md)**
-
 # Nhật ký cập nhật - Tsu Tramon
 
 Thay đổi của từng bản phát hành Tsu Tramon do tsudev thực hiện, mới nhất trên cùng. Tóm tắt mỗi bản một dòng: [CHANGELOG.md](../CHANGELOG.md).
@@ -15,7 +13,7 @@ Bản 26.11.1201-1202 mang tên **tsudev-trafficmonitor**, các bản trước �
 * Có bản mới thì TsuTramon hiện hộp "Cần cập nhật ứng dụng"; cửa sổ nổi và cửa sổ thanh tác vụ tạm ẩn cho tới khi cập nhật. Lưu lượng vẫn được đếm và lưu, nút Xuất dữ liệu ghi lịch sử ra CSV. Biểu tượng khay mang dấu chấm than vàng (chậm một bản) hoặc đỏ (chậm từ hai bản).
 * Bấm Cập nhật ngay là TsuTramon tự tải, kiểm SHA-256 theo thông tin phiên bản có chữ ký số, thay tệp chương trình rồi tự mở lại. Không cần giải nén tay; cấu hình, lịch sử, skin riêng và plugin được giữ nguyên. Nếu bạn sửa trực tiếp một skin đi kèm, hãy chép ra tên khác trước: bản mới thay các skin đi kèm.
 * Có lỗi giữa chừng thì bản đang dùng được trả lại như cũ. Thư mục chương trình không ghi được thì gói vẫn được tải về thư mục Tải về như trước.
-* Bản cài bằng Scoop hoặc winget: TsuTramon hiện lệnh cập nhật thay vì tự thay tệp.
+* Bản cài bằng Scoop hoặc winget: không bị khoá; TsuTramon gắn huy hiệu ở khay và hiện lệnh cập nhật.
 
 ### Dữ liệu chỉ ở trên máy bạn
 * Gỡ đăng nhập tài khoản và TsuMIND Pro. Mọi tính năng miễn phí; dữ liệu đăng nhập do bản cũ lưu trên máy được tự xoá.
@@ -23,6 +21,9 @@ Bản 26.11.1201-1202 mang tên **tsudev-trafficmonitor**, các bản trước �
 * Mọi liên kết mở trang web đều hiện địa chỉ và hỏi xác nhận trước.
 * Ô Chế độ ngoại tuyến hoàn toàn chuyển sang Cài đặt Chung.
 * Ứng dụng không còn lời mời đóng góp tiền. Trợ giúp, Nhật ký thay đổi, Liên hệ và Tải về đều mở trên tramon.tsumind.com, ở mọi ngôn ngữ giao diện.
+
+### Chỉ còn tiếng Việt
+* Giao diện luôn là tiếng Việt; ô chọn Ngôn ngữ trong Cài đặt Chung đã bỏ. Nếu trước đây bạn chọn ngôn ngữ khác, ứng dụng tự chuyển về tiếng Việt.
 
 ### Cảnh báo ổ đĩa
 * Thông báo ở khay khi ổ hệ thống còn trống dưới 15% (đổi được ở Cài đặt Chung), khi Windows báo ổ đĩa có lỗi, hoặc khi đĩa ảo của WSL tăng từ 10 GB trong 24 giờ (đổi bằng `vhdx_growth_gb` trong `config.ini`).

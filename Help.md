@@ -1,10 +1,8 @@
-**Tiếng Việt | [English](./Help_en-us.md)**
-
 # TsuTramon - Câu hỏi thường gặp (FAQ)
 
 Trang này tổng hợp các câu hỏi thường gặp khi dùng TsuTramon. Phần giới thiệu tính năng và cách dùng có tại [README](./README.md).
 
-> Tên menu/nút trong tài liệu này dùng đúng nhãn hiển thị trong giao diện tiếng Việt. Nếu bạn dùng ngôn ngữ khác, hãy đối chiếu với [bản tiếng Anh](./Help_en-us.md).
+> Tên menu/nút trong tài liệu này dùng đúng nhãn hiển thị trong giao diện tiếng Việt.
 
 ---
 
@@ -30,7 +28,7 @@ Nhấp chuột phải vào cửa sổ nổi và chọn **Hiện thêm thông s�
 
 Nhãn trên cửa sổ Taskbar có thể tùy biến: nhấp chuột phải vào cửa sổ Taskbar → **Cài đặt...** → thẻ **Cửa sổ Taskbar** → nhấn **Đổi chữ hiển thị...**. Nhấp đúp vào cột chữ bên phải để sửa, sau đó nhấn **Đồng ý** hai lần.
 
-Vì nhãn là do người dùng tùy biến nên sẽ **không tự đổi** khi bạn chuyển ngôn ngữ. Sau khi chuyển ngôn ngữ, hãy nhấn **Khôi phục Mặc định** trong hộp thoại **Đổi chữ hiển thị**.
+Nhãn là do người dùng tùy biến nên không tự đổi. Nếu nhãn còn ở ngôn ngữ bạn dùng trước đây, hãy nhấn **Khôi phục Mặc định** trong hộp thoại **Đổi chữ hiển thị**.
 
 ### Tốc độ mạng luôn hiển thị 0KB
 

@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read   # cổng 5o đọc mô tả PR (HD-0017)
 
 jobs:
   standards:
@@ -17,10 +18,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0   # cổng 5o so commit của PR với nhánh gốc (HD-0017)
+          persist-credentials: false
       - name: Bản sao quy ước chưa bị sửa
         run: bash scripts/sync-standards.sh --check
       - name: check-standards.sh
         run: bash scripts/check-standards.sh
+        env:
+          GH_TOKEN: ${{ github.token }}   # chỉ đọc
+      - name: Không nhắc nền tảng đã dừng (PRODUCT_POLICY 5.1 điểm 4a, HD-0177)
+        run: python3 -I .standards/scripts/check-nen-tang-dung.py website/src README.md tsutramon/language/Vietnamese.ini
+      - name: Không còn mã gói tên cũ (NAMING_CONVENTION 21.4, HD-0217)
+        run: python3 -I .standards/scripts/check-ma-goi.py --root .
       - name: Cổng dữ liệu ở thiết bị (network-egress.json, ADR-0008)
         run: bash .standards/scripts/check-network-egress.sh
       # Phiếu TM7 mục B7: chặn tên cũ TsuDEV/tsudev (ngoại lệ ở allowlist-legacy.txt hoặc TMNC-EXCEPTION tại chỗ).
