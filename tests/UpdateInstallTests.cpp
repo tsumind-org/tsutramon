@@ -210,9 +210,9 @@ static void TestFailureHandling()
     HMODULE image = LoadLibraryExW((g_app + UpdateInstall::EXE_NAME).c_str(), nullptr, DONT_RESOLVE_DLL_REFERENCES);    //giữ ảnh như tiến trình đang chạy
     CHECK(image != nullptr);
     CHECK(RunInstall() == Result::Ok);
-    CHECK(VersionOf(g_app + UpdateInstall::EXE_NAME) == L"26.12.101.0");
     if (image != nullptr)
-        FreeLibrary(image);
+        FreeLibrary(image);     //trước khi đọc phiên bản: GetFileVersionInfo theo đường dẫn trả thông tin của mô-đun đang nạp
+    CHECK(VersionOf(g_app + UpdateInstall::EXE_NAME) == L"26.12.101.0");
     CHECK(UpdateInstall::RecoverInterrupted(g_app));
 }
 
