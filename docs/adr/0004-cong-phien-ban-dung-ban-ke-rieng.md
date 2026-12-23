@@ -14,6 +14,9 @@
 4. Kiểm khi mở và mỗi 6 giờ. Lần kiểm định kỳ chỉ gửi một thông báo, không tự bật modal. Người dùng tắt "Tự động kiểm tra bản cập nhật
    mới" hoặc bật chế độ ngoại tuyến thì không kiểm, nên không khoá.
 
+5. Bản cài qua Scoop hoặc winget không bị khoá, chỉ mang huy hiệu và hiện lệnh cập nhật. Bản kê này chỉ biết bản trên GitHub, còn kho gói lên bản
+   sau vài giờ; khoá lúc đó thì người dùng không có gì để cài.
+
 ## 2. Điểm lệch chuẩn
 
 - Chuẩn yêu cầu đọc bản kê chung `versions.json` ở tsumind.com. Chưa làm vì `tsutramon` chưa có mục nào trong bản kê đó (đo 23/12/2026), và

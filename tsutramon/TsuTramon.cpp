@@ -136,6 +136,7 @@ namespace
             if (UpdateInstall::LaunchNewVersion(app_dir + UpdateInstall::EXE_NAME, app_dir))
             {
                 //Bản mới đang chờ tiến trình này thoát; thoát theo đường bình thường để cấu hình và lịch sử được lưu
+                UpdateInstall::Detail::g_exiting = true;
                 if (theApp.m_pMainWnd != nullptr)
                     ::PostMessage(theApp.m_pMainWnd->GetSafeHwnd(), WM_COMMAND, ID_APP_EXIT, 0);
                 return true;
@@ -808,16 +809,8 @@ UINT CTsuTramonApp::InstallUpdateThreadFunc(LPVOID lpParam)
     if (CUpdateHelper::IsTrustedDownloadUrl(offer->link) && UpdateSecurity::IsSha256Hex(offer->sha256) && !UpdateSecurity::SafeFileNameFromUrl(offer->link).empty())
     {
 #ifdef WITHOUT_TEMPERATURE
-        //Cài qua Scoop/winget thì trình quản lý gói giữ tệp: chỉ đưa lệnh, không tự ghi đè
-        if (UpdateInstall::IsPackageManaged(theApp.m_module_dir))
-        {
-            CString info;
-            info.Format(CCommon::LoadText(IDS_UPDATE_PACKAGE_MANAGED),
-                UpdateInstall::IsScoopManaged(theApp.m_module_dir) ? L"scoop update tsutramon" : L"winget upgrade --id tsumind.TsuTramon");
-            AfxMessageBox(info, MB_OK | MB_ICONINFORMATION);
-            open_browser = false;
-        }
-        else if (InstallUpdateInPlace(offer->version, offer->link, offer->sha256))
+        //Bản cài qua Scoop/winget không có modal nên không tới đây; vẫn chặn để không bao giờ ghi đè tệp của trình quản lý gói
+        if (!UpdateInstall::IsPackageManaged(theApp.m_module_dir) && InstallUpdateInPlace(offer->version, offer->link, offer->sha256))
         {
             open_browser = false;
         }
@@ -830,6 +823,8 @@ UINT CTsuTramonApp::InstallUpdateThreadFunc(LPVOID lpParam)
     if (open_browser)
         CCommon::OpenExternal(FORK_DOWNLOAD_PAGE_URL);      //Trang Tải về ghim trong mã, không lấy liên kết từ bản kê
     theApp.m_installing_update = false;
+    if (theApp.m_pMainWnd != nullptr)
+        ::PostMessage(theApp.m_pMainWnd->GetSafeHwnd(), WM_UPDATE_AVAILABLE, 0, 0);
     return 0;
 }
 
