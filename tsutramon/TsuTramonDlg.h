@@ -139,7 +139,10 @@ protected:
     bool m_update_modal_open{ false };  //Kể cả lúc đang ở hộp thoại lưu tệp của "Xuất dữ liệu"
     bool m_update_overlay_set{ false };
     ULONGLONG m_last_update_check{};
-    bool IsUpdateLocked() const { return m_update_offer.level != UpdateGate::Level::None; }
+    bool m_update_locked{ false };      //Bản cài qua Scoop/winget chỉ mang huy hiệu, không khoá (kho gói lên bản sau GitHub)
+    bool IsUpdateLocked() const { return m_update_locked; }
+    void LoadUpdateBadge();
+    void ShowManagedUpdate(CTsuTramonApp::UpdateCheck mode, bool new_version);
     CString UpdateBadgeText() const;
     HICON CurrentNotifyIcon() const;
     void LockForUpdate();

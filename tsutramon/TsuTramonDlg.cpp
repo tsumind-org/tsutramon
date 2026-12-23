@@ -743,6 +743,9 @@ void CTsuTramonDlg::UpdateNotifyIconTip()
             strTip += CCommon::StringFormat(_T("\r\n<%1%>: <%2%> %"), { CCommon::LoadText(IDS_HDD_USAGE), theApp.m_hdd_usage });
     }
 
+    if (m_update_offer.level != UpdateGate::Level::None)
+        strTip = UpdateBadgeText() + _T("\r\n") + strTip;       //đặt trước để không bị cắt ở 128 ký tự
+
     CCommon::WStringCopy(m_ntIcon.szTip, 128, strTip);
     ::Shell_NotifyIcon(NIM_MODIFY, &m_ntIcon);
 
@@ -3004,10 +3007,31 @@ LRESULT CTsuTramonDlg::OnDiskSample(WPARAM, LPARAM lParam)
 
 LRESULT CTsuTramonDlg::OnUpdateAvailable(WPARAM wParam, LPARAM lParam)
 {
-    std::unique_ptr<CTsuTramonApp::UpdateOffer> offer(reinterpret_cast<CTsuTramonApp::UpdateOffer*>(lParam));
-    if (offer == nullptr || theApp.IsInstallingUpdate())
+    if (lParam == 0)        //Luồng cài đã dừng mà chưa có bản mới (huỷ tải, lỗi, chỉ mở trang Tải về): quay về modal
+    {
+        if (IsUpdateLocked() && !UpdateInstall::Detail::g_exiting)
+            ShowUpdateModal();
         return 0;
+    }
+    //Đang mở menu: khoá sẽ huỷ cửa sổ thanh tác vụ ngay trong hàm xử lý menu của nó. Đóng menu rồi xử lý lại thông điệp.
+    GUITHREADINFO gui{ sizeof(gui) };
+    if (GetGUIThreadInfo(GetCurrentThreadId(), &gui) && (gui.flags & (GUI_INMENUMODE | GUI_POPUPMENUMODE)))
+    {
+        ::EndMenu();
+        if (PostMessage(WM_UPDATE_AVAILABLE, wParam, lParam))
+            return 0;
+    }
+    std::unique_ptr<CTsuTramonApp::UpdateOffer> offer(reinterpret_cast<CTsuTramonApp::UpdateOffer*>(lParam));
+    if (theApp.IsInstallingUpdate() || UpdateInstall::Detail::g_exiting)
+        return 0;
+    const bool new_version = m_update_offer.version != offer->version;
     m_update_offer = *offer;
+    LoadUpdateBadge();
+    if (UpdateInstall::IsPackageManaged(theApp.m_module_dir))
+    {
+        ShowManagedUpdate(static_cast<CTsuTramonApp::UpdateCheck>(wParam), new_version);
+        return 0;
+    }
     LockForUpdate();
     //App chạy nền không tự bật cửa sổ chỉ để báo cập nhật: lần kiểm định kỳ chỉ gửi một thông báo
     if (static_cast<CTsuTramonApp::UpdateCheck>(wParam) == CTsuTramonApp::UpdateCheck::Periodic)
@@ -3017,8 +3041,28 @@ LRESULT CTsuTramonDlg::OnUpdateAvailable(WPARAM wParam, LPARAM lParam)
     return 0;
 }
 
-void CTsuTramonDlg::LockForUpdate()
+//Scoop và winget có bản mới sau GitHub nhiều giờ: khoá lúc này thì người dùng không có gì để cài (APP_INTEGRITY 2.1).
+//Chỉ gắn huy hiệu và đưa lệnh cập nhật.
+void CTsuTramonDlg::ShowManagedUpdate(CTsuTramonApp::UpdateCheck mode, bool new_version)
 {
+    m_ntIcon.hIcon = CurrentNotifyIcon();
+    UpdateNotifyIconTip();
+    CString info;
+    info.Format(CCommon::LoadText(IDS_UPDATE_PACKAGE_MANAGED),
+        UpdateInstall::IsScoopManaged(theApp.m_module_dir) ? L"scoop update tsutramon" : L"winget upgrade --id tsumind.TsuTramon");
+    if (mode == CTsuTramonApp::UpdateCheck::Manual)
+        MessageBox(info, APP_NAME, MB_OK | MB_ICONINFORMATION);
+    else if (new_version)
+        ShowNotifyTip(UpdateBadgeText(), info);
+}
+
+void CTsuTramonDlg::LoadUpdateBadge()
+{
+    for (HICON icon : { m_update_icon, m_update_icon_large, m_update_overlay })
+    {
+        if (icon != nullptr)
+            DestroyIcon(icon);
+    }
     HIGHCONTRASTW contrast{ sizeof(contrast) };
     const bool high_contrast = SystemParametersInfoW(SPI_GETHIGHCONTRAST, sizeof(contrast), &contrast, 0) && (contrast.dwFlags & HCF_HIGHCONTRASTON);
     const bool critical = m_update_offer.level == UpdateGate::Level::Critical;
@@ -3031,6 +3075,11 @@ void CTsuTramonDlg::LockForUpdate()
     m_update_icon_large = load(icon_id, theApp.DPI(32));
     m_update_overlay = load(critical ? (high_contrast ? IDI_BADGE_CRITICAL_HC : IDI_BADGE_CRITICAL) : (high_contrast ? IDI_BADGE_WARNING_HC : IDI_BADGE_WARNING), theApp.DPI(16));
 
+}
+
+void CTsuTramonDlg::LockForUpdate()
+{
+    m_update_locked = true;
     //Đóng mọi hộp thoại đang mở rồi ẩn hai cửa sổ hiển thị
     for (const auto& item : CBaseDialog::AllUniqueHandels())
         ::PostMessage(item.second, WM_COMMAND, IDCANCEL, 0);
@@ -3111,6 +3160,8 @@ void CTsuTramonDlg::ShowUpdateModal()
             pressed = ::MessageBoxW(nullptr, title + _T("\r\n\r\n") + body, APP_NAME, MB_OKCANCEL | MB_ICONWARNING) == IDOK ? ID_UPDATE : 0;
         if (pressed == ID_EXPORT)
             CHistoryTrafficDlg::ExportCsv(GetSafeHwnd(), m_history_traffic.GetTraffics());
+        if (UpdateInstall::Detail::g_exiting)       //Người dùng chọn "Thoát" trong lúc modal hay hộp lưu tệp đang mở
+            pressed = 0;
     }
     m_update_modal_open = false;
     if (pressed == ID_UPDATE)
@@ -3489,7 +3540,7 @@ void CTsuTramonDlg::ShowEdgeHandle()
 {
     if (!IsEdgeDocked() || m_edge_handle.GetSafeHwnd() == NULL)
         return;
-    if (theApp.m_cfg_data.m_hide_main_window
+    if (IsUpdateLocked() || theApp.m_cfg_data.m_hide_main_window
         || (theApp.m_main_wnd_data.hide_main_wnd_when_fullscreen && m_is_foreground_fullscreen))
     {
         m_edge_handle.HideNow();
@@ -3609,6 +3660,8 @@ void CTsuTramonDlg::StopEdgeAnim()
 
 afx_msg LRESULT CTsuTramonDlg::OnEdgeHandleAction(WPARAM wParam, LPARAM lParam)
 {
+    if (IsUpdateLocked())       //Giữ nguyên trạng thái thu vào mép đã lưu
+        return 0;
     switch (static_cast<EdgeHandleAction>(wParam))
     {
     case EdgeHandleAction::Click:

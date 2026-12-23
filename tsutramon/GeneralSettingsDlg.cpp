@@ -49,6 +49,7 @@ void CGeneralSettingsDlg::SetControlMouseWheelEnable(bool enable)
     m_traffic_tip_combo.SetMouseWheelEnable(enable);
     m_traffic_tip_edit.SetMouseWheelEnable(enable);
     m_memory_tip_edit.SetMouseWheelEnable(enable);
+    m_disk_free_edit.SetMouseWheelEnable(enable);
     m_monitor_span_edit.SetMouseWheelEnable(enable);
     m_cpu_temp_tip_edit.SetMouseWheelEnable(enable);
     m_gpu_temp_tip_edit.SetMouseWheelEnable(enable);
@@ -344,7 +345,11 @@ BOOL CGeneralSettingsDlg::OnInitDialog()
     m_disk_free_edit.SetRange(1, 50);
     m_disk_free_edit.SetValue(m_data.disk_warning.free_percent);
     const int disk_free = DiskHealth::FreePercent(theApp.m_disk_sample);
-    if (disk_free < 0)
+    if (!m_data.disk_warning.enable && disk_free < 0)
+    {
+        SetDlgItemText(IDC_DISK_STATUS_STATIC, _T(""));
+    }
+    else if (disk_free < 0)
     {
         SetDlgItemText(IDC_DISK_STATUS_STATIC, CCommon::LoadText(IDS_DISK_STATUS_PENDING));
     }

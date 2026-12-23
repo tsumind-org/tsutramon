@@ -24,6 +24,7 @@ namespace DiskHealth
     {
         std::wstring name;
         Health health{ Health::Unknown };
+        std::wstring id;        //phân biệt hai ổ cùng mẫu; rỗng thì dùng tên
     };
 
     struct Vhdx
@@ -117,11 +118,12 @@ namespace DiskHealth
             {
                 if (disk.health == Health::Unknown)
                     continue;
-                auto known = m_health.find(disk.name);
+                const std::wstring& key = disk.id.empty() ? disk.name : disk.id;
+                auto known = m_health.find(key);
                 const Health before = known == m_health.end() ? Health::Healthy : known->second;
                 if (static_cast<int>(disk.health) > static_cast<int>(before))
                     alerts.push_back({ AlertKind::DiskHealth, disk.name, 0, disk.health });
-                m_health[disk.name] = disk.health;
+                m_health[key] = disk.health;
             }
 
             for (const Vhdx& file : sample.vhdx)
