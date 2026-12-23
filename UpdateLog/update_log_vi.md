@@ -8,7 +8,7 @@ Bản 26.11.1201-1202 mang tên **tsudev-trafficmonitor**, các bản trước �
 ## Chưa phát hành
 
 ### Cập nhật một chạm
-* Khi có bản mới, bấm Có là TsuTramon tự tải, kiểm SHA-256 theo thông tin phiên bản có chữ ký số, thay tệp chương trình rồi tự mở lại. Không cần giải nén tay; cấu hình, lịch sử, skin riêng và plugin được giữ nguyên.
+* Khi có bản mới, bấm Có là TsuTramon tự tải, kiểm SHA-256 theo thông tin phiên bản có chữ ký số, thay tệp chương trình rồi tự mở lại. Không cần giải nén tay; cấu hình, lịch sử, skin riêng và plugin được giữ nguyên. Nếu bạn sửa trực tiếp một skin đi kèm, hãy chép ra tên khác trước: bản mới thay các skin đi kèm.
 * Có lỗi giữa chừng thì bản đang dùng được trả lại như cũ. Thư mục chương trình không ghi được thì gói vẫn được tải về thư mục Tải về như trước.
 * Bản cài bằng Scoop hoặc winget: TsuTramon hiện lệnh cập nhật thay vì tự thay tệp.
 

@@ -19,7 +19,7 @@ policy of the TsuMIND ecosystem: [tsumind.com/privacy](https://tsumind.com/priva
 | Connection | When | Sent | Received |
 | --- | --- | --- | --- |
 | GitHub: signed version information (`version_signed.xml` + `.sig`) | At startup (if automatic update checks are on) or when you check manually | Nothing about you (a plain GET) | Version, download link, SHA-256 - trusted only with a valid signature |
-| GitHub: update package `.zip` | Only when you accept an update | Nothing | The package, kept only if its SHA-256 matches |
+| GitHub: update package `.zip` | Only when you accept an update | Nothing | The package, used only if its SHA-256 matches |
 | Web pages (help, change log, support, skin gallery...) | Only when you click a link **and confirm** the dialog showing the address | Opens your default browser | - |
 
 **Full offline mode blocks every row above** (except links you click yourself, which open your browser).
