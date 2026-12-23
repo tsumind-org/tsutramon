@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261203-HD9R (`HD` - quy tắc mới áp mọi repo sản phẩm, phiếu gốc `20261203-HD9` ở bộ quy ước)
 - **Từ**: tsumind-standards (phiên điều phối) - **Đến**: tsutramon
 - **Thời điểm**: 03/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: MÃ XONG - chờ phát hành
 - **Ưu tiên / hạn**: vừa - TRƯỚC bản phát hành kế tiếp có cổng phiên bản (cổng 5e báo LƯU Ý khi thiếu `update_gate.badge`)
 - **AKB**: không
 
@@ -46,6 +46,7 @@ Chủ dự án chốt 03/12/2026 (qua tsuguard): app chưa lên bản mới nh�
 
 ## 7. Kết quả (phiên nhận điền)
 
+- **24/12/2026 (tsutramon)**: Huy hiệu vàng/đỏ ở khay và modal, bản tương phản cao, `UpdateGateTests` 71 phép kiểm đạt trên Windows. Bản cài qua Scoop/winget chỉ mang huy hiệu, không khoá (ADR-0004). PR #171 (qua #175).
 - **Đã làm**:
 - **Ngày**:
 - **Ghi chú cho phiên gửi**:
