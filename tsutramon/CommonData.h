@@ -1,5 +1,6 @@
 ﻿//Tệp này chứa định nghĩa các cấu trúc và kiểu liệt kê toàn cục
 #pragma once
+#include "DiskHealth.h"
 #include "stdafx.h"
 #include "TaskbarItemOrderHelper.h"
 
@@ -370,6 +371,7 @@ struct GeneralSettingData
     NotifyTipSettings gpu_temp_tip;         //Cảnh báo nhiệt độ GPU vượt ngưỡng
     NotifyTipSettings hdd_temp_tip;         //Cảnh báo nhiệt độ ổ cứng vượt ngưỡng
     NotifyTipSettings mainboard_temp_tip;   //Cảnh báo nhiệt độ bo mạch chủ vượt ngưỡng
+    DiskHealth::Settings disk_warning;      //Cảnh báo ổ hệ thống sắp đầy, ổ đĩa có lỗi, đĩa ảo WSL tăng nhanh
 
 
     //Ngôn ngữ

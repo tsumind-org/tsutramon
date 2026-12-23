@@ -1,4 +1,4 @@
-#pragma once
+﻿#pragma once
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 // UpdateGate.h - Bản đang chạy chậm bao nhiêu bản so với bản kê ĐÃ KIỂM CHỮ KÝ, và huy hiệu tương ứng
 // (APP_INTEGRITY 2.2, 2.6). Logic thuần, không phụ thuộc MFC; kiểm thử ở tests/UpdateGateTests.cpp.

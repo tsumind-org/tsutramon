@@ -127,6 +127,8 @@ protected:
     SYSTEMTIME m_start_time;    //Thời điểm chương trình khởi động
     CHistoryTrafficFile m_history_traffic{ theApp.m_history_traffic_path }; //Lưu lưu lượng lịch sử
 
+    DiskHealth::Tracker m_disk_tracker;
+
     //Cổng phiên bản (APP_INTEGRITY 2.2, 2.6): có bản mới thì ẩn cửa sổ nổi và cửa sổ thanh tác vụ, khay mang huy hiệu và chỉ mở modal.
     //Lưu lượng vẫn được đếm và lưu: đó là dữ liệu của người dùng.
     CTsuTramonApp::UpdateOffer m_update_offer;
@@ -308,6 +310,7 @@ public:
     afx_msg void OnChangeNotifyIcon();
     afx_msg void OnAlowOutOfBorder();
     afx_msg void OnCheckUpdate();
+    afx_msg LRESULT OnDiskSample(WPARAM wParam, LPARAM lParam);
     afx_msg LRESULT OnUpdateAvailable(WPARAM wParam, LPARAM lParam);
     afx_msg void OnWindowPosChanging(WINDOWPOS* lpwndpos);
 protected:

@@ -27,6 +27,7 @@ Không tài khoản, không tra IP công cộng. Liên kết trang web: danh sá
 | Dữ liệu | Mức | Nơi lưu | Thời hạn |
 | --- | --- | --- | --- |
 | Cấu hình (`config.ini`), lịch sử lưu lượng | D1 | Máy người dùng (thư mục chương trình hoặc `%AppData%\tsutramon`; bản ≤ 26.11.1202: `%AppData%\tsudev-trafficmonitor`, tự chép sang ở lần chạy đầu - `LegacyNames.h`) | Do người dùng xóa |
+| Dung lượng trống, tình trạng ổ đĩa, đường dẫn và kích thước đĩa ảo WSL (`DiskMonitor.cpp`, chỉ đọc) | D1 | Chỉ trong bộ nhớ, không ghi ra ngoài | Theo phiên chạy |
 | Tên card mạng, IP, MAC (hiển thị) | D1 | Chỉ trong bộ nhớ, không ghi ra ngoài | Theo phiên chạy |
 
 Không có tài khoản, không thu thập, không gửi dữ liệu người dùng đi đâu.

@@ -1,4 +1,4 @@
-// Kiểm thử huy hiệu "bản cũ" (UpdateGate.h, APP_INTEGRITY 2.6): bản kê giả ký bằng khoá thử sinh tại chỗ, kiểm chữ ký rồi mới đếm.
+﻿// Kiểm thử huy hiệu "bản cũ" (UpdateGate.h, APP_INTEGRITY 2.6): bản kê giả ký bằng khoá thử sinh tại chỗ, kiểm chữ ký rồi mới đếm.
 //   cl /std:c++17 /EHsc /W4 /WX /utf-8 /I tsutramon tests\UpdateGateTests.cpp
 #include <cstdio>
 #include <string>

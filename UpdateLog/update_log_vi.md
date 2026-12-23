@@ -24,6 +24,10 @@ Bản 26.11.1201-1202 mang tên **tsudev-trafficmonitor**, các bản trước �
 * Ô Chế độ ngoại tuyến hoàn toàn chuyển sang Cài đặt Chung.
 * Ứng dụng không còn lời mời đóng góp tiền. Trợ giúp, Nhật ký thay đổi, Liên hệ và Tải về đều mở trên tramon.tsumind.com, ở mọi ngôn ngữ giao diện.
 
+### Cảnh báo ổ đĩa
+* Thông báo ở khay khi ổ hệ thống còn trống dưới 15% (đổi được ở Cài đặt Chung), khi Windows báo ổ đĩa có lỗi, hoặc khi đĩa ảo của WSL tăng từ 10 GB trong 24 giờ (đổi bằng `vhdx_growth_gb` trong `config.ini`).
+* Cài đặt Chung hiện phần trăm còn trống và tình trạng ổ đĩa. TsuTramon chỉ đọc, không cần quyền quản trị và không đụng vào tệp nào trên ổ.
+
 ### Logo mới và skin gọn gàng
 * Logo TsuTramon mới: chú cú trong ô vuông bo góc xanh lam, nền trong suốt - dùng cho icon chương trình, icon khay hệ thống, ảnh hộp Giới thiệu, skin Logo, skin Đồ thị và website (favicon, icon cài lên màn hình chính, ảnh chia sẻ). Icon khay vẫn đạt độ tương phản tối thiểu 3:1 trên thanh tác vụ sáng và tối.
 * Thư mục skin đi kèm đổi sang tên thống nhất `<số thứ tự>_<tên mô tả>_<Sang|Toi>` (ví dụ `01_CuTsuMIND_Sang`, `05_DoThi_Toi`, `09_HoDem_Toi`), sắp đúng thứ tự trong danh sách. Skin đang dùng tự chuyển sang tên mới và giữ nguyên tuỳ chỉnh màu; thư mục skin tên cũ còn sót do giải nén đè bản cũ được tự dọn khi khởi động (chỉ khi thư mục không chứa tệp bạn tự thêm).

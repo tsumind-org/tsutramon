@@ -6,6 +6,7 @@
 #include "TsuTramon.h"
 #include "TsuTramonDlg.h"
 #include "UpdateInstall.h"
+#include "DiskMonitor.h"
 #include <memory>
 #include "afxdialogex.h"
 #include "Test.h"
@@ -117,6 +118,7 @@ BEGIN_MESSAGE_MAP(CTsuTramonDlg, CDialog)
     ON_COMMAND(ID_CHANGE_NOTIFY_ICON, &CTsuTramonDlg::OnChangeNotifyIcon)
     ON_COMMAND(ID_ALOW_OUT_OF_BORDER, &CTsuTramonDlg::OnAlowOutOfBorder)
     ON_COMMAND(ID_CHECK_UPDATE, &CTsuTramonDlg::OnCheckUpdate)
+    ON_MESSAGE(WM_DISK_SAMPLE, &CTsuTramonDlg::OnDiskSample)
     ON_MESSAGE(WM_UPDATE_AVAILABLE, &CTsuTramonDlg::OnUpdateAvailable)
     ON_WM_WINDOWPOSCHANGING()
     ON_MESSAGE(WM_TASKBAR_MENU_POPED_UP, &CTsuTramonDlg::OnTaskbarMenuPopedUp)
@@ -1245,6 +1247,7 @@ BOOL CTsuTramonDlg::OnInitDialog()
     if (theApp.m_general_data.check_update_when_start)
         theApp.CheckUpdateInThread(CTsuTramonApp::UpdateCheck::Startup);
     SetTimer(UPDATE_CHECK_TIMER, 10 * 60 * 1000, NULL);
+    SetTimer(DISK_CHECK_TIMER, 60 * 1000, NULL);
 
     return TRUE;  // Trả về TRUE trừ khi đặt tiêu điểm vào điều khiển
 }
@@ -2120,6 +2123,21 @@ void CTsuTramonDlg::OnTimer(UINT_PTR nIDEvent)
         }
     }
 
+    if (nIDEvent == DISK_CHECK_TIMER)
+    {
+        SetTimer(DISK_CHECK_TIMER, 30 * 60 * 1000, NULL);
+        if (theApp.m_general_data.disk_warning.enable)
+        {
+            AfxBeginThread([](LPVOID wnd) -> UINT
+            {
+                auto sample = std::make_unique<DiskHealth::Sample>(DiskMonitor::Read());
+                if (::PostMessage(static_cast<HWND>(wnd), WM_DISK_SAMPLE, 0, reinterpret_cast<LPARAM>(sample.get())))
+                    sample.release();
+                return 0;
+            }, GetSafeHwnd());
+        }
+    }
+
     if (nIDEvent == UPDATE_CHECK_TIMER)
     {
         const ULONGLONG six_hours = 6ull * 60 * 60 * 1000;
@@ -2953,6 +2971,35 @@ void CTsuTramonDlg::OnWindowPosChanging(WINDOWPOS* lpwndpos)
     if (IsUpdateLocked())
         lpwndpos->flags &= ~static_cast<UINT>(SWP_SHOWWINDOW);
     CDialog::OnWindowPosChanging(lpwndpos);
+}
+
+LRESULT CTsuTramonDlg::OnDiskSample(WPARAM, LPARAM lParam)
+{
+    std::unique_ptr<DiskHealth::Sample> sample(reinterpret_cast<DiskHealth::Sample*>(lParam));
+    theApp.m_disk_sample = *sample;
+    const int64_t now = static_cast<int64_t>(GetTickCount64() / 1000);
+    CString text;
+    for (const DiskHealth::Alert& alert : m_disk_tracker.Evaluate(*sample, now, theApp.m_general_data.disk_warning))
+    {
+        if (!text.IsEmpty())
+            text += _T("\r\n");
+        switch (alert.kind)
+        {
+        case DiskHealth::AlertKind::LowSpace:
+            text += CCommon::LoadTextFormat(IDS_DISK_LOW_SPACE, { alert.value });
+            break;
+        case DiskHealth::AlertKind::DiskHealth:
+            text += CCommon::LoadTextFormat(alert.health == DiskHealth::Health::Unhealthy ? IDS_DISK_UNHEALTHY : IDS_DISK_DEGRADED, { alert.name });
+            break;
+        case DiskHealth::AlertKind::VhdxGrowth:
+            text += CCommon::LoadTextFormat(IDS_DISK_VHDX_GROWTH, { alert.value });
+            break;
+        }
+    }
+    //Một thông báo cho cả lượt: thông báo khay sau sẽ thay thông báo trước
+    if (!text.IsEmpty() && !IsUpdateLocked())
+        ShowNotifyTip(CCommon::LoadText(IDS_DISK_WARNING_TITLE), text);
+    return 0;
 }
 
 LRESULT CTsuTramonDlg::OnUpdateAvailable(WPARAM wParam, LPARAM lParam)

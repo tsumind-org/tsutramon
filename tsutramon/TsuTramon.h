@@ -129,6 +129,8 @@ public:
     int GetDpi() const { return m_dpi; }
     void SetDPI(int dpi) { m_dpi = dpi; }
 
+    DiskHealth::Sample m_disk_sample;   //Lần đọc ổ đĩa gần nhất; chỉ dùng ở luồng giao diện
+
     enum class UpdateCheck { Startup, Manual, Periodic };
     //Bản mới lấy từ bản kê đã kiểm chữ ký; luồng kiểm tra gửi cho cửa sổ chính bằng WM_UPDATE_AVAILABLE (nơi nhận xoá)
     struct UpdateOffer

@@ -146,6 +146,10 @@ Cài đặt Microsoft Visual C++ Redistributable bản mới nhất từ trang c
 
 **Không.** TsuTramon không có tài khoản; cấu hình và lịch sử lưu lượng chỉ nằm trên máy. Danh sách đầy đủ mọi kết nối mạng: trang [Quyền riêng tư](./PRIVACY.md).
 
+### Cảnh báo ổ đĩa đọc những gì?
+
+TsuTramon đọc dung lượng trống của ổ hệ thống, tình trạng ổ đĩa do Windows báo và kích thước tệp đĩa ảo của WSL (nếu có). Việc này diễn ra một phút sau khi mở ứng dụng, rồi mỗi 30 phút. Số liệu chỉ nằm trong bộ nhớ và không gửi đi đâu. Đổi ngưỡng hoặc tắt ở **Cài đặt** → **Cài đặt Chung** → **Ổ đĩa**.
+
 ### Chế độ ngoại tuyến hoàn toàn là gì?
 
 Ô chọn ở **Cài đặt Chung**. Khi bật, TsuTramon **không tự kết nối ra ngoài**: không kiểm tra bản cập nhật. Mọi tính năng theo dõi vẫn chạy bình thường. Liên kết bạn tự bấm (và xác nhận) vẫn mở trình duyệt; plugin bên thứ ba tự quản lý kết nối của chúng.

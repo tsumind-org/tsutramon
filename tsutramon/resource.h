@@ -186,6 +186,10 @@
 #define IDC_TODAY_TRAFFIC_TIP_EDIT      1070
 #define IDC_MEMORY_USAGE_TIP_CHECK      1071
 #define IDC_MEMORY_USAGE_TIP_EDIT       1072
+#define IDC_DISK_WARNING_CHECK          1253
+#define IDC_DISK_FREE_EDIT              1254
+#define IDC_DISK_FREE_BACK_STATIC       1255
+#define IDC_DISK_STATUS_STATIC          1256
 #define IDC_TODAY_TRAFFIC_TIP_COMBO     1073
 #define IDC_STATIC_COPYRIGHT            1074
 #define IDC_LANGUAGE_COMBO              1075
@@ -474,7 +478,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        369
 #define _APS_NEXT_COMMAND_VALUE         33667
-#define _APS_NEXT_CONTROL_VALUE         1253
+#define _APS_NEXT_CONTROL_VALUE         1257
 #define _APS_NEXT_SYMED_VALUE           101
 #endif
 #endif

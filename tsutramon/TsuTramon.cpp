@@ -322,6 +322,10 @@ void CTsuTramonApp::LoadConfig()
     m_general_data.traffic_tip_enable = ini.GetBool(L"notify_tip", L"traffic_tip_enable", false);
     m_general_data.traffic_tip_value = ini.GetInt(L"notify_tip", L"traffic_tip_value", 200);
     m_general_data.traffic_tip_unit = ini.GetInt(L"notify_tip", L"traffic_tip_unit", 0);
+    m_general_data.disk_warning.enable = ini.GetBool(L"notify_tip", L"disk_warning_enable", true);
+    m_general_data.disk_warning.free_percent = ini.GetInt(L"notify_tip", L"disk_free_percent", 15);
+    m_general_data.disk_warning.vhdx_growth_gb = ini.GetInt(L"notify_tip", L"vhdx_growth_gb", 10);     //chỉ sửa được trong config.ini
+    m_general_data.disk_warning = DiskHealth::Clamp(m_general_data.disk_warning);
     m_general_data.memory_usage_tip.enable = ini.GetBool(L"notify_tip", L"memory_usage_tip_enable", false);
     m_general_data.memory_usage_tip.tip_value = ini.GetInt(L"notify_tip", L"memory_tip_value", 80);
     m_general_data.cpu_temp_tip.enable = ini.GetBool(L"notify_tip", L"cpu_temperature_tip_enable", false);
@@ -531,6 +535,9 @@ void CTsuTramonApp::SaveConfig()
     ini.WriteBool(L"notify_tip", L"traffic_tip_enable", m_general_data.traffic_tip_enable);
     ini.WriteInt(L"notify_tip", L"traffic_tip_value", m_general_data.traffic_tip_value);
     ini.WriteInt(L"notify_tip", L"traffic_tip_unit", m_general_data.traffic_tip_unit);
+    ini.WriteBool(L"notify_tip", L"disk_warning_enable", m_general_data.disk_warning.enable);
+    ini.WriteInt(L"notify_tip", L"disk_free_percent", m_general_data.disk_warning.free_percent);
+    ini.WriteInt(L"notify_tip", L"vhdx_growth_gb", m_general_data.disk_warning.vhdx_growth_gb);
     ini.WriteBool(L"notify_tip", L"memory_usage_tip_enable", m_general_data.memory_usage_tip.enable);
     ini.WriteInt(L"notify_tip", L"memory_tip_value", m_general_data.memory_usage_tip.tip_value);
     ini.WriteBool(L"notify_tip", L"cpu_temperature_tip_enable", m_general_data.cpu_temp_tip.enable);

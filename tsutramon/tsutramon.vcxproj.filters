@@ -396,6 +396,12 @@
     <ClInclude Include="UpdateDownload.h">
       <Filter>Mã nguồn và header\Lớp dùng chung\UpdateHelper</Filter>
     </ClInclude>
+    <ClInclude Include="DiskHealth.h">
+      <Filter>Mã nguồn và header\Lớp dùng chung</Filter>
+    </ClInclude>
+    <ClInclude Include="DiskMonitor.h">
+      <Filter>Mã nguồn và header\Lớp dùng chung</Filter>
+    </ClInclude>
     <ClInclude Include="UpdateGate.h">
       <Filter>Mã nguồn và header\Lớp dùng chung\UpdateHelper</Filter>
     </ClInclude>
@@ -700,6 +706,9 @@
     </ClCompile>
     <ClCompile Include="DrawCommonEx.cpp">
       <Filter>Mã nguồn và header\Lớp dùng chung\DrawCommon</Filter>
+    </ClCompile>
+    <ClCompile Include="DiskMonitor.cpp">
+      <Filter>Mã nguồn và header\Lớp dùng chung</Filter>
     </ClCompile>
     <ClCompile Include="UpdateHelper.cpp">
       <Filter>Mã nguồn và header\Lớp dùng chung\UpdateHelper</Filter>

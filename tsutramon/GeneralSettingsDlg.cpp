@@ -126,6 +126,11 @@ bool CGeneralSettingsDlg::InitializeControls()
     RepositionTextBasedControls({
         { CtrlTextInfo::L4, IDC_PLUGIN_MANAGE_BUTTON, CtrlTextInfo::W32 }
     });
+    RepositionTextBasedControls({
+        { CtrlTextInfo::L4, IDC_DISK_WARNING_CHECK, CtrlTextInfo::W24 },
+        { CtrlTextInfo::L3, IDC_DISK_FREE_EDIT },
+        { CtrlTextInfo::L2, IDC_DISK_FREE_BACK_STATIC }
+    });
 
     return true;
 }
@@ -182,6 +187,7 @@ void CGeneralSettingsDlg::DoDataExchange(CDataExchange* pDX)
     DDX_Control(pDX, IDC_TODAY_TRAFFIC_TIP_EDIT, m_traffic_tip_edit);
     DDX_Control(pDX, IDC_TODAY_TRAFFIC_TIP_COMBO, m_traffic_tip_combo);
     DDX_Control(pDX, IDC_MEMORY_USAGE_TIP_EDIT, m_memory_tip_edit);
+    DDX_Control(pDX, IDC_DISK_FREE_EDIT, m_disk_free_edit);
     DDX_Control(pDX, IDC_LANGUAGE_COMBO, m_language_combo);
     DDX_Control(pDX, IDC_MONITOR_SPAN_EDIT, m_monitor_span_edit);
     DDX_Control(pDX, IDC_CPU_TEMP_TIP_EDIT, m_cpu_temp_tip_edit);
@@ -199,6 +205,7 @@ void CGeneralSettingsDlg::SetControlEnable()
     m_traffic_tip_edit.EnableWindow(m_data.traffic_tip_enable);
     m_traffic_tip_combo.EnableWindow(m_data.traffic_tip_enable);
     m_memory_tip_edit.EnableWindow(m_data.memory_usage_tip.enable);
+    m_disk_free_edit.EnableWindow(m_data.disk_warning.enable);
     m_cpu_temp_tip_edit.EnableWindow(m_data.cpu_temp_tip.enable);
     m_gpu_temp_tip_edit.EnableWindow(m_data.gpu_temp_tip.enable);
     m_hdd_temp_tip_edit.EnableWindow(m_data.hdd_temp_tip.enable);
@@ -221,6 +228,7 @@ BEGIN_MESSAGE_MAP(CGeneralSettingsDlg, CTabDlg)
     ON_BN_CLICKED(IDC_OFFLINE_MODE_CHECK, &CGeneralSettingsDlg::OnBnClickedOfflineModeCheck)
     ON_BN_CLICKED(IDC_AUTO_RUN_CHECK, &CGeneralSettingsDlg::OnBnClickedAutoRunCheck)
     ON_BN_CLICKED(IDC_TODAY_TRAFFIC_TIP_CHECK, &CGeneralSettingsDlg::OnBnClickedTodayTrafficTipCheck)
+    ON_BN_CLICKED(IDC_DISK_WARNING_CHECK, &CGeneralSettingsDlg::OnBnClickedDiskWarningCheck)
     ON_BN_CLICKED(IDC_MEMORY_USAGE_TIP_CHECK, &CGeneralSettingsDlg::OnBnClickedMemoryUsageTipCheck)
     ON_BN_CLICKED(IDC_OPEN_CONFIG_PATH_BUTTON, &CGeneralSettingsDlg::OnBnClickedOpenConfigPathButton)
     ON_BN_CLICKED(IDC_SHOW_ALL_CONNECTION_CHECK, &CGeneralSettingsDlg::OnBnClickedShowAllConnectionCheck)
@@ -337,6 +345,27 @@ BOOL CGeneralSettingsDlg::OnInitDialog()
     CheckDlgButton(IDC_MEMORY_USAGE_TIP_CHECK, m_data.memory_usage_tip.enable);
     m_memory_tip_edit.SetRange(1, 100);
     m_memory_tip_edit.SetValue(m_data.memory_usage_tip.tip_value);
+
+    CheckDlgButton(IDC_DISK_WARNING_CHECK, m_data.disk_warning.enable);
+    m_disk_free_edit.SetRange(1, 50);
+    m_disk_free_edit.SetValue(m_data.disk_warning.free_percent);
+    const int disk_free = DiskHealth::FreePercent(theApp.m_disk_sample);
+    if (disk_free < 0)
+    {
+        SetDlgItemText(IDC_DISK_STATUS_STATIC, CCommon::LoadText(IDS_DISK_STATUS_PENDING));
+    }
+    else
+    {
+        const wchar_t* health = IDS_DISK_HEALTH_UNKNOWN;
+        switch (DiskHealth::WorstHealth(theApp.m_disk_sample))
+        {
+        case DiskHealth::Health::Healthy: health = IDS_DISK_HEALTH_GOOD; break;
+        case DiskHealth::Health::Warning: health = IDS_DISK_HEALTH_WARNING; break;
+        case DiskHealth::Health::Unhealthy: health = IDS_DISK_HEALTH_BAD; break;
+        default: break;
+        }
+        SetDlgItemText(IDC_DISK_STATUS_STATIC, CCommon::LoadTextFormat(IDS_DISK_STATUS, { disk_free, CCommon::LoadText(health) }));
+    }
 
     CheckDlgButton(IDC_CPU_TEMP_TIP_CHECK, m_data.cpu_temp_tip.enable);
     m_cpu_temp_tip_edit.SetRange(1, 120);
@@ -505,6 +534,9 @@ void CGeneralSettingsDlg::OnOK()
     m_data.memory_usage_tip.tip_value = m_memory_tip_edit.GetValue();
     checkTipValue(m_data.memory_usage_tip.tip_value);
 
+    m_data.disk_warning.free_percent = m_disk_free_edit.GetValue();
+    m_data.disk_warning = DiskHealth::Clamp(m_data.disk_warning);
+
     m_data.cpu_temp_tip.tip_value = m_cpu_temp_tip_edit.GetValue();
     checkTempTipValue(m_data.cpu_temp_tip.tip_value);
 
@@ -551,6 +583,13 @@ void CGeneralSettingsDlg::OnBnClickedTodayTrafficTipCheck()
 {
     // TODO: Thêm mã xử lý thông báo của điều khiển tại đây
     m_data.traffic_tip_enable = (IsDlgButtonChecked(IDC_TODAY_TRAFFIC_TIP_CHECK) != 0);
+    SetControlEnable();
+}
+
+
+void CGeneralSettingsDlg::OnBnClickedDiskWarningCheck()
+{
+    m_data.disk_warning.enable = (IsDlgButtonChecked(IDC_DISK_WARNING_CHECK) != 0);
     SetControlEnable();
 }
 

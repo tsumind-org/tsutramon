@@ -20,6 +20,10 @@ Releases 26.11.1201-1202 were called **tsudev-trafficmonitor** and earlier ones 
 * Full offline mode moved to General Settings.
 * The app no longer asks for money. Help, Changelog, Contact and Download all open on tramon.tsumind.com (in Vietnamese) for every interface language.
 
+### Disk warnings
+* Tray notification when the system drive has less than 15% free (adjustable in General Settings), when Windows reports a failing disk, or when a WSL virtual disk grows by 10 GB or more within 24 hours (change `vhdx_growth_gb` in `config.ini`).
+* General Settings shows free space and disk health. TsuTramon only reads; it needs no administrator rights and touches no files.
+
 ### New logo and tidy skins
 * New TsuTramon logo: an owl in a blue rounded square with a transparent background - used for the program icon, tray icons, About box, Logo and Graph skins and the website (favicons, home-screen icons, share image). Tray icons still meet the 3:1 minimum contrast on light and dark taskbars.
 * Bundled skin folders now use one naming scheme `<order>_<description>_<Sang|Toi>` (e.g. `01_CuTsuMIND_Sang`, `05_DoThi_Toi`), listed in order. The selected skin switches to its new name and keeps your colours; leftover old-name skin folders from extracting over an older version are removed at startup (only when they contain no files you added).
