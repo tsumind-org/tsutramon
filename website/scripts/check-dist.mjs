@@ -67,6 +67,7 @@ for (const [cu, moi] of Object.entries(DUONG_DAN_CU)) {
 }
 if (chuyenHuong('https://trafficmonitor.tsudev.com/x/?a=1')?.location !== `${GOC}/x/?a=1`) loi.push('tên miền cũ: không giữ đường dẫn');
 if (!chuyenHuong(`${GOC}/tai/v26.12.0101/SHA256SUMS.txt`)?.location.endsWith('/releases/download/v26.12.0101/SHA256SUMS.txt')) loi.push('/tai/: không tới tệp Release');
+if (chuyenHuong(`${GOC}/tai/v26.12.2401/tsutramon_26.12.2401_windows-x64-setup.exe`)?.status !== 302) loi.push('/tai/: không nhận tên bộ cài');
 for (const xau of ['/', '/download/', '/constructor/', '/tai/', '/tai/v1/', '/tai/v1/a..b.zip', '/tai/main/x.zip', '/tai/v1/a%2Fb.zip', '/tai/v1/.env']) {
   if (chuyenHuong(`${GOC}${xau}`)) loi.push(`chuyển hướng nhầm: ${xau}`);
 }

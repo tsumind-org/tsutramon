@@ -1,0 +1,152 @@
+﻿; Bộ cài Windows theo người dùng của TsuTramon (Inno Setup 6; INSTALL_LOCATIONS.md mục 3, ADR-0005).
+; Chương trình: %LOCALAPPDATA%\Programs\TsuMIND\TsuTramon, không cần quyền quản trị. Cấu hình và lịch sử ở %APPDATA%\tsutramon do
+; ứng dụng tự tạo: bộ cài và trình gỡ KHÔNG đụng tới.
+; Dựng: ISCC /DAppVersion=26.12.0101 /DSourceDir=<thư mục TsuTramon của make_package.ps1> /DOutDir=<thư mục ra> packaging\windows\tsutramon.iss
+#ifndef AppVersion
+  #error Thiếu /DAppVersion
+#endif
+#ifndef SourceDir
+  #error Thiếu /DSourceDir
+#endif
+#ifndef OutDir
+  #error Thiếu /DOutDir
+#endif
+
+[Setup]
+; AppId KHÔNG đổi: đổi là bản mới không nhận ra bản đã cài. UpdateInstall.h (UNINSTALL_KEY) dùng cùng mã này.
+AppId={{A3D7C1E4-52B8-4F0E-9B6D-1C8E47F2A905}
+AppName=TsuTramon
+AppVersion={#AppVersion}
+AppVerName=TsuTramon {#AppVersion}
+AppPublisher=TsuMIND
+AppPublisherURL=https://tsumind.com
+AppSupportURL=https://tramon.tsumind.com/feedback/
+AppUpdatesURL=https://tramon.tsumind.com/download/
+AppCopyright=Copyright (c) 2026 TsuMIND
+VersionInfoVersion={#AppVersion}
+VersionInfoDescription=Bộ cài TsuTramon
+PrivilegesRequired=lowest
+DefaultDirName={userpf}\TsuMIND\TsuTramon
+DefaultGroupName=TsuMIND
+DisableProgramGroupPage=yes
+ArchitecturesAllowed=x64compatible
+ArchitecturesInstallIn64BitMode=x64compatible
+MinVersion=10.0
+; Giấy phép Anti 996 điều 1: kèm nguyên văn giấy phép
+LicenseFile=..\..\LICENSE
+SetupIconFile=..\..\tsutramon\res\tsutramon.ico
+UninstallDisplayIcon={app}\TsuTramon.exe
+UninstallDisplayName=TsuTramon
+OutputDir={#OutDir}
+OutputBaseFilename=tsutramon_{#AppVersion}_windows-x64-setup
+; Không nén solid: tsucontact đo VirusTotal 22/11/2026, solid làm tăng báo nhầm
+Compression=lzma2/max
+SolidCompression=no
+WizardStyle=modern
+CloseApplications=yes
+RestartApplications=no
+
+[Languages]
+; Default.isl trước để chuỗi mới của Inno chưa có trong bản dịch vẫn đủ
+Name: "vi"; MessagesFile: "compiler:Default.isl,Vietnamese.isl"
+
+[Tasks]
+Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
+
+[Files]
+Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+
+[INI]
+; Bản cài không phải bản di động: cấu hình vào %APPDATA%, không nằm trong thư mục chương trình
+Filename: "{app}\global_cfg.ini"; Section: "config"; Key: "portable_mode"; String: "false"; Flags: createkeyifdoesntexist
+
+[Icons]
+Name: "{autoprograms}\TsuMIND\TsuTramon"; Filename: "{app}\TsuTramon.exe"; WorkingDir: "{app}"
+Name: "{autodesktop}\TsuTramon"; Filename: "{app}\TsuTramon.exe"; WorkingDir: "{app}"; Tasks: desktopicon
+
+[Run]
+Filename: "{app}\TsuTramon.exe"; Description: "{cm:LaunchProgram,TsuTramon}"; WorkingDir: "{app}"; Flags: nowait postinstall skipifsilent
+
+[UninstallDelete]
+Type: files; Name: "{app}\global_cfg.ini"
+Type: filesandordirs; Name: "{app}\.tsutramon-cap-nhat"
+
+[Code]
+const
+  WindowClass = 'TsuTramon_r7XZaS4p';          // APP_CLASS_NAME trong stdafx.h
+  RunningMutex = 'TsuTramon-1419J3XLKL1w8OZc'; // LegacyNames::kCurrent.mutex_release
+  RunKey = 'Software\Microsoft\Windows\CurrentVersion\Run';
+  WM_COMMAND = $0111;
+  ID_APP_EXIT = $E141;
+
+// Thoát ứng dụng theo đúng đường "Thoát" ở khay để cấu hình và lịch sử được lưu
+function CloseRunningApp(): Boolean;
+var
+  Wnd: HWND;
+  I: Integer;
+begin
+  if CheckForMutexes(RunningMutex) then
+  begin
+    Wnd := FindWindowByClassName(WindowClass);
+    if Wnd <> 0 then
+      PostMessage(Wnd, WM_COMMAND, ID_APP_EXIT, 0);
+    for I := 1 to 100 do
+    begin
+      if not CheckForMutexes(RunningMutex) then
+        break;
+      Sleep(200);
+    end;
+  end;
+  Result := not CheckForMutexes(RunningMutex);
+end;
+
+function PrepareToInstall(var NeedsRestart: Boolean): String;
+begin
+  Result := '';
+  if not CloseRunningApp() then
+    Result := FmtMessage(SetupMessage(msgSetupAppRunningError), ['TsuTramon']);
+end;
+
+function InitializeUninstall(): Boolean;
+begin
+  Result := CloseRunningApp();
+  if not Result then
+    SuppressibleMsgBox(FmtMessage(SetupMessage(msgUninstallAppRunningError), ['TsuTramon']), mbError, MB_OK, IDOK);
+end;
+
+function PointsToThisCopy(const Command: String): Boolean;
+begin
+  Result := Pos(Lowercase(ExpandConstant('{app}\TsuTramon.exe')), Lowercase(Command)) > 0;
+end;
+
+// Gỡ mục tự khởi động, chỉ khi nó trỏ tới đúng bản đang gỡ
+procedure RemoveAutoStart();
+var
+  Command: String;
+  Service, Folder, Tasks, Task: Variant;
+  I: Integer;
+begin
+  if RegQueryStringValue(HKEY_CURRENT_USER, RunKey, 'TsuTramon', Command) and PointsToThisCopy(Command) then
+    RegDeleteValue(HKEY_CURRENT_USER, RunKey, 'TsuTramon');
+  try
+    Service := CreateOleObject('Schedule.Service');
+    Service.Connect();
+    Folder := Service.GetFolder('\TsuTramon');
+    Tasks := Folder.GetTasks(0);
+    for I := Tasks.Count downto 1 do
+    begin
+      Task := Tasks.Item(I);
+      if PointsToThisCopy(Task.Definition.Actions.Item(1).Path) then
+        Folder.DeleteTask(Task.Name, 0);
+    end;
+  except
+    // Không có thư mục tác vụ: chưa từng bật tự khởi động bằng Task Scheduler
+    Log('Task Scheduler: ' + GetExceptionMessage);
+  end;
+end;
+
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+begin
+  if CurUninstallStep = usUninstall then
+    RemoveAutoStart();
+end;

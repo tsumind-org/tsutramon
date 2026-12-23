@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sinh SBOM (SPDX 2.3, JSON) cho một gói phát hành (tsutramon_<ver>_windows-<arch>.zip; thẻ V*-vn: tsudev-trafficmonitor_<ver>_<arch>_Lite.zip).
+"""Sinh SBOM (SPDX 2.3, JSON) cho một tệp phát hành (tsutramon_<ver>_windows-x64.zip hoặc ..._windows-x64-setup.exe).
 
 Ứng dụng là C++/MFC, thư viện bên thứ ba đi kèm dạng mã nguồn nên dependency graph của GitHub
 không thấy được; script liệt kê đúng các thành phần thật được biên dịch vào TsuTramon.exe
@@ -89,7 +89,7 @@ def main() -> int:
     }
     mfc = {
         "SPDXID": "SPDXRef-Package-MFC-CRT",
-        "name": "Microsoft Foundation Classes and Visual C++ Runtime (static, v143)",
+        "name": "Microsoft Foundation Classes and Visual C++ Runtime (v143)",
         "versionInfo": "NOASSERTION",
         "supplier": "Organization: Microsoft Corporation",
         "downloadLocation": "NOASSERTION",
@@ -98,7 +98,7 @@ def main() -> int:
         "licenseDeclared": "NOASSERTION",
         "copyrightText": "NOASSERTION",
         "primaryPackagePurpose": "LIBRARY",
-        "comment": "Liên kết tĩnh khi build bằng Visual Studio 2022 (windows-2022 runner)",
+        "comment": "Đi kèm gói dạng DLL (mfc140u, msvcp140, vcruntime140, vcruntime140_1), lấy từ Visual Studio 2022 của runner windows-2022",
     }
     doc = {
         "spdxVersion": "SPDX-2.3",
@@ -111,7 +111,7 @@ def main() -> int:
         "relationships": [
             {"spdxElementId": "SPDXRef-DOCUMENT", "relationshipType": "DESCRIBES", "relatedSpdxElement": app["SPDXID"]},
             {"spdxElementId": app["SPDXID"], "relationshipType": "STATIC_LINK", "relatedSpdxElement": tinyxml2["SPDXID"]},
-            {"spdxElementId": app["SPDXID"], "relationshipType": "STATIC_LINK", "relatedSpdxElement": mfc["SPDXID"]},
+            {"spdxElementId": app["SPDXID"], "relationshipType": "DYNAMIC_LINK", "relatedSpdxElement": mfc["SPDXID"]},
         ],
         "hasExtractedLicensingInfos": [
             {"licenseId": "LicenseRef-Anti-996", "name": "Anti 996 License Version 1.0",

@@ -21,7 +21,10 @@ import sys
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-ARCHES = {"x86": "", "x64": "_x64", "arm64ec": "_arm64ec"}
+# Chỉ còn gói x64 (ADR-0005). Bản kê giữ đủ ba nhóm trường vì bản x86/ARM64EC đã cài (<= 26.12.0101) đọc trường của mình;
+# chúng chỉ tải gói về thư mục Tải về để người dùng tự giải nén, không tự thay tệp, nên nhận gói x64 được.
+ARCH = "x64"
+SUFFIXES = ("", "_x64", "_arm64ec")
 
 
 def read_contents(info_path: Path) -> tuple[str, str]:
@@ -48,35 +51,29 @@ def recent(version: str, tags: list[str]) -> str:
 
 def build(args: argparse.Namespace) -> int:
     version = version_of(args.tag)
-    if not version:
+    if not version or not args.tag.startswith("v"):     # thẻ V*-vn chỉ còn dùng để đếm bản đã phát hành
         print(f"Tag không hợp lệ: {args.tag}", file=sys.stderr)
         return 1
     dist = Path(args.dist)
     prefix = f"https://github.com/{args.repo}/releases/download/{args.tag}/"
-    links, hashes = {}, {}
-    for arch, suffix in ARCHES.items():
-        # Thẻ v*: tệp tên mới tsutramon_{v}_windows-{arch}.zip (ADR-0001 mục 3.2); thẻ V*-vn: tên cũ
-        if args.tag.startswith("v"):
-            name = f"tsutramon_{version}_windows-{arch}.zip"
-        else:
-            name = f"tsudev-trafficmonitor_{version}_{arch}_Lite.zip"
-        path = dist / name
-        if not path.is_file():
-            print(f"Thiếu gói: {path}", file=sys.stderr)
-            return 1
-        links[suffix] = prefix + name
-        hashes[suffix] = hashlib.sha256(path.read_bytes()).hexdigest()
+    name = f"tsutramon_{version}_windows-{ARCH}.zip"
+    path = dist / name
+    if not path.is_file():
+        print(f"Thiếu gói: {path}", file=sys.stderr)
+        return 1
+    link = escape(prefix + name)
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
     contents_vi, contents_en = read_contents(Path(args.info))
 
     tags = Path(args.released).read_text(encoding="utf-8").split()
     lines = ["<root>", f"\t<version>{version}</version>", f"\t<recent>{recent(version, tags)}</recent>", "\t<GitHub>"]
-    for suffix in ARCHES.values():
-        lines.append(f"\t\t<link{suffix}>{escape(links[suffix])}</link{suffix}>")
+    for suffix in SUFFIXES:
+        lines.append(f"\t\t<link{suffix}>{link}</link{suffix}>")
     # Bản phát hành chỉ có bản Lite (không đo nhiệt độ): dùng cùng liên kết cho nhóm *_without_temperature
-    for suffix in ARCHES.values():
-        lines.append(f"\t\t<link_without_temperature{suffix}>{escape(links[suffix])}</link_without_temperature{suffix}>")
-    for suffix in ARCHES.values():
-        lines.append(f"\t\t<sha256{suffix}>{hashes[suffix]}</sha256{suffix}>")
+    for suffix in SUFFIXES:
+        lines.append(f"\t\t<link_without_temperature{suffix}>{link}</link_without_temperature{suffix}>")
+    for suffix in SUFFIXES:
+        lines.append(f"\t\t<sha256{suffix}>{digest}</sha256{suffix}>")
     lines += ["\t</GitHub>", "\t<update_contents>",
               f"\t\t<contents_vi>{contents_vi}</contents_vi>",
               f"\t\t<contents_en>{contents_en}</contents_en>",

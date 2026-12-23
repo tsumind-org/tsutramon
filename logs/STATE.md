@@ -13,7 +13,7 @@
   "Thoát" ở khay khi modal đang mở, huy hiệu khay, nhóm Ổ đĩa trong Cài đặt Chung, tự mở lại sau cập nhật; rồi điền
   `update_gate.relaunch.device_check` (`app-integrity.json`, hạn 01/02/2027).
 - 👤 **Phát hành bản kế** (thẻ `v26.12.DDNN`, duyệt environment `release`).
-- 👤 **KN5R**: bỏ gói `x86`/`arm64ec` hay giữ. 👤 **G8**: nộp winget `tsumind.TsuTramon`.
+- 👤 **Ký mã bộ cài** (Authenticode): chưa ký nên SmartScreen cảnh báo, Application Control chặn. Cần chọn đường miễn phí hoặc chấp nhận.
 - Phiên tsumind: secret cho Environment `versions` (XD-0090), rồi mới gộp #173.
 
 ## Hàng đợi task (làm từ trên xuống)
@@ -66,6 +66,8 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 24/12/2026 - **Bộ cài .exe, chỉ x64** (ADR-0005, KN5R; chủ dự án uỷ quyền): Inno Setup theo người dùng, kèm DLL Visual C++, `tools/test_installer.ps1` cài
+  và mở app thật trên CI. Lúc phát hành: PR `scoop-bucket` bỏ `32bit`/`arm64` khỏi `tsutramon.json` (tệp không còn, autoupdate sẽ lỗi); nộp winget (DP-0006).
 - 24/12/2026 - **Dọn sau CN1**: codeql-action 4.39.7 (thay #159, #160, #161, #170); đưa 12 phiếu lên kho và điền kết quả (thay #163, #164);
   bảy tệp `*_en-us.md` dẫn về website cho bản 26.12.0101 đang cài. Rà quét định kỳ: 0 bí mật lộ, 4 lỗ hổng `domutils` đã vá ở #175.
 - 24/12/2026 - **CN1, HH1, VI1, WR1, website đường dẫn chuẩn** (PR #175, làn C (deploy/updater/ký, cổng bản quyền), rà độc lập: opus, 2 lượt, ĐƯỢC

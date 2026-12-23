@@ -3,7 +3,7 @@ import Trang from '../layouts/Trang.astro';
 import { banMoiNhat, SITE } from '../lib/noi-dung';
 
 const ban = await banMoiNhat();
-const x64 = ban.goi.find((g) => g.kienTruc === 'x64');
+const goiChinh = ban.goi[0];   // bộ cài nếu có, không thì gói .zip x64
 const tinhNang = [
   { t: 'Tốc độ mạng theo thời gian thực', d: 'Tốc độ tải lên, tải xuống hiện trên cửa sổ nổi nhỏ gọn hoặc ngay trên thanh tác vụ Windows.' },
   { t: 'CPU, RAM, GPU, ổ cứng', d: 'Theo dõi mức sử dụng tài nguyên máy cùng lúc với tốc độ mạng; tùy chọn hiện biểu đồ trên thanh tác vụ.' },
@@ -43,10 +43,10 @@ const sanPham = JSON.stringify({
         <h1>Theo dõi tốc độ mạng và tài nguyên máy, <span class="chu-nhan">bằng tiếng Việt</span></h1>
         <p class="mo-dau__phu">TsuTramon hiện tốc độ mạng, mức dùng CPU, RAM ngay trên thanh tác vụ Windows. Nhẹ, miễn phí, mã nguồn mở và được gia cố bảo mật.</p>
         <div class="mo-dau__nut">
-          {x64 && <a class="nut nut--chinh" href={x64.url}>Tải bản 64-bit (x64)</a>}
+          <a class="nut nut--chinh" href={goiChinh.url}>{goiChinh.loai === 'cai' ? 'Tải bộ cài cho Windows' : 'Tải bản 64-bit (x64)'}</a>
           <a class="nut nut--phu" href="/download/">Bản khác và kiểm tra tệp</a>
         </div>
-        <p class="mo-dau__ghi-chu">Windows 10 và 11 · bản Lite, không cần quyền Quản trị viên · giải nén là chạy</p>
+        <p class="mo-dau__ghi-chu">Windows 10 và 11 · bản Lite, không cần quyền Quản trị viên{goiChinh.loai === 'nen' && ' · giải nén là chạy'}</p>
       </div>
       <div class="trinh-dien">
         {/* Hoạ tiết duong-bieu-do (DESIGN_SYSTEM 1.2): đường lưu lượng TĨNH, chỉ dùng --accent/--glow, phủ <= 15% hero */}

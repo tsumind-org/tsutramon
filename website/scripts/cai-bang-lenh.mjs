@@ -86,7 +86,7 @@ if (wingetCo) {
 for (const p of scoop.goi) {
   windows.push({
     kenh: 'Scoop',
-    ghiChu: 'không cần quyền quản trị, tự chọn bản x64/x86/ARM64',
+    ghiChu: 'không cần quyền quản trị',
     lenh: [...(scoop.cat.setup || []), p.install],
     lenhTao: p.commands || [],
   });
