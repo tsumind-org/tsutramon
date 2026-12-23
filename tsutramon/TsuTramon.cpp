@@ -228,7 +228,8 @@ void CTsuTramonApp::LoadLanguageConfig()
     CIniHelper ini{ m_config_path };
     //Phiên bản Việt hóa: khi chưa có cấu hình ngôn ngữ (lần chạy đầu tiên), mặc định dùng tiếng Việt.
     //Nếu người dùng đã chọn "Theo hệ thống" hoặc ngôn ngữ khác thì giá trị đã lưu sẽ được giữ nguyên.
-    m_general_data.language.fromConfigString(ini.GetString(_T("general"), _T("language"), DEFAULT_LANGUAGE_CONFIG));
+    //Giao diện chỉ có tiếng Việt (HD-0018): không theo hệ thống, không theo ngôn ngữ đã lưu ở bản cũ
+    m_general_data.language.fromConfigString(DEFAULT_LANGUAGE_CONFIG);
 }
 
 void CTsuTramonApp::LoadConfig()

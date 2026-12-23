@@ -1,5 +1,3 @@
-**Tiếng Việt | [English](./update_log_en-us.md)**
-
 # Nhật ký cập nhật - Tsu Tramon
 
 Thay đổi của từng bản phát hành Tsu Tramon do tsudev thực hiện, mới nhất trên cùng. Tóm tắt mỗi bản một dòng: [CHANGELOG.md](../CHANGELOG.md).
@@ -23,6 +21,9 @@ Bản 26.11.1201-1202 mang tên **tsudev-trafficmonitor**, các bản trước �
 * Mọi liên kết mở trang web đều hiện địa chỉ và hỏi xác nhận trước.
 * Ô Chế độ ngoại tuyến hoàn toàn chuyển sang Cài đặt Chung.
 * Ứng dụng không còn lời mời đóng góp tiền. Trợ giúp, Nhật ký thay đổi, Liên hệ và Tải về đều mở trên tramon.tsumind.com, ở mọi ngôn ngữ giao diện.
+
+### Chỉ còn tiếng Việt
+* Giao diện luôn là tiếng Việt; ô chọn Ngôn ngữ trong Cài đặt Chung đã bỏ. Nếu trước đây bạn chọn ngôn ngữ khác, ứng dụng tự chuyển về tiếng Việt.
 
 ### Cảnh báo ổ đĩa
 * Thông báo ở khay khi ổ hệ thống còn trống dưới 15% (đổi được ở Cài đặt Chung), khi Windows báo ổ đĩa có lỗi, hoặc khi đĩa ảo của WSL tăng từ 10 GB trong 24 giờ (đổi bằng `vhdx_growth_gb` trong `config.ini`).
