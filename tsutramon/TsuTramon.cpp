@@ -22,6 +22,7 @@
 #include "winrt/base.h"
 #endif
 #include <gdiplus.h>
+#include <memory>
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -705,8 +706,9 @@ void CTsuTramonApp::DPIFromWindow(CWnd* pWnd)
     m_dpi = GetDeviceCaps(hDC, LOGPIXELSY);
 }
 
-void CTsuTramonApp::CheckUpdate(bool message)
+void CTsuTramonApp::CheckUpdate(UpdateCheck mode)
 {
+    const bool message = mode == UpdateCheck::Manual;
     if (m_checking_update)      //Nếu vẫn đang kiểm tra cập nhật thì trả về ngay
         return;
     //Chế độ ngoại tuyến hoàn toàn chặn cả kiểm tra cập nhật (AUTH_AND_ACCOUNT 14.1)
@@ -721,8 +723,6 @@ void CTsuTramonApp::CheckUpdate(bool message)
 
     wstring version;        //Phiên bản chương trình
     wstring link;           //Liên kết tải về
-    wstring contents_en;    //Nội dung cập nhật (English)
-    wstring contents_vi;    //Nội dung cập nhật (tiếng Việt)
     CUpdateHelper update_helper;
     if (!update_helper.CheckForUpdate())
     {
@@ -743,8 +743,6 @@ void CTsuTramonApp::CheckUpdate(bool message)
     link = update_helper.GetLink();
     sha256 = update_helper.GetSha256();
 #endif
-    contents_en = update_helper.GetContentsEn();
-    contents_vi = update_helper.GetContentsVi();
     if (version.empty() || link.empty())
     {
         if (message)
@@ -759,70 +757,76 @@ void CTsuTramonApp::CheckUpdate(bool message)
         }
         return;
     }
-    if (CUpdateHelper::CompareVersion(version, VERSION) > 0)      //Nếu phiên bản trên máy chủ lớn hơn phiên bản cục bộ (so sánh theo số)
+    const int behind = UpdateGate::CountBehind(VERSION, version, update_helper.GetRecent());
+    if (behind > 0)
     {
-        CString info;
-        //Chọn nội dung cập nhật theo phiên bản ngôn ngữ tương ứng với thiết lập ngôn ngữ
-        wstring language_tag = m_str_table.GetLanguageInfo().bcp_47;
-        wstring contents_lan;
-        if (language_tag == L"vi-VN")
-            contents_lan = contents_vi.empty() ? contents_en : contents_vi;
-        else
-            contents_lan = contents_en;
-        if (contents_lan.empty())
-            info.Format(CCommon::LoadText(IDS_UPDATE_AVLIABLE), version.c_str());
-        else
-            info.Format(CCommon::LoadText(IDS_UPDATE_AVLIABLE2), version.c_str(), contents_lan.c_str());
-        //Hiện SHA-256 của gói để người dùng đối chiếu sau khi tải (xem SECURITY.md)
-        if (!sha256.empty())
-        {
-            info += _T("\r\n\r\nSHA-256: ");
-            info += sha256.c_str();
-        }
-
-        //Kiểm tra lại liên kết ngay trước khi dùng (phòng thủ nhiều lớp): chỉ trang Releases của repo này
-        if (AfxMessageBox(info, MB_YESNO | MB_ICONQUESTION) == IDYES && CUpdateHelper::IsTrustedDownloadUrl(link))
-        {
-            //Từ 26.11.0905: tự tải gói và kiểm SHA-256 trước khi lưu. Thông tin phiên bản không có SHA-256 hợp lệ
-            //hoặc liên kết không phải gói .zip: dùng đường cũ (mở liên kết trong trình duyệt).
-            bool open_browser = true;
-            if (UpdateSecurity::IsSha256Hex(sha256) && !UpdateSecurity::SafeFileNameFromUrl(link).empty())
-            {
-#ifdef WITHOUT_TEMPERATURE
-                //Cài qua Scoop/winget thì trình quản lý gói giữ tệp: chỉ đưa lệnh, không tự ghi đè
-                if (UpdateInstall::IsPackageManaged(m_module_dir))
-                {
-                    info.Format(CCommon::LoadText(IDS_UPDATE_PACKAGE_MANAGED),
-                        UpdateInstall::IsScoopManaged(m_module_dir) ? L"scoop update tsutramon" : L"winget upgrade --id tsumind.TsuTramon");
-                    AfxMessageBox(info, MB_OK | MB_ICONINFORMATION);
-                    return;
-                }
-                if (InstallUpdateInPlace(version, link, sha256))
-                    return;
-#endif
-                open_browser = DownloadUpdatePackage(version, link, sha256);
-            }
-            if (open_browser)
-                CCommon::OpenExternal(FORK_DOWNLOAD_PAGE_URL);      //Trang Tải về ghim trong mã, không lấy liên kết từ bản kê
-        }
+        //Cửa sổ chính gắn huy hiệu và hiện modal ở luồng giao diện
+        UpdateOffer* offer = new UpdateOffer{ version, link, sha256, UpdateGate::LevelFor(behind) };
+        if (m_pMainWnd == nullptr || !::PostMessage(m_pMainWnd->GetSafeHwnd(), WM_UPDATE_AVAILABLE, static_cast<WPARAM>(mode), reinterpret_cast<LPARAM>(offer)))
+            delete offer;
     }
-    else
+    else if (message)
     {
-        if (message)
-            AfxMessageBox(CCommon::LoadText(IDS_ALREADY_UPDATED), MB_OK | MB_ICONINFORMATION);
+        AfxMessageBox(CCommon::LoadText(IDS_ALREADY_UPDATED), MB_OK | MB_ICONINFORMATION);
     }
 }
 
-void CTsuTramonApp::CheckUpdateInThread(bool message)
+void CTsuTramonApp::CheckUpdateInThread(UpdateCheck mode)
 {
-    AfxBeginThread(CheckUpdateThreadFunc, (LPVOID)message);
+    AfxBeginThread(CheckUpdateThreadFunc, reinterpret_cast<LPVOID>(static_cast<INT_PTR>(mode)));
+}
+
+void CTsuTramonApp::InstallUpdateInThread(const UpdateOffer& offer)
+{
+    if (m_installing_update.exchange(true))
+        return;
+    UpdateOffer* copy = new UpdateOffer(offer);
+    if (AfxBeginThread(InstallUpdateThreadFunc, copy) == nullptr)
+    {
+        delete copy;
+        m_installing_update = false;
+    }
+}
+
+UINT CTsuTramonApp::InstallUpdateThreadFunc(LPVOID lpParam)
+{
+    CCommon::SetThreadLanguage(theApp.m_general_data.language.language_id);
+    std::unique_ptr<UpdateOffer> offer(static_cast<UpdateOffer*>(lpParam));
+    //Kiểm lại liên kết ngay trước khi dùng (phòng thủ nhiều lớp). Thiếu SHA-256 hợp lệ hoặc không phải gói .zip: chỉ mở trang Tải về.
+    bool open_browser = true;
+    if (CUpdateHelper::IsTrustedDownloadUrl(offer->link) && UpdateSecurity::IsSha256Hex(offer->sha256) && !UpdateSecurity::SafeFileNameFromUrl(offer->link).empty())
+    {
+#ifdef WITHOUT_TEMPERATURE
+        //Cài qua Scoop/winget thì trình quản lý gói giữ tệp: chỉ đưa lệnh, không tự ghi đè
+        if (UpdateInstall::IsPackageManaged(theApp.m_module_dir))
+        {
+            CString info;
+            info.Format(CCommon::LoadText(IDS_UPDATE_PACKAGE_MANAGED),
+                UpdateInstall::IsScoopManaged(theApp.m_module_dir) ? L"scoop update tsutramon" : L"winget upgrade --id tsumind.TsuTramon");
+            AfxMessageBox(info, MB_OK | MB_ICONINFORMATION);
+            open_browser = false;
+        }
+        else if (InstallUpdateInPlace(offer->version, offer->link, offer->sha256))
+        {
+            open_browser = false;
+        }
+        else
+#endif
+        {
+            open_browser = DownloadUpdatePackage(offer->version, offer->link, offer->sha256);
+        }
+    }
+    if (open_browser)
+        CCommon::OpenExternal(FORK_DOWNLOAD_PAGE_URL);      //Trang Tải về ghim trong mã, không lấy liên kết từ bản kê
+    theApp.m_installing_update = false;
+    return 0;
 }
 
 UINT CTsuTramonApp::CheckUpdateThreadFunc(LPVOID lpParam)
 {
     CCommon::SetThreadLanguage(theApp.m_general_data.language.language_id);     //Thiết lập ngôn ngữ cho luồng
 #ifndef _DEBUG      //Ở bản DEBUG không kiểm tra cập nhật khi khởi động
-    theApp.CheckUpdate(lpParam);        //Kiểm tra cập nhật
+    theApp.CheckUpdate(static_cast<UpdateCheck>(reinterpret_cast<INT_PTR>(lpParam)));
 #endif
     return 0;
 }
@@ -1377,12 +1381,6 @@ BOOL CTsuTramonApp::InitInstance()
     // TODO: Nên sửa chuỗi này cho phù hợp,
     // ví dụ đổi thành tên công ty hoặc tổ chức
     //SetRegistryKey(_T("Local AppWizard-Generated Applications"));        //Tạm thời không dùng Registry để lưu dữ liệu
-
-    //Kiểm tra cập nhật khi khởi động
-    if (m_general_data.check_update_when_start)
-    {
-        CheckUpdateInThread(false);
-    }
 
 #ifndef WITHOUT_TEMPERATURE
     //Kiểm tra đã cài .NET Framework 4.5 chưa

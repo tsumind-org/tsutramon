@@ -463,7 +463,7 @@ BOOL CGeneralSettingsDlg::OnInitDialog()
 void CGeneralSettingsDlg::OnBnClickedCheckNowButton()
 {
     // TODO: Thêm mã xử lý thông báo của điều khiển tại đây
-    theApp.CheckUpdateInThread(true);
+    theApp.CheckUpdateInThread(CTsuTramonApp::UpdateCheck::Manual);
 }
 
 

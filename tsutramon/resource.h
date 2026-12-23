@@ -72,6 +72,14 @@
 #define IDD_SKIN_AUTO_ADAPT_DLG         341
 #define IDI_ICON1                       343
 #define IDI_PLUGIN_DISABLED             343
+#define IDI_UPDATE_WARNING              361
+#define IDI_UPDATE_CRITICAL             362
+#define IDI_UPDATE_WARNING_HC           363
+#define IDI_UPDATE_CRITICAL_HC          364
+#define IDI_BADGE_WARNING               365
+#define IDI_BADGE_CRITICAL              366
+#define IDI_BADGE_WARNING_HC            367
+#define IDI_BADGE_CRITICAL_HC           368
 #define IDD_WIN11_TASKBAR_SETTING_DLG   344
 #define IDR_LANGUAGE                    346
 #define IDR_LANGUAGE_DEFAULT            347
@@ -464,7 +472,7 @@
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        351
+#define _APS_NEXT_RESOURCE_VALUE        369
 #define _APS_NEXT_COMMAND_VALUE         33667
 #define _APS_NEXT_CONTROL_VALUE         1253
 #define _APS_NEXT_SYMED_VALUE           101

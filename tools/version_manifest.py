@@ -6,7 +6,7 @@
             (định dạng mà Windows CNG BCryptVerifySignature dùng)
 
 Quy trình trong release.yml:
-  python3 tools/version_manifest.py build --tag V1.88-vn --dist dist --repo owner/repo > dist/version_signed.xml
+  python3 tools/version_manifest.py build --tag V1.88-vn --dist dist --repo owner/repo --released the.txt > dist/version_signed.xml
   openssl dgst -sha256 -sign key.pem -out sig.der dist/version_signed.xml
   python3 tools/version_manifest.py der2raw sig.der > dist/version_signed.xml.sig
   openssl dgst -sha256 -verify tools/keys/update_signing_pub.pem -signature sig.der dist/version_signed.xml
@@ -32,13 +32,25 @@ def read_contents(info_path: Path) -> tuple[str, str]:
     return node("contents_vi"), node("contents_en")
 
 
-def build(args: argparse.Namespace) -> int:
+def version_of(tag: str) -> str:
     # Thẻ khuôn V1 (VERSIONING 2.2, từ 26.11.2401): v26.11.DDNN; thẻ cũ V<phiên bản>-vn vẫn nhận (dựng lại bản cũ)
-    m = re.fullmatch(r"v(\d{2}\.[1-9]\d?\.\d{4})", args.tag) or re.fullmatch(r"V(\d+(?:\.\d+){0,3})-vn", args.tag)
-    if not m:
+    m = re.fullmatch(r"v(\d{2}\.[1-9]\d?\.\d{4})", tag) or re.fullmatch(r"V(\d+(?:\.\d+){0,3})-vn", tag)
+    return m.group(1) if m else ""
+
+
+def recent(version: str, tags: list[str]) -> str:
+    """Bản đang phát hành và các bản trước nó, mới nhất trước, tối đa 10 (APP_INTEGRITY 2.6)."""
+    def key(v: str) -> list[int]:
+        return [int(x) for x in v.split(".")]
+    older = {v for v in map(version_of, tags) if v and key(v) < key(version)}
+    return ",".join([version, *sorted(older, key=key, reverse=True)][:10])
+
+
+def build(args: argparse.Namespace) -> int:
+    version = version_of(args.tag)
+    if not version:
         print(f"Tag không hợp lệ: {args.tag}", file=sys.stderr)
         return 1
-    version = m.group(1)
     dist = Path(args.dist)
     prefix = f"https://github.com/{args.repo}/releases/download/{args.tag}/"
     links, hashes = {}, {}
@@ -56,7 +68,8 @@ def build(args: argparse.Namespace) -> int:
         hashes[suffix] = hashlib.sha256(path.read_bytes()).hexdigest()
     contents_vi, contents_en = read_contents(Path(args.info))
 
-    lines = ["<root>", f"\t<version>{version}</version>", "\t<GitHub>"]
+    tags = Path(args.released).read_text(encoding="utf-8").split()
+    lines = ["<root>", f"\t<version>{version}</version>", f"\t<recent>{recent(version, tags)}</recent>", "\t<GitHub>"]
     for suffix in ARCHES.values():
         lines.append(f"\t\t<link{suffix}>{escape(links[suffix])}</link{suffix}>")
     # Bản phát hành chỉ có bản Lite (không đo nhiệt độ): dùng cùng liên kết cho nhóm *_without_temperature
@@ -105,6 +118,7 @@ def main() -> int:
     b.add_argument("--dist", required=True)
     b.add_argument("--repo", required=True)
     b.add_argument("--info", default="version_utf8.info")
+    b.add_argument("--released", required=True, help="tệp liệt kê thẻ của các bản đã phát hành, mỗi dòng một thẻ")
     b.set_defaults(func=build)
     d = sub.add_parser("der2raw")
     d.add_argument("sig")

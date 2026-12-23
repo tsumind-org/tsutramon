@@ -127,6 +127,23 @@ protected:
     SYSTEMTIME m_start_time;    //Thời điểm chương trình khởi động
     CHistoryTrafficFile m_history_traffic{ theApp.m_history_traffic_path }; //Lưu lưu lượng lịch sử
 
+    //Cổng phiên bản (APP_INTEGRITY 2.2, 2.6): có bản mới thì ẩn cửa sổ nổi và cửa sổ thanh tác vụ, khay mang huy hiệu và chỉ mở modal.
+    //Lưu lượng vẫn được đếm và lưu: đó là dữ liệu của người dùng.
+    CTsuTramonApp::UpdateOffer m_update_offer;
+    HICON m_update_icon{};              //Biểu tượng đã ghép huy hiệu
+    HICON m_update_icon_large{};        //Như trên, cỡ cho modal
+    HICON m_update_overlay{};           //Huy hiệu trên nút thanh tác vụ của modal
+    HWND m_update_modal{};
+    bool m_update_modal_open{ false };  //Kể cả lúc đang ở hộp thoại lưu tệp của "Xuất dữ liệu"
+    bool m_update_overlay_set{ false };
+    ULONGLONG m_last_update_check{};
+    bool IsUpdateLocked() const { return m_update_offer.level != UpdateGate::Level::None; }
+    CString UpdateBadgeText() const;
+    HICON CurrentNotifyIcon() const;
+    void LockForUpdate();
+    void ShowUpdateModal();
+    static HRESULT CALLBACK UpdateModalCallback(HWND wnd, UINT msg, WPARAM wParam, LPARAM lParam, LONG_PTR data);
+
     CToolTipCtrl m_tool_tips;
 
     bool m_connection_change_flag{ false };     //Nếu đã chạy hàm IniConnection() thì flag này sẽ được đặt thành true
@@ -291,6 +308,8 @@ public:
     afx_msg void OnChangeNotifyIcon();
     afx_msg void OnAlowOutOfBorder();
     afx_msg void OnCheckUpdate();
+    afx_msg LRESULT OnUpdateAvailable(WPARAM wParam, LPARAM lParam);
+    afx_msg void OnWindowPosChanging(WINDOWPOS* lpwndpos);
 protected:
     afx_msg LRESULT OnTaskbarMenuPopedUp(WPARAM wParam, LPARAM lParam);
 public:

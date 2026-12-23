@@ -17,6 +17,10 @@
     "relaunch": {
       "test": "tests/UpdateInstallTests.cpp",
       "device_check": ""
+    },
+    "badge": {
+      "icons": "tsutramon/res/update",
+      "test": "tests/UpdateGateTests.cpp"
     }
   },
   "legacy_mechanism": "https://github.com/tsumind-org/tsutramon/releases/latest/download/version_signed.xml",

@@ -33,8 +33,8 @@ public:
     const std::wstring& GetSha256Arm64ec() const;
     //true nếu lần kiểm tra gần nhất thất bại vì chữ ký không hợp lệ (khác với lỗi mạng)
     bool IsSignatureInvalid() const;
-    const std::wstring& GetContentsVi() const;
-    const std::wstring& GetContentsEn() const;
+    //Các bản đã phát hành, mới nhất trước, cách nhau bằng dấu phẩy; rỗng nếu bản kê không có (UpdateGate.h kiểm nội dung)
+    const std::wstring& GetRecent() const;
     bool IsRowData();
 
 private:
@@ -49,7 +49,6 @@ private:
     std::wstring m_sha256_x64;
     std::wstring m_sha256_arm64ec;
     bool m_signature_invalid{ false };
-    std::wstring m_contents_vi;
-    std::wstring m_contents_en;
+    std::wstring m_recent;
     bool m_row_data{ true };
 };

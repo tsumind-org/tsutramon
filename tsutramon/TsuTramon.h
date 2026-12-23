@@ -10,6 +10,8 @@
 
 #include "resource.h"       // Ký hiệu chính
 #include "Common.h"
+#include "UpdateGate.h"
+#include <atomic>
 #include "WinVersionHelper.h"
 #include "SimpleXML.h"
 #include "TaskbarDefaultStyle.h"
@@ -127,10 +129,23 @@ public:
     int GetDpi() const { return m_dpi; }
     void SetDPI(int dpi) { m_dpi = dpi; }
 
-    void CheckUpdate(bool message);     //Kiểm tra cập nhật; nếu message là true thì hiện thông báo trong khi kiểm tra
-    void CheckUpdateInThread(bool message); //Kiểm tra cập nhật trong luồng nền
+    enum class UpdateCheck { Startup, Manual, Periodic };
+    //Bản mới lấy từ bản kê đã kiểm chữ ký; luồng kiểm tra gửi cho cửa sổ chính bằng WM_UPDATE_AVAILABLE (nơi nhận xoá)
+    struct UpdateOffer
+    {
+        wstring version;
+        wstring link;
+        wstring sha256;
+        UpdateGate::Level level{ UpdateGate::Level::None };
+    };
+
+    void CheckUpdate(UpdateCheck mode);     //Kiểm tra cập nhật; chỉ hiện thông báo lỗi hay "đang dùng bản mới nhất" khi người dùng tự bấm
+    void CheckUpdateInThread(UpdateCheck mode); //Kiểm tra cập nhật trong luồng nền
+    void InstallUpdateInThread(const UpdateOffer& offer);   //Tải và cài bản mới trong luồng nền (người dùng đã bấm "Cập nhật ngay")
+    bool IsInstallingUpdate() const { return m_installing_update; }
     //Hàm luồng kiểm tra cập nhật khi khởi động
     static UINT CheckUpdateThreadFunc(LPVOID lpParam);
+    static UINT InstallUpdateThreadFunc(LPVOID lpParam);
     static UINT InitOpenHardwareMonitorLibThreadFunc(LPVOID lpParam);
 
     bool SetAutoRun(bool auto_run, bool task_scheduler);
@@ -183,6 +198,7 @@ private:
     bool m_exit_when_start_by_restart_manager{ true };      //Nếu chương trình được Restart Manager của Windows khởi động lại thì thoát chương trình
     int m_dpi{ 96 };
 
+    std::atomic<bool> m_installing_update{ false };
     bool m_checking_update{ false };        //Có đang kiểm tra cập nhật hay không
 
     std::map<UINT, HICON> m_menu_icons;      //Tài nguyên biểu tượng menu. key là ID tài nguyên biểu tượng, value là handle của biểu tượng

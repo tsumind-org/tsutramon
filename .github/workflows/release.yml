@@ -41,7 +41,9 @@ jobs:
           cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /sdl /I tsutramon tests\UpdateSecurityTests.cpp /Fe:UpdateSecurityTests.exe || exit /b 1
           UpdateSecurityTests.exe tests\fixtures || exit /b 1
           cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /sdl /I tsutramon tests\UpdateInstallTests.cpp /Fe:UpdateInstallTests.exe || exit /b 1
-          UpdateInstallTests.exe tests\fixtures
+          UpdateInstallTests.exe tests\fixtures || exit /b 1
+          cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /sdl /I tsutramon tests\UpdateGateTests.cpp /Fe:UpdateGateTests.exe || exit /b 1
+          UpdateGateTests.exe
 
   build:
     name: Build ${{ matrix.arch }}
@@ -190,13 +192,16 @@ jobs:
         # nhúng trong ForkConfig.h. Khóa bí mật chỉ có trong secret của environment "release".
         env:
           UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+          GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.inputs.tag || github.ref_name }}
         run: |
           set -euo pipefail
           test -n "$UPDATE_SIGNING_KEY" || { echo "Thiếu secret UPDATE_SIGNING_KEY"; exit 1; }
           # Liên kết tải trong manifest LUÔN theo owner cũ tsudev-tsudev: bản đã cài (<= 26.11.0902) chỉ tin tiền tố này;
           # repo đã chuyển sang Organization nên GitHub chuyển hướng URL cũ. Không đổi sang $GITHUB_REPOSITORY.
-          python3 -I tools/version_manifest.py build --tag "$TAG" --dist dist --repo "tsudev-tsudev/tsudev-trafficmonitor" > dist/version_signed.xml
+          # Các bản đã phát hành: ứng dụng đếm xem mình chậm mấy bản để chọn huy hiệu vàng hay đỏ (tsutramon/UpdateGate.h)
+          gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --exclude-pre-releases --limit 30 --json tagName --jq '.[].tagName' > "$RUNNER_TEMP/the.txt"
+          python3 -I tools/version_manifest.py build --tag "$TAG" --dist dist --repo "tsudev-tsudev/tsudev-trafficmonitor" --released "$RUNNER_TEMP/the.txt" > dist/version_signed.xml
           umask 077
           key="$RUNNER_TEMP/update_key.pem"
           printf '%s\n' "$UPDATE_SIGNING_KEY" > "$key"
