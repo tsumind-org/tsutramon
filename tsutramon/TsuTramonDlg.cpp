@@ -2323,7 +2323,7 @@ void CTsuTramonDlg::OnTransparency40()
 void CTsuTramonDlg::OnClose()
 {
     // TODO: Thêm mã xử lý thông điệp và/hoặc gọi giá trị mặc định tại đây
-    UpdateInstall::WaitForSwap();       //Không thoát giữa lúc đang thay tệp chương trình
+    UpdateInstall::WaitForSwap(true);       //Không thoát giữa lúc đang thay tệp chương trình
     theApp.m_cannot_save_config_warning = true;
     theApp.m_cannot_save_global_config_warning = true;
     theApp.SaveConfig();    //Lưu thiết lập vào tệp ini trước khi thoát
@@ -3156,7 +3156,7 @@ BOOL CTsuTramonDlg::OnQueryEndSession()
     if (!CDialog::OnQueryEndSession())
         return FALSE;
 
-    UpdateInstall::WaitForSwap(4000);   //Windows chờ tối đa 5 giây
+    UpdateInstall::WaitForSwap(false, 4000);   //Windows chờ tối đa 5 giây
     theApp.SaveConfig();
     theApp.SaveGlobalConfig();
     SaveHistoryTrafficFull();  // Khi tắt máy thì dùng lưu đầy đủ, đảm bảo mọi dữ liệu đều được lưu
