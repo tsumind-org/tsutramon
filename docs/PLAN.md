@@ -71,14 +71,14 @@ production hiện favicon/og mới, thử thật Windows ĐẠT.
 - [ ] **Phase TM9 - TsuDEV → TsuMIND phần còn lại**: HD-0007, HD-0009 (tên TrafficMonitor còn sót), HD-0062 (tài nguyên nền
       tảng), HD-0027 (đường miễn 301 `tsudev.com`), DP-0005 (tuyên bố liên tục khoá ký, hạn 18/12), DP-0006 (winget/Scoop
       `tsumind`, = B10), email `security@tsumind.com` (TM10).
-- [ ] **Phase CN1 - Cài đặt + cập nhật một chạm** (chặn phát hành, 5e TRƯỢT từ 23/12): HD-0071 + DP-0003 (cài theo người dùng
+- [~] **Phase CN1 - Cài đặt + cập nhật một chạm** (mã ở PR #167, #171, #173) (chặn phát hành, 5e TRƯỢT từ 23/12): HD-0071 + DP-0003 (cài theo người dùng
       vào `TsuMIND`, `install_scope`, `silent_update`), HD-0083 (`version_raise` CI), HD9R (huy hiệu bản cũ `update_gate.badge`),
       KN5R (một target x64, ARM64 chạy tay - đổi từ `arm64ec`, ADR repo).
-- [ ] **Phase VI1 - Chỉ tiếng Việt** (HD-0018, ADR-0021): gỡ gói ngôn ngữ khác/tài liệu `*_en-us` ở lần phát hành kế.
-- [ ] **Phase HH1 - Huy hiệu + rà quét bảo mật**: HH1 + HD4R (kế hoạch huy hiệu chi phí 0, mục `## Kế hoạch huy hiệu`),
+- [~] **Phase VI1 - Chỉ tiếng Việt** (mã xong ở PR #174, chờ gộp và phát hành) (HD-0018, ADR-0021): gỡ gói ngôn ngữ khác/tài liệu `*_en-us` ở lần phát hành kế.
+- [~] **Phase HH1 - Huy hiệu + rà quét bảo mật** (kế hoạch ở cuối tệp; còn rà quét sâu): HH1 + HD4R (kế hoạch huy hiệu chi phí 0, mục `## Kế hoạch huy hiệu`),
       `docs/THREAT_MODEL.md` (khoảng trống NN1), RQ1 (rà quét sâu, dọn cảnh báo
       Code scanning #13...).
-- [ ] **Phase WR1 - Cảnh báo ổ đĩa** (phiếu `20261128-WR1-TRAMON`, `DISK_AND_WSL_SAFETY.md` D1-D3): cảnh báo khi ổ hệ thống trống
+- [~] **Phase WR1 - Cảnh báo ổ đĩa** (mã xong ở PR #172, chờ gộp và xem trên Windows thật) (phiếu `20261128-WR1-TRAMON`, `DISK_AND_WSL_SAFETY.md` D1-D3): cảnh báo khi ổ hệ thống trống
       < 15% (ngưỡng cấu hình được) và `ext4.vhdx` tăng nhanh; hiện `MSFT_PhysicalDisk.HealthStatus` qua CIM/WMI, không cần Admin; logic
       ngưỡng tách header thuần + test bộ đọc giả lập. Thử thật trong Sandbox, KHÔNG `wsl --shutdown` trên máy agent.
 - [ ] **Phát hành kế** sau CN1 + NB1 + VI1 (thử thật Windows; TM11 theo phiếu riêng).
@@ -124,3 +124,20 @@ production hiện favicon/og mới, thử thật Windows ĐẠT.
 - [x] PRO3 Pro là gói tự nguyện ủng hộ tác giả - XONG 01/12/2026 (màn Pro 3.7.3, hộp thoại 7.6 bỏ Q3, `/ung-ho/` bỏ QR, README)
 - [x] P10 **xuất lịch sử CSV** (PR #127, 01/12/2026) (miễn phí, chạy hoàn toàn trên máy) - chủ dự án chốt 01/12/2026: CHỈ xuất CSV; bỏ đồng bộ TsuMIND Sync và thông báo nhiều thiết bị 7.3 (Q3 đã bỏ khỏi Pro)
 - [x] Phát hành bản kế (mang tên TsuTramon/TsuMIND) - **TsuTramon 26.12.0101** (01/12/2026, PR #128, thẻ ký `v26.12.0101`)
+
+## Kế hoạch huy hiệu
+
+Theo `CERTIFICATION.md` mục 3 (phiếu HH1, HD4R). Điểm Scorecard đo ngày 22/12/2026.
+
+| Mã | Huy hiệu | Trạng thái | Hồ sơ | Hạn | Người làm |
+| --- | --- | --- | --- | --- | --- |
+| C1 | OpenSSF Best Practices | không áp dụng: giấy phép Anti 996 không phải giấy phép FLOSS được chương trình công nhận | `docs/THREAT_MODEL.md` mục 3 | - | - |
+| C2 | OpenSSF Scorecard | đạt 8.1; cảnh báo còn lại có lý do | `docs/THREAT_MODEL.md` mục 3 | mỗi lần rà quét | agent |
+| C3 | Chứng thực build + SBOM | đạt từ các bản đã phát hành | `SECURITY.md` | mỗi bản | agent (CI) |
+| C4 | Microsoft Store | chưa (chỉ đường miễn phí); ứng dụng là gói `.zip` không bộ cài, cần tài khoản Partner Center chung | - | sau khi có tài khoản | 👤 + agent |
+| C5 | winget / Scoop | Scoop đạt; winget `tsumind.TsuTramon` đã soạn, chờ nộp | phiếu DP-0006 | bản kế | 👤 + agent |
+| C6 | Ký mã SignPath Foundation | không áp dụng: chương trình đòi giấy phép được OSI công nhận | `SECURITY.md` | - | - |
+| C7 | WDSI (báo nhầm) | theo dõi, chỉ nộp khi bị gắn cờ | `docs/store/antivirus.md` | khi có cờ | agent + 👤 |
+| C9 | Search Console + Bing | website có sitemap, robots, canonical, og | `website/public/robots.txt` | cùng phiên điều phối | phiên điều phối + agent |
+| C10 | Nhãn hiệu | không áp dụng: có phí (nguyên tắc chi phí 0) | - | - | - |
+| C11 | Quyền tác giả | không áp dụng: có phí (nguyên tắc chi phí 0) | - | - | - |

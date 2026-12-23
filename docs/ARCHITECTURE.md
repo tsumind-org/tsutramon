@@ -56,7 +56,7 @@ Tag có chữ ký SSH → `release.yml` (duyệt environment `release`) build �
 - **Linux, macOS**: dừng, chưa có lịch (chờ chủ dự án ấn định, ADR-0009 mục 4). Chưa từng phát hành, không có job CI cho hai nền tảng này.
 - **Cổng sang giai đoạn kế**: không có - Windows là nền tảng duy nhất áp dụng.
 - **Ngôn ngữ (5.2)**: giữ C++/MFC kế thừa (mục 8 điểm 5, không viết lại). Mã đọc dữ liệu không tin cậy (XML cập nhật, `skin.xml`) có fuzz
-  (`tests/fuzz/`) + ASan; `/WX` có chọn lọc. Khoảng trống: `docs/THREAT_MODEL.md` chưa có (Phase HH1).
+  (`tests/fuzz/`) + ASan; `/WX` có chọn lọc. Mô hình mối đe doạ: [THREAT_MODEL.md](THREAT_MODEL.md).
 
 ## Website sản phẩm (PRODUCT_POLICY 5.1)
 

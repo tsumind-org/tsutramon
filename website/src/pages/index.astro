@@ -1,6 +1,6 @@
 ---
 import Trang from '../layouts/Trang.astro';
-import { banMoiNhat } from '../lib/noi-dung';
+import { banMoiNhat, SITE } from '../lib/noi-dung';
 
 const ban = await banMoiNhat();
 const x64 = ban.goi.find((g) => g.kienTruc === 'x64');
@@ -20,8 +20,22 @@ const baoMat = [
   { t: 'Không tài khoản, không gửi dữ liệu', d: 'Ứng dụng không gửi dữ liệu nào của bạn; Chế độ ngoại tuyến hoàn toàn chặn cả việc kiểm tra bản cập nhật.' },
   { t: 'Gia cố tệp chương trình', d: 'Bật Control Flow Guard, ASLR, DEP, CET; chống nạp DLL giả mạo khi khởi động và khi nạp plugin.' },
 ];
+// Dữ liệu có cấu trúc cho máy tìm kiếm (CERTIFICATION 2.2); khối dữ liệu, không phải mã chạy nên không vướng CSP
+const sanPham = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'TsuTramon',
+  url: `${SITE}/`,
+  operatingSystem: 'Windows 10, Windows 11',
+  applicationCategory: 'UtilitiesApplication',
+  softwareVersion: ban.phienBan,
+  downloadUrl: `${SITE}/download/`,
+  inLanguage: 'vi',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
+}).replace(/</g, '\\u003c');
 ---
 <Trang moTa="TsuTramon: phần mềm theo dõi tốc độ mạng, CPU, RAM trên Windows, giao diện tiếng Việt, gia cố bảo mật, miễn phí và mã nguồn mở." duongDan="/">
+  <script is:inline type="application/ld+json" set:html={sanPham} />
   <section class="mo-dau">
     <div class="khung mo-dau__luoi">
       <div class="mo-dau__chu">
