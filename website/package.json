@@ -15,11 +15,11 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
-    "astro": "7.5.1",
-    "knip": "6.55.0",
-    "marked": "18.4.1",
+    "astro": "7.5.2",
+    "knip": "6.56.2",
+    "marked": "18.4.2",
     "playwright": "1.66.0",
-    "wrangler": "4.173.1"
+    "wrangler": "4.175.0"
   },
   "overrides": {
     "css-what": "^8.1.0",
