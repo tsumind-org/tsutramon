@@ -282,7 +282,7 @@ jobs:
   # APP_INTEGRITY 2.1.3 (HD-0083): nâng latest trên bản kê tsumind.com sau khi Release đã công khai. Lỗi thì mở Issue,
   # không làm đỏ việc phát hành; kenh-phat-hanh.yml bù mỗi 6 giờ.
   nang-latest:
-    needs: [build, publish]
+    needs: [build, publish, virustotal]   # VirusTotal gắn cờ thì Release về nháp: không được nâng latest trước đó
     if: startsWith(needs.build.outputs.version, '2')   # thẻ cũ V1.x không có trên bản kê
     runs-on: ubuntu-24.04
     timeout-minutes: 15
