@@ -298,6 +298,8 @@ namespace UpdateInstall
 
         //Đang đổi tệp: thoát ứng dụng lúc này sẽ để lại bản cài dở
         inline std::atomic<bool> g_swapping{ false };
+        //Ứng dụng đang thoát: không bắt đầu đổi tệp nữa
+        inline std::atomic<bool> g_exiting{ false };
 
         //Trả lại mọi tệp trong thư mục lùi về chỗ cũ, ghi đè tệp mới đã đặt vào. Install không bao giờ lùi tệp dữ liệu người dùng,
         //nên tệp như vậy trong thư mục lùi là lạ: không chép ra.
@@ -321,7 +323,12 @@ namespace UpdateInstall
                 if (IsUserDataFile(rel))
                     continue;
                 if (!MakeParents(app_dir, rel) || !MoveWithRetry(backup + rel, app_dir + rel, MOVEFILE_REPLACE_EXISTING))
+                {
+                    //Exe chưa trả được thì không đụng tệp khác: exe mới không đi với tệp cũ
+                    if (_wcsicmp(rel.c_str(), EXE_NAME) == 0)
+                        return false;
                     ok = false;
+                }
             }
             return ok;
         }
@@ -364,9 +371,12 @@ namespace UpdateInstall
         HANDLE m_file{ INVALID_HANDLE_VALUE };
     };
 
-    //Gọi trước khi thoát ứng dụng: chờ luồng cài đổi xong tệp (thường dưới một giây)
-    inline void WaitForSwap(DWORD timeout_ms = 15000)
+    //Gọi trước khi thoát ứng dụng: chờ luồng cài đổi xong tệp (thường dưới một giây).
+    //exiting: chắc chắn thoát, nên luồng cài chưa kịp đổi tệp thì không bắt đầu nữa (tắt máy còn có thể bị huỷ: false)
+    inline void WaitForSwap(bool exiting, DWORD timeout_ms = 15000)
     {
+        if (exiting)
+            Detail::g_exiting = true;
         for (DWORD waited = 0; Detail::g_swapping && waited < timeout_ms; waited += 50)
             Sleep(50);
     }
@@ -379,10 +389,19 @@ namespace UpdateInstall
         const std::wstring work = WorkDir(app_dir);
         if (Detail::Exists(Detail::WithoutSlash(work)))
         {
-            //Bản lùi của lần trước chưa trả xong thì không được xoá
-            if (!Detail::IsRealDirectory(Detail::WithoutSlash(work))
-                || (Detail::Exists(Detail::WithoutSlash(Detail::BackupDir(app_dir))) && !Detail::SwapCompleted(app_dir)))
+            if (!Detail::IsRealDirectory(Detail::WithoutSlash(work)))
                 return false;
+            const std::wstring backup = Detail::BackupDir(app_dir);
+            if (Detail::Exists(Detail::WithoutSlash(backup)))
+            {
+                //Bản lùi của lần trước chưa trả xong thì không được xoá
+                if (!Detail::SwapCompleted(app_dir) || (!Detail::Exists(Detail::DoneMark(app_dir)) && !Detail::CreateDoneMark(app_dir)))
+                    return false;
+                //Xoá bản lùi trước dấu "xong": còn sót tệp mà mất dấu thì lần mở sau sẽ trả nhầm tệp cũ
+                Detail::RemoveTree(backup);
+                if (Detail::Exists(Detail::WithoutSlash(backup)))
+                    return false;
+            }
             Detail::RemoveTree(work);
         }
         if (!CreateDirectoryW(Detail::WithoutSlash(work).c_str(), nullptr))
@@ -420,7 +439,14 @@ namespace UpdateInstall
     //Hoàn tác một lần cài đã xong (dùng khi không mở được bản mới, nên TsuTramon.exe mới không bị giữ)
     inline bool Rollback(const std::wstring& app_dir)
     {
-        if (!Detail::RestoreBackup(app_dir))
+        //Xoá dấu "xong" trước khi trả exe: đứt trước lúc trả exe thì giữ trọn bản mới, đứt sau đó thì lần mở sau trả tiếp
+        const std::wstring mark = Detail::DoneMark(app_dir);
+        if (!DeleteFileW(mark.c_str()) && Detail::Exists(mark))
+            return false;
+        Detail::g_swapping = true;
+        const bool restored = Detail::RestoreBackup(app_dir);
+        Detail::g_swapping = false;
+        if (!restored)
             return false;
         Detail::RemoveTree(WorkDir(app_dir));
         return true;
@@ -488,6 +514,11 @@ namespace UpdateInstall
         std::vector<std::wstring> added;    //Tệp mới không có bản cũ: hoàn tác là xoá
         bool ok = true;
         g_swapping = true;
+        if (g_exiting)      //đọc sau khi đặt g_swapping: hoặc bên thoát thấy cờ và chờ, hoặc ở đây thấy đang thoát
+        {
+            g_swapping = false;
+            return fail(Result::SwapFailed);
+        }
         for (const auto& rel : files)
         {
             const std::wstring target = app_dir + rel;

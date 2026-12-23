@@ -207,6 +207,37 @@ static void TestFailureHandling()
     CHECK(UpdateInstall::Rollback(g_app));
     CheckUntouched();
 
+    std::wcout << L"Rollback bi dut vi mot tep dang bi giu: lan mo sau tra tiep\n";
+    CHECK(StagePackage(L"moi.zip"));
+    CHECK(RunInstall() == Result::Ok);
+    HANDLE held = CreateFileW((UpdateInstall::Detail::BackupDir(g_app) + L"README.md").c_str(), GENERIC_READ, 0, nullptr, OPEN_EXISTING, 0, nullptr);
+    CHECK(held != INVALID_HANDLE_VALUE);
+    CHECK(!UpdateInstall::Rollback(g_app));
+    CHECK(!UpdateInstall::Detail::SwapCompleted(g_app));
+    CloseHandle(held);
+    CHECK(UpdateInstall::RecoverInterrupted(g_app));
+    CheckUntouched();
+
+    std::wcout << L"Rollback khi exe moi dang bi giu: giu tron ban moi\n";
+    CHECK(StagePackage(L"moi.zip"));
+    CHECK(RunInstall() == Result::Ok);
+    const std::string readme = ReadText(g_app + L"README.md");
+    held = CreateFileW((g_app + UpdateInstall::EXE_NAME).c_str(), GENERIC_READ, 0, nullptr, OPEN_EXISTING, 0, nullptr);
+    CHECK(held != INVALID_HANDLE_VALUE);
+    CHECK(!UpdateInstall::Rollback(g_app));
+    CloseHandle(held);
+    CHECK(ReadText(g_app + L"README.md") == readme);
+    CHECK(UpdateInstall::RecoverInterrupted(g_app));
+    CHECK(VersionOf(g_app + UpdateInstall::EXE_NAME) == L"26.12.101.0");
+    CHECK(FreshInstall());
+
+    std::wcout << L"Ung dung dang thoat: khong bat dau doi tep\n";
+    CHECK(StagePackage(L"moi.zip"));
+    UpdateInstall::WaitForSwap(true);
+    CHECK(RunInstall() == Result::SwapFailed);
+    UpdateInstall::Detail::g_exiting = false;
+    CheckUntouched();
+
     std::wcout << L"Thay exe dang chay\n";
     CHECK(StagePackage(L"moi.zip"));
     HMODULE image = LoadLibraryExW((g_app + UpdateInstall::EXE_NAME).c_str(), nullptr, DONT_RESOLVE_DLL_REFERENCES);    //giữ ảnh như tiến trình đang chạy
@@ -252,6 +283,10 @@ static void TestRecoverWhileNewVersionRuns()
     CHECK(Exists(backup + L"README.md"));
     CHECK(Exists(UpdateInstall::Detail::DoneMark(g_app)));
     CHECK(UpdateInstall::RecoverInterrupted(g_app));    //lần mở sau, tệp vẫn bị giữ: vẫn không trả tệp cũ
+    CHECK(ReadText(g_app + L"README.md") == new_readme);
+    CHECK(!UpdateInstall::PrepareWorkDir(g_app));       //bấm cập nhật khi tệp vẫn bị giữ: không mất dấu
+    CHECK(Exists(UpdateInstall::Detail::DoneMark(g_app)));
+    CHECK(UpdateInstall::RecoverInterrupted(g_app));
     CHECK(ReadText(g_app + L"README.md") == new_readme);
     CloseHandle(locked);
     CHECK(UpdateInstall::PrepareWorkDir(g_app));        //lần cập nhật kế không bị khoá
