@@ -19,7 +19,7 @@
 
 ## 2. Điểm lệch chuẩn
 
-- Chuẩn yêu cầu đọc bản kê chung `versions.json` ở tsumind.com. Chưa làm vì `tsutramon` chưa có mục nào trong bản kê đó (đo 23/12/2026), và
+- Chuẩn yêu cầu đọc bản kê chung `versions.json` ở tsumind.com. Chưa làm vì lúc quyết định (23/12/2026) `tsutramon` chưa có mục nào trong bản kê đó, và
   chữ ký của nó là Ed25519, thứ CNG của Windows không kiểm được nếu không thêm thư viện mật mã.
 - Điều kiện của XD-0090, ứng dụng đều đã có: kiểm chữ ký trước khi đọc nội dung (`UpdateSecurity.h`), kiểm SHA-256 của gói, từ chối bản không
   mới hơn bản đang chạy (`UpdateInstall.h`). Bản kê chung vẫn được nâng `latest` sau mỗi lần phát hành (HD-0083).
