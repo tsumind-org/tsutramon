@@ -29,3 +29,10 @@
 
 - Người từng đăng nhập mất trạng thái Pro hiển thị trong ứng dụng (không tính năng nào phụ thuộc vào nó).
 - Plugin bên thứ ba tự quản lý kết nối của chúng, ngoài phạm vi danh sách trắng.
+
+## 4. Sửa đổi 23/12/2026 (HD-0248, HD-0251)
+
+- Mục 1 điểm 4: bỏ `github.com/tsumind-org/*` khỏi danh sách trắng; chỉ còn `tsumind.com`, `*.tsumind.com` và hai repo thư viện.
+- Mục 1 điểm 5: "Tải thủ công" mở `tramon.tsumind.com/download/`, không mở trang Releases.
+- Mục 1 điểm 6 hết hiệu lực: gỡ nút "Ủng hộ" và hộp thoại đi kèm (ADR-0047 của bộ quy ước).
+- Tài liệu dùng chung một địa chỉ trên website cho mọi ngôn ngữ giao diện.

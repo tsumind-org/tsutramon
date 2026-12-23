@@ -219,7 +219,6 @@ BEGIN_MESSAGE_MAP(CGeneralSettingsDlg, CTabDlg)
     ON_BN_CLICKED(IDC_CHECK_NOW_BUTTON, &CGeneralSettingsDlg::OnBnClickedCheckNowButton)
     ON_BN_CLICKED(IDC_CHECK_UPDATE_CHECK, &CGeneralSettingsDlg::OnBnClickedCheckUpdateCheck)
     ON_BN_CLICKED(IDC_OFFLINE_MODE_CHECK, &CGeneralSettingsDlg::OnBnClickedOfflineModeCheck)
-    ON_BN_CLICKED(IDC_SUPPORT_BUTTON, &CGeneralSettingsDlg::OnBnClickedSupportButton)
     ON_BN_CLICKED(IDC_AUTO_RUN_CHECK, &CGeneralSettingsDlg::OnBnClickedAutoRunCheck)
     ON_BN_CLICKED(IDC_TODAY_TRAFFIC_TIP_CHECK, &CGeneralSettingsDlg::OnBnClickedTodayTrafficTipCheck)
     ON_BN_CLICKED(IDC_MEMORY_USAGE_TIP_CHECK, &CGeneralSettingsDlg::OnBnClickedMemoryUsageTipCheck)
@@ -839,9 +838,4 @@ void CGeneralSettingsDlg::OnBnClickedAutoRunMethodTaskScheduleRadio()
 void CGeneralSettingsDlg::OnBnClickedOfflineModeCheck()
 {
     m_data.offline_mode = (IsDlgButtonChecked(IDC_OFFLINE_MODE_CHECK) != 0);
-}
-
-void CGeneralSettingsDlg::OnBnClickedSupportButton()
-{
-    CCommon::ShowSupportDialog(GetSafeHwnd());
 }

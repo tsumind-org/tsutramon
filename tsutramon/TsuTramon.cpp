@@ -799,7 +799,7 @@ void CTsuTramonApp::CheckUpdate(bool message)
                 open_browser = DownloadUpdatePackage(version, link, sha256);
             }
             if (open_browser)
-                CCommon::OpenExternal(FORK_REPO_URL L"/releases/latest");      //Trang Releases ghim trong mã, không lấy liên kết từ bản kê
+                CCommon::OpenExternal(FORK_DOWNLOAD_PAGE_URL);      //Trang Tải về ghim trong mã, không lấy liên kết từ bản kê
         }
     }
     else
@@ -1635,30 +1635,21 @@ void CTsuTramonApp::SetThemeColor(COLORREF color)
     m_theme_color = color;
 }
 
-const wchar_t* CTsuTramonApp::DocUrl(const wchar_t* vi_url, const wchar_t* en_url) const
-{
-    return m_str_table.GetLanguageInfo().bcp_47 == L"vi-VN" ? vi_url : en_url;
-}
-
-
 void CTsuTramonApp::OnHelp()
 {
-    //Bản Việt hóa: mục Hướng dẫn trên website tramon.tsumind.com; ngôn ngữ khác dùng README tiếng Anh
-    CCommon::OpenExternal(DocUrl(FORK_WIKI_URL, FORK_WIKI_EN_URL));
+    CCommon::OpenExternal(FORK_WIKI_URL);
 }
 
 
 void CTsuTramonApp::OnFrequentyAskedQuestions()
 {
-    //Bản Việt hóa: Hỏi đáp tiếng Việt; ngôn ngữ khác dùng bản tiếng Anh
-    CCommon::OpenExternal(DocUrl(FORK_HELP_URL, FORK_HELP_EN_URL));
+    CCommon::OpenExternal(FORK_HELP_URL);
 }
 
 
 void CTsuTramonApp::OnUpdateLog()
 {
-    //Bản Việt hóa: nhật ký cập nhật tiếng Việt; ngôn ngữ khác dùng bản tiếng Anh của dự án gốc
-    CCommon::OpenExternal(DocUrl(FORK_UPDATE_LOG_URL, FORK_UPDATE_LOG_EN_URL));
+    CCommon::OpenExternal(FORK_UPDATE_LOG_URL);
 }
 
 

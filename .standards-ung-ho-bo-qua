@@ -1,0 +1,10 @@
+# Miễn trừ cổng check-ung-ho.py (PRODUCT_POLICY 3.7): lịch sử đã phát hành và mã của chính cổng kiểm, không phải lời kêu gọi.
+UpdateLog/update_log_vi.md :: TsuMIND Pro  # nhật ký lịch sử của bản 26.12.0101 đã phát hành
+UpdateLog/update_log_vi.md :: Nút **Ủng hộ** mở trang  # nhật ký lịch sử của bản 26.12.0101 đã phát hành
+UpdateLog/update_log_vi.md :: Màn **TsuDEV Pro**  # nhật ký lịch sử của bản đã phát hành
+UpdateLog/update_log_vi.md :: Gỡ chuỗi và tài nguyên ủng hộ  # nhật ký lịch sử của bản đã phát hành
+UpdateLog/update_log_en-us.md :: TsuMIND Pro  # nhật ký lịch sử của bản 26.12.0101 đã phát hành
+UpdateLog/update_log_en-us.md :: The **Donate** button opens  # nhật ký lịch sử của bản 26.12.0101 đã phát hành
+UpdateLog/update_log_en-us.md :: donation strings and resources  # nhật ký lịch sử của bản đã phát hành
+version_utf8.info :: 26.12.0101  # nội dung bản đã phát hành, thay ở lần phát hành kế
+scripts/check-standards.sh  # mã của cổng kiểm, chép nguyên từ bộ quy ước

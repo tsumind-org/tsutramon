@@ -16,7 +16,8 @@ Releases 26.11.1201-1202 were called **tsudev-trafficmonitor** and earlier ones 
 * Removed account sign-in and TsuMIND Pro. Every feature is free; sign-in data left by older versions is deleted automatically.
 * Removed the public IP lookup in the Connection Details dialog.
 * Every web link now shows its address and asks for confirmation.
-* Added a Support button in General Settings and About; full offline mode moved to General Settings.
+* Full offline mode moved to General Settings.
+* The app no longer asks for money. Help, Changelog, Contact and Download all open on tramon.tsumind.com (in Vietnamese) for every interface language.
 
 ### New logo and tidy skins
 * New TsuTramon logo: an owl in a blue rounded square with a transparent background - used for the program icon, tray icons, About box, Logo and Graph skins and the website (favicons, home-screen icons, share image). Tray icons still meet the 3:1 minimum contrast on light and dark taskbars.

@@ -1024,9 +1024,7 @@ bool CCommon::OpenExternal(const wchar_t* url, HWND parent)
             switch (r.kind)
             {
             case ExternalLink::Kind::Product: id = IDS_OPEN_DEST_PRODUCT; break;
-            case ExternalLink::Kind::Support: id = IDS_OPEN_DEST_SUPPORT; break;
-            case ExternalLink::Kind::Releases: id = IDS_OPEN_DEST_RELEASES; break;
-            case ExternalLink::Kind::Source: id = IDS_OPEN_DEST_SOURCE; break;
+            case ExternalLink::Kind::Library: id = IDS_OPEN_DEST_LIBRARY; break;
             default: break;
             }
             const CString dest = LoadText(id);
@@ -1042,12 +1040,6 @@ bool CCommon::OpenExternal(const wchar_t* url, HWND parent)
         {
             WriteLog((L"OpenExternal: blocked " + label).c_str(), theApp.m_log_path.c_str());
         });
-}
-
-void CCommon::ShowSupportDialog(HWND parent)
-{
-    if (ConfirmDialog(parent, LoadText(IDS_SUPPORT_TITLE), LoadText(IDS_SUPPORT_BODY), LoadText(IDS_SUPPORT_OPEN_BUTTON), LoadText(IDS_CLOSE_BUTTON)))
-        OpenExternal(TSUTRAMON_DONATE_URL, parent);
 }
 
 

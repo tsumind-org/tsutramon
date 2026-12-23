@@ -20,7 +20,8 @@ Bản 26.11.1201-1202 mang tên **tsudev-trafficmonitor**, các bản trước �
 * Gỡ đăng nhập tài khoản và TsuMIND Pro. Mọi tính năng miễn phí; dữ liệu đăng nhập do bản cũ lưu trên máy được tự xoá.
 * Gỡ tra cứu địa chỉ IP công cộng trong hộp thoại Chi tiết kết nối mạng.
 * Mọi liên kết mở trang web đều hiện địa chỉ và hỏi xác nhận trước.
-* Thêm nút Ủng hộ ở Cài đặt Chung và hộp Giới thiệu; ô Chế độ ngoại tuyến hoàn toàn chuyển sang Cài đặt Chung.
+* Ô Chế độ ngoại tuyến hoàn toàn chuyển sang Cài đặt Chung.
+* Ứng dụng không còn lời mời đóng góp tiền. Trợ giúp, Nhật ký thay đổi, Liên hệ và Tải về đều mở trên tramon.tsumind.com, ở mọi ngôn ngữ giao diện.
 
 ### Logo mới và skin gọn gàng
 * Logo TsuTramon mới: chú cú trong ô vuông bo góc xanh lam, nền trong suốt - dùng cho icon chương trình, icon khay hệ thống, ảnh hộp Giới thiệu, skin Logo, skin Đồ thị và website (favicon, icon cài lên màn hình chính, ảnh chia sẻ). Icon khay vẫn đạt độ tương phản tối thiểu 3:1 trên thanh tác vụ sáng và tối.

@@ -27,15 +27,12 @@ int main()
     using ExternalLink::Kind;
 
     const wchar_t* allowed[] = {
-        L"https://tsumind.com/ung-ho?app=tsutramon",
+        L"https://tsumind.com/apps?app=tsutramon",
         L"HTTPS://TSUMIND.COM/",
         L"https://tsumind.com",
-        L"https://tramon.tsumind.com/huong-dan/",
+        L"https://tramon.tsumind.com/docs/",
         L"https://tsumind.com:443/",
         L"https://tsumind.com/a%20b",
-        L"https://github.com/tsumind-org/tsutramon",
-        L"https://github.com/tsumind-org/tsutramon/releases/latest",
-        L"https://github.com/tsumind-org/tsutramon/issues",
         L"https://github.com/LibreHardwareMonitor/LibreHardwareMonitor",
         L"https://github.com/leethomason/tinyxml2",
     };
@@ -65,6 +62,8 @@ int main()
         L"https:///tsumind.com/",
         L"https://github.com/",
         L"https://github.com/khac/tsutramon",
+        L"https://github.com/tsumind-org/tsutramon",
+        L"https://github.com/tsumind-org/tsutramon/releases/latest",
         L"https://github.com/tsumind-orgx/a",
         L"https://github.com/tsumind-org",
         L"https://github.com/tsumind-org/../khac/x",
@@ -88,12 +87,8 @@ int main()
     Expect(Check(L"https://TSUmind.COM?x=1").url == L"https://tsumind.com/?x=1", L"https://TSUmind.COM?x=1", "chuoi chuan hoa co tham so");
 
     Expect(Check(L"https://tsumind.com/").kind == Kind::Home, L"home", "loai dich");
-    Expect(Check(L"https://tsumind.com/ung-ho?app=tsutramon").kind == Kind::Support, L"ung-ho", "loai dich");
-    Expect(Check(L"https://tramon.tsumind.com/nhat-ky/").kind == Kind::Product, L"san pham", "loai dich");
-    Expect(Check(L"https://github.com/tsumind-org/tsutramon/releases/latest").kind == Kind::Releases, L"releases", "loai dich");
-    Expect(Check(L"https://github.com/tsumind-org/tsutramon").kind == Kind::Source, L"source", "loai dich");
-
-    Expect(Check(L"https://github.com/tsumind-org/tsutramon/blob/main/releases.md").kind == Kind::Source, L"tep releases.md", "loai dich");
+    Expect(Check(L"https://tramon.tsumind.com/changelog/").kind == Kind::Product, L"san pham", "loai dich");
+    Expect(Check(L"https://github.com/leethomason/tinyxml2").kind == Kind::Library, L"thu vien", "loai dich");
 
     std::wstring long_url = L"https://tsumind.com/" + std::wstring(ExternalLink::kMaxUrlLength, L'a');
     Expect(!Check(long_url).allowed, L"url qua dai", "phai truot");
