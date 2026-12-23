@@ -1,6 +1,6 @@
 // Dữ liệu trang /security/: bằng chứng tin cậy TỰ KIỂM CHỨNG ĐƯỢC (phiếu 20261125-SEC2).
 // Nguồn: docs/security/trust.json, đọc lúc build (không gọi dịch vụ ngoài khi người xem mở trang). Sai dữ liệu thì dừng build.
-import { docTep } from './noi-dung';
+import { docTep, laKhoHe } from './noi-dung';
 
 interface BangChung { ma: string; ten: string; ket_qua: string; lien_ket: string; ngay_do: string; ghi_chu?: string }
 interface ChuaCo { ma: string; ten: string; ly_do: string; lien_ket?: string }
@@ -37,4 +37,6 @@ for (const c of duLieu.chua_co) {
 
 /** "2026-11-25" -> "25/11/2026" (quy ước ngày DD/MM/YYYY của website). */
 export const ngayVn = (iso: string): string => iso.split('-').reverse().join('/');
-export const { cap_nhat: CAP_NHAT, bang_chung: BANG_CHUNG, chua_co: CHUA_CO } = duLieu;
+export const { cap_nhat: CAP_NHAT, chua_co: CHUA_CO } = duLieu;
+// Bỏ mục có trang kiểm chứng nằm ở kho mã hoặc chứa địa chỉ kho mã (PRODUCT_POLICY 3.10 điểm 7a).
+export const BANG_CHUNG = duLieu.bang_chung.filter((b) => !laKhoHe(b.lien_ket));

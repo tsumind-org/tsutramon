@@ -16,10 +16,10 @@ public:
     //Xác minh chữ ký ECDSA P-256/SHA-256 (base64, dạng thô r||s 64 byte) của dữ liệu bằng khóa FORK_UPDATE_PUBLIC_KEY_HEX
     static bool VerifySignature(const std::string& data, const std::string& signature_base64);
 
-    //Tự tải gói cập nhật vào thư mục Downloads và kiểm SHA-256 (logic ở UpdateDownload.h; xem mô tả ở đó).
+    //Tự tải gói cập nhật vào dest_dir (kết thúc bằng '\') và kiểm SHA-256 (logic ở UpdateDownload.h; xem mô tả ở đó).
     //Gọi ở luồng nền (chặn tới khi xong). progress trả về false để hủy.
     static UpdateDownload::Result DownloadPackage(const std::wstring& url, const std::wstring& expected_sha256,
-        std::wstring& saved_path, std::wstring& actual_sha256, UpdateDownload::ProgressFn progress = nullptr, void* context = nullptr);
+        std::wstring& saved_path, std::wstring& actual_sha256, UpdateDownload::ProgressFn progress, void* context, const std::wstring& dest_dir);
 
     bool CheckForUpdate();
 
@@ -33,8 +33,8 @@ public:
     const std::wstring& GetSha256Arm64ec() const;
     //true nếu lần kiểm tra gần nhất thất bại vì chữ ký không hợp lệ (khác với lỗi mạng)
     bool IsSignatureInvalid() const;
-    const std::wstring& GetContentsVi() const;
-    const std::wstring& GetContentsEn() const;
+    //Các bản đã phát hành, mới nhất trước, cách nhau bằng dấu phẩy; rỗng nếu bản kê không có (UpdateGate.h kiểm nội dung)
+    const std::wstring& GetRecent() const;
     bool IsRowData();
 
 private:
@@ -49,7 +49,6 @@ private:
     std::wstring m_sha256_x64;
     std::wstring m_sha256_arm64ec;
     bool m_signature_invalid{ false };
-    std::wstring m_contents_vi;
-    std::wstring m_contents_en;
+    std::wstring m_recent;
     bool m_row_data{ true };
 };

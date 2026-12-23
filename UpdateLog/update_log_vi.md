@@ -1,5 +1,3 @@
-**Tiếng Việt | [English](./update_log_en-us.md)**
-
 # Nhật ký cập nhật - Tsu Tramon
 
 Thay đổi của từng bản phát hành Tsu Tramon do tsudev thực hiện, mới nhất trên cùng. Tóm tắt mỗi bản một dòng: [CHANGELOG.md](../CHANGELOG.md).
@@ -7,11 +5,29 @@ Bản 26.11.1201-1202 mang tên **tsudev-trafficmonitor**, các bản trước �
 
 ## Chưa phát hành
 
+### Website
+* Đường dẫn trang đổi sang dạng chuẩn (`/download/`, `/docs/`, `/changelog/`, `/security/`, `/privacy/`, `/license/`); mọi đường dẫn cũ tự chuyển tới trang mới.
+* Thêm trang [Góp ý](https://tramon.tsumind.com/feedback/): báo lỗi, chia sẻ skin và plugin qua thư. Nút tải chạy trên chính tramon.tsumind.com.
+
+### Cập nhật một chạm
+* Có bản mới thì TsuTramon hiện hộp "Cần cập nhật ứng dụng"; cửa sổ nổi và cửa sổ thanh tác vụ tạm ẩn cho tới khi cập nhật. Lưu lượng vẫn được đếm và lưu, nút Xuất dữ liệu ghi lịch sử ra CSV. Biểu tượng khay mang dấu chấm than vàng (chậm một bản) hoặc đỏ (chậm từ hai bản).
+* Bấm Cập nhật ngay là TsuTramon tự tải, kiểm SHA-256 theo thông tin phiên bản có chữ ký số, thay tệp chương trình rồi tự mở lại. Không cần giải nén tay; cấu hình, lịch sử, skin riêng và plugin được giữ nguyên. Nếu bạn sửa trực tiếp một skin đi kèm, hãy chép ra tên khác trước: bản mới thay các skin đi kèm.
+* Có lỗi giữa chừng thì bản đang dùng được trả lại như cũ. Thư mục chương trình không ghi được thì gói vẫn được tải về thư mục Tải về như trước.
+* Bản cài bằng Scoop hoặc winget: không bị khoá; TsuTramon gắn huy hiệu ở khay và hiện lệnh cập nhật.
+
 ### Dữ liệu chỉ ở trên máy bạn
 * Gỡ đăng nhập tài khoản và TsuMIND Pro. Mọi tính năng miễn phí; dữ liệu đăng nhập do bản cũ lưu trên máy được tự xoá.
 * Gỡ tra cứu địa chỉ IP công cộng trong hộp thoại Chi tiết kết nối mạng.
 * Mọi liên kết mở trang web đều hiện địa chỉ và hỏi xác nhận trước.
-* Thêm nút Ủng hộ ở Cài đặt Chung và hộp Giới thiệu; ô Chế độ ngoại tuyến hoàn toàn chuyển sang Cài đặt Chung.
+* Ô Chế độ ngoại tuyến hoàn toàn chuyển sang Cài đặt Chung.
+* Ứng dụng không còn lời mời đóng góp tiền. Trợ giúp, Nhật ký thay đổi, Liên hệ và Tải về đều mở trên tramon.tsumind.com, ở mọi ngôn ngữ giao diện.
+
+### Chỉ còn tiếng Việt
+* Giao diện luôn là tiếng Việt; ô chọn Ngôn ngữ trong Cài đặt Chung đã bỏ. Nếu trước đây bạn chọn ngôn ngữ khác, ứng dụng tự chuyển về tiếng Việt.
+
+### Cảnh báo ổ đĩa
+* Thông báo ở khay khi ổ hệ thống còn trống dưới 15% (đổi được ở Cài đặt Chung), khi Windows báo ổ đĩa có lỗi, hoặc khi đĩa ảo của WSL tăng từ 10 GB trong 24 giờ (đổi bằng `vhdx_growth_gb` trong `config.ini`).
+* Cài đặt Chung hiện phần trăm còn trống và tình trạng ổ đĩa. TsuTramon chỉ đọc, không cần quyền quản trị và không đụng vào tệp nào trên ổ.
 
 ### Logo mới và skin gọn gàng
 * Logo TsuTramon mới: chú cú trong ô vuông bo góc xanh lam, nền trong suốt - dùng cho icon chương trình, icon khay hệ thống, ảnh hộp Giới thiệu, skin Logo, skin Đồ thị và website (favicon, icon cài lên màn hình chính, ảnh chia sẻ). Icon khay vẫn đạt độ tương phản tối thiểu 3:1 trên thanh tác vụ sáng và tối.
@@ -36,7 +52,7 @@ Bản 26.11.1201-1202 mang tên **tsudev-trafficmonitor**, các bản trước �
 ### Khác
 * Sửa lỗi hộp thoại chọn tệp (nút Duyệt trong Tùy chọn) có thể làm ứng dụng không phản hồi trên Windows 11.
 * Liên kết trong ứng dụng (mã nguồn, báo lỗi, tài liệu) trỏ kho mã **tsumind-org/tsutramon**. Từ bản này, chứng thực build của gói phát hành mang tên `tsumind-org/tsutramon` (xem trang [Bảo mật](https://tramon.tsumind.com/security/)).
-* Website có trang [Bản quyền](https://tramon.tsumind.com/ban-quyen/): tác giả, đồng tác giả (tác giả gốc TrafficMonitor), người đóng góp và danh sách phiên bản.
+* Website có trang [Bản quyền](https://tramon.tsumind.com/license/): tác giả, đồng tác giả (tác giả gốc TrafficMonitor), người đóng góp và danh sách phiên bản.
 
 ## 26.11.2502 (25/11/2026)
 
@@ -130,7 +146,7 @@ Bản 26.11.1201-1202 mang tên **tsudev-trafficmonitor**, các bản trước �
 ### Bảo mật
 * Nâng thư viện đọc XML tinyxml2 lên 11.0.0 (trước là bản 9.0 chưa phát hành chính thức), vá CVE-2024-50614 và CVE-2024-50615: tệp `skin.xml` độc hại có thể làm ứng dụng dừng đột ngột.
 * Kiểm tra cập nhật chấp nhận liên kết tải từ cả địa chỉ cũ (`tsudev-tsudev`) và địa chỉ mới (`tsudev-org`) của kho mã; vẫn chỉ tin thông tin phiên bản có chữ ký hợp lệ.
-* Mỗi gói phát hành kèm SBOM chuẩn SPDX 2.3 (`*.spdx.json`) có chứng thực của GitHub (`gh attestation verify <tệp.zip> -R tsudev-org/tsudev-trafficmonitor --predicate-type https://spdx.dev/Document/v2.3`).
+* Mỗi gói phát hành kèm SBOM chuẩn SPDX 2.3 (`*.spdx.json`) có chứng thực của GitHub<!-- web:bo --> (`gh attestation verify <tệp.zip> -R tsudev-org/tsudev-trafficmonitor --predicate-type https://spdx.dev/Document/v2.3`)<!-- /web:bo -->.
 * Logic kiểm tra cập nhật có kiểm thử tự động, chạy thêm AddressSanitizer và fuzzing trong CI; CodeQL quét cả website, script và workflow.
 
 ### Kho mã

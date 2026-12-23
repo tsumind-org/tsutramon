@@ -9,25 +9,24 @@
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
 // Repo GitHub của bản Việt hóa: tsumind-org/tsutramon (TMNC-EXCEPTION: tên cũ tsudev-trafficmonitor, đổi 24/11/2026 - ADR-0001; tên cũ còn chuyển hướng)
-#define FORK_GITHUB_OWNER           L"tsumind-org"
-#define FORK_GITHUB_REPO            L"tsutramon"
-#define FORK_GITHUB_BRANCH          L"main"
-#define FORK_REPO_URL               L"https://github.com/tsumind-org/tsutramon"
 
 // Tệp thông tin phiên bản dùng để kiểm tra cập nhật (định dạng XML, xem version_utf8.info)
 
 // Tiền tố bắt buộc của mọi liên kết tải bản cập nhật.
 // Bản cập nhật chỉ được chấp nhận khi liên kết tải trỏ đúng vào trang Releases của repo này,
 // nhằm ngăn tệp thông tin phiên bản bị giả mạo chuyển hướng người dùng tới tệp độc hại.
+// GHLINK-MAY: tiền tố liên kết tải mà bộ cập nhật tin, không hiện cho người dùng
 #define FORK_RELEASE_DOWNLOAD_PREFIX L"https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/"   // TMNC-EXCEPTION: tiền tố bản <= 26.11.1202 tin, giữ mãi (ADR-0001 3.1)
 // Repo chuyển sang Organization (11/2026, tên org cũ - TMNC-EXCEPTION); GitHub chuyển hướng URL cũ sang repo mới.
 // Chấp nhận cả hai tiền tố. release.yml vẫn ghi liên kết theo owner cũ (tsudev-tsudev, TMNC-EXCEPTION) vào version_signed.xml
 // để các bản đã cài (chỉ tin tiền tố cũ) vẫn cập nhật được. KHÔNG tạo lại repo tên cũ dưới tài khoản cũ (TMNC-EXCEPTION):
 // GitHub sẽ bỏ chuyển hướng và mọi bản đã cài mất kênh cập nhật.
+// GHLINK-MAY: tiền tố liên kết tải mà bộ cập nhật tin, không hiện cho người dùng
 #define FORK_RELEASE_DOWNLOAD_PREFIX_ORG L"https://github.com/tsudev-org/tsudev-trafficmonitor/releases/download/"   // TMNC-EXCEPTION: tên org/repo cũ, còn chuyển hướng
 //Tên repo sau khi đổi thành tsutramon (ADR-0001 mục 3.1, 3.8), org đổi tên thành tsumind-org 30/11/2026 (D-18):
 //bản 26.11.2401-26.11.2502 tin tiền tố org cũ + tsutramon, bản sau tin tsumind-org/tsutramon. Tiền tố này để manifest sau
 //này có thể trỏ thẳng tên mới. Manifest vẫn PHẢI ghi tiền tố FORK_RELEASE_DOWNLOAD_PREFIX cho bản <= 26.11.1202.
+// GHLINK-MAY: tiền tố liên kết tải mà bộ cập nhật tin, không hiện cho người dùng
 #define FORK_RELEASE_DOWNLOAD_PREFIX_NEW L"https://github.com/tsumind-org/tsutramon/releases/download/"
 
 // Thông tin phiên bản CÓ CHỮ KÝ (từ V1.88-vn): release.yml tạo version_signed.xml (phiên bản, liên kết tải,
@@ -35,7 +34,9 @@
 // của environment "release". Ứng dụng chỉ tin thông tin phiên bản khi chữ ký hợp lệ với khóa công khai dưới đây.
 // "releases/latest/download" luôn trỏ bản phát hành mới nhất (không tính bản thử nghiệm).
 // Từ 26.11.2501 trỏ thẳng tên repo mới (ADR-0001 mục 3.1); bản đã cài vẫn gọi tên cũ, chạy nhờ chuyển hướng của GitHub.
+// GHLINK-MAY: bộ cập nhật đọc thông tin phiên bản có chữ ký
 #define FORK_SIGNED_VERSION_URL     L"https://github.com/tsumind-org/tsutramon/releases/latest/download/version_signed.xml"
+// GHLINK-MAY: bộ cập nhật đọc chữ ký của thông tin phiên bản
 #define FORK_SIGNED_VERSION_SIG_URL L"https://github.com/tsumind-org/tsutramon/releases/latest/download/version_signed.xml.sig"
 // Khóa công khai ECDSA P-256 (X||Y, 64 byte, dạng hex); bản PEM: tools/keys/update_signing_pub.pem
 #define FORK_UPDATE_PUBLIC_KEY_HEX  "d8725c096fbcac2420427ef8b8d40dee09bd75ea0edd33cf6cbdee96d4f69752045a880fdebdcc42076b01b2d8acb82ab65457807fadc241a6802774e561c685"
@@ -47,30 +48,21 @@
 // Hẹp hơn FORK_TRUSTED_HOSTS: chỉ trang Releases của GitHub và máy chủ lưu tệp đính kèm của GitHub.
 #define FORK_UPDATE_DOWNLOAD_HOSTS  L"github.com|objects.githubusercontent.com|release-assets.githubusercontent.com"
 
-// Các trang tài liệu (website tramon.tsumind.com, sinh từ các tệp .md trong repo;
-// bản .md trên GitHub vẫn giữ làm dự phòng). Ngôn ngữ khác tiếng Việt dùng tài liệu tiếng Anh (*_EN_URL) trên GitHub,
-// chọn qua CTsuTramonApp::DocUrl().
-#define FORK_HELP_URL               L"https://tramon.tsumind.com/huong-dan/hoi-dap/"
-#define FORK_HELP_EN_URL            L"https://github.com/tsumind-org/tsutramon/blob/main/Help_en-us.md"
-#define FORK_UPDATE_LOG_URL         L"https://tramon.tsumind.com/nhat-ky/"
-#define FORK_UPDATE_LOG_EN_URL      L"https://github.com/tsumind-org/tsutramon/blob/main/UpdateLog/update_log_en-us.md"
-#define FORK_WIKI_URL               L"https://tramon.tsumind.com/huong-dan/"
-#define FORK_WIKI_EN_URL            L"https://github.com/tsumind-org/tsutramon/blob/main/README_en-us.md"
-#define FORK_SKIN_TUTORIAL_URL      L"https://tramon.tsumind.com/huong-dan/tu-lam-giao-dien/"
-#define FORK_SKIN_TUTORIAL_EN_URL   L"https://github.com/tsumind-org/tsutramon/blob/main/SkinTutorial_en-us.md"
-#define FORK_SKIN_DOWNLOAD_URL      L"https://tramon.tsumind.com/huong-dan/kho-giao-dien/"
-#define FORK_SKIN_DOWNLOAD_EN_URL   L"https://github.com/tsumind-org/tsutramon/blob/main/SkinGallery_en-us.md"
-#define FORK_PLUGIN_DOWNLOAD_URL    L"https://tramon.tsumind.com/huong-dan/plugin/"
-#define FORK_PLUGIN_DOWNLOAD_EN_URL L"https://github.com/tsumind-org/tsutramon/blob/main/Plugin_en-us.md"
-#define FORK_PLUGIN_DEV_GUIDE_URL   L"https://tramon.tsumind.com/huong-dan/phat-trien-plugin/"
-#define FORK_PLUGIN_DEV_GUIDE_EN_URL L"https://github.com/tsumind-org/tsutramon/blob/main/PluginDev_en-us.md"
+// Các trang tài liệu trên tramon.tsumind.com, sinh từ các tệp .md trong repo. Mọi ngôn ngữ giao diện dùng chung (website chỉ có
+// tiếng Việt). Ứng dụng KHÔNG mở GitHub của hệ cho người dùng (PRODUCT_POLICY 3.10, HD-0248).
+#define FORK_HELP_URL               L"https://tramon.tsumind.com/docs/faq/"
+#define FORK_UPDATE_LOG_URL         L"https://tramon.tsumind.com/changelog/"
+#define FORK_WIKI_URL               L"https://tramon.tsumind.com/docs/"
+#define FORK_SKIN_TUTORIAL_URL      L"https://tramon.tsumind.com/docs/create-skin/"
+#define FORK_SKIN_DOWNLOAD_URL      L"https://tramon.tsumind.com/docs/skins/"
+#define FORK_PLUGIN_DOWNLOAD_URL    L"https://tramon.tsumind.com/docs/plugins/"
+#define FORK_PLUGIN_DEV_GUIDE_URL   L"https://tramon.tsumind.com/docs/plugin-development/"
 
 // Hệ sinh thái TsuMIND (ECOSYSTEM_IDENTITY mục 2.3: hộp thoại Giới thiệu có liên kết tới tsumind.com)
 #define TSUMIND_HOME_URL            L"https://tsumind.com"
-// Ủng hộ: chỉ trang của hệ sinh thái nhận tiền (PRODUCT_POLICY 3.7.5, phiếu PRO3) - ứng dụng chỉ mở trang, không nhúng
-// thông tin chuyển khoản. Bản <= 26.11.2502 mở tramon.tsumind.com/ung-ho/, trang đó nay chỉ dẫn sang đây.
-#define TSUTRAMON_DONATE_URL        L"https://tsumind.com/ung-ho?app=tsutramon"
 #define FORK_PRODUCT_URL            L"https://tramon.tsumind.com"
+#define FORK_DOWNLOAD_PAGE_URL      L"https://tramon.tsumind.com/download/"
+#define FORK_FEEDBACK_URL           L"https://tramon.tsumind.com/feedback/"
 
 // Ghi công thư viện bên thứ ba (hộp thoại Giới thiệu)
 #define THIRD_PARTY_LIBREHARDWAREMONITOR_URL L"https://github.com/LibreHardwareMonitor/LibreHardwareMonitor"

@@ -72,6 +72,14 @@
 #define IDD_SKIN_AUTO_ADAPT_DLG         341
 #define IDI_ICON1                       343
 #define IDI_PLUGIN_DISABLED             343
+#define IDI_UPDATE_WARNING              361
+#define IDI_UPDATE_CRITICAL             362
+#define IDI_UPDATE_WARNING_HC           363
+#define IDI_UPDATE_CRITICAL_HC          364
+#define IDI_BADGE_WARNING               365
+#define IDI_BADGE_CRITICAL              366
+#define IDI_BADGE_WARNING_HC            367
+#define IDI_BADGE_CRITICAL_HC           368
 #define IDD_WIN11_TASKBAR_SETTING_DLG   344
 #define IDR_LANGUAGE                    346
 #define IDR_LANGUAGE_DEFAULT            347
@@ -134,7 +142,6 @@
 #define IDC_FULLSCREEN_HIDE_CHECK       1042
 #define IDC_SWITCH_UP_DOWN_CHECK2       1042
 #define IDC_SPEED_SHORT_MODE_CHECK      1042
-#define IDC_STATIC_GITHUB               1043
 #define IDC_SPEED_SHORT_MODE_CHECK2     1043
 #define IDC_SET_LIGHT_MODE_BUTTON       1043
 #define IDC_CHECK_UPDATE_CHECK          1044
@@ -179,9 +186,12 @@
 #define IDC_TODAY_TRAFFIC_TIP_EDIT      1070
 #define IDC_MEMORY_USAGE_TIP_CHECK      1071
 #define IDC_MEMORY_USAGE_TIP_EDIT       1072
+#define IDC_DISK_WARNING_CHECK          1253
+#define IDC_DISK_FREE_EDIT              1254
+#define IDC_DISK_FREE_BACK_STATIC       1255
+#define IDC_DISK_STATUS_STATIC          1256
 #define IDC_TODAY_TRAFFIC_TIP_COMBO     1073
 #define IDC_STATIC_COPYRIGHT            1074
-#define IDC_LANGUAGE_COMBO              1075
 #define IDC_CPU_TEMP_LABLE_STATIC       1076
 #define IDC_YEAR_COMBO                  1077
 #define IDC_CPU_TEMP_VALUE_STATIC       1077
@@ -302,7 +312,6 @@
 #define IDC_MEMORY_USAGE_BACK_STATIC    1182
 #define IDC_TODAY_TRAFFIC_BACK_STATIC   1183
 #define IDC_UPDATE_SORUCE_STATIC        1184
-#define IDC_LANGUAGE_STATIC             1185
 #define IDC_DOUBLE_CLICK_ACTION_STATIC  1186
 #define IDC_MEMORY_DISPLAY_MODE_STATIC  1187
 #define IDC_TXT_COLOR_STATIC            1188
@@ -341,7 +350,6 @@
 #define IDC_AUTO_RUN_METHOD_TASK_SCHEDULE_RADIO 1221
 #define IDC_STATIC_TSUMIND               1222
 #define IDC_EDGE_AUTO_HIDE_CHECK        1223
-#define IDC_SUPPORT_BUTTON              1224
 #define IDC_OFFLINE_MODE_CHECK          1230
 #define IDC_OFFLINE_MODE_STATIC         1232
 #define IDC_HISTORY_EXPORT_CSV_BUTTON  1252
@@ -466,9 +474,9 @@
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        351
+#define _APS_NEXT_RESOURCE_VALUE        369
 #define _APS_NEXT_COMMAND_VALUE         33667
-#define _APS_NEXT_CONTROL_VALUE         1253
+#define _APS_NEXT_CONTROL_VALUE         1257
 #define _APS_NEXT_SYMED_VALUE           101
 #endif
 #endif

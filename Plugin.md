@@ -1,4 +1,4 @@
-**Tiếng Việt | [English](./Plugin_en-us.md)** · [Trang chủ](./README.md) · [Hỏi đáp](./Help.md) · [Phát triển plugin](./PhatTrienPlugin.md)
+[Trang chủ](./README.md) · [Hỏi đáp](./Help.md) · [Phát triển plugin](./PhatTrienPlugin.md)
 
 # Plugin - TsuTramon
 
@@ -22,7 +22,7 @@ Quản lý plugin tại **Cài đặt** → **Cài đặt Chung** → **Nâng ca
 
 * **Plugin mẫu** `PluginDemo` (ngày, giờ, mục tự vẽ) được dựng cùng mã nguồn của TsuTramon trong thư mục [`PluginDemo`](./PluginDemo); dùng để thử nghiệm và làm mẫu khi viết plugin.
 * **Plugin của bên thứ ba**: TsuTramon giữ nguyên giao diện plugin (`ITMPlugin`, API phiên bản 8), nên plugin viết cho TsuTramon thường chạy được. Các plugin này **không do TsuMIND phát triển hay kiểm duyệt**; chỉ cài khi bạn tin nguồn phát hành, và tự theo dõi bản mới từ tác giả plugin (ứng dụng không kiểm tra phiên bản plugin qua mạng).
-* **Plugin của bạn**: xem [Phát triển plugin](./PhatTrienPlugin.md). Muốn giới thiệu plugin trên trang này, hãy mở [Issue](https://github.com/tsumind-org/tsutramon/issues) kèm liên kết mã nguồn.
+* **Plugin của bạn**: xem [Phát triển plugin](./PhatTrienPlugin.md). Muốn giới thiệu plugin trên trang này, hãy gửi thư theo trang [Góp ý](https://tramon.tsumind.com/feedback/#skin-plugin) kèm liên kết mã nguồn.
 
 ## Đo nhiệt độ
 

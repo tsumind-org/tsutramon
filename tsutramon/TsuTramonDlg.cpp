@@ -5,6 +5,9 @@
 #include "stdafx.h"
 #include "TsuTramon.h"
 #include "TsuTramonDlg.h"
+#include "UpdateInstall.h"
+#include "DiskMonitor.h"
+#include <memory>
 #include "afxdialogex.h"
 #include "Test.h"
 #include "PluginManagerDlg.h"
@@ -115,6 +118,9 @@ BEGIN_MESSAGE_MAP(CTsuTramonDlg, CDialog)
     ON_COMMAND(ID_CHANGE_NOTIFY_ICON, &CTsuTramonDlg::OnChangeNotifyIcon)
     ON_COMMAND(ID_ALOW_OUT_OF_BORDER, &CTsuTramonDlg::OnAlowOutOfBorder)
     ON_COMMAND(ID_CHECK_UPDATE, &CTsuTramonDlg::OnCheckUpdate)
+    ON_MESSAGE(WM_DISK_SAMPLE, &CTsuTramonDlg::OnDiskSample)
+    ON_MESSAGE(WM_UPDATE_AVAILABLE, &CTsuTramonDlg::OnUpdateAvailable)
+    ON_WM_WINDOWPOSCHANGING()
     ON_MESSAGE(WM_TASKBAR_MENU_POPED_UP, &CTsuTramonDlg::OnTaskbarMenuPopedUp)
     ON_COMMAND(ID_SHOW_NET_SPEED, &CTsuTramonDlg::OnShowNetSpeed)
     ON_WM_QUERYENDSESSION()
@@ -619,6 +625,8 @@ void CTsuTramonDlg::CloseTaskBarWnd()
 
 void CTsuTramonDlg::OpenTaskBarWnd()
 {
+    if (IsUpdateLocked())
+        return;
     // Buộc khởi tạo giá trị theApp.m_is_windows11_taskbar
     theApp.CheckWindows11Taskbar();
     if (theApp.m_win_version.IsWine())
@@ -699,6 +707,13 @@ void CTsuTramonDlg::ShowNotifyTip(const wchar_t* title, const wchar_t* message)
 void CTsuTramonDlg::UpdateNotifyIconTip()
 {
     CString strTip;         //Chú giải hiển thị khi trỏ chuột vào biểu tượng
+    if (IsUpdateLocked())
+    {
+        strTip = CCommon::LoadText(IDS_TSUTRAMON, _T("\r\n")) + UpdateBadgeText();
+        CCommon::WStringCopy(m_ntIcon.szTip, 128, strTip);
+        ::Shell_NotifyIcon(NIM_MODIFY, &m_ntIcon);
+        return;
+    }
 #ifdef _DEBUG
     strTip = CCommon::LoadText(IDS_TSUTRAMON, _T(" (Debug)"));
 #else
@@ -727,6 +742,9 @@ void CTsuTramonDlg::UpdateNotifyIconTip()
         if (theApp.m_general_data.IsHardwareEnable(HI_HDD) && theApp.m_hdd_usage >= 0)
             strTip += CCommon::StringFormat(_T("\r\n<%1%>: <%2%> %"), { CCommon::LoadText(IDS_HDD_USAGE), theApp.m_hdd_usage });
     }
+
+    if (m_update_offer.level != UpdateGate::Level::None)
+        strTip = UpdateBadgeText() + _T("\r\n") + strTip;       //đặt trước để không bị cắt ở 128 ký tự
 
     CCommon::WStringCopy(m_ntIcon.szTip, 128, strTip);
     ::Shell_NotifyIcon(NIM_MODIFY, &m_ntIcon);
@@ -1172,7 +1190,7 @@ BOOL CTsuTramonDlg::OnInitDialog()
     m_ntIcon.cbSize = sizeof(NOTIFYICONDATA);   //Kích thước của biến cấu trúc này
     if (theApp.m_cfg_data.m_notify_icon_selected < 0 || theApp.m_cfg_data.m_notify_icon_selected >= MAX_NOTIFY_ICON)
         theApp.m_cfg_data.m_notify_icon_selected = 0;
-    m_ntIcon.hIcon = theApp.m_notify_icons[theApp.m_cfg_data.m_notify_icon_selected];       //Thiết lập biểu tượng
+    m_ntIcon.hIcon = CurrentNotifyIcon();       //Thiết lập biểu tượng
     m_ntIcon.hWnd = this->m_hWnd;               //Handle cửa sổ nhận thông điệp thông báo của biểu tượng khay hệ thống
     CString atip;           //Chú giải hiển thị khi trỏ chuột vào biểu tượng
 #ifdef _DEBUG
@@ -1226,6 +1244,13 @@ BOOL CTsuTramonDlg::OnInitDialog()
         SetTransparency(0);
 
     SetTimer(TASKBAR_TIMER, 100, NULL);
+
+    //Kiểm bản mới khi mở, rồi mỗi 6 giờ. Bộ định thời thưa hơn để máy vừa ngủ dậy cũng được kiểm sớm.
+    m_last_update_check = GetTickCount64();
+    if (theApp.m_general_data.check_update_when_start)
+        theApp.CheckUpdateInThread(CTsuTramonApp::UpdateCheck::Startup);
+    SetTimer(UPDATE_CHECK_TIMER, 10 * 60 * 1000, NULL);
+    SetTimer(DISK_CHECK_TIMER, 60 * 1000, NULL);
 
     return TRUE;  // Trả về TRUE trừ khi đặt tiêu điểm vào điều khiển
 }
@@ -1986,7 +2011,7 @@ void CTsuTramonDlg::OnTimer(UINT_PTR nIDEvent)
                 theApp.AutoSelectNotifyIcon();
                 if (notify_icon_selected != theApp.m_cfg_data.m_notify_icon_selected)
                 {
-                    m_ntIcon.hIcon = theApp.m_notify_icons[theApp.m_cfg_data.m_notify_icon_selected];
+                    m_ntIcon.hIcon = CurrentNotifyIcon();
                     if (theApp.m_general_data.show_notify_icon)
                     {
                         DeleteNotifyIcon();
@@ -2101,7 +2126,36 @@ void CTsuTramonDlg::OnTimer(UINT_PTR nIDEvent)
         }
     }
 
-    if (nIDEvent == DELETE_NOTIFY_ICON_TIMER)
+    if (nIDEvent == DISK_CHECK_TIMER)
+    {
+        SetTimer(DISK_CHECK_TIMER, 30 * 60 * 1000, NULL);
+        if (theApp.m_general_data.disk_warning.enable)
+        {
+            AfxBeginThread([](LPVOID wnd) -> UINT
+            {
+                auto sample = std::make_unique<DiskHealth::Sample>(DiskMonitor::Read());
+                if (::PostMessage(static_cast<HWND>(wnd), WM_DISK_SAMPLE, 0, reinterpret_cast<LPARAM>(sample.get())))
+                    sample.release();
+                return 0;
+            }, GetSafeHwnd());
+        }
+    }
+
+    if (nIDEvent == UPDATE_CHECK_TIMER)
+    {
+        const ULONGLONG six_hours = 6ull * 60 * 60 * 1000;
+        if (!IsUpdateLocked() && theApp.m_general_data.check_update_when_start && GetTickCount64() - m_last_update_check >= six_hours)
+        {
+            m_last_update_check = GetTickCount64();
+            theApp.CheckUpdateInThread(CTsuTramonApp::UpdateCheck::Periodic);
+        }
+    }
+
+    if (nIDEvent == DELETE_NOTIFY_ICON_TIMER && IsUpdateLocked())
+    {
+        KillTimer(DELETE_NOTIFY_ICON_TIMER);    //Đang khoá: khay là lối duy nhất mở lại modal
+    }
+    else if (nIDEvent == DELETE_NOTIFY_ICON_TIMER)
     {
         DeleteNotifyIcon();
         KillTimer(DELETE_NOTIFY_ICON_TIMER);
@@ -2272,6 +2326,7 @@ void CTsuTramonDlg::OnTransparency40()
 void CTsuTramonDlg::OnClose()
 {
     // TODO: Thêm mã xử lý thông điệp và/hoặc gọi giá trị mặc định tại đây
+    UpdateInstall::WaitForSwap(true);       //Không thoát giữa lúc đang thay tệp chương trình
     theApp.m_cannot_save_config_warning = true;
     theApp.m_cannot_save_global_config_warning = true;
     theApp.SaveConfig();    //Lưu thiết lập vào tệp ini trước khi thoát
@@ -2281,6 +2336,9 @@ void CTsuTramonDlg::OnClose()
 
     if (IsTaskbarWndValid())
         m_tBarDlg->OnCancel();
+
+    if (m_update_modal != nullptr)
+        ::SendMessage(m_update_modal, TDM_CLICK_BUTTON, IDCANCEL, 0);
 
     //Đảm bảo đóng mọi cửa sổ trước khi thoát
     for (const auto& item : CBaseDialog::AllUniqueHandels())
@@ -2296,6 +2354,11 @@ BOOL CTsuTramonDlg::OnCommand(WPARAM wParam, LPARAM lParam)
 {
     // TODO: Thêm mã chuyên biệt và/hoặc gọi lớp cơ sở tại đây
     UINT uMsg = LOWORD(wParam);
+    if (IsUpdateLocked() && lParam == 0 && uMsg > IDCANCEL && uMsg != ID_APP_EXIT)
+    {
+        ShowUpdateModal();
+        return TRUE;
+    }
     if (uMsg == ID_SELECT_ALL_CONNECTION)
     {
         theApp.m_cfg_data.m_select_all = true;
@@ -2459,6 +2522,29 @@ void CTsuTramonDlg::OnMove(int x, int y)
 
 afx_msg LRESULT CTsuTramonDlg::OnNotifyIcon(WPARAM wParam, LPARAM lParam)
 {
+    if (IsUpdateLocked())
+    {
+        if (lParam == WM_LBUTTONDOWN)
+        {
+            ShowUpdateModal();
+        }
+        else if (lParam == WM_RBUTTONUP)
+        {
+            CMenu menu;
+            menu.CreatePopupMenu();
+            menu.AppendMenu(MF_STRING, 1, CCommon::LoadText(IDS_UPDATE_REQUIRED_NOW));
+            menu.AppendMenu(MF_STRING, 2, CCommon::LoadText(IDS_UPDATE_REQUIRED_EXIT));
+            CPoint point;
+            GetCursorPos(&point);
+            SetForegroundWindow();
+            const int command = menu.TrackPopupMenu(TPM_LEFTALIGN | TPM_RIGHTBUTTON | TPM_RETURNCMD, point.x, point.y, this);
+            if (command == 1)
+                ShowUpdateModal();
+            else if (command == 2)
+                PostMessage(WM_COMMAND, ID_APP_EXIT);
+        }
+        return 0;
+    }
     bool dialog_exist{ false };
     HWND handle{};
     if (lParam == WM_LBUTTONDOWN || lParam == WM_RBUTTONUP || lParam == WM_LBUTTONDBLCLK)
@@ -2701,7 +2787,7 @@ LRESULT CTsuTramonDlg::OnTaskBarCreated(WPARAM wParam, LPARAM lParam)
     }
     else
     {
-        if (theApp.m_general_data.show_notify_icon)
+        if (theApp.m_general_data.show_notify_icon || IsUpdateLocked())
             ::Shell_NotifyIcon(NIM_ADD, &m_ntIcon);
     }
     return LRESULT();
@@ -2844,7 +2930,7 @@ void CTsuTramonDlg::OnChangeNotifyIcon()
     {
         theApp.m_cfg_data.m_notify_icon_selected = dlg.GetIconSelected();
         theApp.m_cfg_data.m_notify_icon_auto_adapt = dlg.AutoAdaptNotifyIcon();
-        m_ntIcon.hIcon = theApp.m_notify_icons[theApp.m_cfg_data.m_notify_icon_selected];
+        m_ntIcon.hIcon = CurrentNotifyIcon();
         if (theApp.m_cfg_data.m_notify_icon_auto_adapt)
             theApp.AutoSelectNotifyIcon();
         if (theApp.m_general_data.show_notify_icon)
@@ -2868,7 +2954,218 @@ void CTsuTramonDlg::OnAlowOutOfBorder()
 void CTsuTramonDlg::OnCheckUpdate()
 {
     // TODO: Thêm mã xử lý lệnh tại đây
-    theApp.CheckUpdateInThread(true);
+    theApp.CheckUpdateInThread(CTsuTramonApp::UpdateCheck::Manual);
+}
+
+
+CString CTsuTramonDlg::UpdateBadgeText() const
+{
+    return CCommon::LoadText(m_update_offer.level == UpdateGate::Level::Critical ? IDS_UPDATE_BADGE_CRITICAL : IDS_UPDATE_BADGE_WARNING);
+}
+
+HICON CTsuTramonDlg::CurrentNotifyIcon() const
+{
+    return m_update_icon != nullptr ? m_update_icon : theApp.m_notify_icons[theApp.m_cfg_data.m_notify_icon_selected];
+}
+
+//Đang khoá thì mọi ShowWindow từ các bộ định thời hay cài đặt đều không hiện lại được cửa sổ nổi
+void CTsuTramonDlg::OnWindowPosChanging(WINDOWPOS* lpwndpos)
+{
+    if (IsUpdateLocked())
+        lpwndpos->flags &= ~static_cast<UINT>(SWP_SHOWWINDOW);
+    CDialog::OnWindowPosChanging(lpwndpos);
+}
+
+LRESULT CTsuTramonDlg::OnDiskSample(WPARAM, LPARAM lParam)
+{
+    std::unique_ptr<DiskHealth::Sample> sample(reinterpret_cast<DiskHealth::Sample*>(lParam));
+    theApp.m_disk_sample = *sample;
+    const int64_t now = static_cast<int64_t>(GetTickCount64() / 1000);
+    CString text;
+    for (const DiskHealth::Alert& alert : m_disk_tracker.Evaluate(*sample, now, theApp.m_general_data.disk_warning))
+    {
+        if (!text.IsEmpty())
+            text += _T("\r\n");
+        switch (alert.kind)
+        {
+        case DiskHealth::AlertKind::LowSpace:
+            text += CCommon::LoadTextFormat(IDS_DISK_LOW_SPACE, { alert.value });
+            break;
+        case DiskHealth::AlertKind::DiskHealth:
+            text += CCommon::LoadTextFormat(alert.health == DiskHealth::Health::Unhealthy ? IDS_DISK_UNHEALTHY : IDS_DISK_DEGRADED, { alert.name });
+            break;
+        case DiskHealth::AlertKind::VhdxGrowth:
+            text += CCommon::LoadTextFormat(IDS_DISK_VHDX_GROWTH, { alert.value });
+            break;
+        }
+    }
+    //Một thông báo cho cả lượt: thông báo khay sau sẽ thay thông báo trước
+    if (!text.IsEmpty() && !IsUpdateLocked())
+        ShowNotifyTip(CCommon::LoadText(IDS_DISK_WARNING_TITLE), text);
+    return 0;
+}
+
+LRESULT CTsuTramonDlg::OnUpdateAvailable(WPARAM wParam, LPARAM lParam)
+{
+    if (lParam == 0)        //Luồng cài đã dừng mà chưa có bản mới (huỷ tải, lỗi, chỉ mở trang Tải về): quay về modal
+    {
+        if (IsUpdateLocked() && !UpdateInstall::Detail::g_exiting)
+            ShowUpdateModal();
+        return 0;
+    }
+    //Đang mở menu: khoá sẽ huỷ cửa sổ thanh tác vụ ngay trong hàm xử lý menu của nó. Đóng menu rồi xử lý lại thông điệp.
+    GUITHREADINFO gui{ sizeof(gui) };
+    if (GetGUIThreadInfo(GetCurrentThreadId(), &gui) && (gui.flags & (GUI_INMENUMODE | GUI_POPUPMENUMODE)))
+    {
+        ::EndMenu();
+        if (PostMessage(WM_UPDATE_AVAILABLE, wParam, lParam))
+            return 0;
+    }
+    std::unique_ptr<CTsuTramonApp::UpdateOffer> offer(reinterpret_cast<CTsuTramonApp::UpdateOffer*>(lParam));
+    if (theApp.IsInstallingUpdate() || UpdateInstall::Detail::g_exiting)
+        return 0;
+    const bool new_version = m_update_offer.version != offer->version;
+    m_update_offer = *offer;
+    LoadUpdateBadge();
+    if (UpdateInstall::IsPackageManaged(theApp.m_module_dir))
+    {
+        ShowManagedUpdate(static_cast<CTsuTramonApp::UpdateCheck>(wParam), new_version);
+        return 0;
+    }
+    LockForUpdate();
+    //App chạy nền không tự bật cửa sổ chỉ để báo cập nhật: lần kiểm định kỳ chỉ gửi một thông báo
+    if (static_cast<CTsuTramonApp::UpdateCheck>(wParam) == CTsuTramonApp::UpdateCheck::Periodic)
+        ShowNotifyTip(CCommon::LoadText(IDS_UPDATE_REQUIRED_TITLE), UpdateBadgeText());
+    else
+        ShowUpdateModal();
+    return 0;
+}
+
+//Scoop và winget có bản mới sau GitHub nhiều giờ: khoá lúc này thì người dùng không có gì để cài (APP_INTEGRITY 2.1).
+//Chỉ gắn huy hiệu và đưa lệnh cập nhật.
+void CTsuTramonDlg::ShowManagedUpdate(CTsuTramonApp::UpdateCheck mode, bool new_version)
+{
+    m_ntIcon.hIcon = CurrentNotifyIcon();
+    UpdateNotifyIconTip();
+    CString info;
+    info.Format(CCommon::LoadText(IDS_UPDATE_PACKAGE_MANAGED),
+        UpdateInstall::IsScoopManaged(theApp.m_module_dir) ? L"scoop update tsutramon" : L"winget upgrade --id tsumind.TsuTramon");
+    if (mode == CTsuTramonApp::UpdateCheck::Manual)
+        MessageBox(info, APP_NAME, MB_OK | MB_ICONINFORMATION);
+    else if (new_version)
+        ShowNotifyTip(UpdateBadgeText(), info);
+}
+
+void CTsuTramonDlg::LoadUpdateBadge()
+{
+    for (HICON icon : { m_update_icon, m_update_icon_large, m_update_overlay })
+    {
+        if (icon != nullptr)
+            DestroyIcon(icon);
+    }
+    HIGHCONTRASTW contrast{ sizeof(contrast) };
+    const bool high_contrast = SystemParametersInfoW(SPI_GETHIGHCONTRAST, sizeof(contrast), &contrast, 0) && (contrast.dwFlags & HCF_HIGHCONTRASTON);
+    const bool critical = m_update_offer.level == UpdateGate::Level::Critical;
+    auto load = [](UINT id, int size)
+    {
+        return static_cast<HICON>(LoadImage(AfxGetInstanceHandle(), MAKEINTRESOURCE(id), IMAGE_ICON, size, size, LR_DEFAULTCOLOR));
+    };
+    const UINT icon_id = critical ? (high_contrast ? IDI_UPDATE_CRITICAL_HC : IDI_UPDATE_CRITICAL) : (high_contrast ? IDI_UPDATE_WARNING_HC : IDI_UPDATE_WARNING);
+    m_update_icon = load(icon_id, theApp.DPI(16));
+    m_update_icon_large = load(icon_id, theApp.DPI(32));
+    m_update_overlay = load(critical ? (high_contrast ? IDI_BADGE_CRITICAL_HC : IDI_BADGE_CRITICAL) : (high_contrast ? IDI_BADGE_WARNING_HC : IDI_BADGE_WARNING), theApp.DPI(16));
+
+}
+
+void CTsuTramonDlg::LockForUpdate()
+{
+    m_update_locked = true;
+    //Đóng mọi hộp thoại đang mở rồi ẩn hai cửa sổ hiển thị
+    for (const auto& item : CBaseDialog::AllUniqueHandels())
+        ::PostMessage(item.second, WM_COMMAND, IDCANCEL, 0);
+    CloseTaskBarWnd();
+    if (m_edge_handle.GetSafeHwnd() != NULL)
+        m_edge_handle.HideNow();
+    ShowWindow(SW_HIDE);
+
+    m_ntIcon.hIcon = CurrentNotifyIcon();
+    ::Shell_NotifyIcon(NIM_ADD, &m_ntIcon);     //Đã có sẵn thì lệnh này không làm gì
+    UpdateNotifyIconTip();
+}
+
+HRESULT CALLBACK CTsuTramonDlg::UpdateModalCallback(HWND wnd, UINT msg, WPARAM, LPARAM, LONG_PTR data)
+{
+    CTsuTramonDlg* self = reinterpret_cast<CTsuTramonDlg*>(data);
+    if (msg == TDN_CREATED)
+    {
+        self->m_update_modal = wnd;
+        self->m_update_overlay_set = false;
+        ::SetForegroundWindow(wnd);
+    }
+    else if (msg == TDN_DESTROYED)
+    {
+        self->m_update_modal = nullptr;
+    }
+    else if (msg == TDN_TIMER && !self->m_update_overlay_set)
+    {
+        //Lúc này nút thanh tác vụ đã có; đặt huy hiệu kèm nhãn trợ năng
+        self->m_update_overlay_set = true;
+        ITaskbarList3* taskbar = nullptr;
+        if (SUCCEEDED(CoCreateInstance(CLSID_TaskbarList, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&taskbar))) && taskbar != nullptr)
+        {
+            if (SUCCEEDED(taskbar->HrInit()))
+                taskbar->SetOverlayIcon(wnd, self->m_update_overlay, self->UpdateBadgeText());
+            taskbar->Release();
+        }
+    }
+    return S_OK;
+}
+
+//Modal khoá: chỉ khoá phần của TsuTramon. Đóng hay thu nhỏ được; bấm biểu tượng khay để mở lại, "Thoát" ở khay để thoát hẳn.
+void CTsuTramonDlg::ShowUpdateModal()
+{
+    if (m_update_modal != nullptr)
+    {
+        ::ShowWindow(m_update_modal, SW_RESTORE);
+        ::SetForegroundWindow(m_update_modal);
+        return;
+    }
+    if (m_update_modal_open || theApp.IsInstallingUpdate())
+        return;
+    m_update_modal_open = true;
+    const int ID_UPDATE = 100, ID_EXPORT = 101;
+    const CString title = CCommon::LoadText(IDS_UPDATE_REQUIRED_TITLE);
+    const CString body = CCommon::LoadTextFormat(IDS_UPDATE_REQUIRED_BODY, { m_update_offer.version.c_str(), VERSION });
+    const CString update_text = CCommon::LoadText(IDS_UPDATE_REQUIRED_NOW);
+    const CString export_text = CCommon::LoadText(IDS_UPDATE_REQUIRED_EXPORT);
+    const TASKDIALOG_BUTTON buttons[] = { { ID_UPDATE, update_text.GetString() }, { ID_EXPORT, export_text.GetString() } };
+    TASKDIALOGCONFIG cfg{};
+    cfg.cbSize = sizeof(cfg);
+    cfg.hInstance = AfxGetInstanceHandle();
+    cfg.dwFlags = TDF_ALLOW_DIALOG_CANCELLATION | TDF_CAN_BE_MINIMIZED | TDF_SIZE_TO_CONTENT | TDF_USE_HICON_MAIN | TDF_CALLBACK_TIMER;
+    cfg.pszWindowTitle = APP_NAME;
+    cfg.hMainIcon = m_update_icon_large;
+    cfg.pszMainInstruction = title.GetString();
+    cfg.pszContent = body.GetString();
+    cfg.pButtons = buttons;
+    cfg.cButtons = ARRAYSIZE(buttons);
+    cfg.nDefaultButton = ID_UPDATE;
+    cfg.pfCallback = UpdateModalCallback;
+    cfg.lpCallbackData = reinterpret_cast<LONG_PTR>(this);
+    int pressed = ID_EXPORT;
+    while (pressed == ID_EXPORT)
+    {
+        pressed = 0;
+        if (FAILED(TaskDialogIndirect(&cfg, &pressed, nullptr, nullptr)))
+            pressed = ::MessageBoxW(nullptr, title + _T("\r\n\r\n") + body, APP_NAME, MB_OKCANCEL | MB_ICONWARNING) == IDOK ? ID_UPDATE : 0;
+        if (pressed == ID_EXPORT)
+            CHistoryTrafficDlg::ExportCsv(GetSafeHwnd(), m_history_traffic.GetTraffics());
+        if (UpdateInstall::Detail::g_exiting)       //Người dùng chọn "Thoát" trong lúc modal hay hộp lưu tệp đang mở
+            pressed = 0;
+    }
+    m_update_modal_open = false;
+    if (pressed == ID_UPDATE)
+        theApp.InstallUpdateInThread(m_update_offer);
 }
 
 
@@ -2910,7 +3207,7 @@ BOOL CTsuTramonDlg::OnQueryEndSession()
     if (!CDialog::OnQueryEndSession())
         return FALSE;
 
-    // TODO:  Thêm mã chuyên biệt xử lý truy vấn kết thúc phiên tại đây
+    UpdateInstall::WaitForSwap(false, 4000);   //Windows chờ tối đa 5 giây
     theApp.SaveConfig();
     theApp.SaveGlobalConfig();
     SaveHistoryTrafficFull();  // Khi tắt máy thì dùng lưu đầy đủ, đảm bảo mọi dữ liệu đều được lưu
@@ -3243,7 +3540,7 @@ void CTsuTramonDlg::ShowEdgeHandle()
 {
     if (!IsEdgeDocked() || m_edge_handle.GetSafeHwnd() == NULL)
         return;
-    if (theApp.m_cfg_data.m_hide_main_window
+    if (IsUpdateLocked() || theApp.m_cfg_data.m_hide_main_window
         || (theApp.m_main_wnd_data.hide_main_wnd_when_fullscreen && m_is_foreground_fullscreen))
     {
         m_edge_handle.HideNow();
@@ -3363,6 +3660,8 @@ void CTsuTramonDlg::StopEdgeAnim()
 
 afx_msg LRESULT CTsuTramonDlg::OnEdgeHandleAction(WPARAM wParam, LPARAM lParam)
 {
+    if (IsUpdateLocked())       //Giữ nguyên trạng thái thu vào mép đã lưu
+        return 0;
     switch (static_cast<EdgeHandleAction>(wParam))
     {
     case EdgeHandleAction::Click:

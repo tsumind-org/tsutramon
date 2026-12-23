@@ -1,6 +1,5 @@
 # Báo cáo lỗ hổng bảo mật của TsuTramon (RFC 9116)
 Contact: mailto:security@tsudev.com
-Contact: https://github.com/tsumind-org/tsutramon/security/advisories/new
 Expires: 2027-11-01T00:00:00.000Z
 Preferred-Languages: vi, en
 Canonical: https://tramon.tsumind.com/.well-known/security.txt

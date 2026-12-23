@@ -1,0 +1,17 @@
+---
+import TaiLieu from '../../components/TaiLieu.astro';
+import { renderMd } from '../../lib/noi-dung';
+
+export function getStaticPaths() {
+  return [
+    { params: { page: 'faq' }, props: { tep: 'Help.md', moTa: 'Hỏi đáp TsuTramon: hiện tốc độ mạng trên thanh tác vụ, số liệu CPU không khớp Task Manager, lỗi thiếu DLL và cách báo lỗi.' } },
+    { params: { page: 'skins' }, props: { tep: 'KhoGiaoDien.md', moTa: 'Kho giao diện TsuTramon: các mẫu skin có sẵn kèm ảnh xem trước, cách đổi giao diện trên Windows và chia sẻ mẫu do chính bạn tự làm.' } },
+    { params: { page: 'create-skin' }, props: { tep: 'HuongDanTaoSkin.md', moTa: 'Hướng dẫn tự làm giao diện (skin) cho TsuTramon: cấu trúc tệp skin.xml, bố cục, hình nền, màu chữ và cách thử nghiệm trước khi dùng.' } },
+    { params: { page: 'plugins' }, props: { tep: 'Plugin.md', moTa: 'Plugin cho TsuTramon: cách cài, bật tắt và quản lý plugin để hiện thêm thông số như nhiệt độ, thời tiết, ngày giờ trên Windows.' } },
+    { params: { page: 'plugin-development' }, props: { tep: 'PhatTrienPlugin.md', moTa: 'Hướng dẫn viết plugin cho TsuTramon bằng C++: giao diện ITMPlugin, các mục hiển thị, cách build tệp DLL và thử nghiệm plugin.' } },
+  ];
+}
+const { tep, moTa } = Astro.props;
+const { html, tieuDe } = renderMd(tep);
+---
+<TaiLieu tieuDe={tieuDe} moTa={moTa} duongDan={`/docs/${Astro.params.page}/`} html={html} />

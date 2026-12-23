@@ -29,3 +29,4 @@ Ngưỡng cấu hình được; không cần quyền Admin để đọc; test đ
 
 - 02/12/2026 - phiên điều phối: đặt phiếu (chưa commit ở repo này - phiên repo tự commit cùng Phase xử lý).
 - **10/12/2026 - Phase QU1 (tsutramon)**: Sync v13.74.0 (có `DISK_AND_WSL_SAFETY.md`). Việc là tính năng sản phẩm ⇒ xếp **Phase WR1** trong `docs/PLAN.md` (sau HH1, trước phát hành kế).
+- **23/12/2026 - Phase WR1**: mã ở `DiskHealth.h` (ngưỡng, logic thuần), `DiskMonitor.cpp` (WMI, không cần Admin); `tests/DiskHealthTests.cpp` 47 phép kiểm đạt với bộ đọc giả lập. Trên Windows thật, tài khoản thường đọc được `HealthStatus` (kiểm bằng PowerShell/.NET, chưa phải bằng chính ứng dụng). CÒN: xem ứng dụng chạy thật.

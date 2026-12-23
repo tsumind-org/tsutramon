@@ -9,12 +9,12 @@ import '../styles/fonts-fallback.css';
 import '../../../.standards/tokens/tokens.css';
 import '../../../.standards/tokens/products.css';
 import '../styles/site.css';
-import { REPO_URL, SITE } from '../lib/noi-dung';
+import { SITE } from '../lib/noi-dung';
 
 interface Props {
   tieuDe?: string;     // Tên trang; bỏ trống ở trang chủ
   moTa: string;        // 120-160 ký tự
-  duongDan: string;    // ví dụ "/tai-ve/"
+  duongDan: string;    // ví dụ "/download/"
 }
 const { tieuDe, moTa, duongDan } = Astro.props;
 const SAN_PHAM = 'TsuTramon';
@@ -23,9 +23,9 @@ const ogTitle = tieuDe ? `${tieuDe} - ${SAN_PHAM}` : SAN_PHAM;
 const url = `${SITE}${duongDan}`;
 const nam = new Date().getFullYear();
 const menu = [
-  { href: '/huong-dan/', ten: 'Hướng dẫn' },
-  { href: '/nhat-ky/', ten: 'Nhật ký' },
-  { href: '/bao-mat/', ten: 'Bảo mật' },
+  { href: '/docs/', ten: 'Hướng dẫn' },
+  { href: '/changelog/', ten: 'Nhật ký thay đổi' },
+  { href: '/security/', ten: 'Bảo mật' },
 ];
 // Ba lựa chọn như tsumind.com (phiếu 20261110-05 mục 3); public/theme.js đọc data-chon-giao-dien.
 // Icon 16px nét 1.5, cùng hình với ThemeToggle của tsumind.com; màu theo currentColor.
@@ -85,8 +85,7 @@ const dangO = (href: string) => duongDan.startsWith(href);
           </ul>
         </nav>
         <div class="dau-trang__nut">
-          <a class="nut nut--phu nut--nho" href={REPO_URL} target="_blank" rel="noopener noreferrer">Mã nguồn</a>
-          <a class="nut nut--chinh nut--nho" href="/tai-ve/" aria-current={dangO('/tai-ve/') ? 'page' : undefined}>Tải về</a>
+          <a class="nut nut--chinh nut--nho" href="/download/" aria-current={dangO('/download/') ? 'page' : undefined}>Tải về</a>
         </div>
       </div>
     </header>
@@ -103,24 +102,21 @@ const dangO = (href: string) => duongDan.startsWith(href);
               <span>TsuMIND</span>
             </a>
             <p>TsuTramon là bản Việt hóa và gia cố bảo mật của TrafficMonitor,
-              phát hành theo giấy phép <a href="/ban-quyen/">Anti 996</a>.</p>
+              phát hành theo giấy phép <a href="/license/">Anti 996</a>.</p>
           </div>
           <nav aria-label="Hệ sinh thái TsuMIND">
             <ul class="chan-trang__lien-ket">
               <li><a href="https://tsumind.com/terms" target="_blank" rel="noopener noreferrer">Điều khoản sử dụng</a></li>
               <li><a href="https://tsumind.com/privacy" target="_blank" rel="noopener noreferrer">Chính sách riêng tư</a></li>
               <li><a href="https://tsumind.com/projects" target="_blank" rel="noopener noreferrer">Sản phẩm khác</a></li>
-              <li><a href="/ung-ho/">Ủng hộ</a></li>
             </ul>
           </nav>
           <nav aria-label="Dự án">
             <ul class="chan-trang__lien-ket">
-              <li><a href="/nhat-ky/">Nhật ký thay đổi</a></li>
-              <li><a href="/ban-quyen/">Bản quyền</a></li>
-              <li><a href="/security/">Bảo mật và tin cậy</a></li>
-              <li><a href="/quyen-rieng-tu/">Quyền riêng tư của TsuTramon</a></li>
-              <li><a href={REPO_URL} target="_blank" rel="noopener noreferrer">Mã nguồn</a></li>
-              <li><a href={`${REPO_URL}/issues`} target="_blank" rel="noopener noreferrer">Báo lỗi, góp ý</a></li>
+              <li><a href="/changelog/">Nhật ký thay đổi</a></li>
+              <li><a href="/privacy/">Quyền riêng tư của TsuTramon</a></li>
+              <li><a href="/license/">Giấy phép</a></li>
+              <li><a href="/feedback/">Góp ý</a></li>
             </ul>
           </nav>
         </div>

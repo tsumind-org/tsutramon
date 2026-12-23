@@ -1,0 +1,84 @@
+---
+// Trang Giấy phép (phiếu 20261125-BQ1): tác giả, đồng tác giả (tác giả gốc TrafficMonitor), contributors của repo gốc
+// và repo tsutramon, các phiên bản - từ bản chụp src/data/ban-quyen.json (scripts/ban-quyen-github.mjs, không gọi
+// GitHub lúc xem). Phần NOTICE + giấy phép giữ nguyên, trang chỉ BỔ SUNG ghi công.
+import TaiLieu from '../components/TaiLieu.astro';
+import { docTep, renderMd } from '../lib/noi-dung';
+import { banQuyen as bq } from '../lib/ban-quyen';
+const notice = renderMd('NOTICE.md');
+const vi = renderMd('LICENSE_VI.md');
+const goc = docTep('LICENSE');
+const soCommit = (n: number) => n.toLocaleString('vi-VN');
+const TEN_REPO: Record<string, string> = {
+  'zhongyang219/TrafficMonitor': 'Dự án gốc TrafficMonitor',
+};
+---
+<TaiLieu tieuDe="Giấy phép" moTa="Bản quyền TsuTramon: tác giả, đồng tác giả, những người đóng góp, các phiên bản, giấy phép Anti 996 nguyên văn kèm bản dịch và các thư viện bên thứ ba." duongDan="/license/" html="">
+  <h1>Giấy phép và bản quyền</h1>
+  <p class="ban-quyen__tom-tat"><strong>Author: TsuMIND + {bq.soContributors} Contributors</strong></p>
+  <p>TsuTramon là phần mềm mã nguồn mở, xây dựng tiếp từ dự án TrafficMonitor của cộng đồng. Trang này ghi công mọi người đã góp mã, kèm danh sách phiên bản. Số liệu chụp ngày {bq.chupNgay} và cập nhật hằng tuần.</p>
+
+  <h2 id="tac-gia">Tác giả và đồng tác giả</h2>
+  <ul class="ban-quyen__tac-gia">
+    <li class="the">
+      <img src="/brand/tsumind-symbol-64.png" alt="" width="48" height="48" loading="lazy" decoding="async" />
+      <div>
+        <p class="ban-quyen__vai">Tác giả</p>
+        <h3>TsuMIND</h3>
+        <p>Phát triển TsuTramon · {soCommit(bq.tacGia.commit)} commit</p>
+      </div>
+    </li>
+    <li class="the">
+      <img src={`/ban-quyen/anh/${bq.dongTacGia.anh}`} alt="" width="48" height="48" loading="lazy" decoding="async" />
+      <div>
+        <p class="ban-quyen__vai">Đồng tác giả - tác giả gốc</p>
+        <h3><a href={bq.dongTacGia.hoSo} target="_blank" rel="noopener noreferrer">{bq.dongTacGia.ten || bq.dongTacGia.login}</a></h3>
+        <p>Tác giả dự án gốc <a href="https://github.com/zhongyang219/TrafficMonitor" target="_blank" rel="noopener noreferrer">{bq.dongTacGia.repo}</a> · {soCommit(bq.dongTacGia.commit)} commit</p>
+      </div>
+    </li>
+  </ul>
+
+  <h2 id="nguoi-dong-gop">Những người đóng góp</h2>
+  <p>Tài khoản có commit trong kho mã, xếp theo số commit. Không tính tài khoản tự động (bot) và tài khoản của tác giả.</p>
+  {bq.nhom.map((g) => (
+    <>
+      <h3 id={`dong-gop-${(g.repo.split('/')[1] ?? g.repo).toLowerCase()}`}>{TEN_REPO[g.repo] ?? g.repo} <span class="goi__ten">({g.ds.length} người)</span></h3>
+      {g.ds.length ? (
+        <ul class="ban-quyen__luoi">
+          {g.ds.map((n) => (
+            <li>
+              <a href={n.hoSo} target="_blank" rel="noopener noreferrer">
+                <img src={`/ban-quyen/anh/${n.anh}`} alt="" width="40" height="40" loading="lazy" decoding="async" />
+                <span><span class="ban-quyen__ten">{n.ten || n.login}</span>{n.ten && <span class="ban-quyen__login">@{n.login}</span>}<span class="ban-quyen__login">{soCommit(n.commit)} commit</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>Chưa có người đóng góp ngoài tác giả. Muốn góp skin, plugin hay báo lỗi? Xem trang <a href="/feedback/">Góp ý</a>.</p>
+      )}
+    </>
+  ))}
+
+  <h2 id="phien-ban">Các phiên bản</h2>
+  <div class="bang">
+    <table>
+      <thead><tr><th scope="col">Phiên bản</th><th scope="col">Ngày phát hành</th></tr></thead>
+      <tbody>
+        {bq.phienBan.map((p) => (
+          <tr>
+            <th scope="row">{p.tag}{p.moiNhat && <span class="ban-quyen__nhan">Mới nhất</span>}{p.thuNghiem && <span class="ban-quyen__nhan">Thử nghiệm</span>}</th>
+            <td>{p.ngay}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <Fragment set:html={notice.html.replace(/<h1[^>]*>(.*?)<\/h1>/, '<h2 id="thong-bao-ban-quyen">$1</h2>').replace(/<h2([^>]*)>(.*?)<\/h2>/g, (m, a, t) => (a.includes('thong-bao-ban-quyen') ? m : `<h3${a}>${t}</h3>`))} />
+  <h2 id="ban-dich-giay-phep">Bản dịch giấy phép</h2>
+  <Fragment set:html={vi.html.replace(/<h1[^>]*>.*?<\/h1>/, '')} />
+  <h2 id="giay-phep-nguyen-van">Giấy phép nguyên văn (LICENSE)</h2>
+  <pre class="giay-phep">{goc}</pre>
+  <p>Thay đổi của từng phiên bản: <a href="/changelog/">Nhật ký thay đổi</a>.</p>
+</TaiLieu>

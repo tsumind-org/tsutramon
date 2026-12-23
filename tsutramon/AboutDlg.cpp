@@ -6,7 +6,6 @@
 
 BEGIN_MESSAGE_MAP(CAboutDlg, CBaseDialog)
     ON_MESSAGE(WM_LINK_CLICKED, &CAboutDlg::OnLinkClicked)
-    ON_BN_CLICKED(IDC_SUPPORT_BUTTON, &CAboutDlg::OnBnClickedSupportButton)
     ON_WM_PAINT()
     ON_WM_ERASEBKGND()
     ON_WM_CTLCOLOR()
@@ -20,7 +19,6 @@ void CAboutDlg::DoDataExchange(CDataExchange* pDX)
 {
     CBaseDialog::DoDataExchange(pDX);
     DDX_Control(pDX, IDC_STATIC_MAIL, m_mail);
-    DDX_Control(pDX, IDC_STATIC_GITHUB, m_github);
     DDX_Control(pDX, IDC_TRANSLATOR_STATIC, m_translator_static);
     DDX_Control(pDX, IDC_STATIC_LICENSE, m_license);
     DDX_Control(pDX, IDC_OPENHARDWAREMONITOR_LINK, m_openhardwaremonitor_link);
@@ -37,13 +35,9 @@ bool CAboutDlg::InitializeControls()
 {
     RepositionTextBasedControls({
         { CtrlTextInfo::L4, IDC_STATIC_MAIL },
-        { CtrlTextInfo::L3, IDC_STATIC_GITHUB },
-        { CtrlTextInfo::L2, IDC_STATIC_TSUMIND },
+        { CtrlTextInfo::L3, IDC_STATIC_TSUMIND },
         { CtrlTextInfo::L4, IDC_STATIC_LICENSE },             //Dòng "Giấy phép": mở LICENSE (nơi giữ thông báo bản quyền bắt buộc)
         });
-    RepositionTextBasedControls({
-        { CtrlTextInfo::L4, IDC_SUPPORT_BUTTON, CtrlTextInfo::W16 }
-    });
     return true;
 }
 
@@ -67,9 +61,8 @@ BOOL CAboutDlg::OnInitDialog()
     // TODO:  Thêm khởi tạo bổ sung tại đây
     SetRememberDlgSize(false);
 
-    //Bản Việt hóa: "Liên hệ" mở trang báo lỗi của repo; "GitHub" mở repo; "Giấy phép" hiện nội dung LICENSE
-    m_mail.SetURL(CString(FORK_REPO_URL) + _T("/issues"));   //Thiết lập siêu liên kết
-    m_github.SetURL(FORK_REPO_URL);
+    //"Liên hệ" mở trang Góp ý trên website; "Giấy phép" hiện nội dung LICENSE
+    m_mail.SetURL(FORK_FEEDBACK_URL);   //Thiết lập siêu liên kết
     m_tsumind.SetURL(TSUMIND_HOME_URL);
     m_license.SetLinkIsURL(false);
 
@@ -78,7 +71,6 @@ BOOL CAboutDlg::OnInitDialog()
     m_openhardwaremonitor_link.SetBackgroundColor(GetSysColor(COLOR_WINDOW));
     m_tinyxml2_link.SetBackgroundColor(GetSysColor(COLOR_WINDOW));
     m_mail.SetBackgroundColor(GetSysColor(COLOR_WINDOW));
-    m_github.SetBackgroundColor(GetSysColor(COLOR_WINDOW));
     m_tsumind.SetBackgroundColor(GetSysColor(COLOR_WINDOW));
     m_license.SetBackgroundColor(GetSysColor(COLOR_WINDOW));
 
@@ -116,7 +108,6 @@ BOOL CAboutDlg::OnInitDialog()
 
     m_tool_tip.Create(this, TTS_ALWAYSTIP | TTS_NOPREFIX);
     m_tool_tip.AddTool(&m_mail, CCommon::LoadText(IDS_SEND_EMAIL_TO_ATHOUR, _T("\r\n")) + m_mail.GetURL());
-    m_tool_tip.AddTool(&m_github, CCommon::LoadText(IDS_GOTO_GITHUB, _T("\r\n")) + FORK_REPO_URL);
     m_tool_tip.AddTool(&m_tsumind, TSUMIND_HOME_URL);
     m_tool_tip.AddTool(&m_openhardwaremonitor_link, m_openhardwaremonitor_link.GetURL());
     m_tool_tip.AddTool(&m_tinyxml2_link, m_tinyxml2_link.GetURL());
@@ -227,9 +218,4 @@ HBRUSH CAboutDlg::OnCtlColor(CDC* pDC, CWnd* pWnd, UINT nCtlColor)
 
     // TODO:  Nếu bút vẽ mặc định không phù hợp thì trả về bút vẽ khác
     return hbr;
-}
-
-void CAboutDlg::OnBnClickedSupportButton()
-{
-    CCommon::ShowSupportDialog(GetSafeHwnd());
 }

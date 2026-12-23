@@ -8,6 +8,7 @@
 #include "TsuTramonDlg.h"
 #include "crashtool.h"
 #include "UpdateHelper.h"
+#include "UpdateInstall.h"
 #include "Test.h"
 #include "WIC.h"
 #include "auto_start_helper.h"
@@ -21,6 +22,7 @@
 #include "winrt/base.h"
 #endif
 #include <gdiplus.h>
+#include <memory>
 
 #ifdef _DEBUG
 #define new DEBUG_NEW
@@ -41,6 +43,29 @@ namespace
         return true;
     }
 
+    //Hộp thoại tiến độ của Windows, có nút Hủy; trả về nullptr nếu không tạo được (việc tải vẫn chạy)
+    IProgressDialog* StartUpdateProgress(const wstring& version, const wstring& link)
+    {
+        IProgressDialog* dialog = nullptr;
+        if (FAILED(CoCreateInstance(CLSID_ProgressDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&dialog))) || dialog == nullptr)
+            return nullptr;
+        CString line;
+        line.Format(CCommon::LoadText(IDS_UPDATE_DOWNLOADING), version.c_str());
+        dialog->SetTitle(CCommon::LoadText(IDS_UPDATE_DOWNLOAD_TITLE).GetString());
+        dialog->SetLine(1, line.GetString(), FALSE, nullptr);
+        dialog->SetLine(2, UpdateSecurity::SafeFileNameFromUrl(link).c_str(), TRUE, nullptr);
+        dialog->StartProgressDialog(nullptr, nullptr, PROGDLG_NORMAL | PROGDLG_AUTOTIME | PROGDLG_NOMINIMIZE, nullptr);
+        return dialog;
+    }
+
+    void StopUpdateProgress(IProgressDialog* dialog)
+    {
+        if (dialog == nullptr)
+            return;
+        dialog->StopProgressDialog();
+        dialog->Release();
+    }
+
     //Mở thư mục chứa tệp và chọn sẵn tệp bằng "explorer.exe /select,<tệp>" (đường dẫn tuyệt đối trong thư mục Windows).
     //Không dùng SHOpenFolderAndSelectItems: gọi từ luồng nền rồi CoUninitialize ngay thì cửa sổ thường không mở (thử 26.11.0905).
     void OpenFolderAndSelectFile(const wstring& path)
@@ -58,30 +83,86 @@ namespace
         ShellExecuteW(NULL, L"open", folder.c_str(), NULL, NULL, SW_SHOWNORMAL);
     }
 
+#ifdef WITHOUT_TEMPERATURE
+    //Cập nhật một chạm (UpdateInstall.h): tải vào thư mục tạm cạnh chương trình, kiểm, thay tệp rồi mở lại bản mới.
+    //Trả về false nếu không cài tại chỗ được (thư mục chỉ đọc, thiếu tar.exe...): nơi gọi dùng đường tải về Downloads.
+    //Chỉ bản Lite: gói phát hành là bản Lite, bản đầy đủ chạy quyền quản trị nên không tự thay tệp.
+    bool InstallUpdateInPlace(const wstring& version, const wstring& link, const wstring& sha256)
+    {
+        const wstring& app_dir = theApp.m_module_dir;
+        //Người dùng đã đổi tên exe: gói mới sẽ nằm cạnh exe cũ thay vì thay nó
+        if (_wcsicmp(theApp.m_module_path.c_str(), (app_dir + UpdateInstall::EXE_NAME).c_str()) != 0)
+            return false;
+        UpdateInstall::InstallLock lock(app_dir);
+        if (!lock.Held() || !UpdateInstall::PrepareWorkDir(app_dir))
+            return false;
+
+        HRESULT co_result = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
+        IProgressDialog* dialog = StartUpdateProgress(version, link);
+        wstring saved_path, actual_sha256;
+        UpdateDownload::Result download = CUpdateHelper::DownloadPackage(link, sha256, saved_path, actual_sha256, UpdateDownloadProgress, dialog,
+            UpdateInstall::WorkDir(app_dir));
+        UpdateInstall::Result install = UpdateInstall::Result::ExtractFailed;
+        if (download == UpdateDownload::Result::Ok)
+        {
+            install = UpdateInstall::Install(app_dir, saved_path.substr(saved_path.find_last_of(L'\\') + 1), version, sha256, VERSION, theApp.m_module_path);
+            if (theApp.m_debug_log)
+                CCommon::WriteLog((wstring(L"InstallUpdate: ") + UpdateInstall::ResultName(install)).c_str(), theApp.m_log_path.c_str());
+        }
+        StopUpdateProgress(dialog);
+        if (SUCCEEDED(co_result))
+            CoUninitialize();
+
+        if (download != UpdateDownload::Result::Ok)
+        {
+            UpdateInstall::RecoverInterrupted(app_dir);     //Chưa thay tệp nào: chỉ dọn thư mục tạm
+            if (download == UpdateDownload::Result::Cancelled)
+                return true;
+            if (download == UpdateDownload::Result::HashMismatch)
+            {
+                CString info;
+                info.Format(CCommon::LoadText(IDS_UPDATE_SHA256_MISMATCH), sha256.c_str(), actual_sha256.c_str());
+                AfxMessageBox(info, MB_OK | MB_ICONERROR);
+                return true;
+            }
+            return false;
+        }
+        if (install == UpdateInstall::Result::ExtractFailed)
+            return false;
+        if (install == UpdateInstall::Result::Ok)
+        {
+            if (UpdateInstall::Detail::g_exiting)
+                return true;    //Người dùng đã thoát: giữ bản mới, không tự mở lại
+            if (UpdateInstall::LaunchNewVersion(app_dir + UpdateInstall::EXE_NAME, app_dir))
+            {
+                //Bản mới đang chờ tiến trình này thoát; thoát theo đường bình thường để cấu hình và lịch sử được lưu
+                UpdateInstall::Detail::g_exiting = true;
+                if (theApp.m_pMainWnd != nullptr)
+                    ::PostMessage(theApp.m_pMainWnd->GetSafeHwnd(), WM_COMMAND, ID_APP_EXIT, 0);
+                return true;
+            }
+            UpdateInstall::Rollback(app_dir);
+        }
+        if (UpdateInstall::Detail::g_exiting)
+            return true;        //Người dùng đã thoát ứng dụng giữa chừng
+        if (AfxMessageBox(CCommon::LoadText(IDS_UPDATE_INSTALL_FAILED), MB_YESNO | MB_ICONWARNING) == IDYES)
+            CCommon::OpenExternal(FORK_DOWNLOAD_PAGE_URL);
+        return true;
+    }
+#endif
+
     //Tự tải gói cập nhật, kiểm SHA-256 với giá trị trong thông tin phiên bản có chữ ký rồi lưu vào thư mục Downloads.
     //Chạy ở luồng kiểm tra cập nhật (luồng nền), không chặn giao diện; hộp thoại tiến độ có nút Hủy.
     //Trả về true nếu cần dùng đường dự phòng: mở liên kết tải trong trình duyệt (người dùng đã đồng ý).
     bool DownloadUpdatePackage(const wstring& version, const wstring& link, const wstring& sha256)
     {
         HRESULT co_result = CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
-        IProgressDialog* dialog = nullptr;
-        if (SUCCEEDED(CoCreateInstance(CLSID_ProgressDialog, nullptr, CLSCTX_INPROC_SERVER, IID_PPV_ARGS(&dialog))) && dialog != nullptr)
-        {
-            CString line;
-            line.Format(CCommon::LoadText(IDS_UPDATE_DOWNLOADING), version.c_str());
-            dialog->SetTitle(CCommon::LoadText(IDS_UPDATE_DOWNLOAD_TITLE).GetString());
-            dialog->SetLine(1, line.GetString(), FALSE, nullptr);
-            dialog->SetLine(2, UpdateSecurity::SafeFileNameFromUrl(link).c_str(), TRUE, nullptr);
-            dialog->StartProgressDialog(nullptr, nullptr, PROGDLG_NORMAL | PROGDLG_AUTOTIME | PROGDLG_NOMINIMIZE, nullptr);
-        }
+        IProgressDialog* dialog = StartUpdateProgress(version, link);
 
         wstring saved_path, actual_sha256;
-        UpdateDownload::Result result = CUpdateHelper::DownloadPackage(link, sha256, saved_path, actual_sha256, UpdateDownloadProgress, dialog);
-        if (dialog != nullptr)
-        {
-            dialog->StopProgressDialog();
-            dialog->Release();
-        }
+        UpdateDownload::Result result = CUpdateHelper::DownloadPackage(link, sha256, saved_path, actual_sha256, UpdateDownloadProgress, dialog,
+            UpdateDownload::GetDownloadsFolder());
+        StopUpdateProgress(dialog);
 
         bool open_browser = false;
         CString info;
@@ -145,10 +226,8 @@ CTsuTramonApp::CTsuTramonApp()
 
 void CTsuTramonApp::LoadLanguageConfig()
 {
-    CIniHelper ini{ m_config_path };
-    //Phiên bản Việt hóa: khi chưa có cấu hình ngôn ngữ (lần chạy đầu tiên), mặc định dùng tiếng Việt.
-    //Nếu người dùng đã chọn "Theo hệ thống" hoặc ngôn ngữ khác thì giá trị đã lưu sẽ được giữ nguyên.
-    m_general_data.language.fromConfigString(ini.GetString(_T("general"), _T("language"), DEFAULT_LANGUAGE_CONFIG));
+    //Giao diện chỉ có tiếng Việt (HD-0018): không theo hệ thống, không theo ngôn ngữ đã lưu ở bản cũ
+    m_general_data.language.fromConfigString(DEFAULT_LANGUAGE_CONFIG);
 }
 
 void CTsuTramonApp::LoadConfig()
@@ -246,6 +325,10 @@ void CTsuTramonApp::LoadConfig()
     m_general_data.traffic_tip_enable = ini.GetBool(L"notify_tip", L"traffic_tip_enable", false);
     m_general_data.traffic_tip_value = ini.GetInt(L"notify_tip", L"traffic_tip_value", 200);
     m_general_data.traffic_tip_unit = ini.GetInt(L"notify_tip", L"traffic_tip_unit", 0);
+    m_general_data.disk_warning.enable = ini.GetBool(L"notify_tip", L"disk_warning_enable", true);
+    m_general_data.disk_warning.free_percent = ini.GetInt(L"notify_tip", L"disk_free_percent", 15);
+    m_general_data.disk_warning.vhdx_growth_gb = ini.GetInt(L"notify_tip", L"vhdx_growth_gb", 10);     //chỉ sửa được trong config.ini
+    m_general_data.disk_warning = DiskHealth::Clamp(m_general_data.disk_warning);
     m_general_data.memory_usage_tip.enable = ini.GetBool(L"notify_tip", L"memory_usage_tip_enable", false);
     m_general_data.memory_usage_tip.tip_value = ini.GetInt(L"notify_tip", L"memory_tip_value", 80);
     m_general_data.cpu_temp_tip.enable = ini.GetBool(L"notify_tip", L"cpu_temperature_tip_enable", false);
@@ -455,6 +538,9 @@ void CTsuTramonApp::SaveConfig()
     ini.WriteBool(L"notify_tip", L"traffic_tip_enable", m_general_data.traffic_tip_enable);
     ini.WriteInt(L"notify_tip", L"traffic_tip_value", m_general_data.traffic_tip_value);
     ini.WriteInt(L"notify_tip", L"traffic_tip_unit", m_general_data.traffic_tip_unit);
+    ini.WriteBool(L"notify_tip", L"disk_warning_enable", m_general_data.disk_warning.enable);
+    ini.WriteInt(L"notify_tip", L"disk_free_percent", m_general_data.disk_warning.free_percent);
+    ini.WriteInt(L"notify_tip", L"vhdx_growth_gb", m_general_data.disk_warning.vhdx_growth_gb);
     ini.WriteBool(L"notify_tip", L"memory_usage_tip_enable", m_general_data.memory_usage_tip.enable);
     ini.WriteInt(L"notify_tip", L"memory_tip_value", m_general_data.memory_usage_tip.tip_value);
     ini.WriteBool(L"notify_tip", L"cpu_temperature_tip_enable", m_general_data.cpu_temp_tip.enable);
@@ -630,8 +716,9 @@ void CTsuTramonApp::DPIFromWindow(CWnd* pWnd)
     m_dpi = GetDeviceCaps(hDC, LOGPIXELSY);
 }
 
-void CTsuTramonApp::CheckUpdate(bool message)
+void CTsuTramonApp::CheckUpdate(UpdateCheck mode)
 {
+    const bool message = mode == UpdateCheck::Manual;
     if (m_checking_update)      //Nếu vẫn đang kiểm tra cập nhật thì trả về ngay
         return;
     //Chế độ ngoại tuyến hoàn toàn chặn cả kiểm tra cập nhật (AUTH_AND_ACCOUNT 14.1)
@@ -646,8 +733,6 @@ void CTsuTramonApp::CheckUpdate(bool message)
 
     wstring version;        //Phiên bản chương trình
     wstring link;           //Liên kết tải về
-    wstring contents_en;    //Nội dung cập nhật (English)
-    wstring contents_vi;    //Nội dung cập nhật (tiếng Việt)
     CUpdateHelper update_helper;
     if (!update_helper.CheckForUpdate())
     {
@@ -668,8 +753,6 @@ void CTsuTramonApp::CheckUpdate(bool message)
     link = update_helper.GetLink();
     sha256 = update_helper.GetSha256();
 #endif
-    contents_en = update_helper.GetContentsEn();
-    contents_vi = update_helper.GetContentsVi();
     if (version.empty() || link.empty())
     {
         if (message)
@@ -684,56 +767,70 @@ void CTsuTramonApp::CheckUpdate(bool message)
         }
         return;
     }
-    if (CUpdateHelper::CompareVersion(version, VERSION) > 0)      //Nếu phiên bản trên máy chủ lớn hơn phiên bản cục bộ (so sánh theo số)
+    const int behind = UpdateGate::CountBehind(VERSION, version, update_helper.GetRecent());
+    if (behind > 0)
     {
-        CString info;
-        //Chọn nội dung cập nhật theo phiên bản ngôn ngữ tương ứng với thiết lập ngôn ngữ
-        wstring language_tag = m_str_table.GetLanguageInfo().bcp_47;
-        wstring contents_lan;
-        if (language_tag == L"vi-VN")
-            contents_lan = contents_vi.empty() ? contents_en : contents_vi;
-        else
-            contents_lan = contents_en;
-        if (contents_lan.empty())
-            info.Format(CCommon::LoadText(IDS_UPDATE_AVLIABLE), version.c_str());
-        else
-            info.Format(CCommon::LoadText(IDS_UPDATE_AVLIABLE2), version.c_str(), contents_lan.c_str());
-        //Hiện SHA-256 của gói để người dùng đối chiếu sau khi tải (xem SECURITY.md)
-        if (!sha256.empty())
-        {
-            info += _T("\r\n\r\nSHA-256: ");
-            info += sha256.c_str();
-        }
-
-        //Kiểm tra lại liên kết ngay trước khi dùng (phòng thủ nhiều lớp): chỉ trang Releases của repo này
-        if (AfxMessageBox(info, MB_YESNO | MB_ICONQUESTION) == IDYES && CUpdateHelper::IsTrustedDownloadUrl(link))
-        {
-            //Từ 26.11.0905: tự tải gói và kiểm SHA-256 trước khi lưu. Thông tin phiên bản không có SHA-256 hợp lệ
-            //hoặc liên kết không phải gói .zip: dùng đường cũ (mở liên kết trong trình duyệt).
-            bool open_browser = true;
-            if (UpdateSecurity::IsSha256Hex(sha256) && !UpdateSecurity::SafeFileNameFromUrl(link).empty())
-                open_browser = DownloadUpdatePackage(version, link, sha256);
-            if (open_browser)
-                CCommon::OpenExternal(FORK_REPO_URL L"/releases/latest");      //Trang Releases ghim trong mã, không lấy liên kết từ bản kê
-        }
+        //Cửa sổ chính gắn huy hiệu và hiện modal ở luồng giao diện
+        UpdateOffer* offer = new UpdateOffer{ version, link, sha256, UpdateGate::LevelFor(behind) };
+        if (m_pMainWnd == nullptr || !::PostMessage(m_pMainWnd->GetSafeHwnd(), WM_UPDATE_AVAILABLE, static_cast<WPARAM>(mode), reinterpret_cast<LPARAM>(offer)))
+            delete offer;
     }
-    else
+    else if (message)
     {
-        if (message)
-            AfxMessageBox(CCommon::LoadText(IDS_ALREADY_UPDATED), MB_OK | MB_ICONINFORMATION);
+        AfxMessageBox(CCommon::LoadText(IDS_ALREADY_UPDATED), MB_OK | MB_ICONINFORMATION);
     }
 }
 
-void CTsuTramonApp::CheckUpdateInThread(bool message)
+void CTsuTramonApp::CheckUpdateInThread(UpdateCheck mode)
 {
-    AfxBeginThread(CheckUpdateThreadFunc, (LPVOID)message);
+    AfxBeginThread(CheckUpdateThreadFunc, reinterpret_cast<LPVOID>(static_cast<INT_PTR>(mode)));
+}
+
+void CTsuTramonApp::InstallUpdateInThread(const UpdateOffer& offer)
+{
+    if (m_installing_update.exchange(true))
+        return;
+    UpdateOffer* copy = new UpdateOffer(offer);
+    if (AfxBeginThread(InstallUpdateThreadFunc, copy) == nullptr)
+    {
+        delete copy;
+        m_installing_update = false;
+    }
+}
+
+UINT CTsuTramonApp::InstallUpdateThreadFunc(LPVOID lpParam)
+{
+    CCommon::SetThreadLanguage(theApp.m_general_data.language.language_id);
+    std::unique_ptr<UpdateOffer> offer(static_cast<UpdateOffer*>(lpParam));
+    //Kiểm lại liên kết ngay trước khi dùng (phòng thủ nhiều lớp). Thiếu SHA-256 hợp lệ hoặc không phải gói .zip: chỉ mở trang Tải về.
+    bool open_browser = true;
+    if (CUpdateHelper::IsTrustedDownloadUrl(offer->link) && UpdateSecurity::IsSha256Hex(offer->sha256) && !UpdateSecurity::SafeFileNameFromUrl(offer->link).empty())
+    {
+#ifdef WITHOUT_TEMPERATURE
+        //Bản cài qua Scoop/winget không có modal nên không tới đây; vẫn chặn để không bao giờ ghi đè tệp của trình quản lý gói
+        if (!UpdateInstall::IsPackageManaged(theApp.m_module_dir) && InstallUpdateInPlace(offer->version, offer->link, offer->sha256))
+        {
+            open_browser = false;
+        }
+        else
+#endif
+        {
+            open_browser = DownloadUpdatePackage(offer->version, offer->link, offer->sha256);
+        }
+    }
+    if (open_browser)
+        CCommon::OpenExternal(FORK_DOWNLOAD_PAGE_URL);      //Trang Tải về ghim trong mã, không lấy liên kết từ bản kê
+    theApp.m_installing_update = false;
+    if (theApp.m_pMainWnd != nullptr)
+        ::PostMessage(theApp.m_pMainWnd->GetSafeHwnd(), WM_UPDATE_AVAILABLE, 0, 0);
+    return 0;
 }
 
 UINT CTsuTramonApp::CheckUpdateThreadFunc(LPVOID lpParam)
 {
     CCommon::SetThreadLanguage(theApp.m_general_data.language.language_id);     //Thiết lập ngôn ngữ cho luồng
 #ifndef _DEBUG      //Ở bản DEBUG không kiểm tra cập nhật khi khởi động
-    theApp.CheckUpdate(lpParam);        //Kiểm tra cập nhật
+    theApp.CheckUpdate(static_cast<UpdateCheck>(reinterpret_cast<INT_PTR>(lpParam)));
 #endif
     return 0;
 }
@@ -1103,6 +1200,9 @@ BOOL CTsuTramonApp::InitInstance()
     //Bảo mật: chống DLL hijacking - giới hạn thứ tự tìm DLL ngay khi khởi động
     CCommon::HardenDllSearchOrder();
 
+    //Vừa được bản cũ mở sau khi cập nhật: chờ bản cũ lưu cấu hình và thoát trước khi đọc bất kỳ tệp nào
+    UpdateInstall::WaitForPreviousInstance(UpdateInstall::ParseWaitPid(__argc, __wargv));
+
     //Thay tên lớp mặc định của chương trình dạng hộp thoại
     WNDCLASS wc;
     ::GetClassInfo(AfxGetInstanceHandle(), _T("#32770"), &wc);       //Tên lớp mặc định của mọi hộp thoại MFC là #32770
@@ -1224,6 +1324,16 @@ BOOL CTsuTramonApp::InitInstance()
         }
     }
 
+#ifdef WITHOUT_TEMPERATURE
+    //Dọn thư mục tạm của lần cập nhật trước, dở dang thì trả tệp cũ. Chỉ khi chắc chắn là bản duy nhất: giữ được mutex và khoá thư mục.
+    if (hMutex != NULL)
+    {
+        UpdateInstall::InstallLock lock(m_module_dir);
+        if (lock.Held())
+            UpdateInstall::RecoverInterrupted(m_module_dir);
+    }
+#endif
+
     //Chuyển tự khởi động cùng Windows của các thế hệ tên cũ sang tên mới
     MigrateLegacyAutoRun();
 
@@ -1275,12 +1385,6 @@ BOOL CTsuTramonApp::InitInstance()
     // TODO: Nên sửa chuỗi này cho phù hợp,
     // ví dụ đổi thành tên công ty hoặc tổ chức
     //SetRegistryKey(_T("Local AppWizard-Generated Applications"));        //Tạm thời không dùng Registry để lưu dữ liệu
-
-    //Kiểm tra cập nhật khi khởi động
-    if (m_general_data.check_update_when_start)
-    {
-        CheckUpdateInThread(false);
-    }
 
 #ifndef WITHOUT_TEMPERATURE
     //Kiểm tra đã cài .NET Framework 4.5 chưa
@@ -1544,30 +1648,21 @@ void CTsuTramonApp::SetThemeColor(COLORREF color)
     m_theme_color = color;
 }
 
-const wchar_t* CTsuTramonApp::DocUrl(const wchar_t* vi_url, const wchar_t* en_url) const
-{
-    return m_str_table.GetLanguageInfo().bcp_47 == L"vi-VN" ? vi_url : en_url;
-}
-
-
 void CTsuTramonApp::OnHelp()
 {
-    //Bản Việt hóa: mục Hướng dẫn trên website tramon.tsumind.com; ngôn ngữ khác dùng README tiếng Anh
-    CCommon::OpenExternal(DocUrl(FORK_WIKI_URL, FORK_WIKI_EN_URL));
+    CCommon::OpenExternal(FORK_WIKI_URL);
 }
 
 
 void CTsuTramonApp::OnFrequentyAskedQuestions()
 {
-    //Bản Việt hóa: Hỏi đáp tiếng Việt; ngôn ngữ khác dùng bản tiếng Anh
-    CCommon::OpenExternal(DocUrl(FORK_HELP_URL, FORK_HELP_EN_URL));
+    CCommon::OpenExternal(FORK_HELP_URL);
 }
 
 
 void CTsuTramonApp::OnUpdateLog()
 {
-    //Bản Việt hóa: nhật ký cập nhật tiếng Việt; ngôn ngữ khác dùng bản tiếng Anh của dự án gốc
-    CCommon::OpenExternal(DocUrl(FORK_UPDATE_LOG_URL, FORK_UPDATE_LOG_EN_URL));
+    CCommon::OpenExternal(FORK_UPDATE_LOG_URL);
 }
 
 

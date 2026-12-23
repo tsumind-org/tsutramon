@@ -50,7 +50,7 @@ bool CUpdateHelper::VerifySignature(const std::string& data, const std::string& 
 }
 
 UpdateDownload::Result CUpdateHelper::DownloadPackage(const std::wstring& url, const std::wstring& expected_sha256,
-    std::wstring& saved_path, std::wstring& actual_sha256, UpdateDownload::ProgressFn progress, void* context)
+    std::wstring& saved_path, std::wstring& actual_sha256, UpdateDownload::ProgressFn progress, void* context, const std::wstring& dest_dir)
 {
     //Kiểm lại liên kết ngay trước khi tải (phòng thủ nhiều lớp)
     if (!IsTrustedDownloadUrl(url))
@@ -61,7 +61,7 @@ UpdateDownload::Result CUpdateHelper::DownloadPackage(const std::wstring& url, c
     options.context = context;
     std::wstring log;
     options.log = &log;
-    UpdateDownload::Result result = UpdateDownload::DownloadPackage(url, expected_sha256, UpdateDownload::GetDownloadsFolder(),
+    UpdateDownload::Result result = UpdateDownload::DownloadPackage(url, expected_sha256, dest_dir,
         options, saved_path, actual_sha256);
     if (theApp.m_debug_log)
     {
@@ -142,16 +142,7 @@ void CUpdateHelper::ParseUpdateInfo(wstring version_info)
         return;
     }
 
-    //Nội dung cập nhật: giới hạn độ dài để tránh hộp thoại quá lớn
-    auto LoadContents = [&](const wchar_t* node) {
-        CString contents = version_xml.GetNode(node, L"update_contents").c_str();
-        contents.Replace(L"\\n", L"\r\n");
-        if (contents.GetLength() > 4000)
-            contents = contents.Left(4000) + L"...";
-        return std::wstring(contents.GetString());
-    };
-    m_contents_vi = LoadContents(L"contents_vi");
-    m_contents_en = LoadContents(L"contents_en");
+    m_recent = version_xml.GetNode(L"recent");
 }
 
 const std::wstring& CUpdateHelper::GetVersion() const
@@ -194,14 +185,9 @@ bool CUpdateHelper::IsSignatureInvalid() const
     return m_signature_invalid;
 }
 
-const std::wstring& CUpdateHelper::GetContentsVi() const
+const std::wstring& CUpdateHelper::GetRecent() const
 {
-    return m_contents_vi;
-}
-
-const std::wstring& CUpdateHelper::GetContentsEn() const
-{
-    return m_contents_en;
+    return m_recent;
 }
 
 bool CUpdateHelper::IsRowData()

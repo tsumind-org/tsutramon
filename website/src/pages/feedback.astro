@@ -1,0 +1,25 @@
+---
+// Báo lỗi, góp ý qua thư (PRODUCT_POLICY 3.10 điểm 4). Trang tĩnh: không biểu mẫu, không gửi dữ liệu.
+import TaiLieu from '../components/TaiLieu.astro';
+import { THU_BAO_MAT, THU_LIEN_HE } from '../lib/noi-dung';
+const thu = (tieuDe: string) => `mailto:${THU_LIEN_HE}?subject=${encodeURIComponent(tieuDe)}`;
+---
+<TaiLieu tieuDe="Góp ý" moTa="Báo lỗi, đề xuất tính năng, chia sẻ skin hoặc plugin cho TsuTramon qua thư: cần ghi những gì và cách báo riêng một lỗ hổng bảo mật." duongDan="/feedback/" html="">
+  <h1>Báo lỗi, góp ý</h1>
+  <p>Gửi thư tới <a href={`mailto:${THU_LIEN_HE}`}>{THU_LIEN_HE}</a>. Trang này không có biểu mẫu và không tự gửi gì: chỉ những gì bạn viết hoặc đính kèm mới rời khỏi máy.</p>
+
+  <h2 id="bao-loi">Báo lỗi</h2>
+  <p><a class="nut nut--chinh" href={thu('TsuTramon - Báo lỗi')}>Gửi thư báo lỗi</a></p>
+  <ul>
+    <li>Phiên bản TsuTramon (hộp thoại <strong>Giới thiệu</strong>) và phiên bản Windows.</li>
+    <li>Các bước làm lại được lỗi, kết quả bạn mong đợi và kết quả thực tế.</li>
+    <li>Ảnh chụp màn hình hoặc thông báo lỗi, nếu có. Che địa chỉ IP và tên máy nếu bạn không muốn chia sẻ.</li>
+  </ul>
+  <p>Trước khi gửi, thử xem trang <a href="/docs/faq/">Hỏi đáp</a>.</p>
+
+  <h2 id="skin-plugin">Chia sẻ skin, plugin</h2>
+  <p>Gửi <a href={thu('TsuTramon - Skin, plugin')}>thư kèm skin hoặc liên kết plugin</a> của bạn, ghi tên tác giả muốn hiện. Cách làm: <a href="/docs/create-skin/">Tự làm giao diện</a>, <a href="/docs/plugin-development/">Phát triển plugin</a>.</p>
+
+  <h2 id="lo-hong">Lỗ hổng bảo mật</h2>
+  <p>Đừng gửi vào hộp thư góp ý. Báo riêng tới <a href={`mailto:${THU_BAO_MAT}`}>{THU_BAO_MAT}</a> theo trang <a href="/security/#bao-lo-hong">Bảo mật</a>.</p>
+</TaiLieu>

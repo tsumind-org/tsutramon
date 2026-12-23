@@ -151,9 +151,14 @@ void CHistoryTrafficDlg::OnSize(UINT nType, int cx, int cy)
 // Logic định dạng ở HistoryCsv.h (có test); ở đây chỉ hỏi đường dẫn và ghi tệp.
 void CHistoryTrafficDlg::OnBnClickedExportCsv()
 {
+    ExportCsv(GetSafeHwnd(), m_history_traffics);
+}
+
+void CHistoryTrafficDlg::ExportCsv(HWND parent, const deque<HistoryTraffic>& traffics)
+{
     std::vector<HistoryCsv::Row> rows;
-    rows.reserve(m_history_traffics.size());
-    for (const HistoryTraffic& h : m_history_traffics)
+    rows.reserve(traffics.size());
+    for (const HistoryTraffic& h : traffics)
     {
         HistoryCsv::Row row;
         row.year = h.year;
@@ -176,7 +181,7 @@ void CHistoryTrafficDlg::OnBnClickedExportCsv()
     // CFileDialogEx (IFileDialog) thay CFileDialog: CFileDialog của MFC rơi về hộp thoại kiểu Windows XP trong ứng dụng này
     CFileDialogEx dlg(FALSE, L"csv", CCommon::LoadText(IDS_HISTORY_CSV_FILTER));
     dlg.SetFileName(default_name);
-    if (dlg.DoModal(GetSafeHwnd()) != 1)
+    if (dlg.DoModal(parent) != 1)
         return;
     const CString path(dlg.GetPathName().c_str());
     if (path.IsEmpty())
@@ -194,7 +199,7 @@ void CHistoryTrafficDlg::OnBnClickedExportCsv()
         }
     }
     if (ok)
-        MessageBox(CCommon::LoadTextFormat(IDS_HISTORY_CSV_SAVED, { static_cast<int>(result.rows_written), path }), nullptr, MB_ICONINFORMATION | MB_OK);
+        ::MessageBoxW(parent, CCommon::LoadTextFormat(IDS_HISTORY_CSV_SAVED, { static_cast<int>(result.rows_written), path }), APP_NAME, MB_ICONINFORMATION | MB_OK);
     else
-        MessageBox(CCommon::LoadTextFormat(IDS_HISTORY_CSV_SAVE_FAILED, { path }), nullptr, MB_ICONERROR | MB_OK);
+        ::MessageBoxW(parent, CCommon::LoadTextFormat(IDS_HISTORY_CSV_SAVE_FAILED, { path }), APP_NAME, MB_ICONERROR | MB_OK);
 }

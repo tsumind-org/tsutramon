@@ -1,4 +1,8 @@
 {
-  "ignore": ["public/theme.js", "functions/_middleware.js"],
-  "ignoreDependencies": ["wrangler"]
+  "ignore": [
+    "public/theme.js"
+  ],
+  "ignoreDependencies": [
+    "wrangler"
+  ]
 }

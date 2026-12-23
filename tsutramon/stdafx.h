@@ -80,7 +80,9 @@ using std::ofstream;
 #define WM_EDGE_HANDLE_ACTION (WM_USER+1013)        //Tay nắm mũi tên ở mép màn hình được bấm/kéo (wParam: EdgeHandleAction, lParam: độ dịch khi kéo)
 
 
-#define WM_NEXT_USER_MSG (WM_USER+1015)
+#define WM_UPDATE_AVAILABLE (WM_USER+1014)          //Có bản mới (wParam: CTsuTramonApp::UpdateCheck, lParam: UpdateOffer*, nơi nhận xoá)
+#define WM_DISK_SAMPLE (WM_USER+1015)       //Đã đọc xong ổ đĩa ở luồng nền (lParam: DiskHealth::Sample*, nơi nhận xoá)
+#define WM_NEXT_USER_MSG (WM_USER+1016)
 
 //#define CONFIG_PATH _T(".\\config.ini")
 //#define CONFIG_PATHA ".\\config.ini"
@@ -97,6 +99,8 @@ using std::ofstream;
 #define RESTART_TASKBAR_TIMER 1240
 #define INIT_CONNECT_TIMER 1241
 #define DPI_CHANGE_TIMER 1242
+#define DISK_CHECK_TIMER 1245   //Đọc ổ đĩa: một phút sau khi mở, rồi mỗi 30 phút
+#define UPDATE_CHECK_TIMER 1244 //Kiểm bản mới định kỳ khi đang chạy
 #define EDGE_ANIM_TIMER 1243    //Hoạt ảnh trượt/mờ của cửa sổ nổi khi thu vào mép màn hình
 
 #define MAX_INSERT_TO_TASKBAR_CNT 200     //Số lần tối đa thử nhúng vào thanh tác vụ

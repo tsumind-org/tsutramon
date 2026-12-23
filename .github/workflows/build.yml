@@ -31,6 +31,8 @@ jobs:
         run: python3 -I tools/check_i18n.py
       - name: Kiểm tra URL (chỉ HTTPS, danh sách cho phép, URL C++ chỉ ở ForkConfig.h)
         run: python3 -I tools/check_urls.py
+      - name: Số phiên bản trong mã khớp nhau (stdafx.h, tsutramon.rc)
+        run: python3 -I tools/check_version.py
       - name: Kiểm tương phản icon khay >= 3:1 trên thanh tác vụ Sáng/Tối (UI1)
         run: python3 -I tools/check_tray_icons.py
 
@@ -55,6 +57,15 @@ jobs:
           call "%VSDIR%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
           cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /sdl /Zi /fsanitize=address /I tsutramon tests\UpdateDownloadTests.cpp /Fe:UpdateDownloadTests.exe || exit /b 1
           UpdateDownloadTests.exe
+      - name: Kiểm thử cập nhật một chạm + tự mở lại (UpdateInstall.h, gói phát hành thật) - thường và ASan
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set VSDIR=%%i
+          call "%VSDIR%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
+          cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /sdl /I tsutramon tests\UpdateInstallTests.cpp /Fe:UpdateInstallTests.exe || exit /b 1
+          UpdateInstallTests.exe tests\fixtures || exit /b 1
+          cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /Zi /fsanitize=address /I tsutramon tests\UpdateInstallTests.cpp /Fe:UpdateInstallTestsAsan.exe || exit /b 1
+          UpdateInstallTestsAsan.exe tests\fixtures
       - name: Thử sinh SBOM trên Windows (như release.yml)
         shell: bash
         run: |
@@ -99,6 +110,24 @@ jobs:
           EdgeDockTests.exe || exit /b 1
           cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /Zi /fsanitize=address /I tsutramon tests\EdgeDockTests.cpp /Fe:EdgeDockTestsAsan.exe || exit /b 1
           EdgeDockTestsAsan.exe
+      - name: Kiểm thử huy hiệu bản cũ (UpdateGate.h, APP_INTEGRITY 2.6) - thường và ASan
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set VSDIR=%%i
+          call "%VSDIR%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
+          cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /sdl /I tsutramon tests\UpdateGateTests.cpp /Fe:UpdateGateTests.exe || exit /b 1
+          UpdateGateTests.exe || exit /b 1
+          cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /Zi /fsanitize=address /I tsutramon tests\UpdateGateTests.cpp /Fe:UpdateGateTestsAsan.exe || exit /b 1
+          UpdateGateTestsAsan.exe
+      - name: Kiểm thử cảnh báo ổ đĩa (DiskHealth.h, phiếu WR1) - thường và ASan
+        shell: cmd
+        run: |
+          for /f "usebackq delims=" %%i in (`"%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do set VSDIR=%%i
+          call "%VSDIR%\VC\Auxiliary\Build\vcvars64.bat" || exit /b 1
+          cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /sdl /I tsutramon tests\DiskHealthTests.cpp /Fe:DiskHealthTests.exe || exit /b 1
+          DiskHealthTests.exe || exit /b 1
+          cl /nologo /std:c++17 /EHsc /W4 /WX /utf-8 /Zi /fsanitize=address /I tsutramon tests\DiskHealthTests.cpp /Fe:DiskHealthTestsAsan.exe || exit /b 1
+          DiskHealthTestsAsan.exe
       - name: Kiểm thử xuất lịch sử lưu lượng ra CSV (HistoryCsv.h) - thường và ASan
         shell: cmd
         run: |

@@ -1,8 +1,6 @@
-# Chụp lại số liệu GitHub của trang /ban-quyen/ hằng tuần (phiếu 20261125-BQ1): contributors repo gốc TrafficMonitor +
-# repo tsutramon, danh sách Release. Đổi thì đẩy nhánh `chore/ban-quyen-github` và mở PR (người duyệt đối chiếu danh sách
-# login in trong log). Repo tắt "Allow GitHub Actions to create and approve pull requests" ⇒ `gh pr create` có thể bị từ
-# chối: khi đó Summary ghi link compare để mở PR tay - KHÔNG bật cài đặt đó (quyết định AKB DEC-20261125-1630-cfb3).
-# PR do GITHUB_TOKEN mở không tự chạy CI: đóng/mở lại bằng tài khoản người trước khi merge.
+# Kiểm số liệu GitHub của trang /license/ hằng tuần (phiếu BQ1): contributors repo gốc TrafficMonitor + repo tsutramon, danh sách Release.
+# Chỉ kiểm, không ghi repo (GIT_WORKFLOW 4.8, KN-0055): lệch thì mở hoặc cập nhật issue; cập nhật trên máy bằng
+# `cd website && npm run chup:ban-quyen` rồi mở PR.
 name: Bản quyền - chụp số liệu GitHub
 
 on:
@@ -18,11 +16,11 @@ concurrency:
 
 jobs:
   chup:
-    name: Chụp contributors + phiên bản
+    name: Kiểm contributors + phiên bản
     runs-on: ubuntu-latest
     permissions:
-      contents: write        # đẩy nhánh chore/ban-quyen-github (main có ruleset, không ghi thẳng được)
-      pull-requests: write   # mở PR
+      contents: read
+      issues: write
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
@@ -30,34 +28,36 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
-          node-version: "22"
+          node-version: "26.15.0"
       - name: Chụp số liệu (không cần npm ci - script chỉ dùng thư viện chuẩn của Node)
         working-directory: website
         run: npm run chup:ban-quyen
         env:
           GITHUB_TOKEN: ${{ github.token }}
-      - name: Đẩy nhánh + mở PR nếu có thay đổi
+      - name: Lệch thì mở hoặc cập nhật issue
         env:
           GH_TOKEN: ${{ github.token }}
-          NHANH: chore/ban-quyen-github
+          NHAN: du-lieu-dinh-ky
         run: |
-          if [ -z "$(git status --porcelain -- website/src/data/ban-quyen.json website/public/ban-quyen)" ]; then
+          set -euo pipefail
+          git status --porcelain -- website/src/data/ban-quyen.json website/public/ban-quyen > "$RUNNER_TEMP/lech.txt"
+          if [ ! -s "$RUNNER_TEMP/lech.txt" ]; then
             echo "Không đổi." | tee -a "$GITHUB_STEP_SUMMARY"
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -c "$NHANH"
-          git add website/src/data/ban-quyen.json website/public/ban-quyen
-          git commit -m "chore(ban-quyen): cập nhật contributors + phiên bản từ GitHub"
-          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/$NHANH"
-          if [ -n "$(gh pr list --head "$NHANH" --state open --json number --jq '.[].number')" ]; then
-            echo "PR đã mở sẵn - nhánh đã cập nhật." | tee -a "$GITHUB_STEP_SUMMARY"
-          elif gh pr create --base main --head "$NHANH" \
-              --title "chore(ban-quyen): cập nhật contributors + phiên bản từ GitHub" \
-              --body "Chụp tự động bởi .github/workflows/ban-quyen.yml (phiếu BQ1). Đối chiếu danh sách login trong log của lần chạy ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}. Đóng/mở lại PR để chạy CI."; then
-            echo "Đã mở PR." | tee -a "$GITHUB_STEP_SUMMARY"
+          {
+            echo "Số liệu trang Giấy phép đã lệch so với GitHub (${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})."
+            echo
+            echo "Cập nhật trên máy: \`cd website && npm run chup:ban-quyen\`, đối chiếu danh sách rồi mở PR. Gộp xong thì đóng issue này."
+            echo
+            echo '```'
+            head -20 "$RUNNER_TEMP/lech.txt"
+            echo '```'
+          } > "$RUNNER_TEMP/than.md"
+          gh label create "$NHAN" --repo "$GITHUB_REPOSITORY" --color FBCA04 --description "Dữ liệu định kỳ cần cập nhật" 2>/dev/null || true
+          so=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label "$NHAN" --json number --jq '.[0].number // empty')
+          if [ -n "$so" ]; then
+            gh issue comment "$so" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/than.md"
           else
-            echo "::warning::Không mở được PR (repo tắt quyền Actions tạo PR). Mở tay: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${NHANH}"
-            echo "Mở PR tay: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...${NHANH}" >> "$GITHUB_STEP_SUMMARY"
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "Số liệu trang Giấy phép cần cập nhật" --label "$NHAN" --body-file "$RUNNER_TEMP/than.md"
           fi

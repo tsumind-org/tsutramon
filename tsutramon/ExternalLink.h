@@ -10,7 +10,7 @@
 namespace ExternalLink
 {
     //Đích của liên kết, dùng để đặt câu hỏi xác nhận
-    enum class Kind { Home, Product, Support, Releases, Source };
+    enum class Kind { Home, Product, Library };
 
     struct Result
     {
@@ -121,20 +121,16 @@ namespace ExternalLink
         const std::wstring domain = L"tsumind.com";
         const std::wstring sub = L".tsumind.com";
         if (host == domain)
-            r.kind = StartsWith(path, L"/ung-ho") ? Kind::Support : Kind::Home;
+            r.kind = Kind::Home;
         else if (host.size() > sub.size() && host.compare(host.size() - sub.size(), sub.size(), sub) == 0)
             r.kind = Kind::Product;
         else if (host == L"github.com")
         {
-            //Repo của TsuMIND và đúng hai repo thư viện được ghi công trong hộp thoại Giới thiệu (ADR-0003)
-            if (!StartsWith(path, L"/tsumind-org/") &&
-                !IsRepoPath(path, L"/LibreHardwareMonitor/LibreHardwareMonitor") &&
+            //Chỉ đúng hai repo thư viện được ghi công trong hộp thoại Giới thiệu (ADR-0003); không mở kho mã của hệ (HD-0248)
+            if (!IsRepoPath(path, L"/LibreHardwareMonitor/LibreHardwareMonitor") &&
                 !IsRepoPath(path, L"/leethomason/tinyxml2"))
                 return r;
-            //Chỉ /<chủ>/<repo>/releases... mới là trang phát hành
-            const size_t owner_end = path.find(L'/', 1);
-            const size_t repo_end = owner_end == std::wstring::npos ? std::wstring::npos : path.find(L'/', owner_end + 1);
-            r.kind = repo_end != std::wstring::npos && IsRepoPath(path.substr(repo_end), L"/releases") ? Kind::Releases : Kind::Source;
+            r.kind = Kind::Library;
         }
         else
             return r;

@@ -156,8 +156,6 @@ public:
 
     //MỌI lối mở trang web ra ngoài ứng dụng đi qua đây: danh sách trắng (ExternalLink.h) + hộp thoại xác nhận (ADR-0003)
     static bool OpenExternal(const wchar_t* url, HWND parent = nullptr);
-    //Hộp thoại "Ủng hộ tính năng mới"; chỉ gọi từ Cài đặt chung và Giới thiệu
-    static void ShowSupportDialog(HWND parent);
 
     static void SetRect(CRect& rect, int x, int y, int width, int height);
 

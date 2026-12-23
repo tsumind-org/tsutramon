@@ -7,6 +7,7 @@
 ^docs/adr/
 ^docs/store/antivirus.md:
 ^\.handoff/
+^\.standards-[a-z-]*-bo-qua:
 # 2. Tên thế hệ cũ để di trú/chặn song song (ADR-0001 mục 3.4) và test của nó
 ^tsutramon/LegacyNames.h:
 ^tests/LegacyNamesTests.cpp:

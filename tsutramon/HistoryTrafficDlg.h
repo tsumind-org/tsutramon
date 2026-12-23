@@ -42,4 +42,6 @@ public:
     afx_msg void OnTcnSelchangeTab1(NMHDR* pNMHDR, LRESULT* pResult);
     afx_msg void OnSize(UINT nType, int cx, int cy);
     afx_msg void OnBnClickedExportCsv();
+    //Hỏi nơi lưu rồi ghi lịch sử ra CSV; cũng dùng cho nút "Xuất dữ liệu" của modal cập nhật
+    static void ExportCsv(HWND parent, const deque<HistoryTraffic>& traffics);
 };

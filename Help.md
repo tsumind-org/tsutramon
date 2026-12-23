@@ -1,10 +1,8 @@
-**Tiếng Việt | [English](./Help_en-us.md)**
-
 # TsuTramon - Câu hỏi thường gặp (FAQ)
 
 Trang này tổng hợp các câu hỏi thường gặp khi dùng TsuTramon. Phần giới thiệu tính năng và cách dùng có tại [README](./README.md).
 
-> Tên menu/nút trong tài liệu này dùng đúng nhãn hiển thị trong giao diện tiếng Việt. Nếu bạn dùng ngôn ngữ khác, hãy đối chiếu với [bản tiếng Anh](./Help_en-us.md).
+> Tên menu/nút trong tài liệu này dùng đúng nhãn hiển thị trong giao diện tiếng Việt.
 
 ---
 
@@ -30,7 +28,7 @@ Nhấp chuột phải vào cửa sổ nổi và chọn **Hiện thêm thông s�
 
 Nhãn trên cửa sổ Taskbar có thể tùy biến: nhấp chuột phải vào cửa sổ Taskbar → **Cài đặt...** → thẻ **Cửa sổ Taskbar** → nhấn **Đổi chữ hiển thị...**. Nhấp đúp vào cột chữ bên phải để sửa, sau đó nhấn **Đồng ý** hai lần.
 
-Vì nhãn là do người dùng tùy biến nên sẽ **không tự đổi** khi bạn chuyển ngôn ngữ. Sau khi chuyển ngôn ngữ, hãy nhấn **Khôi phục Mặc định** trong hộp thoại **Đổi chữ hiển thị**.
+Nhãn là do người dùng tùy biến nên không tự đổi. Nếu nhãn còn ở ngôn ngữ bạn dùng trước đây, hãy nhấn **Khôi phục Mặc định** trong hộp thoại **Đổi chữ hiển thị**.
 
 ### Tốc độ mạng luôn hiển thị 0KB
 
@@ -146,11 +144,15 @@ Cài đặt Microsoft Visual C++ Redistributable bản mới nhất từ trang c
 
 **Không.** TsuTramon không có tài khoản; cấu hình và lịch sử lưu lượng chỉ nằm trên máy. Danh sách đầy đủ mọi kết nối mạng: trang [Quyền riêng tư](./PRIVACY.md).
 
+### Cảnh báo ổ đĩa đọc những gì?
+
+TsuTramon đọc dung lượng trống của ổ hệ thống, tình trạng ổ đĩa do Windows báo và kích thước tệp đĩa ảo của WSL (nếu có). Việc này diễn ra một phút sau khi mở ứng dụng, rồi mỗi 30 phút. Số liệu chỉ nằm trong bộ nhớ và không gửi đi đâu. Đổi ngưỡng hoặc tắt ở **Cài đặt** → **Cài đặt Chung** → **Ổ đĩa**.
+
 ### Chế độ ngoại tuyến hoàn toàn là gì?
 
 Ô chọn ở **Cài đặt Chung**. Khi bật, TsuTramon **không tự kết nối ra ngoài**: không kiểm tra bản cập nhật. Mọi tính năng theo dõi vẫn chạy bình thường. Liên kết bạn tự bấm (và xác nhận) vẫn mở trình duyệt; plugin bên thứ ba tự quản lý kết nối của chúng.
 
-Khi bật chế độ này bạn cần **tự kiểm tra bản mới** trên [trang Tải về](https://tramon.tsumind.com/tai-ve/) để không bỏ lỡ bản vá bảo mật.
+Khi bật chế độ này bạn cần **tự kiểm tra bản mới** trên [trang Tải về](https://tramon.tsumind.com/download/) để không bỏ lỡ bản vá bảo mật.
 
 ### Plugin
 
@@ -160,16 +162,16 @@ Cách cài plugin và khắc phục sự cố: trang [Plugin](./Plugin.md); tự
 
 ### Làm sao biết tệp tải về là bản thật?
 
-Chỉ tải từ [tramon.tsumind.com](https://tramon.tsumind.com/tai-ve/) hoặc [Releases](https://github.com/tsumind-org/tsutramon/releases/latest) của repo. Đối chiếu SHA-256 của tệp zip với `SHA256SUMS.txt` (PowerShell: `Get-FileHash <tệp>.zip`); khi cập nhật trong ứng dụng (từ 26.11.0905), ứng dụng tự tải gói và chỉ lưu vào thư mục Tải về khi SHA-256 khớp thông tin phiên bản có chữ ký; nếu báo SHA-256 không khớp, đừng tải lại bằng cách khác mà hãy báo qua GitHub Issues. Các bước đầy đủ, gồm chứng thực build: [SECURITY.md](./SECURITY.md).
+Chỉ tải từ [tramon.tsumind.com](https://tramon.tsumind.com/download/) hoặc cài bằng Scoop. Đối chiếu SHA-256 của tệp zip với `SHA256SUMS.txt` (PowerShell: `Get-FileHash <tệp>.zip`); khi cập nhật trong ứng dụng, gói chỉ được dùng khi SHA-256 khớp thông tin phiên bản có chữ ký; nếu báo SHA-256 không khớp, đừng tải lại bằng cách khác mà hãy [báo cho chúng tôi](https://tramon.tsumind.com/feedback/). Các bước đầy đủ: [SECURITY.md](./SECURITY.md).
 
 ### Chương trình bị đóng đột ngột (crash)
 
 1. Khởi động lại chương trình và **tắt toàn bộ** mục trong **Cài đặt Chung** → **Theo dõi Phần cứng** - phần lớn sự cố liên quan đến tính năng này.
 2. Nếu vẫn lỗi, vào **Nâng cao** → **Quản lý Plugin...** và vô hiệu hóa mọi plugin rồi khởi động lại. (Nếu chương trình không mở được, xóa các tệp `.dll` trong thư mục `plugins` cạnh `TsuTramon.exe`.)
-3. Nếu đã loại trừ hai nguyên nhân trên, hãy [tạo issue báo lỗi](https://github.com/tsumind-org/tsutramon/issues/new/choose) kèm nội dung trong cửa sổ báo lỗi.
+3. Nếu đã loại trừ hai nguyên nhân trên, hãy [gửi báo lỗi](https://tramon.tsumind.com/feedback/) kèm nội dung trong cửa sổ báo lỗi.
 
 ### Góp ý, báo lỗi
 
-Vui lòng gửi qua [GitHub Issues của TsuTramon](https://github.com/tsumind-org/tsutramon/issues). Hãy mô tả chi tiết lỗi, thông báo lỗi, các bước đã thử, kèm ảnh chụp màn hình và tệp cấu hình (**Cài đặt Chung** → **Mở thư mục**) nếu có thể. **Không** đính kèm thông tin nhạy cảm.
+Vui lòng gửi thư theo trang [Góp ý](https://tramon.tsumind.com/feedback/). Hãy mô tả chi tiết lỗi, thông báo lỗi, các bước đã thử, kèm ảnh chụp màn hình và tệp cấu hình (**Cài đặt Chung** → **Mở thư mục**) nếu có thể. **Không** đính kèm thông tin nhạy cảm.
 
 Lỗ hổng bảo mật vui lòng báo riêng theo hướng dẫn trong [SECURITY.md](./SECURITY.md), không đăng công khai.

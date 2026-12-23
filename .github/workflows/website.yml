@@ -27,12 +27,15 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         with:
-          node-version: "22"
+          node-version: "26.15.0"
           cache: npm
           cache-dependency-path: website/package-lock.json
       - run: npm ci --no-audit --no-fund
       - name: Clean Codebase - mã chết, export và phụ thuộc thừa (knip, PROJECT_STRUCTURE mục 3.1)
         run: npm run check:knip
+      - name: Đường dẫn trang theo bảng chuẩn (URL_AND_UI_TERMS, HD-0245)
+        working-directory: .
+        run: python3 -I .standards/scripts/check-url-terms.py --trang website/src/pages
       - run: npm run build
         env:
           # Khối "Cài bằng lệnh" hỏi API GitHub (winget-pkgs) lúc build; không xác thực thì runner dùng chung IP
@@ -86,7 +89,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce  # v7.2.0
         if: steps.kiem.outputs.du == 'true'
         with:
-          node-version: "22"
+          node-version: "26.15.0"
           cache: npm
           cache-dependency-path: website/package-lock.json
       - name: Cài phụ thuộc

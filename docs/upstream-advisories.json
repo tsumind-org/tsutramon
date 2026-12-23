@@ -1,0 +1,7 @@
+{
+  "_ghi_chu": "Advisory đã công bố của dự án gốc và cách repo này xử lý (SECURITY_BASELINE.md mục 5). Chỉ thêm mã khi đã vá hoặc xác nhận không ảnh hưởng. ban_goc_da_ra = bản gốc mới nhất đã rà. Rà 24/12/2026: gốc chưa công bố advisory nào; commit ba9d5ac0 (V-009, kiểm URL bản kê cập nhật) không áp dụng vì kênh cập nhật ở đây dùng bản kê có chữ ký và danh sách máy chủ riêng.",
+  "goc": "zhongyang219/TrafficMonitor",
+  "theo_ban": true,
+  "ban_goc_da_ra": "V1.86",
+  "advisories": []
+}

@@ -1,9 +1,4 @@
 {
-  "nguon": {
-    "pkg": "https://pkg.tsudev.com/catalog.json",
-    "scoop": "https://raw.githubusercontent.com/tsumind-org/scoop-bucket/main/catalog.json",
-    "brew": "https://raw.githubusercontent.com/tsumind-org/homebrew-tap/main/catalog.json"
-  },
   "nhom": [
     {
       "heDieuHanh": "Windows",
@@ -12,11 +7,10 @@
           "kenh": "Scoop",
           "ghiChu": "không cần quyền quản trị, tự chọn bản x64/x86/ARM64",
           "lenh": [
-            "scoop bucket add tsumind https://github.com/tsumind-org/scoop-bucket",
+            "scoop bucket add tsumind https://tsumind.com/git/scoop-bucket",
             "scoop install tsumind/tsutramon"
           ],
-          "lenhTao": [],
-          "nguon": "https://github.com/tsumind-org/scoop-bucket"
+          "lenhTao": []
         }
       ]
     }
