@@ -5,6 +5,7 @@ Từ bản sau 26.11.2502 tên viết liền TsuTramon, thuộc hệ sinh thái 
 Mỗi bản phát hành một dòng, mới nhất trên cùng. Chi tiết: [UpdateLog/update_log_vi.md](./UpdateLog/update_log_vi.md).
 
 ```
+26.12.2401 - 24/12/2026 - Bộ cài .exe; cập nhật một chạm; cảnh báo ổ đĩa; gỡ tài khoản và TsuMIND Pro, mọi tính năng miễn phí; chỉ còn tiếng Việt và bản 64-bit
 26.12.0101 - 01/12/2026 - Đổi tên viết liền TsuTramon thuộc hệ sinh thái TsuMIND (logo, icon, website tramon.tsumind.com); skin tsudev_* thành tsumind_* (tự chuyển skin đang dùng); xuất lịch sử lưu lượng ra tệp CSV; màn TsuMIND Pro rõ ràng hơn (gói tự nguyện ủng hộ tác giả, xác nhận điều khoản trước khi mua); Ủng hộ qua tsumind.com
 26.11.2502 - 25/11/2026 - Tài khoản tsudev tuỳ chọn cho TsuDEV Pro (Google, GitHub, email, khoá truy cập, mã QR); Chế độ ngoại tuyến hoàn toàn; nhắc gia hạn TsuDEV Pro; trang Quyền riêng tư
 26.11.2501 - 25/11/2026 - Icon khay hệ thống dễ nhìn hơn trên thanh tác vụ nền tối; liên kết trong ứng dụng trỏ kho mã tsudev-org/tsutramon
