@@ -208,6 +208,7 @@ static void TestFailureHandling()
     CheckUntouched();
 
     std::wcout << L"Rollback bi dut vi mot tep dang bi giu: lan mo sau tra tiep\n";
+    const std::string old_readme = ReadText(g_app + L"README.md");
     CHECK(StagePackage(L"moi.zip"));
     CHECK(RunInstall() == Result::Ok);
     HANDLE held = CreateFileW((UpdateInstall::Detail::BackupDir(g_app) + L"README.md").c_str(), GENERIC_READ, 0, nullptr, OPEN_EXISTING, 0, nullptr);
@@ -217,6 +218,7 @@ static void TestFailureHandling()
     CloseHandle(held);
     CHECK(UpdateInstall::RecoverInterrupted(g_app));
     CheckUntouched();
+    CHECK(ReadText(g_app + L"README.md") == old_readme);
 
     std::wcout << L"Rollback khi exe moi dang bi giu: giu tron ban moi\n";
     CHECK(StagePackage(L"moi.zip"));
@@ -293,6 +295,17 @@ static void TestRecoverWhileNewVersionRuns()
     CHECK(UpdateInstall::RecoverInterrupted(g_app));
     CHECK(!Exists(work));
     CHECK(VersionOf(exe) == L"26.12.101.0");
+
+    std::wcout << L"Thu muc ban lui la lien ket: chi go lien ket, khong xoa tep o dich\n";
+    CHECK(FreshInstall());
+    CHECK(UpdateInstall::PrepareWorkDir(g_app));
+    CHECK(UpdateInstall::Detail::CreateDoneMark(g_app));
+    CHECK(CreateDirectoryW((g_root + L"dich").c_str(), nullptr) != FALSE);
+    WriteText(g_root + L"dich\\giu-lai.txt", "giu");
+    CHECK(_wsystem((L"mklink /J \"" + UpdateInstall::Detail::WithoutSlash(backup) + L"\" \"" + g_root + L"dich\" >nul").c_str()) == 0);
+    CHECK(UpdateInstall::RecoverInterrupted(g_app));
+    CHECK(!Exists(work));
+    CHECK(ReadText(g_root + L"dich\\giu-lai.txt") == "giu");
 
     std::wcout << L"Khoa thu muc\n";
     {

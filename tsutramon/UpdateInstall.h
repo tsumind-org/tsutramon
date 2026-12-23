@@ -117,6 +117,9 @@ namespace UpdateInstall
         //Xoá cây thư mục; gặp liên kết thì chỉ gỡ liên kết, không đi vào đích
         inline bool RemoveTree(const std::wstring& dir)
         {
+            const DWORD attr = GetFileAttributesW(WithoutSlash(dir).c_str());
+            if (attr != INVALID_FILE_ATTRIBUTES && (attr & FILE_ATTRIBUTE_REPARSE_POINT))
+                return RemoveDirectoryW(WithoutSlash(dir).c_str()) != FALSE;
             WIN32_FIND_DATAW data{};
             HANDLE find = FindFirstFileW((dir + L"*").c_str(), &data);
             if (find != INVALID_HANDLE_VALUE)
@@ -533,10 +536,13 @@ namespace UpdateInstall
         ok = ok && CreateDoneMark(app_dir);
         if (!ok)
         {
-            for (const auto& rel : added)
-                DeleteFileW((app_dir + rel).c_str());
+            //Trả tệp cũ trước, xoá tệp mới thêm sau: đứt ở giữa thì bản mới (nếu exe chưa trả được) vẫn đủ tệp
             if (RestoreBackup(app_dir))
+            {
+                for (const auto& rel : added)
+                    DeleteFileW((app_dir + rel).c_str());
                 RemoveTree(work);
+            }
             g_swapping = false;
             return Result::SwapFailed;
         }
