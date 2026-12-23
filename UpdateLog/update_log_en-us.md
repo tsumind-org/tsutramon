@@ -9,7 +9,7 @@ Releases 26.11.1201-1202 were called **tsudev-trafficmonitor** and earlier ones 
 
 ### One-click update
 * When a new version is available, TsuTramon shows "Update required" and hides the floating and taskbar windows until you update. Traffic is still counted and saved, and Export data writes your history to CSV. The tray icon carries a yellow exclamation mark (one version behind) or a red one (two or more).
-* Click Update now and TsuTramon downloads it, checks its SHA-256 against the digitally signed version information, replaces its program files and reopens. No manual extraction; settings, history, your own skins and plugins are kept.
+* Click Update now and TsuTramon downloads it, checks its SHA-256 against the digitally signed version information, replaces its program files and reopens. No manual extraction; settings, history, your own skins and plugins are kept. If you edited a bundled skin in place, copy it to another name first: the new version replaces the bundled skins.
 * If anything fails, the version you are using is restored. If the program folder is not writable, the package is saved to your Downloads folder as before.
 * Installed with Scoop or winget: TsuTramon shows the update command instead of replacing files itself.
 

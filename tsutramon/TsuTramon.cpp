@@ -131,6 +131,8 @@ namespace
             return false;
         if (install == UpdateInstall::Result::Ok)
         {
+            if (UpdateInstall::Detail::g_exiting)
+                return true;    //Người dùng đã thoát: giữ bản mới, không tự mở lại
             if (UpdateInstall::LaunchNewVersion(app_dir + UpdateInstall::EXE_NAME, app_dir))
             {
                 //Bản mới đang chờ tiến trình này thoát; thoát theo đường bình thường để cấu hình và lịch sử được lưu
@@ -140,6 +142,8 @@ namespace
             }
             UpdateInstall::Rollback(app_dir);
         }
+        if (UpdateInstall::Detail::g_exiting)
+            return true;        //Người dùng đã thoát ứng dụng giữa chừng
         if (AfxMessageBox(CCommon::LoadText(IDS_UPDATE_INSTALL_FAILED), MB_YESNO | MB_ICONWARNING) == IDYES)
             CCommon::OpenExternal(FORK_DOWNLOAD_PAGE_URL);
         return true;
