@@ -7,6 +7,11 @@ Bản 26.11.1201-1202 mang tên **tsudev-trafficmonitor**, các bản trước �
 
 ## Chưa phát hành
 
+### Cập nhật một chạm
+* Khi có bản mới, bấm Có là TsuTramon tự tải, kiểm SHA-256 theo thông tin phiên bản có chữ ký số, thay tệp chương trình rồi tự mở lại. Không cần giải nén tay; cấu hình, lịch sử, skin riêng và plugin được giữ nguyên.
+* Có lỗi giữa chừng thì bản đang dùng được trả lại như cũ. Thư mục chương trình không ghi được thì gói vẫn được tải về thư mục Tải về như trước.
+* Bản cài bằng Scoop hoặc winget: TsuTramon hiện lệnh cập nhật thay vì tự thay tệp.
+
 ### Dữ liệu chỉ ở trên máy bạn
 * Gỡ đăng nhập tài khoản và TsuMIND Pro. Mọi tính năng miễn phí; dữ liệu đăng nhập do bản cũ lưu trên máy được tự xoá.
 * Gỡ tra cứu địa chỉ IP công cộng trong hộp thoại Chi tiết kết nối mạng.

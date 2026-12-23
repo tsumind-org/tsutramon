@@ -23,6 +23,7 @@
 #include "UpdateSecurity.h"
 
 #pragma comment(lib, "version.lib")
+#pragma comment(lib, "user32.lib")      //CharLowerBuffW
 
 namespace UpdateInstall
 {
@@ -72,6 +73,12 @@ namespace UpdateInstall
         {
             DWORD attr = GetFileAttributesW(path.c_str());
             return attr != INVALID_FILE_ATTRIBUTES && (attr & FILE_ATTRIBUTE_DIRECTORY) && !(attr & FILE_ATTRIBUTE_REPARSE_POINT);
+        }
+
+        inline std::wstring ToLower(std::wstring text)
+        {
+            CharLowerBuffW(&text[0], static_cast<DWORD>(text.size()));
+            return text;
         }
 
         inline std::wstring WithoutSlash(const std::wstring& dir) { return dir.substr(0, dir.size() - 1); }
@@ -293,15 +300,13 @@ namespace UpdateInstall
     //Bản cài qua Scoop hoặc winget: trình quản lý gói giữ tệp, app không tự ghi đè (APP_INTEGRITY 2.7)
     inline bool IsScoopManaged(const std::wstring& app_dir)
     {
-        std::wstring lower = app_dir;
-        CharLowerBuffW(&lower[0], static_cast<DWORD>(lower.size()));
+        const std::wstring lower = Detail::ToLower(app_dir);
         return lower.find(L"\\scoop\\apps\\") != std::wstring::npos
             || (Detail::Exists(app_dir + L"manifest.json") && Detail::Exists(app_dir + L"install.json"));
     }
     inline bool IsPackageManaged(const std::wstring& app_dir)
     {
-        std::wstring lower = app_dir;
-        CharLowerBuffW(&lower[0], static_cast<DWORD>(lower.size()));
+        const std::wstring lower = Detail::ToLower(app_dir);
         return IsScoopManaged(app_dir) || lower.find(L"\\winget\\packages\\") != std::wstring::npos;
     }
 

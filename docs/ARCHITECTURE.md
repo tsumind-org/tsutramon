@@ -16,7 +16,7 @@
 Ứng dụng chỉ tự gọi mạng để cập nhật, mọi URL khai trong `tsutramon/ForkConfig.h`:
 
 1. Kiểm tra cập nhật: tải `version_signed.xml` + chữ ký từ Releases của repo, xác minh ECDSA P-256 (Windows CNG) bằng khóa công khai nhúng sẵn.
-2. Tải gói cập nhật khi người dùng đồng ý, kiểm SHA-256.
+2. Tải gói cập nhật khi người dùng đồng ý, kiểm SHA-256, thay tệp tại chỗ và tự mở lại (`UpdateInstall.h`).
 
 Không tài khoản, không tra IP công cộng. Liên kết trang web: danh sách trắng `ExternalLink.h` + xác nhận (ADR-0003). Đường mạng khai ở `network-egress.json`.
 
@@ -30,6 +30,18 @@ Không tài khoản, không tra IP công cộng. Liên kết trang web: danh sá
 | Tên card mạng, IP, MAC (hiển thị) | D1 | Chỉ trong bộ nhớ, không ghi ra ngoài | Theo phiên chạy |
 
 Không có tài khoản, không thu thập, không gửi dữ liệu người dùng đi đâu.
+
+## Vị trí cài đặt (INSTALL_LOCATIONS, HD-0071, DP-0003)
+
+| Loại | Chuẩn | Hiện tại |
+| --- | --- | --- |
+| Chương trình | `%LOCALAPPDATA%\Programs\TsuMIND\TsuTramon` | Gói `.zip` không có bộ cài: người dùng tự chọn thư mục giải nén (luật 1.6). Không cần quyền quản trị |
+| Dữ liệu | `%APPDATA%\TsuMIND\TsuTramon` | **Lệch**: `%APPDATA%\tsutramon`, hoặc cạnh chương trình ở chế độ di động. Đổi chỗ cần bước chép + test nâng cấp, PR riêng (`docs/PLAN.md`) |
+| Tạm khi cập nhật | Cùng ổ với chương trình | `<thư mục chương trình>\.tsutramon-cap-nhat`, tự dọn ở lần mở kế |
+| Lối tắt | Nhóm `TsuMIND` | Không tạo lối tắt |
+
+Bản cài qua Scoop/winget: app không tự ghi đè tệp, chỉ hiện lệnh cập nhật. Chuẩn cho phép gọi ngầm trình quản lý gói; chưa làm vì
+Scoop từ chối cập nhật khi app đang chạy.
 
 ## Chuỗi tin cậy bản phát hành
 

@@ -14,7 +14,8 @@ Cập nhật 10/12/2026 (ADR-0003). Chi tiết biện pháp: [SECURITY.md](../SE
 
 | Mối đe doạ | Biện pháp | Còn lại |
 | --- | --- | --- |
-| Bản cập nhật giả | Bản kê ký ECDSA P-256, SHA-256, danh sách máy chủ ở mọi bước chuyển hướng, không tự chạy gói | Lộ khoá ký |
+| Bản cập nhật giả | Bản kê ký ECDSA P-256, SHA-256, danh sách máy chủ ở mọi bước chuyển hướng; trước khi thay tệp: băm lại khi giữ khoá ghi, kiểm phiên bản và kiến trúc trong gói | Lộ khoá ký |
+| Gói hoặc tệp mới bị thay trên đĩa lúc cập nhật | Gói bị khoá ghi từ lúc băm tới khi giải nén xong; `tar.exe` gọi bằng đường dẫn tuyệt đối | Mã độc cùng quyền người dùng sửa được thư mục chương trình bất cứ lúc nào, không riêng lúc cập nhật; người dùng tự chạy app bằng quyền Quản trị thì rủi ro này thành leo thang quyền |
 | Liên kết dẫn người dùng tới trang giả (skin, plugin, bản kê) | Danh sách trắng ghim trong mã + hộp thoại xác nhận (ADR-0003); test và fuzz | Plugin tự mở trình duyệt |
 | Skin XML độc hại | Giới hạn kích thước, kiểm giá trị, fuzz | Lỗi trong GDI+/tinyxml2 |
 | DLL hijacking, plugin lạ | `SetDefaultDllDirectories`, nạp bằng đường dẫn tuyệt đối | Plugin chạy cùng quyền, không kiểm chữ ký |

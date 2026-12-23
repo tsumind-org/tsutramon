@@ -28,7 +28,7 @@ A [TsuMIND](https://tsumind.com) product. Product page: [tramon.tsumind.com](htt
 | Area | Original | TsuTramon |
 |---|---|---|
 | Update source | Several hosts, selectable | Only the TsuTramon repository on GitHub |
-| Update information | Unsigned | **Signed** (ECDSA P-256, verified with Windows CNG); the app downloads the package itself and keeps it only if its **SHA-256 matches** the signed value |
+| Update information | Unsigned | **Signed** (ECDSA P-256, verified with Windows CNG); the app downloads the package, installs it only if its **SHA-256 matches** the signed value, then reopens |
 | Download link validation | Any path on the code-hosting site | Only this repository's Releases page; rejects `..`, `@`, `?`, `#`, `%`; `.zip`/`.exe` only |
 | Version comparison | String comparison (wrong for `1.100` vs `1.86`) | Numeric |
 | Network protocol | Anything `OpenURL` supports (including `file://`, `ftp://`) | **HTTPS only**, timeout, 1 MB limit, no cache/cookies, allowed hosts only |
@@ -44,7 +44,7 @@ Details: [SECURITY.md](./SECURITY.md) (Vietnamese).
 
 * Releases: [Download page](https://tramon.tsumind.com/tai-ve/) or [GitHub Releases](https://github.com/tsumind-org/tsutramon/releases/latest). Each release includes `SHA256SUMS.txt` and a GitHub build provenance attestation - check the hash before running.
 * Packages are ready-to-run `.zip` files (`tsutramon_<version>_windows-<arch>.zip`; up to 26.11.1202: `tsudev-trafficmonitor_<version>_<arch>_Lite.zip`); there is no `-setup.exe` installer as in TsuMIND's VERSIONING naming template, and the architecture is `x64`, `x86` or `arm64ec` (named after the actual ARM64EC build instead of `arm64`).
-* The in-app update check only trusts **signed** version information. From 26.11.0905, when you click **Yes**, the app downloads the package, checks its SHA-256 against the signed value, saves it to your Downloads folder (never overwriting an existing file) and opens the folder with the file selected; on a SHA-256 mismatch the file is deleted and an error is shown. The app never extracts or runs the package.
+* The in-app update check only trusts **signed** version information. When you click **Yes**, the app downloads the package, checks its SHA-256 against the signed value, replaces its own files and reopens (releases after 26.12.0101); if anything fails, the version you are using is restored, and on a SHA-256 mismatch the package is deleted and an error is shown. Releases 26.11.0905 to 26.12.0101, or when the program folder is not writable: the verified package is saved to your Downloads folder for you to extract.
 * CI test builds: [Actions](https://github.com/tsumind-org/tsutramon/actions/workflows/build.yml) (GitHub sign-in required).
 
 TsuTramon is published **only** through the GitHub repository above and tramon.tsumind.com. Any other site claiming to be "official" is unrelated.

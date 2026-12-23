@@ -30,7 +30,7 @@ Một sản phẩm của [TsuMIND](https://tsumind.com). Trang sản phẩm: [tr
 |---|---|---|
 | Nguồn cập nhật | Nhiều máy chủ, có thể chọn | Chỉ repo TsuTramon trên GitHub |
 | Kiểm tra liên kết tải bản cập nhật | Chấp nhận mọi đường dẫn trên máy chủ mã nguồn | Chỉ chấp nhận trang Releases của repo này, chặn `..`, `@`, `?`, `#`, `%`, chỉ `.zip`/`.exe` |
-| Tải bản cập nhật | Mở trình duyệt, không kiểm tệp tải về | Thông tin phiên bản có **chữ ký số** (ECDSA P-256); ứng dụng tự tải gói và chỉ lưu khi **SHA-256 khớp** giá trị đã ký |
+| Tải bản cập nhật | Mở trình duyệt, không kiểm tệp tải về | Thông tin phiên bản có **chữ ký số** (ECDSA P-256); ứng dụng tự tải, chỉ cài khi **SHA-256 khớp** giá trị đã ký rồi tự mở lại |
 | So sánh phiên bản | So sánh chuỗi (sai khi `1.100` vs `1.86`) | So sánh theo số |
 | Giao thức tải dữ liệu | Mọi giao thức `OpenURL` hỗ trợ (kể cả `file://`, `ftp://`) | **Chỉ HTTPS**, có timeout, giới hạn 1 MB, không cache/cookie |
 | Tra cứu IP công cộng | Dịch vụ bên thứ ba ở nước ngoài, có gửi vị trí | **Đã gỡ** - ứng dụng không tra IP công cộng |
@@ -45,7 +45,7 @@ Chi tiết xem [SECURITY.md](./SECURITY.md).
 
 * Bản phát hành: [trang Tải về](https://tramon.tsumind.com/tai-ve/) hoặc [Releases](https://github.com/tsumind-org/tsutramon/releases/latest). Mỗi bản phát hành kèm tệp `SHA256SUMS.txt` và chứng thực nguồn gốc build - hãy đối chiếu mã băm trước khi chạy (xem [SECURITY.md](./SECURITY.md#kiểm-tra-tính-toàn-vẹn-tệp-tải-về)).
 * Gói phát hành là tệp `.zip` giải nén là chạy (`tsutramon_<phiên bản>_windows-<kiến trúc>.zip`; bản ≤ 26.11.1202: `tsudev-trafficmonitor_<phiên bản>_<kiến trúc>_Lite.zip`), không có bộ cài `-setup.exe` như mẫu tên trong chuẩn VERSIONING của TsuMIND; kiến trúc là `x64`, `x86` hoặc `arm64ec` (ghi đúng kiểu build ARM64EC thay cho `arm64`).
-* Kiểm tra cập nhật trong ứng dụng chỉ tin thông tin phiên bản có **chữ ký số** (ECDSA P-256). Từ 26.11.0905, khi bạn bấm **Có**, ứng dụng tự tải gói, kiểm SHA-256 với giá trị đã ký, lưu vào thư mục Tải về (không ghi đè tệp có sẵn) và mở thư mục chọn sẵn tệp; SHA-256 lệch thì xóa tệp và báo lỗi. Ứng dụng không tự giải nén hay tự chạy gói.
+* Kiểm tra cập nhật trong ứng dụng chỉ tin thông tin phiên bản có **chữ ký số** (ECDSA P-256). Khi bạn bấm **Có**, ứng dụng tự tải gói, kiểm SHA-256 với giá trị đã ký, thay tệp chương trình rồi tự mở lại (bản sau 26.12.0101); lỗi giữa chừng thì trả lại bản đang dùng, SHA-256 lệch thì xóa gói và báo lỗi. Bản 26.11.0905 đến 26.12.0101, hoặc khi thư mục chương trình không ghi được: gói đã kiểm được lưu vào thư mục Tải về để bạn tự giải nén.
 * Bản build thử nghiệm: tab [Actions](https://github.com/tsumind-org/tsutramon/actions/workflows/build.yml) (cần đăng nhập GitHub).
 
 TsuTramon **chỉ** được phát hành qua repo GitHub trên. Mọi trang web khác tự xưng là “trang chính thức” đều không liên quan.

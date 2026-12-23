@@ -7,6 +7,11 @@ Releases 26.11.1201-1202 were called **tsudev-trafficmonitor** and earlier ones 
 
 ## Unreleased
 
+### One-click update
+* When a new version is available, click Yes and TsuTramon downloads it, checks its SHA-256 against the digitally signed version information, replaces its program files and reopens. No manual extraction; settings, history, your own skins and plugins are kept.
+* If anything fails, the version you are using is restored. If the program folder is not writable, the package is saved to your Downloads folder as before.
+* Installed with Scoop or winget: TsuTramon shows the update command instead of replacing files itself.
+
 ### Your data stays on your computer
 * Removed account sign-in and TsuMIND Pro. Every feature is free; sign-in data left by older versions is deleted automatically.
 * Removed the public IP lookup in the Connection Details dialog.
