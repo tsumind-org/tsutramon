@@ -145,6 +145,25 @@ begin
   end;
 end;
 
+// Có thư mục cha nào trong {app} là liên kết (junction, symlink) không: xoá xuyên qua đó là xoá tệp ở chỗ khác
+function InsideLink(const Name: String): Boolean;
+var
+  Dir: String;
+  Rec: TFindRec;
+begin
+  Result := False;
+  Dir := ExtractFileDir(Name);
+  while (Dir <> '') and not Result do
+  begin
+    if FindFirst(ExpandConstant('{app}\') + Dir, Rec) then
+    begin
+      Result := (Rec.Attributes and $400) <> 0;   // FILE_ATTRIBUTE_REPARSE_POINT
+      FindClose(Rec);
+    end;
+    Dir := ExtractFileDir(Dir);
+  end;
+end;
+
 // Trình gỡ của Inno chỉ biết tệp do bộ cài chép. Tệp do cập nhật tại chỗ thêm nằm trong danh-sach-tep.txt của gói: xoá đúng tệp có
 // tên, rồi thư mục đã rỗng. Giao diện và plugin người dùng tự chép vào không có tên nên còn nguyên.
 procedure RemovePackageFiles();
@@ -158,7 +177,7 @@ begin
   for I := 0 to GetArrayLength(Files) - 1 do
   begin
     Name := Trim(Files[I]);
-    if (Name = '') or (Name[1] = '\') or (Pos('..', Name) > 0) or (Pos(':', Name) > 0) or (Pos('/', Name) > 0) then
+    if (Name = '') or (Name[1] = '\') or (Pos('..', Name) > 0) or (Pos(':', Name) > 0) or (Pos('/', Name) > 0) or InsideLink(Name) then
       continue;
     DeleteFile(ExpandConstant('{app}\') + Name);
     Dir := ExtractFileDir(Name);
