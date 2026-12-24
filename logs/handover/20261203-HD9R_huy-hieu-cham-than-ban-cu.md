@@ -47,4 +47,4 @@ Chủ dự án chốt 03/12/2026 (qua tsuguard): app chưa lên bản mới nh�
 ## 7. Kết quả (phiên nhận điền)
 
 - **24/12/2026 (tsutramon)**: Huy hiệu vàng/đỏ ở khay và modal, bản tương phản cao, `UpdateGateTests` 71 phép kiểm đạt trên Windows. Bản cài qua Scoop/winget chỉ mang huy hiệu, không khoá (ADR-0004). PR #171 (qua #175).
-- **24/12/2026**: Phát hành ở 26.12.2402. Thử app thật trên Windows Server 2022 của CI: huy hiệu hiện ở khay và modal.
+- **24/12/2026**: Phát hành ở 26.12.2402. Thử app thật trên Windows Server 2022 của CI: huy hiệu đỏ hiện ở khay, nút thanh tác vụ và modal (ảnh `modal-cap-nhat.png`, run 51610975943).

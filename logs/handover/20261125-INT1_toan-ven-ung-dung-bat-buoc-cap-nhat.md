@@ -55,4 +55,4 @@ ký lại bằng khoá khác ⇒ `403 untrusted_client` + modal không chính th
 ## 5. Kết quả xử lý
 
 - 25/11/2026 - projects-05: mở phiếu; tsudev-standards v7.0.0 PR #85. Chủ dự án gộp #85; bản sao phát vào `logs/handover/` của các repo (chưa commit - phiên repo tự commit).
-- **24/12/2026**: Phần `tsutramon` xong: modal khoá, cập nhật một chạm, thử app thật (mã 26.12.2403 hạ số phiên bản, tự cập nhật lên bản đang phát hành) ĐẠT. Repo khác theo dõi ở bản phiếu của họ.
+- **24/12/2026**: Phần `tsutramon` xong: modal khoá, cập nhật một chạm, thử app thật (mã 26.12.2403 hạ số phiên bản, tự cập nhật lên gói 26.12.2403 đã phát hành) ĐẠT, run 51610975943. Repo khác theo dõi ở bản phiếu của họ.
