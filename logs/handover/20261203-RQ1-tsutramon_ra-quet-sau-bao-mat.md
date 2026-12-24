@@ -64,4 +64,4 @@ Script: `.standards/scripts/gh-ra-quet.sh` sau khi sync `v13.0.0`; trước đó
 - **Điều kiện ADR-0011 2.4** (`nguoi-duyet` có `write`? PR mở bị ảnh hưởng?):
 - **Ngày**:
 - **Ghi chú cho phiên gửi**:
-- **24/12/2026 (tsutramon)**: Rà sâu 24/12/2026: workflow đỏ 0; code scanning 6 (5 điểm cấu trúc Scorecard, 1 CodeQL trung bình, lý do ở `THREAT_MODEL.md` mục 3); Dependabot 0; secret 0; PR Dependabot 0; `npm audit` 0; gitleaks toàn lịch sử 0; `tsuguard` không có trên máy nên chưa chạy. Secret scanning, push protection, Dependabot, báo lỗ hổng riêng tư đều bật; ruleset `main` đòi 1 người duyệt, không ai được bỏ qua.
+- **24/12/2026 (tsutramon)**: Rà sâu 24/12/2026: workflow đỏ 0; code scanning 5 (4 điểm cấu trúc Scorecard, 1 CodeQL trung bình, lý do ở `THREAT_MODEL.md` mục 3); Dependabot 0; secret 0; PR Dependabot 0; `npm audit` 0; gitleaks toàn lịch sử 0; `tsuguard` không có trên máy nên chưa chạy. Secret scanning, push protection, Dependabot, báo lỗ hổng riêng tư đều bật; ruleset `main` đòi 1 người duyệt, không ai được bỏ qua.
