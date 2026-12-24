@@ -1,12 +1,13 @@
 # Thử app thật trên Windows: chụp mọi hộp thoại, cảnh báo ổ đĩa, và cập nhật một chạm từ bản hạ phiên bản lên bản đang phát hành
-# (APP_INTEGRITY 2.7.2). Chạy tay trước mỗi bản có đổi cơ chế cập nhật; tự chạy khi chính bài thử thay đổi.
+# (APP_INTEGRITY 2.7.2). Tự chạy ở mọi PR đổi mã ứng dụng hoặc bài thử.
+# 24/12/2026 bài này bắt được lỗi ảnh skin bị giữ khoá, làm cập nhật một chạm của 26.12.2402 luôn thất bại.
 name: Thử thật trên Windows
 
 on:
   workflow_dispatch:
   pull_request:
     branches: [main]
-    paths: ["tools/test_that.ps1", "tools/chup_man_hinh.ps1", ".github/workflows/thu-that.yml"]
+    paths: ["tsutramon/**", "packaging/windows/**", "tools/test_that.ps1", "tools/chup_man_hinh.ps1", ".github/workflows/thu-that.yml"]
 
 permissions:
   contents: read
