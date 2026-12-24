@@ -48,7 +48,7 @@
 - [x] **UI2** (25/11, #95 #96, deploy): font màn đầu preload + dự phòng có số đo (CLS 0,0197 → 0,00007), đầu trang 2 hàng ở 360 px, quy ước v6.0.0 nền Sáng giấy, hoạ tiết thẻ/chân trang; quét 78 tổ hợp production 0 lỗi.
 - [ ] Phát hành sau: bỏ tệp tên cũ `*_Lite.zip` khi scoop-bucket chuyển sang gói `tsutramon` (phiếu TM1); thử thật Windows bản 2401 tự lên 2501.
 - [x] (đã đóng, thay bằng #516039) Theo dõi PR winget-pkgs #477193 (`tsudev.TrafficMonitor` 26.11.1001, chờ Microsoft duyệt): phiếu `logs/handover/20261112-03_nhac-theo-doi-winget.md` - kiểm mỗi phiên.
-- 👤 Chủ dự án: thay khoá VirusTotal đã lộ (phiếu SEC1 mục 4).
+- [x] Thay khoá VirusTotal đã lộ (phiếu SEC1 mục 4), 24/12/2026.
 - [x] Gửi báo nhầm Malwarebytes: ticket **8706403** (24/11, qua chatbot help.malwarebytes.com; diễn đàn chặn ISP 403). [ ] Đo lại VT 27/11-01/12 (`docs/store/antivirus.md` mục 3); hết cờ ⇒ ĐÓNG AV1.
 - Deploy website: CI `website-deploy.yml` (tầng 0) hoặc khẩn cấp `scripts/deploy-website.sh` (token tầng 1, ghim account + dự án Pages `tsumind-tramon` + 3 tên miền, dự án cũ chỉ nhận `_redirects`; `--kiem` chỉ-đọc). Báo "Cannot find native binding" ⇒ `cd website && npm ci`.
 - [x] Token Cloudflare riêng của dự án `~/.config/tsumind/tsutramon-cloudflare.env` đã có (01/12/2026; `deploy-website.sh --kiem` ĐẠT, deploy BQ1 dùng token này).
