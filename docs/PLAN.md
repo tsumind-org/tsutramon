@@ -68,13 +68,14 @@ production hiện favicon/og mới, thử thật Windows ĐẠT.
       công cộng; liên kết ngoài qua danh sách trắng + xác nhận; nút Ủng hộ; `network-egress.json` trong CI; ADR-0003. Thử
       thật Windows ĐẠT. Còn cho lần phát hành kế: đo proxy + thử ngắt mạng; nhãn "Ngôn ngữ" ở Cài đặt chung bị cắt (lỗi có
       sẵn, VI1 gỡ ô chọn ngôn ngữ).
-- [ ] **Phase TM9 - TsuDEV → TsuMIND phần còn lại**: HD-0009 (tên TrafficMonitor còn sót), HD-0062 (tài nguyên nền
+- [ ] **Phase TM9 - TsuDEV → TsuMIND phần còn lại**: HD-0062 (tài nguyên nền
       tảng).
       HD-0007, DP-0005, HD-0027, DP-0006 đóng 24/12/2026.
 - [~] **Phase CN1 - Cài đặt + cập nhật một chạm** (mã đã vào `main` qua #175; bộ cài `.exe` + chỉ x64: ADR-0005; #173 đã gộp; v26.12.2402 công bố 24/12/2026; còn thử thật Windows): HD-0071 + DP-0003 (cài theo người dùng
       vào `TsuMIND`, `install_scope`, `silent_update`), HD-0083 (`version_raise` CI), HD9R (huy hiệu bản cũ `update_gate.badge`),
       KN5R (một target x64, ARM64 chạy tay - đổi từ `arm64ec`, ADR repo).
-- [x] **Phase VI1 - Chỉ tiếng Việt** (#175, chờ phát hành) (HD-0018, ADR-0021): gỡ gói ngôn ngữ khác/tài liệu `*_en-us` ở lần phát hành kế.
+- [x] **Phase VI1 - Chỉ tiếng Việt** (#175, phát hành trong 26.12.2402) (HD-0018, ADR-0021): 14 gói ngôn ngữ khác đã gỡ 24/12/2026; `English.ini` giữ làm bảng chuỗi dự phòng;
+      `*_en-us.md` giữ vì bản 26.12.0101 đang cài còn mở.
 - [x] **Phase HH1 - Huy hiệu + rà quét bảo mật** (#175; rà quét 24/12/2026): HH1 + HD4R (kế hoạch huy hiệu chi phí 0, mục `## Kế hoạch huy hiệu`),
       `docs/THREAT_MODEL.md` (khoảng trống NN1), RQ1 (rà quét sâu, dọn cảnh báo
       Code scanning #13...).
@@ -106,7 +107,7 @@ production hiện favicon/og mới, thử thật Windows ĐẠT.
       đổi chữ), đọc tên cũ khi tên mới trống, chép refresh token sang đích mới (giữ đích cũ tới TM11), test nâng cấp từ 26.12.0101.
 - [x] **Đo lại bằng chứng `/security/` trên host mới** (01/12/2026): `tramon.tsumind.com` SSL Labs A+ 4/4 địa chỉ,
       Observatory A+ 140 (12/12); `trust.json` trỏ host mới, bỏ `^docs/security/trust.json:` khỏi allowlist.
-- [ ] **B10 gói**: winget ID mới `tsumind.TsuTramon` (nộp 24/12/2026: winget-pkgs #516039, chờ Microsoft duyệt; #477193 đã đóng), `packaging/package.json`; Scoop `tsutramon` (phiếu TM1 ở `scoop-bucket`). Updater: kênh vẫn là GitHub Releases
+- [ ] **B10 gói**: winget ID mới `tsumind.TsuTramon` (nộp 24/12/2026: winget-pkgs #516039, chờ Microsoft duyệt; #477193 đã đóng; duyệt xong thì gửi phiếu WEB cho lệnh winget (HD-0217) và thêm winget vào `version_raise` (HD-0083)), `packaging/package.json`; Scoop `tsutramon` (phiếu TM1 ở `scoop-bucket`). Updater: kênh vẫn là GitHub Releases
       (`version_signed.xml` ký ECDSA) - không cần kênh `*.tsumind.com`, không cần bản cầu nối.
 - [x] **Email** `security@tsumind.com` ở `SECURITY.md`, `security.txt`, trang `/security/` (24/12/2026; hộp thư nhận từ 06/12/2026 theo `EMAIL.md`).
 - [x] **Skin `tsumind_VongMang`** (01/12/2026, chủ dự án ủy quyền): avatar mới = vòng mạng cũ + dấu cú TsuMIND

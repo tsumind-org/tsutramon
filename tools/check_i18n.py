@@ -75,9 +75,8 @@ def check_default_language(vi):
         errors.append(f"DEFAULT_LANGUAGE_CONFIG='{m.group(1)}' không khớp Vietnamese.ini '{expected}'")
 
 
-# Tệp được phép chứa chữ Hán: giấy phép gốc (bắt buộc giữ nguyên văn), gói tiếng Nhật (kanji), và chính tệp này.
+# Tệp được phép chứa chữ Hán: giấy phép gốc (bắt buộc giữ nguyên văn) và chính tệp này.
 CJK_ALLOWED = {
-    os.path.join("tsutramon", "language", "Japanese.ini"),
     os.path.join("tools", "check_i18n.py"),
 }
 

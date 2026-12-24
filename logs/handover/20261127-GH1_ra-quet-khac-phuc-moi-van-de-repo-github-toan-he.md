@@ -154,4 +154,4 @@ akb close + akb sync, báo điều phối qua SendMessage. Trả lời tôi bằ
 
 - 27/11/2026 - phiên tsudev CP4a: mở phiếu theo yêu cầu chủ dự án; đo mục 1; rải bản sao vào `logs/handover/` của mọi
   thư mục dự án có repo git; nhắn hai phiên đang chạy (`ubnd-c1`, `remove-hwp-hwpx-support`).
-- **24/12/2026 (tsutramon)**: Rà sâu 24/12/2026: workflow đỏ 0; code scanning 6 (5 điểm cấu trúc Scorecard, 1 CodeQL trung bình, lý do ở `THREAT_MODEL.md` mục 3); Dependabot 0; secret 0; PR Dependabot 0; `npm audit` 0; gitleaks toàn lịch sử 0; `tsuguard` không có trên máy nên chưa chạy.
+- **24/12/2026 (tsutramon)**: Rà sâu 24/12/2026: workflow đỏ 0; code scanning 5 (4 điểm cấu trúc Scorecard, 1 CodeQL trung bình, lý do ở `THREAT_MODEL.md` mục 3); Dependabot 0; secret 0; PR Dependabot 0; `npm audit` 0; gitleaks toàn lịch sử 0; `tsuguard` không có trên máy nên chưa chạy. Issue: #177 xong ở #188; #87-#89 (mời dịch tiếng Đức, Nhật, Pháp) đóng vì ứng dụng chỉ còn tiếng Việt (ADR-0021).
