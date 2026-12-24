@@ -1,0 +1,62 @@
+﻿# Cài thử gói MSIX trên máy CI bằng chứng thư tạm (không dùng cho bản phát hành), mở app thật, kiểm chỗ lưu dữ liệu, rồi gỡ.
+# Chạy bằng Windows PowerShell 5.1 (mô-đun Appx). KHÔNG chạy trên máy đang dùng TsuTramon.
+param(
+    [Parameter(Mandatory)] [string]$Msix,
+    [Parameter(Mandatory)] [string]$OutDir
+)
+$ErrorActionPreference = 'Stop'
+if (-not $env:GITHUB_ACTIONS) { throw 'Chỉ chạy trên GitHub Actions' }
+New-Item -ItemType Directory -Force -Path "$OutDir\anh" | Out-Null
+$OutDir = (Resolve-Path $OutDir).Path
+$m = (Get-Content -Raw -Encoding UTF8 packaging\package.json | ConvertFrom-Json).msix
+function Kiem([string]$ten, [bool]$dat) { if (-not $dat) { throw "TRƯỢT: $ten" }; "ĐẠT  $ten" }
+
+# Ký một BẢN SAO bằng chứng thư tạm; tệp nộp Store giữ nguyên, không ký
+$thu = Join-Path $env:RUNNER_TEMP 'thu.msix'
+Copy-Item $Msix $thu -Force
+$cert = New-SelfSignedCertificate -Type Custom -Subject $m.publisher -KeyUsage DigitalSignature -CertStoreLocation Cert:\CurrentUser\My `
+    -FriendlyName 'TsuTramon thu CI' -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}')
+$cer = Join-Path $env:RUNNER_TEMP 'thu.cer'
+Export-Certificate -Cert $cert -FilePath $cer | Out-Null
+Import-Certificate -FilePath $cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+$signtool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\10.*\x64\signtool.exe" | Sort-Object { [version]$_.Directory.Parent.Name } | Select-Object -Last 1
+& $signtool.FullName sign /fd SHA256 /sha1 $cert.Thumbprint $thu
+if ($LASTEXITCODE -ne 0) { throw 'Ký thử thất bại' }
+
+Add-AppxPackage -Path $thu
+$goi = Get-AppxPackage -Name $m.identityName
+Kiem 'đã cài gói' ($null -ne $goi)
+Kiem 'đúng họ gói do Store cấp' ($goi.PackageFamilyName -eq $m.packageFamilyName)
+$du = "$env:LOCALAPPDATA\Packages\$($goi.PackageFamilyName)\LocalCache\Roaming\tsutramon"
+
+try {
+    Start-Process "shell:AppsFolder\$($goi.PackageFamilyName)!TsuTramon"
+    Start-Sleep 10
+    $p = @(Get-Process TsuTramon -ErrorAction SilentlyContinue)
+    Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+    $b = [System.Windows.Forms.SystemInformation]::VirtualScreen
+    $anh = New-Object System.Drawing.Bitmap $b.Width, $b.Height
+    try { [System.Drawing.Graphics]::FromImage($anh).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size); $anh.Save("$OutDir\anh\ban-store.png") }
+    catch { Write-Warning "Không chụp được màn hình: $_" }
+    Kiem 'app đang chạy' ($p.Count -eq 1)
+    Kiem 'chạy từ thư mục gói' ($p[0].Path -eq "$($goi.InstallLocation)\TsuTramon.exe")
+
+    # Thoát theo đường bình thường (ID_APP_EXIT) để app lưu cấu hình
+    Add-Type -Namespace Win -Name Api -MemberDefinition @'
+[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindow(string lop, string ten);
+[DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
+'@
+    $lop = [regex]::Match((Get-Content -Raw -Encoding UTF8 tsutramon\stdafx.h), '#define APP_CLASS_NAME _T\("([^"]+)"\)').Groups[1].Value
+    $h = [Win.Api]::FindWindow($lop, $null)
+    Kiem 'tìm thấy cửa sổ chính' ($h -ne [IntPtr]::Zero)
+    [void][Win.Api]::PostMessage($h, 0x111, [IntPtr]0xE141, [IntPtr]::Zero)
+    Kiem 'app tự thoát' ($p[0].WaitForExit(10000))
+    Kiem 'cấu hình ở thư mục riêng của gói' (Test-Path "$du\config.ini")
+    Kiem 'không ghi vào thư mục cài' (-not (Test-Path "$($goi.InstallLocation)\global_cfg.ini"))
+}
+finally {
+    Get-Process TsuTramon -ErrorAction SilentlyContinue | Stop-Process -Force
+    Get-AppxPackage -Name $m.identityName | Remove-AppxPackage
+}
+Kiem 'gỡ sạch gói' ($null -eq (Get-AppxPackage -Name $m.identityName))
+Kiem 'gỡ xoá dữ liệu của gói' (-not (Test-Path "$du\config.ini"))

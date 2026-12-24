@@ -385,6 +385,11 @@ static void TestPackageManaged()
     CHECK(UpdateInstall::IsPackageManaged(L"C:\\Users\\a\\AppData\\Local\\Microsoft\\WinGet\\Packages\\tsumind.TsuTramon\\"));
     CHECK(UpdateInstall::IsPackageManaged(L"C:\\Users\\a\\AppData\\Local\\Microsoft\\WinGet\\Links\\"));
     CHECK(!UpdateInstall::IsPackageManaged(L"C:\\Users\\a\\TsuTramon\\"));
+    //Bản Microsoft Store: nhận theo thư mục cài và theo danh tính gói (tiến trình kiểm thử không nằm trong gói)
+    CHECK(UpdateInstall::IsStoreManaged(L"C:\\Program Files\\WindowsApps\\TsuMIND.TsuTramon_26.12.2401.0_x64__fp9zcmw1wredc\\"));
+    CHECK(UpdateInstall::IsPackageManaged(L"D:\\WindowsApps\\TsuMIND.TsuTramon_26.12.2401.0_x64__fp9zcmw1wredc\\"));
+    CHECK(!UpdateInstall::IsStoreManaged(L"C:\\Users\\a\\AppData\\Local\\Programs\\TsuMIND\\TsuTramon\\"));
+    CHECK(!StoreApp::IsPackaged());
     CHECK(!UpdateInstall::PrepareWorkDir(L""));
     CHECK(!UpdateInstall::PrepareWorkDir(g_root + L"khong-co\\"));
 }

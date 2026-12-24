@@ -405,6 +405,9 @@
     <ClInclude Include="UpdateGate.h">
       <Filter>Mã nguồn và header\Lớp dùng chung\UpdateHelper</Filter>
     </ClInclude>
+    <ClInclude Include="StoreApp.h">
+      <Filter>Mã nguồn và header\Lớp dùng chung</Filter>
+    </ClInclude>
     <ClInclude Include="UpdateInstall.h">
       <Filter>Mã nguồn và header\Lớp dùng chung\UpdateHelper</Filter>
     </ClInclude>
@@ -676,6 +679,9 @@
     </ClCompile>
     <ClCompile Include="AdapterCommon.cpp">
       <Filter>Mã nguồn và header\Lớp dùng chung\AdapterCommon</Filter>
+    </ClCompile>
+    <ClCompile Include="StoreApp.cpp">
+      <Filter>Mã nguồn và header\Lớp dùng chung</Filter>
     </ClCompile>
     <ClCompile Include="WinVersionHelper.cpp">
       <Filter>Mã nguồn và header\Lớp dùng chung\WinVersionHelper</Filter>

@@ -4,6 +4,7 @@
 #include "stdafx.h"
 #include "TsuTramon.h"
 #include "TsuTramonDlg.h"
+#include "StoreApp.h"
 #include "GeneralSettingsDlg.h"
 #include "PluginManagerDlg.h"
 #include "SelectConnectionsDlg.h"
@@ -145,7 +146,7 @@ bool CGeneralSettingsDlg::ShowHardwareMonitorWarning()
 
 void CGeneralSettingsDlg::AddOrUpdateAutoRunTooltip(bool add)
 {
-    if (m_data.auto_run)
+    if (m_data.auto_run && !StoreApp::IsPackaged())
     {
         CString str_tool_tip;
         if (m_data.auto_run_by_task_scheduler)
@@ -211,9 +212,10 @@ void CGeneralSettingsDlg::SetControlEnable()
 
     EnableDlgCtrl(IDC_SELECT_CONNECTIONS_BUTTON, !m_data.show_all_interface);
 
-    EnableDlgCtrl(IDC_RESET_AUTO_RUN_BUTTON, m_data.auto_run);
-    EnableDlgCtrl(IDC_AUTO_RUN_METHOD_REGESTRY_RADIO, m_data.auto_run);
-    EnableDlgCtrl(IDC_AUTO_RUN_METHOD_TASK_SCHEDULE_RADIO, m_data.auto_run);
+    const bool choose_method = m_data.auto_run && !StoreApp::IsPackaged();      //Bản Microsoft Store chỉ có một cách: StartupTask
+    EnableDlgCtrl(IDC_RESET_AUTO_RUN_BUTTON, choose_method);
+    EnableDlgCtrl(IDC_AUTO_RUN_METHOD_REGESTRY_RADIO, choose_method);
+    EnableDlgCtrl(IDC_AUTO_RUN_METHOD_TASK_SCHEDULE_RADIO, choose_method);
 }
 
 
@@ -283,7 +285,7 @@ BOOL CGeneralSettingsDlg::OnInitDialog()
             break;
         }
     }
-    bool shortcut_exist = !shortcut_path.empty();
+    bool shortcut_exist = !shortcut_path.empty() && !StoreApp::IsPackaged();
     m_data.auto_run = false;
 #ifdef WITHOUT_TEMPERATURE
     m_data.auto_run_by_task_scheduler = false;
@@ -578,7 +580,8 @@ void CGeneralSettingsDlg::OnBnClickedMemoryUsageTipCheck()
 void CGeneralSettingsDlg::OnBnClickedOpenConfigPathButton()
 {
     // TODO: Thêm mã xử lý thông báo của điều khiển tại đây
-    ShellExecute(NULL, _T("explore"), theApp.m_config_dir.c_str(), NULL, NULL, SW_SHOWNORMAL);
+    const std::wstring dir = StoreApp::IsPackaged() ? StoreApp::RealDataDir(theApp.m_config_dir) : theApp.m_config_dir;
+    ShellExecute(NULL, _T("explore"), dir.c_str(), NULL, NULL, SW_SHOWNORMAL);
 }
 
 

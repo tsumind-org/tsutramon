@@ -883,7 +883,7 @@ void CTsuTramonDlg::ApplySettings(COptionsDlg& optionsDlg)
     if (optionsDlg.m_tab3_dlg.IsAutoRunModified())
     {
         if (!theApp.SetAutoRun(theApp.m_general_data.auto_run, theApp.m_general_data.auto_run_by_task_scheduler))
-            MessageBox(CCommon::LoadText(IDS_SET_AUTO_RUN_FAILED_WARNING), NULL, MB_ICONWARNING | MB_OK);
+            MessageBox(CCommon::LoadText(StoreApp::IsPackaged() ? IDS_STORE_STARTUP_BLOCKED : IDS_SET_AUTO_RUN_FAILED_WARNING), NULL, MB_ICONWARNING | MB_OK);
     }
 
     if (optionsDlg.m_tab3_dlg.IsShowAllInterfaceModified() || is_connections_hide_changed)
@@ -3041,15 +3041,18 @@ LRESULT CTsuTramonDlg::OnUpdateAvailable(WPARAM wParam, LPARAM lParam)
     return 0;
 }
 
-//Scoop và winget có bản mới sau GitHub nhiều giờ: khoá lúc này thì người dùng không có gì để cài (APP_INTEGRITY 2.1).
+//Scoop, winget và Microsoft Store có bản mới sau GitHub nhiều giờ hoặc vài ngày: khoá lúc này thì người dùng không có gì để cài (APP_INTEGRITY 2.1).
 //Chỉ gắn huy hiệu và đưa lệnh cập nhật.
 void CTsuTramonDlg::ShowManagedUpdate(CTsuTramonApp::UpdateCheck mode, bool new_version)
 {
     m_ntIcon.hIcon = CurrentNotifyIcon();
     UpdateNotifyIconTip();
     CString info;
-    info.Format(CCommon::LoadText(IDS_UPDATE_PACKAGE_MANAGED),
-        UpdateInstall::IsScoopManaged(theApp.m_module_dir) ? L"scoop update tsutramon" : L"winget upgrade --id tsumind.TsuTramon");
+    if (UpdateInstall::IsStoreManaged(theApp.m_module_dir))
+        info = CCommon::LoadText(IDS_UPDATE_STORE_MANAGED);
+    else
+        info.Format(CCommon::LoadText(IDS_UPDATE_PACKAGE_MANAGED),
+            UpdateInstall::IsScoopManaged(theApp.m_module_dir) ? L"scoop update tsutramon" : L"winget upgrade --id tsumind.TsuTramon");
     if (mode == CTsuTramonApp::UpdateCheck::Manual)
         MessageBox(info, APP_NAME, MB_OK | MB_ICONINFORMATION);
     else if (new_version)

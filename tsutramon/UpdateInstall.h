@@ -16,13 +16,14 @@
 // Mất điện giữa bước 4: lần mở sau RecoverInterrupted() trả lại các tệp cũ. TsuTramon.exe đã đổi nghĩa là mọi tệp đã đổi (nó luôn
 // sau cùng): khi đó chỉ dọn thư mục tạm, không trả tệp cũ đè lên bản mới đang chạy.
 // InstallLock: chỉ một tiến trình được cài hoặc khôi phục trong một thư mục, kể cả khác phiên Windows hay khác quyền.
-// Bản do Scoop/winget quản lý KHÔNG tự ghi đè (IsPackageManaged).
+// Bản do Scoop/winget/Microsoft Store quản lý KHÔNG tự ghi đè (IsPackageManaged).
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
 #include <windows.h>
 #include <atomic>
 #include <string>
 #include <vector>
+#include "StoreApp.h"
 #include "UpdateSecurity.h"
 
 #pragma comment(lib, "version.lib")
@@ -347,10 +348,14 @@ namespace UpdateInstall
         return lower.find(L"\\scoop\\apps\\") != std::wstring::npos
             || (Detail::Exists(app_dir + L"manifest.json") && Detail::Exists(app_dir + L"install.json"));
     }
+    inline bool IsStoreManaged(const std::wstring& app_dir)
+    {
+        return StoreApp::IsPackaged() || Detail::ToLower(app_dir).find(L"\\windowsapps\\") != std::wstring::npos;
+    }
     inline bool IsPackageManaged(const std::wstring& app_dir)
     {
         const std::wstring lower = Detail::ToLower(app_dir);
-        return IsScoopManaged(app_dir) || lower.find(L"\\winget\\packages\\") != std::wstring::npos
+        return IsStoreManaged(app_dir) || IsScoopManaged(app_dir) || lower.find(L"\\winget\\packages\\") != std::wstring::npos
             || lower.find(L"\\winget\\links\\") != std::wstring::npos;
     }
 

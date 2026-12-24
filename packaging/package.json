@@ -20,10 +20,23 @@
       "bin": "TsuTramon/TsuTramon.exe"
     }
   },
+  "msix": {
+    "file": "tsutramon_{version}_windows-x64.msix",
+    "identityName": "TsuMIND.TsuTramon",
+    "publisher": "CN=73A4CFD0-5AA5-4866-B790-5964A41C0691",
+    "publisherDisplayName": "TsuMIND",
+    "packageFamilyName": "TsuMIND.TsuTramon_fp9zcmw1wredc",
+    "storeId": "9PNWDPHWTR13",
+    "displayName": "TsuTramon",
+    "description": "Theo dõi tốc độ mạng, CPU, RAM trên thanh tác vụ Windows",
+    "minVersion": "10.0.17763.0",
+    "maxVersionTested": "10.0.26100.0"
+  },
   "channels": [
     "scoop"
   ],
   "planned": [
-    "winget"
+    "winget",
+    "msstore"
   ]
 }
