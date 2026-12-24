@@ -1,8 +1,8 @@
 # STATE.md - Trạng thái project
 
 > **Phiên kế tiếp:** đọc `docs/PLAN.md`. **26.12.2402 đã nộp Microsoft Store 24/12/2026, chờ duyệt** (`docs/certification/microsoft-store.md`; duyệt xong thì
-> thêm nút Store lên website và gửi phiếu KN đề xuất quy tắc cho `tsumind-standards`). v26.12.2401 giữ NHÁP vì bộ cài bị 5/74 engine VirusTotal gắn cờ, có Microsoft
-> Defender (`docs/store/antivirus.md`). Kế: nộp báo nhầm, đo lại, hết cờ thì công bố. Bản Latest: 26.12.0101. Repo `tsumind-org/tsutramon`. Deploy website: job `deploy`
+> thêm nút Store lên website và gửi phiếu KN đề xuất quy tắc cho `tsumind-standards`). Bộ cài `.exe` v26.12.2402 đã dựng, ký, giữ NHÁP vì 4/74 engine
+> VirusTotal gắn cờ, Microsoft không gắn (`docs/store/antivirus.md`); chủ dự án chấp nhận hoặc hết cờ thì công bố. Bản Latest: 26.12.0101. Repo `tsumind-org/tsutramon`. Deploy website: job `deploy`
 > của workflow "Website"; từ máy chỉ khẩn cấp `scripts/deploy-website.sh`. Việc khó đảo ngược (phát hành, xoá, đổi khoá) hỏi chủ dự án.
 
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
@@ -13,10 +13,10 @@
 - 👤 **Thử thật bản mới**: Windows trên máy phát triển chặn exe chưa ký (Application Control), agent không chạy được app. Cần xem: modal cập nhật,
   "Thoát" ở khay khi modal đang mở, huy hiệu khay, nhóm Ổ đĩa trong Cài đặt Chung, tự mở lại sau cập nhật; rồi điền
   `update_gate.relaunch.device_check` (`app-integrity.json`, hạn 01/02/2027).
-- 👤 **Nộp báo nhầm bộ cài v26.12.2401** cho Microsoft (trước hết), Skyhigh, Trapmine, Arctic Wolf, SecureAge: thư soạn sẵn ở `docs/store/antivirus.md`
-  mục 2.1, hạn nội bộ 26/12/2026. Sau 3-7 ngày agent chạy workflow "Đo lại VirusTotal".
+- 👤 **Báo nhầm bộ cài v26.12.2402** cho Skyhigh, Trapmine, Arctic Wolf, SecureAge: thư soạn sẵn ở `docs/store/antivirus.md` mục 2.1. Sau 3-7 ngày
+  agent chạy workflow "Đo lại VirusTotal".
 - Khi công bố: Release nháp → công khai, xem `kenh-phat-hanh` nâng bản kê, chạy tay workflow "Website", PR `scoop-bucket`, rồi nộp winget `tsumind.TsuTramon`.
-  Tới lúc đó V1.87 báo bản mới nhưng liên kết trả 404 (`version_utf8.info` đã ghi 26.12.2402; công bố bản `.exe` thì dựng thẻ v26.12.2402).
+  Tới lúc đó V1.87 báo bản mới nhưng liên kết trả 404 (`version_utf8.info` đã ghi 26.12.2402).
 - 👤 **Ký mã bộ cài** (Authenticode): chưa ký nên SmartScreen cảnh báo, Application Control chặn. SignPath và
   Azure không dùng được (ADR-0005); đường miễn phí còn lại là Microsoft Store (ADR-0006), tài khoản đã mở 24/12/2026.
 
