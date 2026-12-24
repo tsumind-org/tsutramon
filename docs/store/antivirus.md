@@ -55,6 +55,7 @@ Subject: False positive: TsuTramon 26.12.2401 installer (<DETECTION>)
 Hello,
 
 We are the developer (TsuMIND) of TsuTramon, a free, source-available network/CPU/memory monitor for the Windows taskbar.
+It is derived from the open project TrafficMonitor by zhongyang219 (see NOTICE.md in the repository).
 Your engine flags our installer as <DETECTION>. We believe this is a false positive and ask you to review it.
 
 File:    tsutramon_26.12.2401_windows-x64-setup.exe (6,077,834 bytes)
@@ -68,6 +69,11 @@ Source:  https://github.com/tsumind-org/tsutramon (tag v26.12.2401, commit 649c7
 - It installs per user into %LOCALAPPDATA%\Programs\TsuMIND\TsuTramon, does not request administrator rights and uses no packer
   or obfuscator.
 - The program sends no user data. Its own network use is checking for a signed version manifest and downloading updates over HTTPS.
+  It checks at startup and every 6 hours by default; this can be turned off.
+- With the user's consent, an update is verified against the signed SHA-256, extracted with the Windows tar.exe, replaces the program's
+  own files in place and restarts the program.
+- Start at logon is optional and off by default. The taskbar window is attached to the Explorer taskbar. Third-party plugin DLLs are
+  loaded only if the user puts them in the plugins folder.
 - The installer is not Authenticode-signed. Integrity is provided by SHA-256 sums and GitHub build provenance attestations.
 - The release is held as a draft until the detection is resolved, so the file is attached to this report.
 
