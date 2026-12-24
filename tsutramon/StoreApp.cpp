@@ -17,7 +17,7 @@ namespace
         return state == StartupTaskState::Enabled || state == StartupTaskState::EnabledByPolicy;
     }
 
-    //Luồng giao diện là STA nên không được chờ tác vụ WinRT ở đó: chạy ở luồng riêng (MTA) rồi đợi. Lỗi bất kỳ coi như không đổi được.
+    //Luồng giao diện có thể là STA (tuỳ bản Windows), không được chờ tác vụ WinRT ở đó: chạy ở luồng riêng (MTA) rồi đợi. Lỗi bất kỳ coi như không đổi được.
     template <typename Func>
     bool RunInMta(Func func)
     {
@@ -66,7 +66,7 @@ std::wstring StoreApp::RealDataDir(const std::wstring& config_dir)
         if (_wcsnicmp(config_dir.c_str(), prefix.c_str(), prefix.size()) == 0)
         {
             const std::wstring real = std::wstring(local) + L"\\Packages\\" + PackageFamily() + L"\\LocalCache\\Roaming\\" + config_dir.substr(prefix.size());
-            if (GetFileAttributesW(real.c_str()) != INVALID_FILE_ATTRIBUTES)
+            if (GetFileAttributesW((real + L"config.ini").c_str()) != INVALID_FILE_ATTRIBUTES)
                 result = real;
         }
     }

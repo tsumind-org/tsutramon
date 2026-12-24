@@ -15,9 +15,10 @@ Kênh ký miễn phí của TsuTramon (ADR-0006). Bảng dưới là giá trị 
 | Pricing and availability | Markets, Audience | Mọi thị trường, công khai | |
 | Pricing and availability | Base price | USD - United States, 0 | `PRODUCT_POLICY.md` mục 3 |
 | Properties | Category | Utilities + tools | |
-| Properties | Personal information | No | `network-egress.json`; trang `/privacy/` của website |
+| Properties | Personal information | Yes, `https://tramon.tsumind.com/privacy/` | Chính sách Store 10.5.1 buộc mọi ứng dụng Win32 khai trang quyền riêng tư (đối chiếu 24/12/2026); ứng dụng hiện địa chỉ IP, MAC trên máy, không gửi đi |
 | Properties | Website | `https://tramon.tsumind.com/` | |
 | Properties | Support contact info | `https://tramon.tsumind.com/feedback/` | |
+| Properties | Sao lưu dữ liệu lên OneDrive | Không chọn (trang tự chọn sẵn, phải bỏ) | dữ liệu chỉ nằm trên máy |
 | Properties | Generative AI, mua hàng ngoài Store | Không chọn | ứng dụng không có tính năng này |
 | Age ratings | App type | All Other App Types | tiện ích, không có nội dung người dùng hay giao tiếp |
 | Packages | Gói | artifact `tsutramon_microsoft-store_<commit>` của job "Build x64" trên `main` | `tools/make_msix.ps1` |

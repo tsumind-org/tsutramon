@@ -11,6 +11,9 @@ namespace StoreApp
     //Trùng TaskId trong packaging/windows/msix/AppxManifest.xml.in
     inline constexpr wchar_t STARTUP_TASK_ID[] = L"TsuTramonStartup";
 
+    //Họ gói do Partner Center cấp; tools/make_msix.ps1 đối chiếu với packaging/package.json
+    inline constexpr wchar_t PACKAGE_FAMILY[] = L"TsuMIND.TsuTramon_fp9zcmw1wredc";
+
     //Tên họ gói (package family name) của tiến trình; rỗng nếu không chạy trong gói
     inline const std::wstring& PackageFamily()
     {
@@ -26,14 +29,15 @@ namespace StoreApp
         return family;
     }
 
+    //Chỉ nhận đúng gói TsuTramon: bản .zip do ứng dụng đóng gói khác mở không được coi là bản Store
     inline bool IsPackaged()
     {
-        return !PackageFamily().empty();
+        return PackageFamily() == PACKAGE_FAMILY;
     }
 
     //Ba hàm dưới chỉ dùng khi IsPackaged() (StoreApp.cpp)
     bool IsStartupEnabled();
-    //Trả về false khi Windows không cho đổi: người dùng đã tắt trong Cài đặt hoặc Task Manager, hay chính sách của máy
+    //Trả về false khi không đổi được: người dùng đã tắt trong Cài đặt hoặc Task Manager, chính sách của máy, hay lỗi của Windows
     bool SetStartup(bool enable);
     //Windows chuyển dữ liệu ghi vào %APPDATA% sang thư mục riêng của gói; trả về chỗ thật để mở bằng Explorer
     std::wstring RealDataDir(const std::wstring& config_dir);

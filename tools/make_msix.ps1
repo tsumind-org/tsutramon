@@ -30,6 +30,11 @@ foreach ($k in $gia.Keys) {
     $xml = $xml.Replace("@@$k@@", [Security.SecurityElement]::Escape($gia[$k]))
 }
 if ($xml -cmatch '@@[A-Z]+@@') { throw 'Manifest còn ô chưa thay' }
+# Hai giá trị ứng dụng ghi sẵn phải trùng gói: lệch thì app không nhận ra bản Store hoặc không bật được tự khởi động
+$h = Get-Content -Raw -Encoding UTF8 "$repo\tsutramon\StoreApp.h"
+if ($h -cnotmatch ('PACKAGE_FAMILY\[\] = L"' + [regex]::Escape($m.packageFamilyName) + '"')) { throw 'StoreApp.h: PACKAGE_FAMILY khác packaging/package.json' }
+$task = [regex]::Match($h, 'STARTUP_TASK_ID\[\] = L"([^"]+)"').Groups[1].Value
+if (-not $task -or -not $xml.Contains("TaskId=`"$task`"")) { throw 'StoreApp.h: STARTUP_TASK_ID khác TaskId trong manifest' }
 [IO.File]::WriteAllText("$stage\AppxManifest.xml", $xml, [Text.UTF8Encoding]::new($false))
 
 # Chỉ mục tài nguyên: để Windows chọn đúng cỡ biểu tượng. Bỏ mục <packaging>: mọi biểu tượng nằm trong một gói, không tách gói con.
