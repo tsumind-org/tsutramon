@@ -1,10 +1,10 @@
 {
-  "chupNgay": "23/12/2026",
+  "chupNgay": "24/12/2026",
   "nguon": "GitHub REST /repos/{owner}/{repo}/contributors + /releases; scripts/ban-quyen-github.mjs",
   "tacGia": {
     "ten": "TsuMIND",
     "repo": "TsuTramon",
-    "commit": 134
+    "commit": 145
   },
   "dongTacGia": {
     "repo": "zhongyang219/TrafficMonitor",
@@ -385,9 +385,15 @@
   ],
   "phienBan": [
     {
+      "tag": "v26.12.2402",
+      "ngay": "24/12/2026",
+      "moiNhat": true,
+      "thuNghiem": false
+    },
+    {
       "tag": "v26.12.0101",
       "ngay": "01/12/2026",
-      "moiNhat": true,
+      "moiNhat": false,
       "thuNghiem": false
     },
     {

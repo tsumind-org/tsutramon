@@ -2,7 +2,7 @@
 
 - **Mã phiếu**: 20261112-03
 - **Từ**: phiên tsudev-trafficmonitor-d8 (12/11/2026) - **Đến**: các phiên sau của `tsudev-trafficmonitor`
-- **Trạng thái**: MỞ - đóng khi gói đã lên winget VÀ bản 26.11.1201 (hoặc mới hơn) đã được nộp
+- **Trạng thái**: ĐÓNG 24/12/2026 - thay bằng winget #516039
 
 ## 1. Hiện trạng (kiểm 12/11/2026)
 
@@ -44,3 +44,4 @@ Trang Tải về (`website/src/pages/tai-ve.astro`) đang ghi "Gói winget đang
 - 12/11/2026 (phiên sau) - Không đổi: OPEN, REVIEW_REQUIRED; cùng 3 nhãn; chỉ có bình luận của bot policy-service.
 - 12/11/2026 (phiên 1202) - Không đổi: OPEN, REVIEW_REQUIRED; cùng 3 nhãn. Bản mới nhất để nộp khi gộp: 26.11.1202.
 - 24/11/2026 - OPEN, REVIEW_REQUIRED, nhãn Azure-Pipeline-Passed, Validation-No-Executables, New-Package; không có bình luận mới từ người duyệt.
+- **24/12/2026 (tsutramon)**: #477193 đã đóng, thay bằng #516039 (`tsumind.TsuTramon`), theo dõi ở `docs/PLAN.md` B10.

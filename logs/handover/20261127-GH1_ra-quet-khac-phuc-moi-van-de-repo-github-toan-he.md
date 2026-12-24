@@ -1,6 +1,6 @@
 # PHIẾU ĐIỀU PHỐI GH1 - Rà quét + khắc phục MỌI vấn đề/lỗi đang tồn tại trên repo GitHub (mọi dự án trong `~/projects`)
 
-- **Mã phiếu**: 20261127-GH1 - **Từ**: phiên `tsudev` CP4a (`mot-cong-dang-nhap-cp3`), 27/11/2026 - **Trạng thái**: MỞ
+- **Mã phiếu**: 20261127-GH1 - **Từ**: phiên `tsudev` CP4a (`mot-cong-dang-nhap-cp3`), 27/11/2026 - **Trạng thái**: ĐÓNG 24/12/2026 - phần tsutramon
 - **Yêu cầu chủ dự án (27/11/2026)**: phiên điều phối TsuDEV và agent của TẤT CẢ dự án đang có trên máy (`~/projects/*`)
   rà quét và khắc phục/xử lý tất cả vấn đề/lỗi đang tồn tại trên repo GitHub của mình.
 - **Quan hệ với SEC3**: GH1 RỘNG hơn [`20261126-SEC3`](20261126-SEC3_ra-soat-an-toan-bao-mat-va-lam-sach-ma-toan-he.md):
@@ -154,3 +154,4 @@ akb close + akb sync, báo điều phối qua SendMessage. Trả lời tôi bằ
 
 - 27/11/2026 - phiên tsudev CP4a: mở phiếu theo yêu cầu chủ dự án; đo mục 1; rải bản sao vào `logs/handover/` của mọi
   thư mục dự án có repo git; nhắn hai phiên đang chạy (`ubnd-c1`, `remove-hwp-hwpx-support`).
+- **24/12/2026 (tsutramon)**: Rà sâu 24/12/2026: workflow đỏ 0; code scanning 6 (5 điểm cấu trúc Scorecard, 1 CodeQL trung bình, lý do ở `THREAT_MODEL.md` mục 3); Dependabot 0; secret 0; PR Dependabot 0; `npm audit` 0; gitleaks toàn lịch sử 0; `tsuguard` không có trên máy nên chưa chạy.
