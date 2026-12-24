@@ -27,7 +27,7 @@
       bị cắt (ô cắt phóng to + `border-radius` website), cổng `check-logo-nen.py`. Phiếu `HD-0137` ở `tsumind-standards`, `WEB`
       ở `tsudev` (phiên bên đó xử lý). **Kế: Phase NB1** (`docs/PLAN.md`).
 
-- [ ] **Ngay sau QU1**: cảnh báo Dependabot #40 (css-what, trung bình, `website/package-lock.json`, vá ở 8.1.0) - chưa có PR
+- [x] **Ngay sau QU1** (xong ở #146): cảnh báo Dependabot #40 (css-what, trung bình, `website/package-lock.json`, vá ở 8.1.0) - chưa có PR
       Dependabot; nâng phụ thuộc bắc cầu ở PR riêng, CI xanh rồi kiểm cảnh báo tự đóng.
 
 > **Kế hoạch phase 24/11/2026** (mỗi phase = một PR, một phiên agent nếu ngữ cảnh đầy). Phiếu nguồn ở `logs/handover/`.
@@ -50,7 +50,7 @@
 - [x] **Phát hành 26.11.2501** (25/11, #93, thẻ ký `v26.11.2501`): URL trong app trỏ `tsutramon` (giữ 3 tiền tố tải tin cậy), icon khay P8. VT arm64ec 1/74 Malwarebytes ⇒ chủ dự án chấp nhận, đã công bố Latest; SHA256SUMS/attestation/chữ ký manifest ĐẠT; website deploy.
 - [x] **UI2** (25/11, #95 #96, deploy): font màn đầu preload + dự phòng có số đo (CLS 0,0197 → 0,00007), đầu trang 2 hàng ở 360 px, quy ước v6.0.0 nền Sáng giấy, hoạ tiết thẻ/chân trang; quét 78 tổ hợp production 0 lỗi.
 - [ ] Phát hành sau: bỏ tệp tên cũ `*_Lite.zip` khi scoop-bucket chuyển sang gói `tsutramon` (phiếu TM1); thử thật Windows bản 2401 tự lên 2501.
-- [ ] Theo dõi PR winget-pkgs #477193 (`tsudev.TrafficMonitor` 26.11.1001, chờ Microsoft duyệt): phiếu `logs/handover/20261112-03_nhac-theo-doi-winget.md` - kiểm mỗi phiên.
+- [x] (đã đóng, thay bằng #516039) Theo dõi PR winget-pkgs #477193 (`tsudev.TrafficMonitor` 26.11.1001, chờ Microsoft duyệt): phiếu `logs/handover/20261112-03_nhac-theo-doi-winget.md` - kiểm mỗi phiên.
 - 👤 Chủ dự án: thay khoá VirusTotal đã lộ (phiếu SEC1 mục 4).
 - [x] Gửi báo nhầm Malwarebytes: ticket **8706403** (24/11, qua chatbot help.malwarebytes.com; diễn đàn chặn ISP 403). [ ] Đo lại VT 27/11-01/12 (`docs/store/antivirus.md` mục 3); hết cờ ⇒ ĐÓNG AV1.
 - Deploy website: CI `website-deploy.yml` (tầng 0) hoặc khẩn cấp `scripts/deploy-website.sh` (token tầng 1, ghim account + dự án Pages + 2 tên miền; `--kiem` chỉ-đọc). Báo "Cannot find native binding" ⇒ `cd website && npm ci`.

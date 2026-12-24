@@ -76,16 +76,21 @@ pre {
 .menu a { display: block; padding: 0.4rem 0.7rem; border-radius: var(--radius-sm); color: var(--text-secondary); text-decoration: none; font-size: 0.94rem; font-weight: 500; }
 .menu a:hover, .menu a[aria-current="page"] { color: var(--text-primary); }
 
-/* Nút: chính = nền primary + viền primary-hover; phụ = nền bề mặt + viền đậm. Không quầng, không gradient. */
+/* Nút chính theo mẫu chung của hệ (DESIGN_SYSTEM 5.1, HD-0150): gradient cùng tông + bóng mềm; hover chỉ nâng bóng, giữ màu để
+   tương phản chữ không đổi. Nút phụ = nền bề mặt + viền đậm. */
 .nut {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   padding: 0.6rem 1.1rem; border-radius: var(--radius-control); font-size: 0.94rem; font-weight: 500; line-height: 1.2; text-decoration: none;
-  border: 1px solid transparent; transition: background-color 0.15s ease, border-color 0.15s ease;
+  border: 1px solid transparent; transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .nut--nho { min-height: 2rem; padding: 0.3rem 0.75rem; font-size: 0.875rem; }
-.nut--chinh { background: var(--primary); border-color: var(--primary-hover); color: var(--on-primary); }
-.nut--chinh:hover { background: var(--primary-hover); color: var(--on-primary); }
-.nut--chinh:active { background: var(--primary-active); }
+.nut--chinh, .nut--chinh:hover {
+  border-color: var(--primary-to); background: var(--button-gradient); color: var(--on-primary);
+  box-shadow: inset 0 1px 0 var(--button-edge), var(--shadow-sm), 0 6px 14px var(--primary-shadow);
+}
+.nut--chinh:hover { box-shadow: inset 0 1px 0 var(--button-edge), var(--shadow-md), 0 8px 20px var(--primary-shadow); }
+.nut--chinh:active { transform: translateY(1px); box-shadow: none; }
+@media (forced-colors: active) { .nut--chinh, .nut--chinh:hover { border-color: ButtonText; box-shadow: none; } }
 /* Viền nút phụ là ranh giới vùng tương tác: border-control (>= 3:1, WCAG 1.4.11), không phải border-strong */
 .nut--phu { background: var(--bg-surface); border-color: var(--border-control); color: var(--text-primary); }
 .nut--phu:hover { background: var(--bg-hover); border-color: var(--text-muted); color: var(--text-primary); }

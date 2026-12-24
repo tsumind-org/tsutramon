@@ -4,7 +4,7 @@
 - **Loại**: HD (đổi hợp đồng dùng chung)
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối) - **Đến**: `tsumind-org/tsutramon`
 - **Thời điểm**: 10/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG 24/12/2026
 - **Ưu tiên / hạn**: vừa - lần phát hành kế có sửa giao diện
 - **Phiếu liên quan**: HD-0136, [ADR-0033](https://github.com/tsumind-org/tsumind-standards/blob/main/docs/adr/0033-mau-duoc-trung-chuan-app-chung.md)
 
@@ -38,6 +38,8 @@ tối giản có bóng mềm, kính nhẹ và nút gradient dịu. Giữa hai ap
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
+- **Đã làm**: đồng bộ bộ quy ước v13.145.2; nút chính của website dùng `--button-gradient` + bóng mềm (`website/src/styles/site.css`), trợ năng và
+  chế độ màu đạt trên 14 trang. App: `na` - giao diện MFC kế thừa dùng điều khiển gốc của Windows, theo giao diện, độ trong suốt và chế độ tương phản
+  cao của hệ thống; tự vẽ nút gradient sẽ mất các phần đó. App không có màn hình web/Tauri/Flutter và không dùng kính mờ.
+- **Ngày**: 24/12/2026
 - **Ghi chú cho phiên gửi**:
