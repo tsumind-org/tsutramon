@@ -1,14 +1,14 @@
 ﻿<root>
-	<version>26.12.2402</version>
+	<version>26.12.2403</version>
 	<GitHub>
-		<link>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.2402/tsutramon_26.12.2402_windows-x64.zip</link>
-		<link_x64>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.2402/tsutramon_26.12.2402_windows-x64.zip</link_x64>
-		<link_arm64ec>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.2402/tsutramon_26.12.2402_windows-x64.zip</link_arm64ec>
-		<link_without_temperature>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.2402/tsutramon_26.12.2402_windows-x64.zip</link_without_temperature>
-		<link_without_temperature_x64>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.2402/tsutramon_26.12.2402_windows-x64.zip</link_without_temperature_x64>
-		<link_without_temperature_arm64ec>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.2402/tsutramon_26.12.2402_windows-x64.zip</link_without_temperature_arm64ec>
+		<link>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.2403/tsutramon_26.12.2403_windows-x64.zip</link>
+		<link_x64>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.2403/tsutramon_26.12.2403_windows-x64.zip</link_x64>
+		<link_arm64ec>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.2403/tsutramon_26.12.2403_windows-x64.zip</link_arm64ec>
+		<link_without_temperature>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.2403/tsutramon_26.12.2403_windows-x64.zip</link_without_temperature>
+		<link_without_temperature_x64>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.2403/tsutramon_26.12.2403_windows-x64.zip</link_without_temperature_x64>
+		<link_without_temperature_arm64ec>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.2403/tsutramon_26.12.2403_windows-x64.zip</link_without_temperature_arm64ec>
 	</GitHub>
 	<update_contents>
-		<contents_vi>Bản 26.12.2402: có bộ cài .exe (tải ở tramon.tsumind.com). Từ bản này, các lần cập nhật sau chỉ cần một chạm: tự tải, kiểm chữ ký, thay tệp và mở lại; riêng lần này vẫn giải nén tay. Cảnh báo ổ đĩa sắp đầy hoặc có lỗi. Gỡ đăng nhập tài khoản, mọi tính năng miễn phí. Giao diện chỉ còn tiếng Việt. Chỉ còn bản 64-bit: Windows 32-bit dừng ở 26.12.0101, máy ARM chạy Windows 11 dùng bản này.</contents_vi>
+		<contents_vi>Bản 26.12.2403: sửa lỗi cập nhật một chạm luôn báo "Không cài được bản mới" ở bản 26.12.2402. Đang dùng 26.12.2402 thì lần này cần tải bộ cài ở tramon.tsumind.com và chạy đè lên; từ bản này trở đi cập nhật tự chạy. Ngày trong ứng dụng hiện dạng ngày/tháng/năm; hộp Giới thiệu gọn hơn.</contents_vi>
 	</update_contents>
 </root>

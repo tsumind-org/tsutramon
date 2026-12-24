@@ -1,7 +1,7 @@
 # PHIẾU CON WR1-TRAMON - An toàn ổ đĩa/VHDX/WSL (bài học sự cố 27-28/11/2026)
 
 - **Mã phiếu**: 20261128-WR1-TRAMON - **Phiếu gốc**: tsumind-standards `logs/handover/20261128-WR1_khac-phuc-hong-vhdx-wsl-va-bai-hoc-cho-san-pham.md`
-- **Từ**: phiên điều phối `tsumind-standards` (tsudev-standards-26), 02/12/2026 - **Đến**: phiên repo `tsutramon` - **Trạng thái**: MỞ
+- **Từ**: phiên điều phối `tsumind-standards` (tsudev-standards-26), 02/12/2026 - **Đến**: phiên repo `tsutramon` - **Trạng thái**: ĐÓNG 24/12/2026
 - **Chuẩn**: `.standards/docs/DISK_AND_WSL_SAFETY.md` v1.0.0 (bộ quy ước `v11.5.0` - sync trước khi làm)
 - **Mức**: trung bình - áp cho bản phát hành kế tiếp; xếp Phase theo PLAN của repo, không chen ngang Phase đang chạy.
 
@@ -29,4 +29,4 @@ Ngưỡng cấu hình được; không cần quyền Admin để đọc; test đ
 
 - 02/12/2026 - phiên điều phối: đặt phiếu (chưa commit ở repo này - phiên repo tự commit cùng Phase xử lý).
 - **10/12/2026 - Phase QU1 (tsutramon)**: Sync v13.74.0 (có `DISK_AND_WSL_SAFETY.md`). Việc là tính năng sản phẩm ⇒ xếp **Phase WR1** trong `docs/PLAN.md` (sau HH1, trước phát hành kế).
-- **23/12/2026 - Phase WR1**: mã ở `DiskHealth.h` (ngưỡng, logic thuần), `DiskMonitor.cpp` (WMI, không cần Admin); `tests/DiskHealthTests.cpp` 47 phép kiểm đạt với bộ đọc giả lập. Trên Windows thật, tài khoản thường đọc được `HealthStatus` (kiểm bằng PowerShell/.NET, chưa phải bằng chính ứng dụng). CÒN: xem ứng dụng chạy thật.
+- **23/12/2026 - Phase WR1**: mã ở `DiskHealth.h` (ngưỡng, logic thuần), `DiskMonitor.cpp` (WMI, không cần Admin); `tests/DiskHealthTests.cpp` 47 phép kiểm đạt với bộ đọc giả lập. Trên Windows thật, tài khoản thường đọc được `HealthStatus` (kiểm bằng PowerShell/.NET, chưa phải bằng chính ứng dụng). **24/12/2026**: app thật trên Windows Server 2022 của CI hiện đúng thông báo "Ổ hệ thống chỉ còn trống 8%" và nhóm Ổ đĩa trong Cài đặt Chung (`tools/test_that.ps1`).

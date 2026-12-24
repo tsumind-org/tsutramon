@@ -139,7 +139,7 @@ Cấu hình riêng của bản Việt hóa (repo, URL cập nhật, ngôn ngữ 
 
 1. Cập nhật số phiên bản `{YY}.{M}.{DD}{NN}` ở `VERSION` (`tsutramon/stdafx.h`), VERSIONINFO trong `tsutramon/tsutramon.rc` và `version_utf8.info`.
 2. Thêm một dòng vào [CHANGELOG.md](./CHANGELOG.md) và phần chi tiết vào `UpdateLog/update_log_vi.md`.
-3. PR → CI đạt → gộp; gắn thẻ có chữ ký `v<phiên bản>` (thẻ cũ `V*-vn` giữ nguyên, ADR-0001 mục 3.3); duyệt environment `release`; kiểm SHA-256, chứng thực build và chữ ký `version_signed.xml`; deploy website.
+3. PR → CI đạt, gồm "Thử thật trên Windows" (cập nhật một chạm bằng app thật) → gộp; gắn thẻ có chữ ký `v<phiên bản>` (thẻ cũ `V*-vn` giữ nguyên, ADR-0001 mục 3.3); duyệt environment `release`; kiểm SHA-256, chứng thực build và chữ ký `version_signed.xml`; deploy website.
 
 Khóa bí mật ký thông tin cập nhật chỉ nằm trong secret `UPDATE_SIGNING_KEY` của environment `release` (chủ repo TsuMIND giữ; người bảo trì khác xin quyền duyệt environment qua chủ repo). Khóa công khai: `tools/keys/update_signing_pub.pem`.
 

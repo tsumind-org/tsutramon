@@ -3,6 +3,13 @@
 Thay đổi của từng bản phát hành Tsu Tramon do tsudev thực hiện, mới nhất trên cùng. Tóm tắt mỗi bản một dòng: [CHANGELOG.md](../CHANGELOG.md).
 Bản 26.11.1201-1202 mang tên **tsudev-trafficmonitor**, các bản trước đó mang tên **TrafficMonitor-VN**; nội dung của chúng bên dưới giữ nguyên như lúc phát hành.
 
+## 26.12.2403 (24/12/2026)
+
+* Sửa lỗi của 26.12.2402: bấm "Cập nhật ngay" luôn báo "Không cài được bản mới" vì ứng dụng giữ khoá ảnh của giao diện đang dùng.
+* **Đang dùng 26.12.2402:** lần này bản cũ chưa tự cập nhật được. Tải bộ cài ở [trang Tải về](https://tramon.tsumind.com/download/) và chạy đè lên; cấu hình và lịch sử giữ nguyên. Từ bản này trở đi, cập nhật chỉ cần một chạm.
+* Ngày trong Thống kê lưu lượng và hộp Giới thiệu hiện dạng ngày/tháng/năm.
+* Hộp Giới thiệu gọn hơn, không còn dòng bị cắt chữ.
+
 ## 26.12.2402 (24/12/2026)
 
 Gồm mọi thay đổi của 26.12.2401 (đã dựng nhưng không công bố).
