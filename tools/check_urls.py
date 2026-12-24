@@ -35,7 +35,7 @@ ALLOWED_PREFIXES = [
     "https://github.com/tsudev-tsudev/tsudev-trafficmonitor",
     "https://raw.githubusercontent.com/tsudev-org/tsudev-trafficmonitor/",
     # Tên miền sản phẩm (TM7 B9, 01/12/2026) + hệ sinh thái TsuMIND; tên miền tsudev.com cũ giữ song song tới TM11
-    # (máy chủ đăng nhập OIDC vẫn ở tsudev.com tới TM5, email security@ tới TM10).
+    # (chuyển hướng cập nhật của bản cũ).
     "https://tramon.tsumind.com",
     "https://tsumind.com",
     "https://tramon.tsudev.com",

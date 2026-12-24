@@ -46,4 +46,4 @@
 ## 5. Kết quả xử lý (mỗi phiên ghi một dòng)
 
 -
-- **24/12/2026 (tsutramon)**: Đóng: đã qua bản 26.12.0101 và 26.12.2402; việc còn lại nằm ở `docs/PLAN.md`.
+- **24/12/2026 (tsutramon)**: Đóng: đã phát hành 26.12.0101 sau phiếu này; việc còn lại nằm ở `docs/PLAN.md`.

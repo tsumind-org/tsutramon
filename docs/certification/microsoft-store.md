@@ -23,7 +23,7 @@ Kênh ký miễn phí của TsuTramon (ADR-0006). Bảng dưới là giá trị 
 | Age ratings | App type | All Other App Types | tiện ích, không có nội dung người dùng hay giao tiếp |
 | Packages | Gói | artifact `tsutramon_microsoft-store_<commit>` của job "Build x64" trên `main` | `tools/make_msix.ps1` |
 | Store listings | Ngôn ngữ | Tiếng Việt | ADR-0021 của bộ quy ước |
-| Store listings | Ảnh | 3 ảnh 1920x1080, `logo-hop.png`, `logo-poster.png` trong `assets/store/` | `tools/brand/anh_store.py` ghép từ `Screenshots/vi` |
+| Store listings | Ảnh | 3 ảnh 1920x1080, `logo-hop.png`, `logo-poster.png` trong `assets/store/` | `tools/brand/anh_store.py`: ảnh giao diện từ `Screenshots/vi`, ảnh logo từ `assets/brand/source` |
 | Submission options | Restricted capabilities, Notes | mục 3 | manifest |
 
 ## 2. Trang cửa hàng (tiếng Việt)
