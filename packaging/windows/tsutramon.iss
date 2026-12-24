@@ -1,5 +1,5 @@
 ﻿; Bộ cài Windows theo người dùng của TsuTramon (Inno Setup 6; INSTALL_LOCATIONS.md mục 3, ADR-0005).
-; Chương trình: %LOCALAPPDATA%\Programs\TsuMIND\TsuTramon, không cần quyền quản trị. Cấu hình và lịch sử ở %APPDATA%\tsutramon do
+; Chương trình: %LOCALAPPDATA%\Programs\TsuMIND\TsuTramon, không cần quyền quản trị. Cấu hình và lịch sử ở %APPDATA%\TsuMIND\TsuTramon do
 ; ứng dụng tự tạo: bộ cài và trình gỡ KHÔNG đụng tới.
 ; Dựng: ISCC /DAppVersion=26.12.0101 /DSourceDir=<thư mục TsuTramon của make_package.ps1> /DOutDir=<thư mục ra> packaging\windows\tsutramon.iss
 #ifndef AppVersion

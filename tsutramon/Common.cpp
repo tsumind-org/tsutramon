@@ -1,4 +1,6 @@
 ﻿#include "stdafx.h"
+#include "AppDataMigration.h"
+#include "LegacyAccountCleanup.h"
 #include "Common.h"
 #include "ExternalLink.h"
 #pragma comment(lib, "comctl32.lib")     //TaskDialogIndirect
@@ -710,21 +712,20 @@ wstring CCommon::GetAppDataConfigDir()
     wstring app_data_path{ pszAppDataPath };        //Lấy đường dẫn C:/User/<tên người dùng>/AppData/Roaming
     CreateDirectory(app_data_path.c_str(), NULL);       //Nếu Roaming chưa tồn tại thì tạo mới
     const wstring roaming{ app_data_path + L"\\" };
-    app_data_path = roaming + LegacyNames::kCurrent.appdata_dir + L"\\";
-    CreateDirectory(app_data_path.c_str(), NULL);       //Nếu C:/User/<tên người dùng>/AppData/Roaming/tsutramon chưa tồn tại thì tạo mới
 
-    //Lần đầu chạy sau khi đổi tên: chép cấu hình, lịch sử lưu lượng, cấu hình plugin từ thư mục của thế hệ tên cũ gần nhất
-    //(LegacyNames::ChooseAppDataMigrationSource, có test). Giữ nguyên thư mục cũ để quay lại bản cũ vẫn dùng được;
-    //không ghi đè tệp đã có ở thư mục mới.
-    int source = LegacyNames::ChooseAppDataMigrationSource([&](const wstring& dir) {
-        return FileExist((roaming + dir + L"\\config.ini").c_str());
-    });
-    if (source >= 0)
+    //Lần đầu chạy sau khi đổi chỗ: chép cấu hình, lịch sử lưu lượng, cấu hình plugin từ thư mục cũ gần nhất (AppDataMigration.h, có test).
+    //Bản khác đang chạy thì chưa chép: nó còn ghi vào chỗ cũ. Cập nhật một chạm chờ bản cũ thoát rồi mới tới đây.
+    HANDLE running = ::OpenMutexW(SYNCHRONIZE, FALSE, LegacyNames::kCurrent.mutex_release);
+    for (const auto& gen : LegacyNames::kLegacyGenerations)
     {
-        std::error_code ec;
-        std::filesystem::copy(roaming + LegacyNames::kLegacyGenerations[source].appdata_dir + L"\\", app_data_path,
-            std::filesystem::copy_options::recursive | std::filesystem::copy_options::skip_existing, ec);
+        if (running == NULL)
+            running = ::OpenMutexW(SYNCHRONIZE, FALSE, gen.mutex_release);
     }
+    const bool other_instance = running != NULL;
+    if (running != NULL)
+        ::CloseHandle(running);
+    LegacyAccountCleanup::RemoveData(roaming + LegacyNames::kLegacyAppDataDirs[0] + L"\\");     //chỗ cũ được giữ lại: không để sót phiên đăng nhập cũ
+    app_data_path = AppDataMigration::Resolve(roaming, other_instance).wstring() + L"\\";
 
     return app_data_path;
 }

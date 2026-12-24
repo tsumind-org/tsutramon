@@ -14,7 +14,8 @@ New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 $OutDir = (Resolve-Path $OutDir).Path
 $app = "$env:LOCALAPPDATA\Programs\TsuMIND\TsuTramon"
 $exe = "$app\TsuTramon.exe"
-$data = "$env:APPDATA\tsutramon"
+$data = "$env:APPDATA\TsuMIND\TsuTramon"
+$cu = "$env:APPDATA\tsutramon"   # chỗ dữ liệu tới 26.12.2403
 $ini = "$data\config.ini"
 $goKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{A3D7C1E4-52B8-4F0E-9B6D-1C8E47F2A905}_is1'
 
@@ -82,8 +83,10 @@ $c = Start-Process "$env:RUNNER_TEMP\cai\tsutramon_${Version}_windows-x64-setup.
 Kiem "cài bản $Version" ($c.ExitCode -eq 0 -and (Get-Item $exe).VersionInfo.FileVersion -eq $Version)
 
 # 2. Không tự kiểm cập nhật: chụp mọi hộp thoại; ổ hệ thống sắp đầy thì có cảnh báo
-New-Item -ItemType Directory -Force $data | Out-Null
-[IO.File]::WriteAllText($ini, "[general]`r`ncheck_update_when_start = false`r`n[config]`r`nshow_task_bar_wnd = true`r`n[other]`r`ndebug_log = true`r`n", [Text.UTF8Encoding]::new($true))
+# Cấu hình đặt ở chỗ cũ như máy đang dùng bản trước: app phải tự chép sang chỗ mới
+New-Item -ItemType Directory -Force "$cu\plugins" | Out-Null
+'thu' | Set-Content "$cu\plugins\thu.ini"
+[IO.File]::WriteAllText("$cu\config.ini", "[general]`r`ncheck_update_when_start = false`r`n[config]`r`nshow_task_bar_wnd = true`r`n[other]`r`ndebug_log = true`r`n", [Text.UTF8Encoding]::new($true))
 $o = Get-PSDrive $env:SystemDrive.TrimEnd(':')
 $chiem = [long]($o.Free - 0.08 * ($o.Free + $o.Used))
 $day = "$env:SystemDrive\thu-o-day.bin"
@@ -93,6 +96,9 @@ Kiem 'ổ hệ thống còn dưới 15%' ($o.Free / ($o.Free + $o.Used) -lt 0.15
 # Thông báo cảnh báo ổ đĩa và chữ trong hộp thoại: xem ảnh bằng mắt, không có phép kiểm tự động
 $p = MoApp
 Chup 'app-dang-chay'
+$goc = [IO.File]::ReadAllText("$cu\config.ini")
+Kiem 'chép cấu hình sang chỗ mới' ((Test-Path $ini) -and [IO.File]::ReadAllText($ini).Contains('debug_log = true'))
+Kiem 'chép cả thư mục con' (Test-Path "$data\plugins\thu.ini")
 Start-Sleep 58
 for ($i = 1; $i -le 4; $i++) { Chup "canh-bao-o-dia-$i"; Start-Sleep 3 }
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\chup_man_hinh.ps1 -OutDir "$OutDir\hop-thoai" -Mode soat
@@ -100,6 +106,7 @@ Remove-Item $day -ErrorAction SilentlyContinue
 foreach ($t in 'skin', 'plugin', 'about', 'history') { Kiem "mở được hộp thoại $t" (Test-Path "$OutDir\hop-thoai\${t}_t0_p0.png") }
 Kiem 'chụp được hộp thoại Cài đặt' (@(Get-ChildItem "$OutDir\hop-thoai\options_t*.png" -ErrorAction SilentlyContinue).Count -ge 3)
 Kiem 'thoát bình thường' (Thoat $p)
+Kiem 'chỗ cũ không bị sửa' ([IO.File]::ReadAllText("$cu\config.ini") -eq $goc -and -not (Test-Path "$cu\history_traffic.dat"))
 
 # 3. Có bản mới: modal hiện; "Thoát" khi modal đang mở phải thoát hẳn
 DatIni 'general' 'check_update_when_start' 'true'

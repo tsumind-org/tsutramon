@@ -22,7 +22,7 @@ $exe = "$app\TsuTramon.exe"
 $lnk = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\TsuMIND\TsuTramon.lnk"
 $goKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\{A3D7C1E4-52B8-4F0E-9B6D-1C8E47F2A905}_is1'
 $runKey = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
-$data = "$env:APPDATA\tsutramon"
+$data = "$env:APPDATA\TsuMIND\TsuTramon"
 $im = '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART'
 
 function Kiem([string]$ten, [bool]$dat) { if (-not $dat) { throw "TRƯỢT: $ten" }; "ĐẠT  $ten" }

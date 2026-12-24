@@ -387,6 +387,9 @@
     <ClInclude Include="HistoryCsv.h">
       <Filter>Mã nguồn và header\Lớp dùng chung</Filter>
     </ClInclude>
+    <ClInclude Include="AppDataMigration.h">
+      <Filter>Mã nguồn và header\Lớp dùng chung</Filter>
+    </ClInclude>
     <ClInclude Include="LegacyNames.h">
       <Filter>Mã nguồn và header\Lớp dùng chung</Filter>
     </ClInclude>

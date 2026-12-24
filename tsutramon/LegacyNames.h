@@ -6,7 +6,8 @@
 //   1. TrafficMonitor-VN (trước 26.11.1201): Run "TrafficMonitor", %AppData%\TrafficMonitor, tác vụ \TrafficMonitor
 //   2. tsudev-trafficmonitor (26.11.1201 - 26.11.1202): Run/%AppData%/tác vụ "tsudev-trafficmonitor"
 //   3. Tsu Tramon (26.11.2401 - 26.11.2502): như thế hệ 4, chỉ khác ProductName "Tsu Tramon" (kLegacyProductNames)
-//   4. TsuTramon (hiện tại, TM7 đổi tên TsuDEV -> TsuMIND): Run "TsuTramon", %AppData%\tsutramon, tác vụ \TsuTramon,
+//   4. TsuTramon (hiện tại, TM7 đổi tên TsuDEV -> TsuMIND): Run "TsuTramon", %AppData%\TsuMIND\TsuTramon (tới 26.12.2403:
+//      %AppData%\tsutramon, kLegacyAppDataDirs), tác vụ \TsuTramon,
 //      exe TsuTramon.exe; skin "tsudev_*" đổi thành "tsumind_*", SK1 chuẩn hoá mọi skin đi kèm (kSkinRenames)
 // Thêm thế hệ mới: đẩy thế hệ hiện tại vào ĐẦU kLegacyGenerations (mới nhất trước), rồi sửa kCurrent.
 
@@ -28,7 +29,7 @@ namespace LegacyNames
     };
 
     inline constexpr Generation kCurrent{
-        L"TsuTramon", L"tsutramon", L"\\TsuTramon",
+        L"TsuTramon", L"TsuMIND\\TsuTramon", L"\\TsuTramon",
         L"TsuTramon-1419J3XLKL1w8OZc", L"TsuTramon-e8Ahk24HP6JC8hDy",
         L"TsuTramon_r7XZaS4p", L"TsuTramon", L"TsuTramon.exe" };
 
@@ -42,6 +43,10 @@ namespace LegacyNames
           L"TrafficMonitor_r7XZaS4p", L"TrafficMonitor-VN", L"TrafficMonitor.exe" },
     };
     inline constexpr std::size_t kLegacyCount = sizeof(kLegacyGenerations) / sizeof(kLegacyGenerations[0]);
+
+    // Thư mục dữ liệu cũ trong %AppData%, mới nhất trước. Dài hơn kLegacyGenerations vì chỗ này đổi mà các định danh khác giữ nguyên.
+    inline constexpr const wchar_t* kLegacyAppDataDirs[] = { L"tsutramon", L"tsudev-trafficmonitor", L"TrafficMonitor" };
+    inline constexpr std::size_t kLegacyAppDataCount = sizeof(kLegacyAppDataDirs) / sizeof(kLegacyAppDataDirs[0]);
 
     // ProductName cũ chỉ khác ProductName (các định danh khác trùng thế hệ hiện tại nên không thành một Generation).
     inline constexpr const wchar_t* kLegacyProductNames[] = { L"Tsu Tramon" };
@@ -239,16 +244,16 @@ namespace LegacyNames
 
     // Chọn thư mục %AppData% cũ để chép sang thư mục mới ở lần chạy đầu sau khi đổi tên.
     // has_config(tên thư mục con) cho biết thư mục đó có config.ini không.
-    // Trả về chỉ số trong kLegacyGenerations, hoặc -1 nếu không cần chép (thư mục mới đã có cấu hình,
+    // Trả về chỉ số trong kLegacyAppDataDirs, hoặc -1 nếu không cần chép (thư mục mới đã có cấu hình,
     // hoặc không thế hệ cũ nào có cấu hình). Thế hệ mới nhất có cấu hình được ưu tiên.
     template <typename HasConfig>
     int ChooseAppDataMigrationSource(HasConfig has_config)
     {
         if (has_config(std::wstring(kCurrent.appdata_dir)))
             return -1;
-        for (std::size_t i = 0; i < kLegacyCount; i++)
+        for (std::size_t i = 0; i < kLegacyAppDataCount; i++)
         {
-            if (has_config(std::wstring(kLegacyGenerations[i].appdata_dir)))
+            if (has_config(std::wstring(kLegacyAppDataDirs[i])))
                 return static_cast<int>(i);
         }
         return -1;

@@ -875,6 +875,7 @@
     <ClInclude Include="UpdateInstall.h" />
     <ClInclude Include="EdgeDock.h" />
     <ClInclude Include="HistoryCsv.h" />
+    <ClInclude Include="AppDataMigration.h" />
     <ClInclude Include="LegacyNames.h" />
     <ClInclude Include="EdgeHandleWnd.h" />
     <ClInclude Include="UpdateHelper.h" />

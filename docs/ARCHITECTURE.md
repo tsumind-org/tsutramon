@@ -26,7 +26,7 @@ Không tài khoản, không tra IP công cộng. Liên kết trang web: danh sá
 
 | Dữ liệu | Mức | Nơi lưu | Thời hạn |
 | --- | --- | --- | --- |
-| Cấu hình (`config.ini`), lịch sử lưu lượng | D1 | Máy người dùng (thư mục chương trình hoặc `%AppData%\tsutramon`; bản ≤ 26.11.1202: `%AppData%\tsudev-trafficmonitor`, tự chép sang ở lần chạy đầu - `LegacyNames.h`) | Do người dùng xóa |
+| Cấu hình (`config.ini`), lịch sử lưu lượng | D1 | Máy người dùng (thư mục chương trình hoặc `%AppData%\TsuMIND\TsuTramon`; chỗ của bản cũ tự chép sang ở lần chạy đầu - `AppDataMigration.h`) | Do người dùng xóa |
 | Dung lượng trống, tình trạng ổ đĩa, đường dẫn và kích thước đĩa ảo WSL (`DiskMonitor.cpp`, chỉ đọc) | D1 | Chỉ trong bộ nhớ, không ghi ra ngoài | Theo phiên chạy |
 | Tên card mạng, IP, MAC (hiển thị) | D1 | Chỉ trong bộ nhớ, không ghi ra ngoài | Theo phiên chạy |
 
@@ -37,7 +37,7 @@ Không có tài khoản, không thu thập, không gửi dữ liệu người d�
 | Loại | Chuẩn | Hiện tại |
 | --- | --- | --- |
 | Chương trình | `%LOCALAPPDATA%\Programs\TsuMIND\TsuTramon` | Bộ cài Inno Setup theo người dùng (`packaging/windows/tsutramon.iss`, ADR-0005): đúng chuẩn, không UAC. Bản di động `.zip`: người dùng tự chọn thư mục |
-| Dữ liệu | `%APPDATA%\TsuMIND\TsuTramon` | **Lệch**: `%APPDATA%\tsutramon`, hoặc cạnh chương trình ở chế độ di động. Đổi chỗ cần bước chép + test nâng cấp, PR riêng (`docs/PLAN.md`) |
+| Dữ liệu | `%APPDATA%\TsuMIND\TsuTramon` | Đúng chuẩn từ bản sau 26.12.2403 (Phase DL1); trước đó ở `%APPDATA%\tsutramon`, lần chạy đầu tự chép, chỗ cũ giữ tới TM11. Chế độ di động: cạnh chương trình |
 | Tạm khi cập nhật | Cùng ổ với chương trình | `<thư mục chương trình>\.tsutramon-cap-nhat`, tự dọn ở lần mở kế |
 | Lối tắt | Nhóm `TsuMIND` | Bộ cài: `TsuMIND\TsuTramon` ở Start Menu. Bản di động: không tạo |
 

@@ -18,7 +18,7 @@
 2. Người dùng chỉ thấy **một tệp**: bộ cài `tsutramon_<v>_windows-x64-setup.exe` (trang Tải về, trang chủ). Release vẫn kèm
    `tsutramon_<v>_windows-x64.zip` làm gói kỹ thuật cho cập nhật trong ứng dụng và Scoop; website không đưa gói này. Bỏ bản sao tên cũ `tsudev-trafficmonitor_*_Lite.zip`: kho Scoop đã chuyển sang tên mới.
 3. Bộ cài dùng Inno Setup 6 (`packaging/windows/tsutramon.iss`), cài theo người dùng vào `%LOCALAPPDATA%\Programs\TsuMIND\TsuTramon`, không UAC.
-   Cấu hình ở `%APPDATA%\tsutramon`; gỡ cài đặt giữ lại dữ liệu này.
+   Cấu hình ở `%APPDATA%\TsuMIND\TsuTramon` (tới 26.12.2403: `%APPDATA%\tsutramon`); gỡ cài đặt giữ lại dữ liệu này.
 4. Cả hai tệp kèm DLL chạy của Visual C++.
 5. Cập nhật trong ứng dụng vẫn thay tệp tại chỗ từ gói `.zip`, rồi ghi lại số phiên bản trong danh sách ứng dụng của Windows
    (`UpdateInstall::SyncInstalledVersion`).
