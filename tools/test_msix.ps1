@@ -29,30 +29,48 @@ Kiem 'đã cài gói' ($null -ne $goi)
 Kiem 'đúng họ gói do Store cấp' ($goi.PackageFamilyName -eq $m.packageFamilyName)
 $du = "$env:LOCALAPPDATA\Packages\$($goi.PackageFamilyName)\LocalCache\Roaming\tsutramon"
 
-try {
+$that = "$env:APPDATA\tsutramon"
+Add-Type -Namespace Win -Name Api -MemberDefinition @'
+[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindow(string lop, string ten);
+[DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
+'@
+$lop = [regex]::Match((Get-Content -Raw -Encoding UTF8 tsutramon\stdafx.h), '#define APP_CLASS_NAME _T\("([^"]+)"\)').Groups[1].Value
+
+# Mở app từ gói, chụp màn hình, thoát theo đường bình thường (ID_APP_EXIT) để app lưu cấu hình
+function Mo-Thoat([string]$ten) {
     Start-Process "shell:AppsFolder\$($goi.PackageFamilyName)!TsuTramon"
     Start-Sleep 10
     $p = @(Get-Process TsuTramon -ErrorAction SilentlyContinue)
     Add-Type -AssemblyName System.Windows.Forms, System.Drawing
     $b = [System.Windows.Forms.SystemInformation]::VirtualScreen
     $anh = New-Object System.Drawing.Bitmap $b.Width, $b.Height
-    try { [System.Drawing.Graphics]::FromImage($anh).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size); $anh.Save("$OutDir\anh\ban-store.png") }
+    try { [System.Drawing.Graphics]::FromImage($anh).CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size); $anh.Save("$OutDir\anh\$ten.png") }
     catch { Write-Warning "Không chụp được màn hình: $_" }
-    Kiem 'app đang chạy' ($p.Count -eq 1)
-    Kiem 'chạy từ thư mục gói' ($p[0].Path -eq "$($goi.InstallLocation)\TsuTramon.exe")
-
-    # Thoát theo đường bình thường (ID_APP_EXIT) để app lưu cấu hình
-    Add-Type -Namespace Win -Name Api -MemberDefinition @'
-[DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindow(string lop, string ten);
-[DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
-'@
-    $lop = [regex]::Match((Get-Content -Raw -Encoding UTF8 tsutramon\stdafx.h), '#define APP_CLASS_NAME _T\("([^"]+)"\)').Groups[1].Value
-    $h = [Win.Api]::FindWindow($lop, [NullString]::Value)
-    Kiem 'tìm thấy cửa sổ chính' ($h -ne [IntPtr]::Zero)
+    Kiem "${ten}: app đang chạy" ($p.Count -eq 1)
+    Kiem "${ten}: chạy từ thư mục gói" ($p[0].Path -eq "$($goi.InstallLocation)\TsuTramon.exe")
+    $h = [Win.Api]::FindWindow($lop, [NullString]::Value)   # $null thường thành chuỗi rỗng: chỉ khớp cửa sổ không tiêu đề
+    Kiem "${ten}: tìm thấy cửa sổ chính" ($h -ne [IntPtr]::Zero)
     [void][Win.Api]::PostMessage($h, 0x111, [IntPtr]0xE141, [IntPtr]::Zero)
-    Kiem 'app tự thoát' ($p[0].WaitForExit(10000))
+    Kiem "${ten}: app tự thoát" ($p[0].WaitForExit(10000))
+    Kiem "${ten}: không ghi vào thư mục cài" (-not (Test-Path "$($goi.InstallLocation)\global_cfg.ini"))
+}
+
+try {
+    # Máy đã dùng bản .exe: bản Store dùng tiếp cấu hình có sẵn
+    if (Test-Path "$that\config.ini") { Remove-Item $that -Recurse -Force }
+    New-Item -ItemType Directory $that | Out-Null
+    Set-Content "$that\config.ini" "[config]`r`nthu_msix = 1" -Encoding Unicode
+    $cu = (Get-Item "$that\config.ini").Length
+    Mo-Thoat 'ban-store-co-cau-hinh-cu'
+    Get-ChildItem $that, $du -Recurse -ErrorAction SilentlyContinue | ForEach-Object { "  $($_.FullName) $($_.Length)" }
+    Kiem 'dùng tiếp cấu hình của bản .exe' ((Get-Item "$that\config.ini").Length -gt $cu)
+
+    # Máy mới: dữ liệu chỉ ở thư mục riêng của gói
+    Remove-Item $that -Recurse -Force
+    Mo-Thoat 'ban-store'
+    Get-ChildItem $that, $du -Recurse -ErrorAction SilentlyContinue | ForEach-Object { "  $($_.FullName) $($_.Length)" }
     Kiem 'cấu hình ở thư mục riêng của gói' (Test-Path "$du\config.ini")
-    Kiem 'không ghi vào thư mục cài' (-not (Test-Path "$($goi.InstallLocation)\global_cfg.ini"))
+    Kiem 'không tạo cấu hình ở %APPDATA% thật' (-not (Test-Path "$that\config.ini"))
 }
 finally {
     Get-Process TsuTramon -ErrorAction SilentlyContinue | Stop-Process -Force
