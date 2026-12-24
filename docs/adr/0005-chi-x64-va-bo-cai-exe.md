@@ -28,6 +28,6 @@
 
 - Bản x86 và ARM64EC đã cài (26.12.0101 trở về trước) nhận liên kết tới gói x64. Chúng chỉ tải gói về để người dùng tự giải nén nên không bị thay tệp sai
   kiến trúc. Windows 32-bit dừng ở 26.12.0101; plugin 32-bit phải đổi sang bản 64-bit.
-- Bộ cài chưa ký Authenticode (chi phí 0): SmartScreen có thể cảnh báo, máy bật Application Control sẽ chặn. SignPath Foundation đòi
+- Bộ cài chưa ký Authenticode (chi phí 0): SmartScreen có thể cảnh báo, máy bật Smart App Control sẽ chặn (đã gặp thật 24/12/2026, sự kiện CodeIntegrity 3077, bản 26.12.2402). SignPath Foundation đòi
   giấy phép OSI (Anti 996 không thuộc), Azure Artifact Signing không mở cho cá nhân ở Việt Nam; đường miễn phí còn lại là Microsoft
   Store (gói MSIX, Store ký lại), cần tài khoản Partner Center của chủ dự án.
