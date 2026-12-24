@@ -1018,7 +1018,6 @@
   <ItemGroup>
     <None Include="..\LICENSE" />
     <None Include="..\LICENSE_CN" />
-    <None Include="language\English.ini" />
     <None Include="language\Vietnamese.ini" />
     <None Include="res\tsutramon.rc2" />
   </ItemGroup>

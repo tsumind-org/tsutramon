@@ -19,7 +19,6 @@ protected:
     CLinkStatic m_tsumind;           //Siêu liên kết “tsumind.com”
     CLinkStatic m_license;          //Siêu liên kết “Giấy phép mã nguồn mở”
     CToolTipCtrl m_tool_tip;            //Chú giải (tooltip) khi trỏ chuột vào
-    CLinkStatic m_translator_static;
     CLinkStatic m_openhardwaremonitor_link;
     CLinkStatic m_tinyxml2_link;
 

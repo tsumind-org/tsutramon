@@ -896,9 +896,6 @@
     </None>
     <None Include="..\LICENSE" />
     <None Include="..\LICENSE_CN" />
-    <None Include="language\English.ini">
-      <Filter>Tài nguyên\language</Filter>
-    </None>
   </ItemGroup>
   <ItemGroup>
     <Image Include="res\menu_icon\close.ico">

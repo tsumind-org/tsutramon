@@ -4,9 +4,8 @@
 Chạy:  python3 tools/check_i18n.py   (từ thư mục gốc repo)
 
 Các kiểm tra:
-  1. Vietnamese.ini có đủ mọi key của English.ini (chuỗi mới chỉ viết tiếng Việt, HD-0018) và ứng dụng luôn mở bằng tiếng Việt.
-  2. Các tham số định dạng (<%1%>, %s, %d...) trong bản dịch khớp với bản tiếng Anh,
-     tránh lỗi hiển thị hoặc lỗi định dạng chuỗi khi chạy.
+  1. Vietnamese.ini có đủ mọi khoá mà mã dùng, không khoá nào trống, và là tệp ngôn ngữ duy nhất (ADR-0021).
+  2. Tham số <%1%>, <%2%>... trong mỗi chuỗi đánh số liên tục từ 1.
   3. Phần [general] của Vietnamese.ini khớp với DEFAULT_LANGUAGE_CONFIG trong ForkConfig.h.
   4. Mã nguồn C/C++/C# và tệp dự án không còn ký tự tiếng Trung.
 
@@ -17,10 +16,14 @@ import re
 import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-LANG_DIR = os.path.join(ROOT, "tsutramon", "language")
+SRC_DIR = os.path.join(ROOT, "tsutramon")
+LANG_DIR = os.path.join(SRC_DIR, "language")
 CJK = re.compile("[一-鿿]")
 KEY_RE = re.compile(r"^\s*([A-Za-z0-9_]+)\s*=\s*(.*?)\s*$")
-FMT_RE = re.compile(r"<%\d+%>|%(?:\d+\$)?[-+ #0]*\d*(?:\.\d+)?(?:l|ll|h|I64)?[sdifuxXcS]")
+USED_RE = re.compile(r'"\s*((?:IDS|TXT)_[A-Z0-9_]+)')
+
+# Hậu tố cố ý để trống: tiếng Việt không cần chữ đứng sau ô nhập
+EMPTY_OK = {"TXT_TODAY_TRAFFIC_BACK"}
 
 errors = []
 
@@ -42,19 +45,33 @@ def load_ini(path):
     return data
 
 
+def used_keys():
+    """Khoá chuỗi mà mã C++ và tệp .rc gọi tới (viết thẳng trong ngoặc kép)."""
+    keys = set()
+    for name in sorted(os.listdir(SRC_DIR)):
+        if name.endswith((".cpp", ".h", ".rc")):
+            keys |= set(USED_RE.findall(read_text(os.path.join(SRC_DIR, name)) or ""))
+    return keys
+
+
 def check_language_pack():
-    en = load_ini(os.path.join(LANG_DIR, "English.ini"))
     vi = load_ini(os.path.join(LANG_DIR, "Vietnamese.ini"))
-    en_keys = {k for k in en if k[0] != "general"}
-    vi_keys = {k for k in vi if k[0] != "general"}
-    for k in sorted(en_keys - vi_keys):
-        errors.append(f"Vietnamese.ini thiếu key [{k[0]}] {k[1]}")
-    for k in sorted(en_keys & vi_keys):
-        a = sorted(FMT_RE.findall(en[k]))
-        b = sorted(FMT_RE.findall(vi[k]))
-        if a != b:
-            errors.append(f"Tham số định dạng không khớp ở {k[1]}: EN={a} VI={b}")
-    print(f"[i18n] English: {len(en_keys)} key, Vietnamese: {len(vi_keys)} key")
+    vi_keys = {k[1]: v for k, v in vi.items() if k[0] != "general"}
+    used = used_keys()
+    if len(used) < 100:     # biểu thức tìm khoá hỏng thì không được coi là đạt
+        errors.append(f"Chỉ tìm thấy {len(used)} khoá chuỗi trong mã: kiểm lại USED_RE")
+    for k in sorted(used - set(vi_keys)):
+        errors.append(f"Vietnamese.ini thiếu khoá {k} mà mã đang dùng")
+    for k, v in sorted(vi_keys.items()):
+        if k not in EMPTY_OK and not v.strip().strip('"').strip():
+            errors.append(f"Vietnamese.ini để trống khoá {k}")
+        nums = sorted({int(n) for n in re.findall(r"<%(\d+)%>", v)})
+        if nums != list(range(1, len(nums) + 1)):
+            errors.append(f"Tham số <%n%> không liên tục từ 1 ở {k}: {nums}")
+    others = sorted(f for f in os.listdir(LANG_DIR) if f != "Vietnamese.ini")
+    if others:
+        errors.append(f"Ứng dụng chỉ có tiếng Việt (ADR-0021), thừa tệp ngôn ngữ: {others}")
+    print(f"[i18n] Mã dùng {len(used)} khoá, Vietnamese.ini có {len(vi_keys)} khoá")
     return vi
 
 
@@ -70,7 +87,7 @@ def check_default_language(vi):
     if "language.fromConfigString(DEFAULT_LANGUAGE_CONFIG)" not in app or re.search(r'GetString\(_T\("general"\), _T\("language"\)', app):
         errors.append("TsuTramon.cpp phải luôn dùng DEFAULT_LANGUAGE_CONFIG, không đọc ngôn ngữ đã lưu (HD-0018)")
     unq = lambda s: s.strip().strip('"')
-    expected = "|".join(unq(vi.get(("general", k), "")) for k in ("BCP_47", "DISPLAY_NAME", "TRANSLATOR"))
+    expected = "|".join(unq(vi.get(("general", k), "")) for k in ("BCP_47", "DISPLAY_NAME"))
     if m.group(1) != expected:
         errors.append(f"DEFAULT_LANGUAGE_CONFIG='{m.group(1)}' không khớp Vietnamese.ini '{expected}'")
 

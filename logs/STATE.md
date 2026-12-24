@@ -13,7 +13,6 @@
 - 👤 **Thử thật bản mới**: Windows trên máy phát triển chặn exe chưa ký (Application Control), agent không chạy được app. Cần xem: modal cập nhật,
   "Thoát" ở khay khi modal đang mở, huy hiệu khay, nhóm Ổ đĩa trong Cài đặt Chung, tự mở lại sau cập nhật; rồi điền
   `update_gate.relaunch.device_check` (`app-integrity.json`, hạn 01/02/2027).
-- 👤 **Thoả thuận đóng góp (CLA) của Microsoft cho winget #516039**: 10 bước kiểm tự động đã đạt, mục `license/cla` chờ chủ tài khoản đồng ý trên PR.
 - 👤 **Báo nhầm bộ cài v26.12.2402** cho Skyhigh, Trapmine, Arctic Wolf, SecureAge: thư soạn sẵn ở `docs/store/antivirus.md` mục 2.1. Sau 3-7 ngày
   agent chạy workflow "Đo lại VirusTotal".
 - 👤 **Ký mã bộ cài** (Authenticode): chưa ký nên SmartScreen cảnh báo, Application Control chặn. SignPath và

@@ -30,7 +30,6 @@
 #define IDD_TASKBAR_COLOR_DIALOG        165
 #define IDD_HISTORY_TRAFFIC_LIST_DIALOG 168
 #define IDD_HISTORY_TRAFFIC_CALENDAR_DIALOG 170
-#define IDS_SEND_EMAIL_TO_TRANSLATOR    290
 #define IDR_TEXT2                       290
 #define IDR_TEXT                        290
 #define IDD_DIALOG1                     293
@@ -82,7 +81,6 @@
 #define IDI_BADGE_CRITICAL_HC           368
 #define IDD_WIN11_TASKBAR_SETTING_DLG   344
 #define IDR_LANGUAGE                    346
-#define IDR_LANGUAGE_DEFAULT            347
 #define IDR_DISPLAY_ITEM_CONTEXT_MENU   348
 #define IDS_PLUGIN_DETAILS              388
 #define IDC_STATIC_INFO                 1001
@@ -211,8 +209,6 @@
 #define IDC_PREVIEW_BUTTON              1083
 #define IDC_MAIN_BOARD_TEMP_VALUE_STATIC 1083
 #define IDC_INDEX_STATIC                1084
-#define IDC_TRADITIONAL_CHINESE_TRANSLATOR_STATIC 1086
-#define IDC_TRANSLATOR_STATIC           1087
 #define IDC_SEPARATE_VALUE_UNIT_CHECK   1089
 #define IDC_SHOW_STATUS_BAR_CHECK       1090
 #define IDC_UNIT_BYTE_RADIO             1091

@@ -68,6 +68,6 @@
 #define THIRD_PARTY_LIBREHARDWAREMONITOR_URL L"https://github.com/LibreHardwareMonitor/LibreHardwareMonitor"
 #define THIRD_PARTY_TINYXML2_URL    L"https://github.com/leethomason/tinyxml2"
 
-// Ngôn ngữ mặc định khi chưa có cấu hình (lần chạy đầu tiên).
-// Định dạng: "<BCP-47>|<DISPLAY_NAME>|<TRANSLATOR>" - phải khớp với phần [general] của language\Vietnamese.ini
-#define DEFAULT_LANGUAGE_CONFIG     L"vi-VN|Tiếng Việt|TsuMIND"
+// Ngôn ngữ của ứng dụng (chỉ tiếng Việt).
+// Định dạng: "<BCP-47>|<DISPLAY_NAME>" - phải khớp với phần [general] của language\Vietnamese.ini
+#define DEFAULT_LANGUAGE_CONFIG     L"vi-VN|Tiếng Việt"
