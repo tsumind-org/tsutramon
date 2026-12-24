@@ -2,7 +2,7 @@
 
 - **Mã phiếu**: 20261201-01
 - **Từ**: phiên tsutramon-89 - **Đến**: phiên kế tiếp của repo này
-- **Thời điểm**: 01/12/2026 - **Trạng thái**: MỞ
+- **Thời điểm**: 01/12/2026 - **Trạng thái**: ĐÓNG
 - **Nhánh git**: không có nhánh dang dở. Không file nào khoá. Máy chủ dự án vẫn chạy bản 2502 portable
   (`Downloads\tsutramon_26.11.2502_windows-x64`); gói 0101 x64 đã tải sẵn ở `Downloads\tsutramon_26.12.0101_windows-x64.zip`.
 
@@ -38,3 +38,4 @@
 ## 5. Kết quả xử lý (mỗi phiên ghi một dòng)
 
 - 01/12/2026 23:10 (tsutramon-41): mục 4 XONG (2 nút Duyệt ĐẠT trên gói x64 0101); mục 3 đo lại VT arm64ec 1/65 vẫn cờ Malwarebytes; mục 1-2 điều kiện chưa đạt (issuer cũ, #134/#477193 OPEN, TM10 chưa báo, scoop chưa có `tsutramon.json`). Phiếu vẫn MỞ.
+- **24/12/2026 (tsutramon)**: Đóng: việc còn lại nằm ở `docs/PLAN.md` và `logs/STATE.md`.

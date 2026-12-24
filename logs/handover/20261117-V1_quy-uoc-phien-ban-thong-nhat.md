@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261117-V1 (phiếu toàn hệ; bản sao đặt ở `logs/handover/` của từng repo)
 - **Từ**: phiên tsudev-27 (repo tsudev), 17/11/2026, theo yêu cầu trực tiếp của chủ dự án
 - **Đến**: phiên kế tiếp của MỌI repo trên máy (thứ tự ở mục 4)
-- **Trạng thái**: MỞ - mỗi repo ghi "Đã đọc" + PR + thẻ đầu tiên theo khuôn mới vào mục 6 của BẢN SAO trong repo mình
+- **Trạng thái**: ĐÓNG
 
 ## 1. Vấn đề (đo 17/11/2026)
 
@@ -87,3 +87,4 @@ Tám kiểu đặt thẻ cùng tồn tại, khó so sánh/đối chiếu phiên 
   manifest ký, không đọc thẻ git; link tải chỉ cần tiền tố repo cũ + đuôi `.zip/.exe` ⇒ khuôn `v26.11.DDNN` và tên tệp
   `{gói}_{ver}_windows-{arch}.zip` an toàn. Chứng minh: `tests/UpdateSecurityTests.cpp` `TestKhuonV1`; quyết định ở
   `docs/adr/0001-ten-san-pham-tsu-tramon.md`. Thẻ đầu tiên theo khuôn mới = bản đầu tiên tên Tsu Tramon (phase P6).
+- **24/12/2026 (tsutramon)**: Xong: khuôn `v26.12.NNNN` dùng từ v26.12.0101; CI kiểm bằng `tools/check_version.py`.

@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261119-PRO1 (phiếu con)
 - **Từ**: agent-qulythuchi (phiên `qulythuchi-b2`), 19/11/2026, theo yêu cầu trực tiếp của chủ dự án
 - **Đến**: phiên kế tiếp của repo `tsudev-trafficmonitor`
-- **Trạng thái**: MỞ - chưa viết mã trước khi tsudev-standards v3.9.0 (PRO-A) phát hành; phần nào cần máy chủ quyền lợi
+- **Trạng thái**: ĐÓNG
   thì chờ PRO-B
 - **Phiếu gốc (ĐỌC TRƯỚC)**: `~/projects/logs/handover/20261119-PRO1_ke-hoach-luu-cuc-bo-pro-dong-bo-toan-he.md` - mục 1 (yêu cầu nguyên văn tóm tắt), 2 (nguyên tắc N1-N8), 3 (thông báo nhiều
   thiết bị, chu kỳ 30 ngày), 5 (khung việc mỗi repo), 7 (nghiệm thu), 8 (câu hỏi 👤). Phiếu này THAY hàng T7 của
@@ -43,3 +43,4 @@ Làm được NGAY (không phụ thuộc PRO-B/PRO-D): kiểm kê, ADR, màn Pro
 trong test), tắt mọi đường gửi dữ liệu người dùng lên mạng ở bản miễn phí. Thứ tự toàn hệ: phiếu gốc mục 9.5.
 
 - 24/11/2026 - phiên tsudev-trafficmonitor (P8): bước 1 kiểm kê + bước 2 ADR xong - `docs/adr/0002-tsudev-pro-ban-mien-phi-cuc-bo.md` (bản miễn phí không gửi dữ liệu người dùng nào; Pro của sản phẩm = đồng bộ cấu hình + lịch sử nhiều máy qua TsuDEV Sync; không tính năng nào chuyển sang Pro ⇒ không cần ân hạn). Bước 3-5 (JWS, gate, thông báo nhiều thiết bị, màn Pro/Ủng hộ, huy hiệu): phase đăng nhập OIDC + phase đồng bộ (ADR-0002 mục 3).
+- **24/12/2026 (tsutramon)**: THAY bằng ADR-0003: không còn TsuMIND Pro, không đồng bộ (PR #149).

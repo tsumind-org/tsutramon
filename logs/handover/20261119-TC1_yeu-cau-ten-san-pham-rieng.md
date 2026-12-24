@@ -3,7 +3,7 @@
 - **Mã phiếu**: 20261119-TC1 (phiếu con; phiếu tổng `~/projects/logs/handover/20261119-TC1_ten-goi-rieng-toan-he.md`)
 - **Từ**: phiên tsufiles-3c, 19/11/2026, theo yêu cầu trực tiếp của chủ dự án
 - **Đến**: phiên tsudev-trafficmonitor kế tiếp
-- **Trạng thái**: MỞ - bước 1 ĐÃ CHỐT 19/11/2026 (mục 3), làm từ bước 2
+- **Trạng thái**: ĐÓNG
 
 Chủ dự án 19/11: mọi sản phẩm hệ tsudev chỉ dùng tên gọi/nội dung/giao thức của chính nó; nội dung hiển thị không đề
 cập tên gọi cũ (như tsufiles đã bỏ "Filee", lotus-share đã bỏ "LocalSend"). Ngoại lệ pháp lý: phiếu tổng mục 2 -
@@ -67,3 +67,4 @@ Ghi tên đã chọn, số PR, bảng `ra_ten_cu.py` trước/sau vào mục 6 p
 
 - 24/11/2026 - Bước 1 (ADR): `docs/adr/0001-ten-san-pham-tsu-tramon.md` + test tương thích updater (`TestKhuonV1`).
   Bước 2-6 xếp phase P5-P7 ở `logs/STATE.md`.
+- **24/12/2026 (tsutramon)**: Xong: tên TsuTramon trong mã, giao diện, website, kho Scoop; phát hành từ 26.12.0101.

@@ -109,8 +109,7 @@ production hiện favicon/og mới, thử thật Windows ĐẠT.
 - [ ] **B10 gói**: winget ID mới `tsumind.TsuTramon` (manifest đã soạn 17/12/2026, DP-0006; chờ 👤 G8 để nộp PR mới rồi đóng #477193
       `tsudev.TrafficMonitor`), `packaging/package.json`; Scoop `tsutramon` (phiếu TM1 ở `scoop-bucket`). Updater: kênh vẫn là GitHub Releases
       (`version_signed.xml` ký ECDSA) - không cần kênh `*.tsumind.com`, không cần bản cầu nối.
-- [ ] **Email** `security@tsudev.com` → `security@tsumind.com` (`SECURITY.md`, `security.txt`, trang `/security/`) khi TM10 báo xong
-      (01/12/2026 23:10: Email Routing `tsumind.com` đã khai địa chỉ `security`, nhưng tsumind-infra chưa báo TM10 xong).
+- [x] **Email** `security@tsumind.com` ở `SECURITY.md`, `security.txt`, trang `/security/` (24/12/2026; hộp thư nhận từ 06/12/2026 theo `EMAIL.md`).
 - [x] **Skin `tsumind_VongMang`** (01/12/2026, chủ dự án ủy quyền): avatar mới = vòng mạng cũ + dấu cú TsuMIND
       (`tools/skin_assets/make_vong_mang_avatar.py`), không còn chữ "tsudev_"; sinh lại skin.
 - [x] 👤 Token Cloudflare riêng của dự án (chủ dự án tạo 01/12/2026, quyền 600, `--kiem` ĐẠT): `~/.config/tsumind/tsutramon-cloudflare.env` (`CLOUDFLARE_API_TOKEN`, quyền
