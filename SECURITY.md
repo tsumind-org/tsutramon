@@ -9,7 +9,7 @@ Chỉ **bản phát hành mới nhất** trên trang [Tải về](https://tramon
 
 **Không** báo lỗ hổng bảo mật qua Issues công khai.
 
-Gửi thư tới **security@tsudev.com**, hoặc dùng tính năng **[Private vulnerability reporting](https://github.com/tsumind-org/tsutramon/security/advisories/new)** của GitHub (tab *Security* → *Report a vulnerability*). Vui lòng cung cấp:
+Gửi thư tới **security@tsumind.com**, hoặc dùng tính năng **[Private vulnerability reporting](https://github.com/tsumind-org/tsutramon/security/advisories/new)** của GitHub (tab *Security* → *Report a vulnerability*). Vui lòng cung cấp:
 
 * Phiên bản, cách cài (bộ cài, bản di động, Scoop), phiên bản Windows.
 * Mô tả lỗ hổng, mức ảnh hưởng và các bước tái hiện (PoC tối thiểu nếu có).

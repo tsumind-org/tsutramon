@@ -2,7 +2,7 @@
 
 - **Mã phiếu**: 20261115-01 (phiếu con)
 - **Từ**: phiên agent-files (repo `tsufiles`), chủ dự án yêu cầu 15/11/2026 - **Đến**: phiên kế tiếp của repo `tsudev-trafficmonitor`
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG
 - **Phiếu mẹ (ĐỌC TRƯỚC, mục 0 nguyên tắc + mục 3 quy trình)**: `~/projects/logs/handover/20261115-01_yeu-cau-ho-so-xac-minh-toan-he.md`
 - **Công cụ + mẫu đã đạt passing 100%**: `~/projects/logs/tools/bestpractices/` (`README.md`, `bp.cjs`, `mau-tsufiles.json`);
   mẫu hồ sơ dạng đọc: `~/projects/tsufiles/docs/best-practices.md`.
@@ -27,3 +27,4 @@ Tự chứng nhận sai bị phát hiện sẽ làm hỏng hồ sơ SignPath c�
 
 -
 - 24/11/2026 (P8): rà trung thực TRƯỚC khi tạo hồ sơ Best Practices: tiêu chí `floss_license` là **MUST** (không chỉ `floss_license_osi`). Anti-996 có điều kiện tuân thủ luật lao động - không được OSI duyệt, không trong danh sách FSF ⇒ ghi Met là tự chứng nhận sai; ghi Unmet ⇒ hồ sơ không thể đạt passing. Mà `LICENSE` không được đổi (nghĩa vụ upstream, AGENTS.md B.3). ⇒ KHÔNG tạo hồ sơ (tránh hồ sơ treo dưới 100% gắn vào hệ); 2.1/2.2/2.4 đóng là 'không áp dụng được', 2.3 xong (Scorecard #75; winget #477193 còn OPEN). Chủ dự án muốn vẫn tạo hồ sơ 'in progress' trung thực thì báo phiên sau.
+- **24/12/2026 (tsutramon)**: Đóng: Best Practices không áp dụng vì giấy phép Anti 996 (`docs/PLAN.md` C1).

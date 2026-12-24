@@ -21,7 +21,7 @@
 ^scripts/check-standards.sh:
 # 6. Tên cũ BẤT KHẢ XÂM PHẠM / định danh chưa mở khoá - khớp theo NỘI DUNG dòng (mọi tệp)
 #    repo/tệp/thẻ tên cũ (tsudev-trafficmonitor), tài khoản cũ (tsudev-tsudev), org cũ trong danh tính ký bản đã phát hành,
-#    host cũ giữ tới TM11, email @tsudev.com (TM10), máy chủ OIDC + scope (TM5), kho gói pkg (chưa có tên mới),
+#    host cũ giữ tới TM11, máy chủ OIDC + scope (TM5), kho gói pkg (chưa có tên mới),
 #    giao diện plugin bí danh ITsudevTrafficMonitor (API plugin v8, plugin bên thứ ba biên dịch theo tên này)
 [^:]*:[0-9]*:.*tsudev-trafficmonitor
 [^:]*:[0-9]*:.*tsudev-tsudev

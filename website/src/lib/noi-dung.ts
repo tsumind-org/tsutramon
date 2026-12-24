@@ -7,7 +7,7 @@ import { Marked } from 'marked';
 const REPO = 'tsumind-org/tsutramon';
 export const SITE = 'https://tramon.tsumind.com';
 export const THU_LIEN_HE = 'contact@tsumind.com';
-export const THU_BAO_MAT = 'security@tsudev.com';
+export const THU_BAO_MAT = 'security@tsumind.com';
 
 // GitHub của hệ không được lộ trên trang, kể cả từ dữ liệu lúc build (PRODUCT_POLICY 3.10 điểm 7a). check-dist.mjs quét lại dist/.
 const CHU = '(?:tsumind-org|tsudev-org|tsudev-tsudev|tsumind-tsudev|tsumind-dev|nguyentrangtinhsu)';

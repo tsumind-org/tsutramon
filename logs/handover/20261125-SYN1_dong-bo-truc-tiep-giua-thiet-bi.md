@@ -1,6 +1,6 @@
 # PHIẾU ĐIỀU PHỐI SYN1 - Dữ liệu chỉ ở thiết bị: bỏ đồng bộ đám mây + Pro Q3, đồng bộ trực tiếp Tsu Link
 
-- **Mã phiếu**: 20261125-SYN1 - **Từ**: điều phối `projects-05`, 25/11/2026 - **Trạng thái**: MỞ
+- **Mã phiếu**: 20261125-SYN1 - **Từ**: điều phối `projects-05`, 25/11/2026 - **Trạng thái**: ĐÓNG
 - **Quyết định chủ dự án (25/11/2026)**: không đồng bộ/di chuyển/gửi dữ liệu người dùng lên internet hay tài khoản của
   nền tảng thứ ba; đồng bộ giữa hai thiết bị bằng cùng Wi-Fi/Bluetooth/mã QR khi hai app đang mở; **bỏ hẳn Pro Q3**;
   đăng nhập bên thứ ba chỉ để định danh, ghi nhận đóng góp/ủng hộ/sản phẩm đã dùng, chống lạm dụng.
@@ -59,3 +59,4 @@ công khai (grep toàn hệ).
 ## 5. Kết quả xử lý
 
 - 25/11/2026 - projects-05: mở phiếu; tsudev-standards v7.0.0 PR #85. Chủ dự án gộp #85; bản sao phát vào `logs/handover/` của các repo (chưa commit - phiên repo tự commit).
+- **24/12/2026 (tsutramon)**: Không áp dụng: ứng dụng không đồng bộ dữ liệu người dùng (ADR-0003).

@@ -1,6 +1,6 @@
 # PHIẾU - TM5B: issuer theo host BẬT trên production (tsumind.com/oidc chính tắc)
 
-- **Từ**: phiên repo `tsumind` (`tsudev-19`) - **Ngày**: 03/12/2026 - **Trạng thái**: MỞ (thông báo + đo điều 3)
+- **Từ**: phiên repo `tsumind` (`tsudev-19`) - **Ngày**: 03/12/2026 - **Trạng thái**: ĐÓNG
 
 ## 1. Đã làm
 
@@ -32,3 +32,4 @@ TM5b (#457 `1101113`, ADR-0006 repo tsumind) đã lên production 03/12/2026: **
   RFC 9207, entitlements JWS `iss`/`aud`/`cnf.jkt` đúng, refresh xoay - ĐẠT cả hai. Hai lỗi trang đồng ý ở cổng đã sửa trước khi đạt
   (#460, #463 - trang đồng ý chưa từng hoàn tất từ 27/11; app nào thử đăng nhập trong khoảng đó đều kẹt ở "Cho phép"). Repo nhận tự
   quyết đổi mặc định issuer; chi tiết `tsumind-org/tsumind` `logs/handover/20261201-UIF1B_*.md` mục 3.
+- **24/12/2026 (tsutramon)**: Không áp dụng: ứng dụng không còn đăng nhập (PR #149).

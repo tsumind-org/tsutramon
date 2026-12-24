@@ -1,6 +1,6 @@
 # PHIẾU ĐIỀU PHỐI LG4 - Bỏ nhắc đăng nhập tự động, không thông báo làm phiền (toàn hệ)
 
-- **Mã phiếu**: 20261126-LG4 - **Từ**: điều phối `projects-82`, 26/11/2026 - **Trạng thái**: MỞ
+- **Mã phiếu**: 20261126-LG4 - **Từ**: điều phối `projects-82`, 26/11/2026 - **Trạng thái**: ĐÓNG
 - **Thay thế**: `20261126-LG3` (nhắc đăng nhập bằng modal nổi) - LG3 ĐÓNG, không làm tiếp đợt 2.
 - **Quyết định chủ dự án (26/11/2026)**: mục tiêu và định hướng của mọi sản phẩm TsuDEV là **không quảng cáo, không
   thông báo làm phiền**. Bỏ hẳn cơ chế tự động hiện modal/thông báo nhắc đăng nhập tài khoản - kể cả tài khoản của nhà
@@ -63,3 +63,4 @@ Mọi hàng mục 2 xong; kiểm thử ca 17 (AUTH 14.4.5) và mục 3.8 điểm
 mời Pro/Ủng hộ/đánh giá tự hiện; lối vào Tài khoản thụ động trong Cài đặt; xoá khoá tsu.signin_reminder.*; test ca 17.
 Một PR, CI xanh. Cuối phiên: điền mục 2/4 phiếu, cập nhật STATE, akb close + sync, báo điều phối qua SendMessage.
 ```
+- **24/12/2026 (tsutramon)**: Không áp dụng: ứng dụng không còn đăng nhập, không còn lời mời Pro hay ủng hộ (PR #149).
