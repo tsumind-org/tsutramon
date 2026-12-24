@@ -26,6 +26,8 @@ Phiếu: `logs/handover/20261122-AV1_bao-nham-antivirus.md`. Thư soạn sẵn c
 | 01/12/2026 | `v26.12.0101` | `tsutramon_26.12.0101_windows-x64.zip` | `c3eb7ca3b9f79a53c3dfdfa78bb6a6f8b00471fc220abf5e662502654a52ac8d` | 0+0/72 | - |
 | 01/12/2026 | `v26.12.0101` | `tsutramon_26.12.0101_windows-x86.zip` | `230f76fd3ad005756aa2eaf47111ceb827decc475b9a6ecd11591bfa67c63a5a` | 0+0/72 | - |
 | 01/12/2026 23:10 | `v26.12.0101` | arm64ec (yêu cầu phân tích lại, `POST /files/<sha>/analyse`) | như trên | 1+0/65 (+2 engine lỗi, +6 không hỗ trợ loại tệp) | Malwarebytes `Malware.Heuristic.2108` |
+| 24/12/2026 | `v26.12.2401` (nháp) | `tsutramon_26.12.2401_windows-x64-setup.exe` | `2997312e48dc8cd24a67d1db6eb9912f666822ba6744d7e77647f2abfb2b55ba` | 5+0/74 | Chưa ghi được tên (đo bằng workflow "Đo lại VirusTotal") |
+| 24/12/2026 | `v26.12.2401` (nháp) | `tsutramon_26.12.2401_windows-x64.zip` | `994cbcd1260c8dcd5208027a9afa1d33243335a3b0d3acaa8befd07eaabc374b` | 0+0/74 | - |
 
 Malwarebytes `Malware.Heuristic.2108` là nhận diện heuristic chung (không phải chữ ký mẫu mã độc cụ thể), chỉ trên
 bản ARM64EC; bản x64/x86 build từ cùng mã nguồn sạch 0/74.
@@ -48,8 +50,8 @@ Kiểm thư soạn sẵn (mục 3.8 phiếu điều phối) ngày 24/11/2026:
 
 ## 3. Theo dõi
 
-- Đo lại 3-7 ngày sau khi gửi: `curl -H "x-apikey: <khoá>" https://www.virustotal.com/api/v3/files/<sha256>` (khoá
-  đọc thẳng từ `~/.config/tsudev/virustotal.env`, không in ra). Hết cờ ⇒ ghi ngày gỡ vào bảng mục 1.
+- Đo lại 3-7 ngày sau khi gửi: chạy tay workflow "Đo lại VirusTotal" (`virustotal-do-lai.yml`) với SHA-256 của tệp; kết quả ghi tên
+  engine và tên nhận diện. Hết cờ ⇒ ghi ngày gỡ vào bảng mục 1.
 - Bản phát hành sau: `release.yml` đã có job VirusTotal dùng chung (#76). Có cờ mới ⇒ quét riêng exe/zip và bản
   trước làm đối chứng trước khi đổi cách đóng gói.
 
@@ -62,3 +64,6 @@ Kiểm thư soạn sẵn (mục 3.8 phiếu điều phối) ngày 24/11/2026:
 - 25/11/2026: `v26.11.2502` về nháp vì đúng cờ đó (arm64ec 1/74 Malwarebytes `Malware.Heuristic.2108`; x64/x86 0/74);
   SHA256SUMS 6/6, `gh attestation verify` 3/3, chữ ký ECDSA manifest ĐẠT. Chủ dự án **chấp nhận**, công bố Latest trong
   phiên. Ticket 8706403 vẫn mở: khi hãng trả lời, gửi kèm SHA-256 của 2501 và 2502 (bảng mục 1).
+- 24/12/2026: `v26.12.2401` về nháp vì bộ cài 5/74 (bản đầu tiên có bộ cài, chưa ký Authenticode); gói `.zip` cùng tệp chương trình
+  0/74. SHA256SUMS, chứng thực nguồn gốc và chữ ký ECDSA đều ĐẠT. **Giữ nháp**: chưa có người dùng thật nên không vội công bố tệp đang
+  bị gắn cờ. Công bố khi hết cờ, hoặc khi chủ dự án chấp nhận sau khi đã biết tên engine.

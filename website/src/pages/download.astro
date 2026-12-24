@@ -6,7 +6,7 @@ import caiBangLenh from '../data/cai-bang-lenh.json';
 
 const ban = await banMoiNhat();
 const mb = (b: number) => `${(b / 1024 / 1024).toFixed(1)} MB`;
-const goiChinh = ban.goi[0];   // bộ cài nếu có, không thì gói .zip x64
+const goiChinh = ban.goi[0];   // bộ cài (tệp duy nhất); bản cũ chưa có bộ cài thì gói .zip x64
 const coBoCai = goiChinh.loai === 'cai';
 ---
 <Trang tieuDe="Tải về" moTa="Tải TsuTramon cho Windows 10 và Windows 11; kèm lệnh cài bằng Scoop, mã SHA-256 của từng tệp và cách kiểm tra tệp trước khi chạy." duongDan="/download/">
@@ -14,8 +14,8 @@ const coBoCai = goiChinh.loai === 'cai';
     <nav class="tai-lieu__menu" aria-label="Tải về">
       <p>Tải về</p>
       <ul>
+        <li><a href="#chon-goi">{coBoCai ? 'Tải bộ cài' : 'Chọn gói'}</a></li>
         <li><a href="#cai-bang-lenh">Cài bằng lệnh</a></li>
-        <li><a href="#chon-goi">Chọn gói</a></li>
         <li><a href="#kiem-tra">Kiểm tra tệp</a></li>
         <li><a href="#cai-dat">Cài đặt</a></li>
       </ul>
@@ -25,8 +25,25 @@ const coBoCai = goiChinh.loai === 'cai';
       <p>Phát hành ngày {ban.ngay}. Mọi gói do máy build tự động dựng từ đúng mã nguồn của bản phát hành. Có gì mới: <a href="/changelog/">Nhật ký thay đổi</a>.</p>
       <p><strong>Nền tảng:</strong> Windows 10 và Windows 11.</p>
 
+      <h2 id="chon-goi">{coBoCai ? 'Tải bộ cài' : 'Chọn gói'}</h2>
+      <div class="goi">
+        {ban.goi.map((g) => (
+          <div class="goi__muc">
+            <div>
+              <h3>{tenGoi(g)}{ban.goi.length > 1 && g === goiChinh && ' - nên dùng'}</h3>
+              <p class="goi__ten">{g.ten} · {mb(g.kichThuoc)}</p>
+            </div>
+            <a class={`nut ${g === goiChinh ? 'nut--chinh' : 'nut--phu'}`} href={g.url}>Tải về</a>
+            {g.sha256 && <p class="goi__bam">SHA-256: {g.sha256}</p>}
+          </div>
+        ))}
+      </div>
+      {coBoCai
+        ? <p>TsuTramon cần Windows 64-bit; máy Windows 11 trên ARM cũng chạy được bản này. Bộ cài chưa có chữ ký số của nhà phát hành nên Windows có thể hiện cảnh báo SmartScreen: hãy đối chiếu SHA-256 ở mục dưới trước khi chọn <strong>Thông tin thêm → Vẫn chạy</strong>.</p>
+        : <p>Không chắc máy mình dùng bản nào? Mở <strong>Cài đặt → Hệ thống → Giới thiệu</strong>, xem dòng <em>Loại hệ thống</em>. Phần lớn máy hiện nay dùng bản <strong>x64</strong>.</p>}
+
       <h2 id="cai-bang-lenh">Cài bằng lệnh</h2>
-      <p>Cách nhanh nhất: Scoop tự tải đúng gói cho máy bạn và kiểm SHA-256 trước khi cài.</p>
+      <p>Đã dùng Scoop? Scoop tự tải đúng gói cho máy bạn và kiểm SHA-256 trước khi cài.</p>
       {caiBangLenh.nhom.map((n) => (
         <section class="cai-lenh" aria-labelledby={`cai-lenh-${n.heDieuHanh.toLowerCase()}`}>
           <h3 id={`cai-lenh-${n.heDieuHanh.toLowerCase()}`}>{n.heDieuHanh}</h3>
@@ -43,23 +60,6 @@ const coBoCai = goiChinh.loai === 'cai';
       ))}
       <p>Cập nhật: <code>scoop update tsutramon</code>. Gỡ: <code>scoop uninstall tsutramon</code>.</p>
 
-      <h2 id="chon-goi">Chọn gói</h2>
-      <div class="goi">
-        {ban.goi.map((g) => (
-          <div class="goi__muc">
-            <div>
-              <h3>{tenGoi(g)}{g === goiChinh && ' - nên dùng'}</h3>
-              <p class="goi__ten">{g.ten} · {mb(g.kichThuoc)}</p>
-            </div>
-            <a class={`nut ${g === goiChinh ? 'nut--chinh' : 'nut--phu'}`} href={g.url}>Tải về</a>
-            {g.sha256 && <p class="goi__bam">SHA-256: {g.sha256}</p>}
-          </div>
-        ))}
-      </div>
-      {coBoCai
-        ? <p>TsuTramon cần Windows 64-bit; máy Windows 11 trên ARM cũng chạy được bản này. Bộ cài chưa có chữ ký số của nhà phát hành nên Windows có thể hiện cảnh báo SmartScreen: hãy đối chiếu SHA-256 ở mục dưới trước khi chọn <strong>Thông tin thêm → Vẫn chạy</strong>.</p>
-        : <p>Không chắc máy mình dùng bản nào? Mở <strong>Cài đặt → Hệ thống → Giới thiệu</strong>, xem dòng <em>Loại hệ thống</em>. Phần lớn máy hiện nay dùng bản <strong>x64</strong>.</p>}
-
       <h2 id="kiem-tra">Kiểm tra tệp trước khi chạy</h2>
       <p>So mã SHA-256 của tệp tải về với mã ở trên{ban.urlBam && <> (hoặc tệp <a href={ban.urlBam}>SHA256SUMS.txt</a>)</>}. Trong PowerShell:</p>
       <pre tabindex="0"><code>Get-FileHash .\{goiChinh.ten} -Algorithm SHA256</code></pre>
@@ -71,8 +71,7 @@ const coBoCai = goiChinh.loai === 'cai';
       <h2 id="cai-dat">Cài đặt</h2>
       <ol>
         {coBoCai && <li>Chạy tệp <code>-setup.exe</code> rồi mở TsuTramon từ Start Menu. Không cần quyền Quản trị viên. Lần sau chạy bộ cài mới đè lên thì cấu hình và lịch sử được giữ nguyên.</li>}
-        {coBoCai && <li>Đang dùng bản di động mà chuyển sang bộ cài: thoát TsuTramon, chép <code>config.ini</code> và <code>history_traffic.dat</code> (nếu nằm cạnh <code>TsuTramon.exe</code> cũ) vào <code>%APPDATA%\tsutramon</code>; giao diện tự thêm trong <code>skins</code> và thư mục <code>plugins</code> thì chép vào <code>%LOCALAPPDATA%\Programs\TsuMIND\TsuTramon</code>. Sau đó mở bản mới và bật lại tự khởi động nếu có dùng.</li>}
-        <li>{coBoCai && 'Dùng bản di động: '}Giải nén tệp zip vào một thư mục cố định, ví dụ <code>C:\Tools\TsuTramon</code>, rồi chạy <code>TsuTramon.exe</code>.</li>
+        {!coBoCai && <li>Giải nén tệp zip vào một thư mục cố định, ví dụ <code>C:\Tools\TsuTramon</code>, rồi chạy <code>TsuTramon.exe</code>.</li>}
         <li>Muốn hiện tốc độ trên thanh tác vụ: nhấp chuột phải vào cửa sổ nổi, chọn <strong>Hiện ở dưới Taskbar</strong>.</li>
         {!coBoCai && <li>Nếu báo thiếu <code>MSVC*.dll</code> hoặc <code>mfc*.dll</code>, cài <a href="https://learn.microsoft.com/cpp/windows/latest-supported-vc-redist" target="_blank" rel="noopener noreferrer">Microsoft Visual C++ Redistributable</a>.</li>}
       </ol>

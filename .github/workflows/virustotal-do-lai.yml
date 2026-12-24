@@ -1,0 +1,61 @@
+# Đo lại một tệp đã có trên VirusTotal và ghi TÊN engine gắn cờ, để nộp báo nhầm (docs/store/antivirus.md mục 3). Chỉ đọc kết quả theo
+# SHA-256 (tuỳ chọn yêu cầu VirusTotal phân tích lại); không tải tệp lên, không đổi Release.
+name: Đo lại VirusTotal
+
+on:
+  workflow_dispatch:
+    inputs:
+      sha256:
+        description: SHA-256 của tệp (64 ký tự hex)
+        required: true
+        type: string
+      phan_tich_lai:
+        description: Yêu cầu VirusTotal phân tích lại trước khi đọc
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: virustotal-do-lai
+
+jobs:
+  do-lai:
+    name: Đọc kết quả VirusTotal
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Đọc kết quả theo SHA-256
+        env:
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
+          SHA: ${{ inputs.sha256 }}
+          PHAN_TICH_LAI: ${{ inputs.phan_tich_lai }}
+        run: |
+          set -euo pipefail
+          [[ "$SHA" =~ ^[0-9a-f]{64}$ ]] || { echo "::error::SHA-256 không hợp lệ (cần 64 ký tự hex chữ thường)."; exit 1; }
+          [[ -n "$VT_API_KEY" ]] || { echo "::error::Thiếu secret VT_API_KEY."; exit 1; }
+          API=https://www.virustotal.com/api/v3
+          # Khoá đi qua stdin (-H @-), không nằm trên dòng lệnh. Bản miễn phí giới hạn 4 lượt/phút.
+          vt() { curl -sS --fail --proto '=https' --max-time 60 --retry 4 --retry-delay 20 -H @- "$@" <<<"x-apikey: $VT_API_KEY"; }
+          if [[ "$PHAN_TICH_LAI" == "true" ]]; then
+            id=$(vt -X POST "$API/files/$SHA/analyse" | jq -er '.data.id')
+            han=$(( $(date +%s) + 900 ))
+            until [[ "$(vt "$API/analyses/$id" | jq -r '.data.attributes.status')" == "completed" ]]; do
+              (( $(date +%s) < han )) || { echo "::error::Hết giờ chờ phân tích lại."; exit 1; }
+              sleep 30
+            done
+          fi
+          vt "$API/files/$SHA" > "$RUNNER_TEMP/kq.json"
+          jq -er '
+            .data.attributes as $a
+            | "SHA-256: \(.data.id)",
+              "Phân tích lúc: \($a.last_analysis_date | todate)",
+              "Tổng: \($a.last_analysis_stats | tojson)",
+              "",
+              "| Engine | Loại | Nhận diện |",
+              "| --- | --- | --- |",
+              ($a.last_analysis_results | to_entries
+                | map(select(.value.category == "malicious" or .value.category == "suspicious"))
+                | sort_by(.key) | .[]
+                | "| \(.key) | \(.value.category) | \(.value.result // "-" | gsub("[^A-Za-z0-9 ._:!/()-]"; "_")) |")
+          ' "$RUNNER_TEMP/kq.json" | tee -a "$GITHUB_STEP_SUMMARY"

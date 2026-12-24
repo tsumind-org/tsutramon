@@ -44,7 +44,7 @@ const sanPham = JSON.stringify({
         <p class="mo-dau__phu">TsuTramon hiện tốc độ mạng, mức dùng CPU, RAM ngay trên thanh tác vụ Windows. Nhẹ, miễn phí, mã nguồn mở và được gia cố bảo mật.</p>
         <div class="mo-dau__nut">
           <a class="nut nut--chinh" href={goiChinh.url}>{goiChinh.loai === 'cai' ? 'Tải bộ cài cho Windows' : 'Tải bản 64-bit (x64)'}</a>
-          <a class="nut nut--phu" href="/download/">Bản khác và kiểm tra tệp</a>
+          <a class="nut nut--phu" href="/download/">{goiChinh.loai === 'cai' ? 'Hướng dẫn và kiểm tra tệp' : 'Bản khác và kiểm tra tệp'}</a>
         </div>
         <p class="mo-dau__ghi-chu">Windows 10 và 11 · bản Lite, không cần quyền Quản trị viên{goiChinh.loai === 'nen' && ' · giải nén là chạy'}</p>
       </div>

@@ -3,9 +3,10 @@
 // Mỗi mục có liên kết tới trang kết quả của bên thứ ba + ngày đo; dữ liệu: docs/security/trust.json (src/lib/tin-cay.ts).
 // Phần chính sách cuối trang lấy từ SECURITY.md (gộp trang /bao-mat/ cũ, HD-0245).
 import Trang from '../layouts/Trang.astro';
-import { renderMd, THU_BAO_MAT } from '../lib/noi-dung';
+import { banMoiNhat, renderMd, THU_BAO_MAT } from '../lib/noi-dung';
 import { BANG_CHUNG, CAP_NHAT, CHUA_CO, ngayVn } from '../lib/tin-cay';
 const chinhSach = renderMd('SECURITY.md', { boTieuDeDau: true, haCap: true });
+const tepChinh = (await banMoiNhat()).goi[0].ten;
 const ngoai = { target: '_blank', rel: 'noopener noreferrer' };
 ---
 <Trang tieuDe="Bảo mật" moTa="Bằng chứng tin cậy của TsuTramon mà bạn tự kiểm được: điểm SSL Labs, Observatory, Scorecard, VirusTotal, chứng thực build và cách báo lỗ hổng." duongDan="/security/">
@@ -54,9 +55,9 @@ const ngoai = { target: '_blank', rel: 'noopener noreferrer' };
       <p>Mã SHA-256 của từng gói nằm ở trang <a href="/download/">Tải về</a>, kèm tệp <code>SHA256SUMS.txt</code>.
         So với mã băm của tệp đã tải; lệch thì đừng chạy.</p>
       <pre tabindex="0"><code>{`# Windows (PowerShell)
-Get-FileHash .\\tsutramon_26.12.0101_windows-x64.zip -Algorithm SHA256
+Get-FileHash .\\${tepChinh} -Algorithm SHA256
 # Linux, macOS
-sha256sum tsutramon_26.12.0101_windows-x64.zip`}</code></pre>
+sha256sum ${tepChinh}`}</code></pre>
       <p>Ứng dụng tự kiểm chữ ký ECDSA của thông tin phiên bản và SHA-256 của gói trước khi cập nhật; chi tiết ở
         <a href="#chinh-sach">phần chính sách</a>.</p>
 
