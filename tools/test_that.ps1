@@ -33,7 +33,7 @@ public class W {
     IntPtr kq = IntPtr.Zero;
     EnumWindows((h,l)=>{ uint p; GetWindowThreadProcessId(h, out p); if (p!=pid || (hien && !IsWindowVisible(h))) return true;
       var c=new StringBuilder(256); GetClassName(h,c,256); var t=new StringBuilder(256); GetWindowText(h,t,256);
-      if (c.ToString()==cls && (ten==null || t.ToString()==ten)) { kq=h; return false; } return true; }, IntPtr.Zero);
+      if (c.ToString()==cls && (String.IsNullOrEmpty(ten) || t.ToString()==ten)) { kq=h; return false; } return true; }, IntPtr.Zero);
     return kq;
   }
 }
@@ -52,7 +52,12 @@ function Cho([int]$giay, [scriptblock]$dk) {
 function MoApp { $p = Start-Process $exe -WorkingDirectory $app -PassThru; Start-Sleep 5; if ($p.HasExited) { throw "TRƯỢT: app thoát ngay, mã $($p.ExitCode)" }; $p }
 function CuaSoChinh($p) { [W]::Tim([uint32]$p.Id, 'TsuTramon_r7XZaS4p', $null, $false) }
 function Modal($p) { [W]::Tim([uint32]$p.Id, '#32770', 'TsuTramon', $true) }
-function Thoat($p) { [void][W]::PostMessage((CuaSoChinh $p), 0x0111, [IntPtr]57665, [IntPtr]::Zero); $p.WaitForExit(15000) }   # ID_APP_EXIT
+function Thoat($p) {
+    $h = CuaSoChinh $p
+    if ($h -eq [IntPtr]::Zero) { throw 'TRƯỢT: không thấy cửa sổ chính' }
+    [void][W]::PostMessage($h, 0x0111, [IntPtr]57665, [IntPtr]::Zero)   # ID_APP_EXIT
+    $p.WaitForExit(15000)
+}
 function DatIni([string]$muc, [string]$khoa, [string]$giaTri) {
     $s = [IO.File]::ReadAllText($ini)
     $moi = [regex]::Replace($s, "(?ms)(^\[$muc\][^\[]*?^$khoa\s*=\s*)[^\r\n]*", "`${1}$giaTri")
