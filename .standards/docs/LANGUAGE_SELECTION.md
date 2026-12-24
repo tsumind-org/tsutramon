@@ -261,7 +261,7 @@ Chủ dự án chốt 02/12/2026 (thay bản v3.0.0 "GĐ1 Web/Windows/Android �
 
 | Định hướng sản phẩm | Thứ tự bắt buộc |
 | --- | --- |
-| Mọi dự án phát hành cho người dùng | **Website giới thiệu riêng** trước/cùng bản đầu: chuyên nghiệp, hiện đại, ưu tiên gọn gàng/tối giản, bố cục và khối tính năng không trùng sản phẩm khác (`PRODUCT_POLICY.md` 5.1) |
+| Mọi dự án phát hành cho người dùng | **Website giới thiệu riêng** trước/cùng bản đầu: chuyên nghiệp, hiện đại, ưu tiên gọn gàng/tối giản, được dùng giao diện website chung của hệ (`PRODUCT_POLICY.md` 5.1) |
 | Chỉ Windows | Website → phần mềm Windows **hoàn thiện**: tệp cài `.exe` (theo người dùng, ký) + lệnh cài qua terminal (`winget install --id <id> -e`, `scoop install tsumind/<app>`) + cập nhật một chạm + đủ quy ước hệ |
 | Windows + Android | Website → Windows (hoàn thiện, qua cổng) → Android |
 | Windows + Android + iOS/macOS/Linux | Website → Windows → Android → **DỪNG, hỏi chủ dự án** ngày bắt đầu từng nền tảng còn lại |
@@ -362,8 +362,8 @@ Mọi project mới `MUST` đi hết 8 bước sau **trước khi** viết dòng
    nhắc phương án nào khác.
 6. **Khởi tạo cấu trúc chuẩn** theo [`PROJECT_STRUCTURE.md`](PROJECT_STRUCTURE.md)
    và checklist khởi tạo tại [`SECURITY_BASELINE.md`](SECURITY_BASELINE.md) mục 10.1.
-7. **Viết `docs/THREAT_MODEL.md`** bản đầu (mục 5.2 điểm 5) và đăng ký website sản phẩm `<ten>.tsumind.com` với
-   bố cục riêng (`PRODUCT_POLICY.md` mục 5.1).
+7. **Viết `docs/THREAT_MODEL.md`** bản đầu (mục 5.2 điểm 5) và đăng ký website sản phẩm `<ten>.tsumind.com` 
+   (giao diện: `PRODUCT_POLICY.md` mục 5.1).
 8. **Rà soát bởi ít nhất một người hoặc agent khác** trước khi merge cấu trúc
    khởi tạo vào nhánh chính.
 
@@ -394,6 +394,16 @@ Chọn xong ngôn ngữ thì phiên bản công cụ **không** tự chọn: m�
 `.tsu/toolchain-ngoai-le.json`. Chỉ phiên điều phối bộ quy ước nâng mức chuẩn (mỗi tháng + ngay khi có vá bảo mật, bản thường
 chờ 7 ngày, thử 1-2 repo trước). Thư viện của dự án không bị ép cùng bản (lockfile + Dependabot, ADR-0004). Cổng: mục 5p của
 `check-standards.sh`.
+
+**Nâng lên Flutter 3.50** (đã gặp ở 5 repo, 24/12/2026):
+
+- Android đòi AGP từ 9.1.1, Kotlin từ 2.4.10, Gradle từ 9.3.1; bộ đang dùng chung là AGP 9.3.1, Kotlin 2.4.20, Gradle 9.5.0. App còn khối `kotlinOptions` thì đổi sang
+  `kotlin { compilerOptions { ... } }`; plugin cũ cần `android.newDsl=false` và `android.builtInKotlin=false`.
+- Gradle 9 gỡ `Project.exec` và `jcenter()`: cargokit nằm trong repo phải dùng `ExecOperations`. `compileSdk` từ 36.1 có số phụ (`android-37.0`), cargokit phải cắt phần sau dấu chấm.
+- Dựng bản release bằng JDK 21: lint của AGP 9.3 gọi `List.removeLast()`, JDK 17 (mặc định của `ubuntu-24.04`) thì lỗi. Bản debug không lộ lỗi này.
+- `tray_manager` dưới 0.9 không biên dịch được với Dart 3.14.
+- Sinh lại chuỗi và mã cầu nối bằng đúng bản công cụ repo ghim, khác bản là CI đỏ. `flutter/material.dart` bị báo lỗi thời: bỏ qua theo từng dòng, không tắt luật cho cả repo.
+- `MUST` dựng thử APK **release** (không chỉ debug) trước khi gộp nếu CI của repo không dựng: ba lỗi trên chỉ lộ khi dựng.
 
 ---
 
