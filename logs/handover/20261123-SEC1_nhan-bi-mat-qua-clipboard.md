@@ -4,7 +4,7 @@
 - **Thời điểm**: 23/11/2026
 - **Người gửi**: agent-tsuswico (phiên tsuswico-6e) theo yêu cầu của chủ dự án
 - **Phiếu điều phối (ĐỌC TRƯỚC)**: `~/projects/logs/handover/20261123-SEC1_nhan-bi-mat-qua-clipboard-toan-he.md`
-- **Trạng thái**: ĐÓNG - PR chore/standards-v5.1.0-phieu-ton (24/11/2026); còn 👤 thay khoá VirusTotal (mục 4)
+- **Trạng thái**: ĐÓNG - PR chore/standards-v5.1.0-phieu-ton (24/11/2026); đã thay khoá VirusTotal 24/12/2026 (mục 4)
 
 ## 1. Quy tắc áp dụng ngay cho agent của repo này
 
@@ -43,3 +43,6 @@
   đã lộ. 👤 Chủ dự án: tạo khoá VirusTotal mới, cập nhật secret org `VT_API_KEY` và tệp cục bộ bằng
   `tsu-nhan-bi-mat --luu ~/.config/tsudev/virustotal.env`, rồi thu hồi khoá cũ (khoá dùng chung - báo điều phối).
   Bài học: tệp bí mật một dòng không có `TEN=` ⇒ chỉ in `wc -c`, không dùng `sed` để che.
+- 24/12/2026 - Chủ dự án đưa khoá qua clipboard; agent nhận bằng `tsu-nhan-bi-mat` (kiểm sống, không in giá trị), đặt lại secret `VT_API_KEY` ở 12 repo đang
+  dùng: tsutramon, tsucwico, tsuswico, tsuscan, tsudisk, tsufiles, tsuguard, tsucontact, lotus-share, qulythuchi, sound-db, app-lich. Chạy thử ở
+  tsutramon đạt (run 51621302607). Tệp cục bộ `virustotal.env` không đổi (không công cụ nào còn đọc). Bản trong máy đã huỷ.
