@@ -26,7 +26,7 @@ Phiếu: `logs/handover/20261122-AV1_bao-nham-antivirus.md`. Thư soạn sẵn c
 | 01/12/2026 | `v26.12.0101` | `tsutramon_26.12.0101_windows-x64.zip` | `c3eb7ca3b9f79a53c3dfdfa78bb6a6f8b00471fc220abf5e662502654a52ac8d` | 0+0/72 | - |
 | 01/12/2026 | `v26.12.0101` | `tsutramon_26.12.0101_windows-x86.zip` | `230f76fd3ad005756aa2eaf47111ceb827decc475b9a6ecd11591bfa67c63a5a` | 0+0/72 | - |
 | 01/12/2026 23:10 | `v26.12.0101` | arm64ec (yêu cầu phân tích lại, `POST /files/<sha>/analyse`) | như trên | 1+0/65 (+2 engine lỗi, +6 không hỗ trợ loại tệp) | Malwarebytes `Malware.Heuristic.2108` |
-| 24/12/2026 | `v26.12.2401` (nháp) | `tsutramon_26.12.2401_windows-x64-setup.exe` | `2997312e48dc8cd24a67d1db6eb9912f666822ba6744d7e77647f2abfb2b55ba` | 5+0/74 | Chưa ghi được tên (đo bằng workflow "Đo lại VirusTotal") |
+| 24/12/2026 | `v26.12.2401` (nháp) | `tsutramon_26.12.2401_windows-x64-setup.exe` | `2997312e48dc8cd24a67d1db6eb9912f666822ba6744d7e77647f2abfb2b55ba` | 5+0/74 | Microsoft `Trojan:Win32/Wacatac.B!ml`; Skyhigh `BehavesLike.Win32.ObfuscatedPoly.tc`; Trapmine `suspicious.low.ml.score`; Cylance `Unsafe`; APEX `Malicious` |
 | 24/12/2026 | `v26.12.2401` (nháp) | `tsutramon_26.12.2401_windows-x64.zip` | `994cbcd1260c8dcd5208027a9afa1d33243335a3b0d3acaa8befd07eaabc374b` | 0+0/74 | - |
 
 Malwarebytes `Malware.Heuristic.2108` là nhận diện heuristic chung (không phải chữ ký mẫu mã độc cụ thể), chỉ trên
@@ -37,6 +37,43 @@ bản ARM64EC; bản x64/x86 build từ cùng mã nguồn sạch 0/74.
 | Hãng | Kênh | Ngày gửi | Mã hồ sơ / link | Trạng thái |
 | --- | --- | --- | --- | --- |
 | Malwarebytes | Ticket hỗ trợ qua chatbot https://help.malwarebytes.com/hc/en-us (diễn đàn báo nhầm trả 403 "Request not allowed from this Internet Service Provider" với nhà mạng của máy) | 24/11/2026 | Ticket **8706403** (thư xác nhận về hộp thư liên hệ của dự án) | Chờ phản hồi - cả 2 SHA-256 arm64ec (1202, 2401); 01/12/2026 cờ vẫn còn trên 2502 và 0101 (heuristic bắt lại mọi bản arm64ec mới) |
+| Microsoft (Defender) | https://www.microsoft.com/en-us/wdsi/filesubmission, chọn "Software developer", "Incorrectly detected as malware" | chưa | - | Đã soạn (mục 2.1), 👤 nộp |
+| Skyhigh | gatewayantimalwarefpsubmission@skyhighsecurity.com | chưa | - | Đã soạn (mục 2.1), 👤 gửi |
+| Trapmine | fp@trapmine.com | chưa | - | Đã soạn (mục 2.1), 👤 gửi |
+| Cylance | virustotal@arcticwolf.com (danh sách VirusTotal ghi "Arctic Wolf (Aurora)", không ghi tên Cylance) | chưa | - | Đã soạn (mục 2.1), 👤 gửi |
+| APEX | https://www.secureage.com/contact-us (danh sách VirusTotal ghi "SecureAge", không ghi tên APEX) | chưa | - | Đã soạn (mục 2.1), 👤 gửi |
+
+Kênh lấy từ https://docs.virustotal.com/docs/false-positive-contacts ngày 24/12/2026.
+
+### 2.1. Thư báo nhầm bộ cài v26.12.2401
+
+Thay `<DETECTION>` bằng tên nhận diện của đúng hãng (bảng mục 1), đính kèm tệp bộ cài lấy từ Release nháp. Không chạy tệp trên máy có Defender.
+
+```text
+Subject: False positive: TsuTramon 26.12.2401 installer (<DETECTION>)
+
+Hello,
+
+We are the developer (TsuMIND) of TsuTramon, a free, source-available network/CPU/memory monitor for the Windows taskbar.
+Your engine flags our installer as <DETECTION>. We believe this is a false positive and ask you to review it.
+
+File:    tsutramon_26.12.2401_windows-x64-setup.exe (6,077,834 bytes)
+SHA-256: 2997312e48dc8cd24a67d1db6eb9912f666822ba6744d7e77647f2abfb2b55ba
+Report:  https://www.virustotal.com/gui/file/2997312e48dc8cd24a67d1db6eb9912f666822ba6744d7e77647f2abfb2b55ba
+Source:  https://github.com/tsumind-org/tsutramon (tag v26.12.2401, commit 649c7d0)
+
+- The installer is built with Inno Setup 6 by GitHub Actions from the public source. The script is packaging/windows/tsutramon.iss.
+- The .zip package with the same program files (SHA-256
+  994cbcd1260c8dcd5208027a9afa1d33243335a3b0d3acaa8befd07eaabc374b) has 0 detections on VirusTotal.
+- It installs per user into %LOCALAPPDATA%\Programs\TsuMIND\TsuTramon, does not request administrator rights and uses no packer
+  or obfuscator.
+- The program sends no user data. Its own network use is checking for a signed version manifest and downloading updates over HTTPS.
+- The installer is not Authenticode-signed. Integrity is provided by SHA-256 sums and GitHub build provenance attestations.
+- The release is held as a draft until the detection is resolved, so the file is attached to this report.
+
+Security policy: https://github.com/tsumind-org/tsutramon/blob/main/SECURITY.md
+Thank you.
+```
 
 Kiểm thư soạn sẵn (mục 3.8 phiếu điều phối) ngày 24/11/2026:
 
@@ -66,4 +103,5 @@ Kiểm thư soạn sẵn (mục 3.8 phiếu điều phối) ngày 24/11/2026:
   phiên. Ticket 8706403 vẫn mở: khi hãng trả lời, gửi kèm SHA-256 của 2501 và 2502 (bảng mục 1).
 - 24/12/2026: `v26.12.2401` về nháp vì bộ cài 5/74 (bản đầu tiên có bộ cài, chưa ký Authenticode); gói `.zip` cùng tệp chương trình
   0/74. SHA256SUMS, chứng thực nguồn gốc và chữ ký ECDSA đều ĐẠT. **Giữ nháp**: chưa có người dùng thật nên không vội công bố tệp đang
-  bị gắn cờ. Công bố khi hết cờ, hoặc khi chủ dự án chấp nhận sau khi đã biết tên engine.
+  bị gắn cờ. Cả 5 tên đều thuộc loại học máy, phỏng đoán hoặc tên chung, không tên nào chỉ một họ mã độc đã phân tích; đây là dấu hiệu báo nhầm, chưa
+  phải bằng chứng. Microsoft Defender có sẵn trên mọi máy Windows nên **phải hết cờ Microsoft mới công bố**, trừ khi chủ dự án chấp nhận.

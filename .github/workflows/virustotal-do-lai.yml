@@ -39,14 +39,17 @@ jobs:
           vt() { curl -sS --fail --proto '=https' --max-time 60 --retry 4 --retry-delay 20 -H @- "$@" <<<"x-apikey: $VT_API_KEY"; }
           if [[ "$PHAN_TICH_LAI" == "true" ]]; then
             id=$(vt -X POST "$API/files/$SHA/analyse" | jq -er '.data.id')
-            han=$(( $(date +%s) + 900 ))
-            until [[ "$(vt "$API/analyses/$id" | jq -r '.data.attributes.status')" == "completed" ]]; do
+            han=$(( $(date +%s) + 720 ))
+            while :; do
+              tt=$(vt "$API/analyses/$id" | jq -er '.data.attributes.status')   # lệnh riêng: lỗi curl/jq dừng job ngay
+              [[ "$tt" == "completed" ]] && break
               (( $(date +%s) < han )) || { echo "::error::Hết giờ chờ phân tích lại."; exit 1; }
               sleep 30
             done
           fi
           vt "$API/files/$SHA" > "$RUNNER_TEMP/kq.json"
           jq -er '
+            def sach: tostring | gsub("[^A-Za-z0-9 ._:!/()-]"; "_");
             .data.attributes as $a
             | "SHA-256: \(.data.id)",
               "Phân tích lúc: \($a.last_analysis_date | todate)",
@@ -57,5 +60,5 @@ jobs:
               ($a.last_analysis_results | to_entries
                 | map(select(.value.category == "malicious" or .value.category == "suspicious"))
                 | sort_by(.key) | .[]
-                | "| \(.key) | \(.value.category) | \(.value.result // "-" | gsub("[^A-Za-z0-9 ._:!/()-]"; "_")) |")
+                | "| \(.key | sach) | \(.value.category) | \(.value.result // "-" | sach) |")
           ' "$RUNNER_TEMP/kq.json" | tee -a "$GITHUB_STEP_SUMMARY"

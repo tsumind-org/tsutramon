@@ -29,7 +29,7 @@ So sánh kết quả với dòng tương ứng trong `SHA256SUMS.txt`. Nếu kh�
 Bản phát hành còn kèm **chứng thực nguồn gốc build** (build provenance attestation) của GitHub. Có thể xác minh bằng GitHub CLI:
 
 ```bash
-gh attestation verify tsutramon_<phiên bản>_windows-x64.zip --repo tsumind-org/tsutramon
+gh attestation verify tsutramon_<phiên bản>_windows-x64-setup.exe --repo tsumind-org/tsutramon
 ```
 
 Chứng thực ghi tên repo tại thời điểm build (TMNC-EXCEPTION: danh tính ký lịch sử). Repo đổi tên `tsudev-trafficmonitor` →
@@ -42,7 +42,7 @@ sau bằng `--repo tsumind-org/tsutramon`.
 
 1. **Chữ ký thông tin phiên bản** - ứng dụng chỉ tin `version_signed.xml` có chữ ký hợp lệ (xem mục 1 bên dưới).
 2. **SHA-256** - từ 26.11.0905, khi bạn đồng ý cập nhật, ứng dụng **tự tải gói** đúng kiến trúc, tính SHA-256 trong lúc tải và so với SHA-256 trong thông tin phiên bản có chữ ký; chỉ khi khớp mới dùng gói. Lệch thì xóa tệp và báo lỗi. Bản sau 26.12.0101 cài tại chỗ rồi tự mở lại: gói được băm lại ngay trước khi giải nén (tệp bị khoá ghi từ lúc băm), phiên bản và kiến trúc trong gói phải đúng với thông tin đã ký, tệp cũ được giữ tới khi bản mới khởi động và được trả lại nếu thay tệp dở dang hoặc không mở được bản mới (`tsutramon/UpdateInstall.h`). Không cài tại chỗ được, hoặc bản 26.11.0905 đến 26.12.0101: gói được lưu vào thư mục Tải về (Downloads). Mã băm này cũng có trong `SHA256SUMS.txt` của bản phát hành; nếu tải bằng trình duyệt (bản cũ hơn, hoặc khi tự tải thất bại), đối chiếu bằng `Get-FileHash <tệp.zip> -Algorithm SHA256` (PowerShell).<!-- web:bo -->
-3. **Chứng thực nguồn gốc build** - mỗi gói được GitHub Actions chứng thực (`gh attestation verify <tệp.zip> -R tsumind-org/tsutramon`; bản 26.11.2402-26.11.2502: `-R tsudev-org/tsutramon`; bản đến 26.11.2401: `-R tsudev-org/tsudev-trafficmonitor`), chứng minh gói được build từ mã nguồn của repo này tại đúng tag phát hành.<!-- /web:bo -->
+3. **Chứng thực nguồn gốc build** - mỗi gói được GitHub Actions chứng thực (`gh attestation verify <tệp> -R tsumind-org/tsutramon`; bản 26.11.2402-26.11.2502: `-R tsudev-org/tsutramon`; bản đến 26.11.2401: `-R tsudev-org/tsudev-trafficmonitor`), chứng minh gói được build từ mã nguồn của repo này tại đúng tag phát hành.<!-- /web:bo -->
 
 Tự kiểm tra chữ ký thông tin phiên bản (cần OpenSSL và Python):
 

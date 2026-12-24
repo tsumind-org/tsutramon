@@ -162,7 +162,7 @@ Cách cài plugin và khắc phục sự cố: trang [Plugin](./Plugin.md); tự
 
 ### Làm sao biết tệp tải về là bản thật?
 
-Chỉ tải từ [tramon.tsumind.com](https://tramon.tsumind.com/download/) hoặc cài bằng Scoop. Đối chiếu SHA-256 của tệp zip với `SHA256SUMS.txt` (PowerShell: `Get-FileHash <tệp>.zip`); khi cập nhật trong ứng dụng, gói chỉ được dùng khi SHA-256 khớp thông tin phiên bản có chữ ký; nếu báo SHA-256 không khớp, đừng tải lại bằng cách khác mà hãy [báo cho chúng tôi](https://tramon.tsumind.com/feedback/). Các bước đầy đủ: [SECURITY.md](./SECURITY.md).
+Chỉ tải từ [tramon.tsumind.com](https://tramon.tsumind.com/download/) hoặc cài bằng Scoop. Đối chiếu SHA-256 của tệp đã tải với `SHA256SUMS.txt` (PowerShell: `Get-FileHash <tệp>`); khi cập nhật trong ứng dụng, gói chỉ được dùng khi SHA-256 khớp thông tin phiên bản có chữ ký; nếu báo SHA-256 không khớp, đừng tải lại bằng cách khác mà hãy [báo cho chúng tôi](https://tramon.tsumind.com/feedback/). Các bước đầy đủ: [SECURITY.md](./SECURITY.md).
 
 ### Chương trình bị đóng đột ngột (crash)
 
