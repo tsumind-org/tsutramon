@@ -5,7 +5,7 @@ Chạy:  python3 tools/check_i18n.py   (từ thư mục gốc repo)
 
 Các kiểm tra:
   1. Vietnamese.ini có đủ mọi khoá mà mã dùng, không khoá nào trống, và là tệp ngôn ngữ duy nhất (ADR-0021).
-  2. Tham số <%1%>, <%2%>... trong mỗi chuỗi đánh số liên tục từ 1.
+  2. Tham số <%1%>, %s, %d... trong mỗi chuỗi đúng với thứ mã truyền vào (bảng PARAMS).
   3. Phần [general] của Vietnamese.ini khớp với DEFAULT_LANGUAGE_CONFIG trong ForkConfig.h.
   4. Mã nguồn C/C++/C# và tệp dự án không còn ký tự tiếng Trung.
 
@@ -21,6 +21,43 @@ LANG_DIR = os.path.join(SRC_DIR, "language")
 CJK = re.compile("[一-鿿]")
 KEY_RE = re.compile(r"^\s*([A-Za-z0-9_]+)\s*=\s*(.*?)\s*$")
 USED_RE = re.compile(r'"\s*((?:IDS|TXT)_[A-Z0-9_]+)')
+
+PARAM_RE = re.compile(r"<%\d+%>|%(?:\d+\$)?[-+ #0]*\d*(?:\.\d+)?(?:l|ll|h|I64)?[sdifuxXcS]")
+# Tham số mà mã C++ truyền vào từng chuỗi. %s/%d phải đúng loại và đúng thứ tự: sai là đọc nhầm con trỏ, ứng dụng có thể sập.
+# Thêm hoặc đổi tham số của một chuỗi thì sửa cả bảng này.
+PARAMS = {
+    "IDS_CRASH_INFO": "<%1%>",
+    "IDS_DISK_DEGRADED": "<%1%>",
+    "IDS_DISK_LOW_SPACE": "<%1%>",
+    "IDS_DISK_STATUS": "<%1%> <%2%>",
+    "IDS_DISK_UNHEALTHY": "<%1%>",
+    "IDS_DISK_VHDX_GROWTH": "<%1%>",
+    "IDS_FONT_SIZE_WARNING": "%d %d",
+    "IDS_GET_CPU_USAGE_BY_PDH_FAILED_LOG": "<%1%>",
+    "IDS_GET_URL_ERROR_LOG_INFO": "<%1%> <%2%>",
+    "IDS_HISTORY_CSV_SAVED": "<%1%> <%2%>",
+    "IDS_HISTORY_CSV_SAVE_FAILED": "<%1%>",
+    "IDS_HISTORY_TRAFFIC_LOST_ERROR_LOG": "<%1%> <%2%>",
+    "IDS_HOUR_MINUTE_SECOND": "%d %d %d",
+    "IDS_OPEN_EXTERNAL_BUTTON": "<%1%>",
+    "IDS_OPEN_EXTERNAL_TITLE": "<%1%> <%2%>",
+    "IDS_PLUGIN_FUNCTION_GET_FAILED": "<%1%>",
+    "IDS_PLUGIN_MODULE_LOAD_FAILED": "<%1%>",
+    "IDS_RESTORE_FROM_SLEEP_LOG": "<%1%>",
+    "IDS_SAVE_DEFAULT_STYLE_INQUIRY": "<%1%>",
+    "IDS_SECONDARY_DISPLAY": "<%1%>",
+    "IDS_UPDATE_DOWNLOADING": "%s",
+    "IDS_UPDATE_DOWNLOAD_FAILED": "%s",
+    "IDS_UPDATE_DOWNLOAD_OK": "%s %s %s",
+    "IDS_UPDATE_PACKAGE_MANAGED": "%s",
+    "IDS_UPDATE_REQUIRED_BODY": "<%1%> <%2%>",
+    "IDS_UPDATE_SHA256_MISMATCH": "%s %s",
+    "IDS_WEEK_NUM": "<%1%>",
+    "TXT_ABOUT_COPYRIGHT": "<%1%> <%2%>",
+    "TXT_ABOUT_VERSION": "<%1%> <%2%>",
+}
+# Khoá phải có ở cả [text] lẫn [menu]
+BOTH_SECTIONS = ("TXT_CHECK_UPDATE", "TXT_DISPLAY_SETTINGS", "TXT_RESTORE_DEFAULT")
 
 # Hậu tố cố ý để trống: tiếng Việt không cần chữ đứng sau ô nhập
 EMPTY_OK = {"TXT_TODAY_TRAFFIC_BACK"}
@@ -65,9 +102,17 @@ def check_language_pack():
     for k, v in sorted(vi_keys.items()):
         if k not in EMPTY_OK and not v.strip().strip('"').strip():
             errors.append(f"Vietnamese.ini để trống khoá {k}")
-        nums = sorted({int(n) for n in re.findall(r"<%(\d+)%>", v)})
-        if nums != list(range(1, len(nums) + 1)):
-            errors.append(f"Tham số <%n%> không liên tục từ 1 ở {k}: {nums}")
+        found = PARAM_RE.findall(re.sub(r"<%[A-Za-z_]\w*%>", "", v))
+        if all(x.startswith("<") for x in found):   # tham số đánh số: thứ tự tự do
+            found = sorted(set(found))
+        if " ".join(found) != PARAMS.get(k, ""):
+            errors.append(f"Tham số của {k} là '{' '.join(found)}', mã cần '{PARAMS.get(k, '')}'")
+    for k in sorted(set(PARAMS) - set(vi_keys)):
+        errors.append(f"Bảng PARAMS có khoá {k} không còn trong Vietnamese.ini")
+    for k in BOTH_SECTIONS:
+        for s in ("text", "menu"):
+            if (s, k) not in vi:
+                errors.append(f"Vietnamese.ini thiếu [{s}] {k}")
     others = sorted(f for f in os.listdir(LANG_DIR) if f != "Vietnamese.ini")
     if others:
         errors.append(f"Ứng dụng chỉ có tiếng Việt (ADR-0021), thừa tệp ngôn ngữ: {others}")

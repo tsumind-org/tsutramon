@@ -75,7 +75,7 @@ production hiện favicon/og mới, thử thật Windows ĐẠT.
       vào `TsuMIND`, `install_scope`, `silent_update`), HD-0083 (`version_raise` CI), HD9R (huy hiệu bản cũ `update_gate.badge`),
       KN5R (một target x64, ARM64 chạy tay - đổi từ `arm64ec`, ADR repo).
 - [x] **Phase VI1 - Chỉ tiếng Việt** (#175, phát hành trong 26.12.2402) (HD-0018, ADR-0021): 24/12/2026 chủ dự án quyết chỉ còn tiếng Việt: đã gỡ mọi gói ngôn ngữ khác, `*_en-us.md`,
-      nội dung cập nhật tiếng Anh, dòng người dịch ở hộp Giới thiệu. Nhật ký bản kế: ghi "hộp Giới thiệu gọn hơn, bỏ dòng bản dịch".
+      nội dung cập nhật tiếng Anh, dòng người dịch ở hộp Giới thiệu. Bản 26.12.0101 đặt giao diện ngôn ngữ khác sẽ mở liên kết trợ giúp 404. Nhật ký bản kế: ghi "hộp Giới thiệu gọn hơn, bỏ dòng bản dịch".
 - [x] **Phase HH1 - Huy hiệu + rà quét bảo mật** (#175; rà quét 24/12/2026): HH1 + HD4R (kế hoạch huy hiệu chi phí 0, mục `## Kế hoạch huy hiệu`),
       `docs/THREAT_MODEL.md` (khoảng trống NN1), RQ1 (rà quét sâu, dọn cảnh báo
       Code scanning #13...).
