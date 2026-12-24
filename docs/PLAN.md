@@ -71,7 +71,7 @@ production hiện favicon/og mới, thử thật Windows ĐẠT.
 - [ ] **Phase TM9 - TsuDEV → TsuMIND phần còn lại**: HD-0007, HD-0009 (tên TrafficMonitor còn sót), HD-0062 (tài nguyên nền
       tảng), HD-0027 (đường miễn 301 `tsudev.com`), DP-0005 (tuyên bố liên tục khoá ký, hạn 18/12), DP-0006 (winget/Scoop
       `tsumind`, = B10), email `security@tsumind.com` (TM10).
-- [~] **Phase CN1 - Cài đặt + cập nhật một chạm** (mã đã vào `main` qua #175; bộ cài `.exe` + chỉ x64: ADR-0005; còn #173 chờ secret, thử thật Windows): HD-0071 + DP-0003 (cài theo người dùng
+- [~] **Phase CN1 - Cài đặt + cập nhật một chạm** (mã đã vào `main` qua #175; bộ cài `.exe` + chỉ x64: ADR-0005; #173 đã gộp; còn hết cờ antivirus để công bố v26.12.2401, thử thật Windows): HD-0071 + DP-0003 (cài theo người dùng
       vào `TsuMIND`, `install_scope`, `silent_update`), HD-0083 (`version_raise` CI), HD9R (huy hiệu bản cũ `update_gate.badge`),
       KN5R (một target x64, ARM64 chạy tay - đổi từ `arm64ec`, ADR repo).
 - [x] **Phase VI1 - Chỉ tiếng Việt** (#175, chờ phát hành) (HD-0018, ADR-0021): gỡ gói ngôn ngữ khác/tài liệu `*_en-us` ở lần phát hành kế.
@@ -134,7 +134,7 @@ Theo `CERTIFICATION.md` mục 3 (phiếu HH1, HD4R). Điểm Scorecard đo ngày
 | C1 | OpenSSF Best Practices | không áp dụng: giấy phép Anti 996 không phải giấy phép FLOSS được chương trình công nhận | `docs/THREAT_MODEL.md` mục 3 | - | - |
 | C2 | OpenSSF Scorecard | đạt 8.1; cảnh báo còn lại có lý do | `docs/THREAT_MODEL.md` mục 3 | mỗi lần rà quét | agent |
 | C3 | Chứng thực build + SBOM | đạt từ các bản đã phát hành | `SECURITY.md` | mỗi bản | agent (CI) |
-| C4 | Microsoft Store | chưa (chỉ đường miễn phí); ứng dụng là gói `.zip` không bộ cài, cần tài khoản Partner Center chung | - | sau khi có tài khoản | 👤 + agent |
+| C4 | Microsoft Store | chưa (chỉ đường miễn phí); cần gói MSIX và tài khoản Partner Center chung; là đường ký miễn phí duy nhất còn lại (ADR-0005) | - | sau khi có tài khoản | 👤 + agent |
 | C5 | winget / Scoop | Scoop đạt; winget `tsumind.TsuTramon` đã soạn, chờ nộp | phiếu DP-0006 | bản kế | 👤 + agent |
 | C6 | Ký mã SignPath Foundation | không áp dụng: chương trình đòi giấy phép được OSI công nhận | `SECURITY.md` | - | - |
 | C7 | WDSI (báo nhầm) | theo dõi, chỉ nộp khi bị gắn cờ | `docs/store/antivirus.md` | khi có cờ | agent + 👤 |

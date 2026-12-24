@@ -85,6 +85,9 @@ ALLOWED_PREFIXES = [
     "https://forums.malwarebytes.com/",
     "https://help.malwarebytes.com/",
     "https://www.virustotal.com/",
+    "https://docs.virustotal.com/docs/false-positive-contacts",
+    "https://www.microsoft.com/en-us/wdsi/filesubmission",
+    "https://www.secureage.com/contact-us",
     # Trang kết quả bên thứ ba của /security/ (docs/security/trust.json, phiếu 20261125-SEC2)
     "https://www.ssllabs.com/ssltest/",
     "https://developer.mozilla.org/en-US/observatory/",
