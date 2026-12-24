@@ -18,16 +18,23 @@
 static Gdiplus::Image* LoadImageWithoutLock(const wstring& path)
 {
     Microsoft::WRL::ComPtr<IStream> stream;
-    CFile file;
-    if (file.Open(path.c_str(), CFile::modeRead | CFile::shareDenyNone))
+    try
     {
-        const ULONGLONG size = file.GetLength();
-        if (size > 0 && size <= 64 * 1024 * 1024)
+        CFile file;
+        if (file.Open(path.c_str(), CFile::modeRead | CFile::shareDenyNone))
         {
-            std::vector<BYTE> data(static_cast<size_t>(size));
-            if (file.Read(data.data(), static_cast<UINT>(data.size())) == data.size())
-                stream.Attach(::SHCreateMemStream(data.data(), static_cast<UINT>(data.size())));
+            const ULONGLONG size = file.GetLength();
+            if (size > 0 && size <= 64 * 1024 * 1024)
+            {
+                std::vector<BYTE> data(static_cast<size_t>(size));
+                if (file.Read(data.data(), static_cast<UINT>(data.size())) == data.size())
+                    stream.Attach(::SHCreateMemStream(data.data(), static_cast<UINT>(data.size())));
+            }
         }
+    }
+    catch (CFileException* e)   //lỗi đọc đĩa, ổ mạng: coi như thiếu tệp
+    {
+        e->Delete();
     }
     return new Gdiplus::Image(stream.Get());    //stream rỗng: GetLastStatus() khác Ok, như khi thiếu tệp. Image tự giữ tham chiếu tới stream.
 }

@@ -82,12 +82,16 @@ $o = Get-PSDrive $env:SystemDrive.TrimEnd(':')
 $chiem = [long]($o.Free - 0.08 * ($o.Free + $o.Used))
 $day = "$env:SystemDrive\thu-o-day.bin"
 if ($chiem -gt 0) { fsutil file createnew $day $chiem | Out-Null }
+$o = Get-PSDrive $env:SystemDrive.TrimEnd(':')
+Kiem 'ổ hệ thống còn dưới 15%' ($o.Free / ($o.Free + $o.Used) -lt 0.15)
+# Thông báo cảnh báo ổ đĩa và chữ trong hộp thoại: xem ảnh bằng mắt, không có phép kiểm tự động
 $p = MoApp
 Chup 'app-dang-chay'
 Start-Sleep 58
 for ($i = 1; $i -le 4; $i++) { Chup "canh-bao-o-dia-$i"; Start-Sleep 3 }
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\chup_man_hinh.ps1 -OutDir "$OutDir\hop-thoai" -Mode soat
 Remove-Item $day -ErrorAction SilentlyContinue
+foreach ($t in 'skin', 'plugin', 'about', 'history') { Kiem "mở được hộp thoại $t" (Test-Path "$OutDir\hop-thoai\${t}_t0_p0.png") }
 Kiem 'chụp được hộp thoại Cài đặt' (@(Get-ChildItem "$OutDir\hop-thoai\options_t*.png" -ErrorAction SilentlyContinue).Count -ge 3)
 Kiem 'thoát bình thường' (Thoat $p)
 
@@ -135,6 +139,7 @@ Kiem 'giao diện tự chép còn nguyên' (Test-Path "$app\skins\cua-toi\skin.x
 Kiem 'phiên bản trong danh sách ứng dụng' ((Get-ItemProperty $goKey).DisplayVersion -eq $Latest)
 Kiem 'thư mục tạm đã dọn' (-not (Test-Path "$app\.tsutramon-cap-nhat"))
 Kiem 'thoát bản mới bình thường' (Thoat $m[0])
+Kiem 'còn tệp lịch sử lưu lượng' (Test-Path "$data\history_traffic.dat")
 Kiem 'cấu hình còn nguyên' ([IO.File]::ReadAllText($ini) -match '(?m)^disk_free_percent\s*=\s*23\s*$')
 Start-Sleep 5
 Kiem 'không tự mở lại sau khi người dùng thoát' (@(Get-Process TsuTramon -ErrorAction SilentlyContinue).Count -eq 0)

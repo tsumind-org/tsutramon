@@ -9,6 +9,6 @@
 		<link_without_temperature_arm64ec>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.2403/tsutramon_26.12.2403_windows-x64.zip</link_without_temperature_arm64ec>
 	</GitHub>
 	<update_contents>
-		<contents_vi>Bản 26.12.2403: sửa lỗi cập nhật một chạm luôn báo "Không cài được bản mới" ở bản 26.12.2402. Đang dùng 26.12.2402 thì lần này cần tải bộ cài ở tramon.tsumind.com và chạy đè lên; từ bản này trở đi cập nhật tự chạy. Ngày trong ứng dụng hiện dạng ngày/tháng/năm; hộp Giới thiệu gọn hơn.</contents_vi>
+		<contents_vi>Bản 26.12.2403: sửa lỗi cập nhật một chạm của 26.12.2402. Lần này cập nhật tay: tải ở tramon.tsumind.com; đang dùng gói .zip thì giải nén đè lên thư mục cũ, đã cài bằng bộ cài .exe thì chạy bộ cài mới. Các lần sau chỉ cần một chạm. Giao diện chỉ còn tiếng Việt, mọi tính năng miễn phí. Chỉ có bản 64-bit: Windows 32-bit dừng ở 26.12.0101, máy ARM chạy Windows 11 dùng bản này.</contents_vi>
 	</update_contents>
 </root>
