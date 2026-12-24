@@ -15,8 +15,8 @@
 
 1. Chỉ dựng và phát hành **x64**. Windows 11 trên ARM chạy bản x64. Job `Build x86`, `Build ARM64EC` trong `build.yml` chỉ chạy tay
    (`kien_truc_phu`); giữ tên job vì ruleset của `main` còn đòi hai check này.
-2. Mỗi bản có hai tệp: bộ cài `tsutramon_<v>_windows-x64-setup.exe` (nên dùng) và gói di động `tsutramon_<v>_windows-x64.zip` (Scoop và cập nhật trong
-   ứng dụng dùng gói này). Bỏ bản sao tên cũ `tsudev-trafficmonitor_*_Lite.zip`: kho Scoop đã chuyển sang tên mới.
+2. Người dùng chỉ thấy **một tệp**: bộ cài `tsutramon_<v>_windows-x64-setup.exe` (trang Tải về, trang chủ). Release vẫn kèm
+   `tsutramon_<v>_windows-x64.zip` làm gói kỹ thuật cho cập nhật trong ứng dụng và Scoop; website không đưa gói này. Bỏ bản sao tên cũ `tsudev-trafficmonitor_*_Lite.zip`: kho Scoop đã chuyển sang tên mới.
 3. Bộ cài dùng Inno Setup 6 (`packaging/windows/tsutramon.iss`), cài theo người dùng vào `%LOCALAPPDATA%\Programs\TsuMIND\TsuTramon`, không UAC.
    Cấu hình ở `%APPDATA%\tsutramon`; gỡ cài đặt giữ lại dữ liệu này.
 4. Cả hai tệp kèm DLL chạy của Visual C++.
@@ -28,4 +28,6 @@
 
 - Bản x86 và ARM64EC đã cài (26.12.0101 trở về trước) nhận liên kết tới gói x64. Chúng chỉ tải gói về để người dùng tự giải nén nên không bị thay tệp sai
   kiến trúc. Windows 32-bit dừng ở 26.12.0101; plugin 32-bit phải đổi sang bản 64-bit.
-- Bộ cài chưa ký Authenticode (chi phí 0): SmartScreen có thể cảnh báo, máy bật Application Control sẽ chặn. Ký mã cần chủ dự án chọn đường.
+- Bộ cài chưa ký Authenticode (chi phí 0): SmartScreen có thể cảnh báo, máy bật Application Control sẽ chặn. SignPath Foundation đòi
+  giấy phép OSI (Anti 996 không thuộc), Azure Artifact Signing không mở cho cá nhân ở Việt Nam; đường miễn phí còn lại là Microsoft
+  Store (gói MSIX, Store ký lại), cần tài khoản Partner Center của chủ dự án.

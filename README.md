@@ -42,7 +42,7 @@ Chi tiết xem [SECURITY.md](./SECURITY.md).
 ## Tải về
 
 * Bản phát hành: [trang Tải về](https://tramon.tsumind.com/download/) hoặc [Releases](https://github.com/tsumind-org/tsutramon/releases/latest). Mỗi bản phát hành kèm tệp `SHA256SUMS.txt` và chứng thực nguồn gốc build - hãy đối chiếu mã băm trước khi chạy (xem [SECURITY.md](./SECURITY.md#kiểm-tra-tính-toàn-vẹn-tệp-tải-về)).
-* Mỗi bản có hai tệp cho Windows 64-bit: bộ cài `tsutramon_<phiên bản>_windows-x64-setup.exe` (nên dùng, không cần quyền Quản trị viên) và gói di động `tsutramon_<phiên bản>_windows-x64.zip` giải nén là chạy. Bản 26.12.0101 trở về trước chỉ có gói `.zip`, kèm `x86` và `arm64ec`.
+* Chỉ cần tải một tệp: bộ cài `tsutramon_<phiên bản>_windows-x64-setup.exe` cho Windows 64-bit, không cần quyền Quản trị viên. Tệp `.zip` trong Release dành cho cập nhật trong ứng dụng và Scoop. Bản 26.12.0101 trở về trước chỉ có gói `.zip`.
 * Kiểm tra cập nhật trong ứng dụng chỉ tin thông tin phiên bản có **chữ ký số** (ECDSA P-256). Khi bạn bấm **Có**, ứng dụng tự tải gói, kiểm SHA-256 với giá trị đã ký, thay tệp chương trình rồi tự mở lại (bản sau 26.12.0101); lỗi giữa chừng thì trả lại bản đang dùng, SHA-256 lệch thì xóa gói và báo lỗi. Bản 26.11.0905 đến 26.12.0101, hoặc khi thư mục chương trình không ghi được: gói đã kiểm được lưu vào thư mục Tải về để bạn tự giải nén.
 * Bản build thử nghiệm: tab [Actions](https://github.com/tsumind-org/tsutramon/actions/workflows/build.yml) (cần đăng nhập GitHub).
 

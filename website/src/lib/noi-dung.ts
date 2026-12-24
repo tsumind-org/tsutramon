@@ -139,8 +139,8 @@ export function banMoiNhat(): Promise<BanPhatHanh> {
         if (m) bang.set(m[2], m[1]);
       }
     }
-    // Bộ cài tsutramon_{v}_windows-x64-setup.exe đứng đầu; gói .zip di động theo sau. Bản <= 26.12.0101 chưa có bộ cài và còn gói
-    // x86, ARM64EC; bản sao tên cũ {..}_{arch}_Lite.zip không hiện.
+    // Có bộ cài thì chỉ đưa bộ cài: gói .zip trong Release là tệp kỹ thuật cho cập nhật trong ứng dụng và Scoop (ADR-0005 điểm 2).
+    // Bản <= 26.12.0101 chưa có bộ cài nên vẫn hiện các gói .zip; bản sao tên cũ *_Lite.zip không hiện.
     const thuTu = ['x64', 'x86', 'arm64ec'];
     const goi: GoiTai[] = [];
     for (const a of r.assets) {
@@ -149,13 +149,14 @@ export function banMoiNhat(): Promise<BanPhatHanh> {
       goi.push({ loai: m[2] === '.zip' ? 'nen' : 'cai', kienTruc: m[1], ten: a.name, url: taiQua(r.tag_name, a.name), sha256: bang.get(a.name) ?? '', kichThuoc: a.size });
     }
     goi.sort((a, b) => a.loai.localeCompare(b.loai) || thuTu.indexOf(a.kienTruc) - thuTu.indexOf(b.kienTruc));
+    const boCai = goi.filter((g) => g.loai === 'cai');
     if (!goi.length) throw new Error(`Bản ${r.tag_name} không có gói Windows nào`);
     return {
       tag: r.tag_name,
       phienBan: r.tag_name.replace(/^[Vv]/, '').replace(/-vn$/, ''),   // V26.11.1202-vn (cũ) và v26.11.DDNN (VERSIONING 2.2)
       ngay: new Date(r.published_at).toLocaleDateString('en-GB', { timeZone: 'Asia/Ho_Chi_Minh' }),   // DD/MM/YYYY giờ VN (DESIGN_SYSTEM mục 4)
       urlBam: sums ? taiQua(r.tag_name, sums.name) : '',
-      goi,
+      goi: boCai.length ? boCai : goi,
     };
   })();
   return boNho;
