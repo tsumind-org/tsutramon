@@ -83,7 +83,9 @@ production hiện favicon/og mới, thử thật Windows ĐẠT.
 - [x] **Phase WR1 - Cảnh báo ổ đĩa** (mã đã vào `main` qua #175; 24/12/2026 thấy cảnh báo và nhóm Ổ đĩa đúng trên app thật ở Windows của CI) (phiếu `20261128-WR1-TRAMON`, `DISK_AND_WSL_SAFETY.md` D1-D3): cảnh báo khi ổ hệ thống trống
       < 15% (ngưỡng cấu hình được) và `ext4.vhdx` tăng nhanh; hiện `MSFT_PhysicalDisk.HealthStatus` qua CIM/WMI, không cần Admin; logic
       ngưỡng tách header thuần + test bộ đọc giả lập. Thử thật trong Sandbox, KHÔNG `wsl --shutdown` trên máy agent.
-- [x] **Phát hành kế** sau CN1 + NB1 + VI1: 26.12.2402, 24/12/2026 (còn thử thật Windows; TM11 theo phiếu riêng).
+- [x] **Phát hành kế** sau CN1 + NB1 + VI1: 26.12.2402, 24/12/2026 (TM11 theo phiếu riêng).
+- [ ] **Phase DL1 - Dữ liệu về đúng chỗ chuẩn** (`INSTALL_LOCATIONS.md` mục 2, 6; DP-0003): chuyển `%APPDATA%\tsutramon` sang `%APPDATA%\TsuMIND\TsuTramon`;
+      lần chạy đầu chép dữ liệu cũ, giữ bản cũ, test nâng cấp và bài thử thật, PR riêng.
 
 ## Phase TM7b - Phần chờ của TM7 (làm ngay khi điều kiện đạt, không chờ phiếu mới)
 

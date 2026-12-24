@@ -68,6 +68,12 @@ function DatIni([string]$muc, [string]$khoa, [string]$giaTri) {
     [IO.File]::WriteAllText($ini, $moi, [Text.UTF8Encoding]::new($true))
 }
 
+# Hiện mọi biểu tượng khay thay vì ẩn sau mũi tên, để ảnh chụp thấy huy hiệu bản cũ ở khay
+Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer' EnableAutoTray 0 -Type DWord
+Stop-Process -Name explorer -Force -ErrorAction SilentlyContinue
+if (-not (Cho 20 { Get-Process explorer -ErrorAction SilentlyContinue })) { Start-Process explorer }
+Start-Sleep 5
+
 # 1. Cài bản đã hạ phiên bản
 $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
 & $iscc /Qp "/DAppVersion=$Version" "/DSourceDir=$((Resolve-Path $SourceDir).Path)" "/DOutDir=$env:RUNNER_TEMP\cai" packaging\windows\tsutramon.iss
