@@ -84,11 +84,7 @@ production hiện favicon/og mới, thử thật Windows ĐẠT.
       < 15% (ngưỡng cấu hình được) và `ext4.vhdx` tăng nhanh; hiện `MSFT_PhysicalDisk.HealthStatus` qua CIM/WMI, không cần Admin; logic
       ngưỡng tách header thuần + test bộ đọc giả lập. Thử thật trong Sandbox, KHÔNG `wsl --shutdown` trên máy agent.
 - [x] **Phát hành kế** sau CN1 + NB1 + VI1: 26.12.2402, 24/12/2026 (TM11 theo phiếu riêng).
-<<<<<<< HEAD
 - [~] **Phase DL1 - Dữ liệu về đúng chỗ chuẩn** (mã xong, chờ phát hành cùng bản kế) (`INSTALL_LOCATIONS.md` mục 2, 6; DP-0003): chuyển `%APPDATA%\tsutramon` sang `%APPDATA%\TsuMIND\TsuTramon`;
-=======
-- [ ] **Phase DL1 - Dữ liệu về đúng chỗ chuẩn** (`INSTALL_LOCATIONS.md` mục 2, 6; DP-0003): chuyển `%APPDATA%\tsutramon` sang `%APPDATA%\TsuMIND\TsuTramon`;
->>>>>>> origin/main
       lần chạy đầu chép dữ liệu cũ, giữ bản cũ, test nâng cấp và bài thử thật, PR riêng.
       Nhật ký bản kế phải ghi: chỗ dữ liệu mới; chuyển từ bản di động sang bộ cài thì chép vào `%APPDATA%\TsuMIND\TsuTramon`; quay về bản cũ rồi lên
       lại thì dữ liệu ghi trong lúc dùng bản cũ không được chép sang.
