@@ -18,11 +18,11 @@
 set -euo pipefail
 
 ACCOUNT_ID=9541f44e84433a32b013ec31bae14848     # ghim: tài khoản của token khác giá trị này thì dừng
-# Đang chuyển sang dự án Pages mới (HD-0062, ADR-0029 mục 2.2): deploy cùng một bản lên CẢ HAI tới khi mọi tên miền đã gắn vào dự án
-# mới. KHÔNG BAO GIỜ xoá dự án cũ: tên *.pages.dev là toàn cầu, xoá là nhả cho người khác chiếm.
-PROJECT=tsudev-trafficmonitor                   # TMNC-EXCEPTION: dự án Pages cũ, giữ vĩnh viễn (ADR-0029 mục 5.2)
-PROJECT_MOI=tsumind-tramon
-DOMAINS=(tramon.tsumind.com tramon.tsudev.com)  # TMNC-EXCEPTION: tên miền cũ giữ song song tới TM11
+PROJECT=tsumind-tramon
+# Dự án Pages trước 24/12/2026, không còn tên miền nào, chỉ còn chuyển hướng 301 (HD-0062, ADR-0029). KHÔNG BAO GIỜ xoá: tên *.pages.dev
+# là toàn cầu, xoá là nhả cho người khác chiếm.
+PROJECT_CU=tsudev-trafficmonitor                # TMNC-EXCEPTION: giữ vĩnh viễn (ADR-0029 mục 5.2)
+DOMAINS=(tramon.tsumind.com tramon.tsudev.com trafficmonitor.tsudev.com)  # TMNC-EXCEPTION: tên miền cũ giữ song song tới TM11
 TIER1_FILE="$HOME/.config/tsumind/cloudflare-tsumind-pages.env"
 
 cd "$(git rev-parse --show-toplevel)/website"
@@ -48,20 +48,19 @@ if [[ -n "${CLOUDFLARE_ACCOUNT_ID:-}" && "$CLOUDFLARE_ACCOUNT_ID" != "$ACCOUNT_I
 fi
 export CLOUDFLARE_ACCOUNT_ID="$ACCOUNT_ID"
 
-# Kiểm chỉ-đọc: liệt kê dự án Pages của đúng tài khoản; phải thấy dự án cũ, và mọi tên miền gắn ở một trong hai dự án.
+# Kiểm chỉ-đọc: liệt kê dự án Pages của đúng tài khoản; dự án phải có và gắn đủ tên miền.
 list=$(npx wrangler pages project list 2>&1) || { echo "$list" | tail -5 >&2; echo "Không đọc được dự án Pages (sai tài khoản/hết quyền?)." >&2; exit 1; }
 row=$(grep -E "(^|[│ ])$PROJECT([│ ]|$)" <<<"$list" || true)
 [[ -n "$row" ]] || { echo "Không thấy dự án Pages $PROJECT trong tài khoản $ACCOUNT_ID." >&2; exit 1; }
-row_moi=$(grep -E "(^|[│ ])$PROJECT_MOI([│ ]|$)" <<<"$list" || true)
 for d in "${DOMAINS[@]}"; do
-  grep -qF -- "$d" <<<"$row"$'\n'"$row_moi" || { echo "Dự án $PROJECT, $PROJECT_MOI chưa gắn tên miền $d - gắn trước khi deploy (phiếu TMD1)." >&2; exit 1; }
+  grep -qF -- "$d" <<<"$row" || { echo "Dự án $PROJECT chưa gắn tên miền $d - gắn trước khi deploy." >&2; exit 1; }
 done
-echo "KIỂM ĐẠT: dự án $PROJECT, tên miền: ${DOMAINS[*]}; dự án mới $PROJECT_MOI: $([[ -n "$row_moi" ]] && echo "đã có" || echo "chưa có")"
+grep -qE "(^|[│ ])$PROJECT_CU([│ ]|$)" <<<"$list" || { echo "Không thấy dự án Pages cũ $PROJECT_CU: có thể đã bị xoá, tên *.pages.dev có nguy cơ bị chiếm - báo chủ dự án." >&2; exit 1; }
+echo "KIỂM ĐẠT: dự án $PROJECT, tên miền: ${DOMAINS[*]}; dự án cũ $PROJECT_CU còn giữ"
 [[ "${1:-}" == "--kiem" ]] && exit 0
 
 npm run build
 npx wrangler pages deploy dist --project-name "$PROJECT" --branch main --commit-dirty=true
-# Dự án đang phục vụ người dùng xong trước; dự án mới lỗi thì job đỏ nhưng website không bị ảnh hưởng. Tên miền đã chuyển hết thì bỏ dòng
-# deploy dự án cũ ở trên TRƯỚC khi đưa _redirects lên đó (HD-0062 mục 4).
-[[ -n "$row_moi" ]] || npx wrangler pages project create "$PROJECT_MOI" --production-branch main
-npx wrangler pages deploy dist --project-name "$PROJECT_MOI" --branch main --commit-dirty=true
+# Chạy trong thư mục riêng: đứng ở website/ thì wrangler đẩy kèm website/functions, và đường nào có function thì _redirects không áp dụng.
+cd pages-du-an-cu
+npx wrangler pages deploy . --project-name "$PROJECT_CU" --branch main --commit-dirty=true
