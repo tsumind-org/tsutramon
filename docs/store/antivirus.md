@@ -28,8 +28,8 @@ Phiếu: `logs/handover/20261122-AV1_bao-nham-antivirus.md`. Thư soạn sẵn c
 | 01/12/2026 23:10 | `v26.12.0101` | arm64ec (yêu cầu phân tích lại, `POST /files/<sha>/analyse`) | như trên | 1+0/65 (+2 engine lỗi, +6 không hỗ trợ loại tệp) | Malwarebytes `Malware.Heuristic.2108` |
 | 24/12/2026 | `v26.12.2401` (nháp) | `tsutramon_26.12.2401_windows-x64-setup.exe` | `2997312e48dc8cd24a67d1db6eb9912f666822ba6744d7e77647f2abfb2b55ba` | 5+0/74 | Microsoft `Trojan:Win32/Wacatac.B!ml`; Skyhigh `BehavesLike.Win32.ObfuscatedPoly.tc`; Trapmine `suspicious.low.ml.score`; Cylance `Unsafe`; APEX `Malicious` |
 | 24/12/2026 | `v26.12.2401` (nháp) | `tsutramon_26.12.2401_windows-x64.zip` | `994cbcd1260c8dcd5208027a9afa1d33243335a3b0d3acaa8befd07eaabc374b` | 0+0/74 | - |
-| 24/12/2026 | `v26.12.2402` (nháp) | `tsutramon_26.12.2402_windows-x64-setup.exe` | `4e08008c93e032184b0ce87fdb3518892c3d8803e465be74707e93d115468301` | 4+0/74 | Skyhigh `BehavesLike.Win32.ObfuscatedPoly.tc`; Trapmine `suspicious.low.ml.score`; Cylance `Unsafe`; APEX `Malicious`. Microsoft: không gắn cờ |
-| 24/12/2026 | `v26.12.2402` (nháp) | `tsutramon_26.12.2402_windows-x64.zip` | `9f77cc3d9cc9d9bdcec26fbfb99a4decba90c5facce437ef4d669ceb34370e84` | 0+0/74 | - |
+| 24/12/2026 | `v26.12.2402` | `tsutramon_26.12.2402_windows-x64-setup.exe` | `4e08008c93e032184b0ce87fdb3518892c3d8803e465be74707e93d115468301` | 4+0/74 | Skyhigh `BehavesLike.Win32.ObfuscatedPoly.tc`; Trapmine `suspicious.low.ml.score`; Cylance `Unsafe`; APEX `Malicious`. Microsoft: không gắn cờ |
+| 24/12/2026 | `v26.12.2402` | `tsutramon_26.12.2402_windows-x64.zip` | `9f77cc3d9cc9d9bdcec26fbfb99a4decba90c5facce437ef4d669ceb34370e84` | 0+0/74 | - |
 
 Malwarebytes `Malware.Heuristic.2108` là nhận diện heuristic chung (không phải chữ ký mẫu mã độc cụ thể), chỉ trên
 bản ARM64EC; bản x64/x86 build từ cùng mã nguồn sạch 0/74.
@@ -49,7 +49,7 @@ Kênh lấy từ https://docs.virustotal.com/docs/false-positive-contacts ngày 
 
 ### 2.1. Thư báo nhầm bộ cài v26.12.2402
 
-Thay `<DETECTION>` bằng tên nhận diện của đúng hãng (bảng mục 1), đính kèm tệp bộ cài lấy từ Release nháp. Không chạy tệp trên máy có Defender.
+Thay `<DETECTION>` bằng tên nhận diện của đúng hãng (bảng mục 1), đính kèm tệp bộ cài lấy từ Release. Không chạy tệp trên máy có Defender.
 
 ```text
 Subject: False positive: TsuTramon 26.12.2402 installer (<DETECTION>)
@@ -77,7 +77,7 @@ Source:  https://github.com/tsumind-org/tsutramon (tag v26.12.2402, commit 5cd48
 - Start at logon is optional and off by default. The taskbar window is attached to the Explorer taskbar. Third-party plugin DLLs are
   loaded only if the user puts them in the plugins folder.
 - The installer is not Authenticode-signed. Integrity is provided by SHA-256 sums and GitHub build provenance attestations.
-- The release is held as a draft until the detection is resolved, so the file is attached to this report.
+- Download: https://github.com/tsumind-org/tsutramon/releases/tag/v26.12.2402
 
 Security policy: https://github.com/tsumind-org/tsutramon/blob/main/SECURITY.md
 Thank you.
@@ -114,4 +114,4 @@ Kiểm thư soạn sẵn (mục 3.8 phiếu điều phối) ngày 24/11/2026:
   bị gắn cờ. Cả 5 tên đều thuộc loại học máy, phỏng đoán hoặc tên chung, không tên nào chỉ một họ mã độc đã phân tích; đây là dấu hiệu báo nhầm, chưa
   phải bằng chứng. Microsoft Defender có sẵn trên mọi máy Windows nên **phải hết cờ Microsoft mới công bố**, trừ khi chủ dự án chấp nhận.
 - 24/12/2026: `v26.12.2402` về nháp vì bộ cài 4/74; gói `.zip` 0/74, Microsoft không còn gắn cờ. Bốn tên còn lại đều là loại học máy, phỏng đoán
-  hoặc tên chung. Chờ chủ dự án chấp nhận hoặc chờ các hãng gỡ cờ.
+  hoặc tên chung. Chủ dự án **chấp nhận** và cho công bố trong phiên; SHA256SUMS, chứng thực nguồn gốc và chữ ký ECDSA đều ĐẠT.

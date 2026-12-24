@@ -69,9 +69,9 @@ production hiện favicon/og mới, thử thật Windows ĐẠT.
       thật Windows ĐẠT. Còn cho lần phát hành kế: đo proxy + thử ngắt mạng; nhãn "Ngôn ngữ" ở Cài đặt chung bị cắt (lỗi có
       sẵn, VI1 gỡ ô chọn ngôn ngữ).
 - [ ] **Phase TM9 - TsuDEV → TsuMIND phần còn lại**: HD-0007, HD-0009 (tên TrafficMonitor còn sót), HD-0062 (tài nguyên nền
-      tảng), HD-0027 (đường miễn 301 `tsudev.com`), DP-0005 (tuyên bố liên tục khoá ký, hạn 18/12), DP-0006 (winget/Scoop
-      `tsumind`, = B10).
-- [~] **Phase CN1 - Cài đặt + cập nhật một chạm** (mã đã vào `main` qua #175; bộ cài `.exe` + chỉ x64: ADR-0005; #173 đã gộp; còn hết cờ antivirus để công bố v26.12.2401, thử thật Windows): HD-0071 + DP-0003 (cài theo người dùng
+      tảng), DP-0005 (tuyên bố liên tục khoá ký: đã ký, còn phiếu `WEB`).
+      HD-0027, DP-0006 đóng 24/12/2026.
+- [~] **Phase CN1 - Cài đặt + cập nhật một chạm** (mã đã vào `main` qua #175; bộ cài `.exe` + chỉ x64: ADR-0005; #173 đã gộp; v26.12.2402 công bố 24/12/2026; còn thử thật Windows): HD-0071 + DP-0003 (cài theo người dùng
       vào `TsuMIND`, `install_scope`, `silent_update`), HD-0083 (`version_raise` CI), HD9R (huy hiệu bản cũ `update_gate.badge`),
       KN5R (một target x64, ARM64 chạy tay - đổi từ `arm64ec`, ADR repo).
 - [x] **Phase VI1 - Chỉ tiếng Việt** (#175, chờ phát hành) (HD-0018, ADR-0021): gỡ gói ngôn ngữ khác/tài liệu `*_en-us` ở lần phát hành kế.
@@ -106,8 +106,7 @@ production hiện favicon/og mới, thử thật Windows ĐẠT.
       đổi chữ), đọc tên cũ khi tên mới trống, chép refresh token sang đích mới (giữ đích cũ tới TM11), test nâng cấp từ 26.12.0101.
 - [x] **Đo lại bằng chứng `/security/` trên host mới** (01/12/2026): `tramon.tsumind.com` SSL Labs A+ 4/4 địa chỉ,
       Observatory A+ 140 (12/12); `trust.json` trỏ host mới, bỏ `^docs/security/trust.json:` khỏi allowlist.
-- [ ] **B10 gói**: winget ID mới `tsumind.TsuTramon` (manifest đã soạn 17/12/2026, DP-0006; chờ 👤 G8 để nộp PR mới rồi đóng #477193
-      `tsudev.TrafficMonitor`), `packaging/package.json`; Scoop `tsutramon` (phiếu TM1 ở `scoop-bucket`). Updater: kênh vẫn là GitHub Releases
+- [ ] **B10 gói**: winget ID mới `tsumind.TsuTramon` (nộp 24/12/2026: winget-pkgs #516039, chờ Microsoft duyệt; #477193 đã đóng), `packaging/package.json`; Scoop `tsutramon` (phiếu TM1 ở `scoop-bucket`). Updater: kênh vẫn là GitHub Releases
       (`version_signed.xml` ký ECDSA) - không cần kênh `*.tsumind.com`, không cần bản cầu nối.
 - [x] **Email** `security@tsumind.com` ở `SECURITY.md`, `security.txt`, trang `/security/` (24/12/2026; hộp thư nhận từ 06/12/2026 theo `EMAIL.md`).
 - [x] **Skin `tsumind_VongMang`** (01/12/2026, chủ dự án ủy quyền): avatar mới = vòng mạng cũ + dấu cú TsuMIND
@@ -134,7 +133,7 @@ Theo `CERTIFICATION.md` mục 3 (phiếu HH1, HD4R). Điểm Scorecard đo ngày
 | C2 | OpenSSF Scorecard | đạt 8.1; cảnh báo còn lại có lý do | `docs/THREAT_MODEL.md` mục 3 | mỗi lần rà quét | agent |
 | C3 | Chứng thực build + SBOM | đạt từ các bản đã phát hành | `SECURITY.md` | mỗi bản | agent (CI) |
 | C4 | Microsoft Store | đã nộp 26.12.2402 ngày 24/12/2026, chờ duyệt (ADR-0006) | `docs/certification/microsoft-store.md` | xem kết quả từ 27/12/2026 | agent |
-| C5 | winget / Scoop | Scoop đạt; winget `tsumind.TsuTramon` đã soạn, chờ nộp | phiếu DP-0006 | bản kế | 👤 + agent |
+| C5 | winget / Scoop | Scoop đạt; winget `tsumind.TsuTramon` đã nộp (#516039), chờ duyệt | phiếu DP-0006 | bản kế | 👤 + agent |
 | C6 | Ký mã SignPath Foundation | không áp dụng: chương trình đòi giấy phép được OSI công nhận | `SECURITY.md` | - | - |
 | C7 | WDSI (báo nhầm) | theo dõi, chỉ nộp khi bị gắn cờ | `docs/store/antivirus.md` | khi có cờ | agent + 👤 |
 | C9 | Search Console + Bing | website có sitemap, robots, canonical, og | `website/public/robots.txt` | cùng phiên điều phối | phiên điều phối + agent |

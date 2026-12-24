@@ -1,8 +1,8 @@
 # STATE.md - Trạng thái project
 
 > **Phiên kế tiếp:** đọc `docs/PLAN.md`. **26.12.2402 đã nộp Microsoft Store 24/12/2026, chờ duyệt** (`docs/certification/microsoft-store.md`; duyệt xong thì
-> thêm nút Store lên website và gửi phiếu KN đề xuất quy tắc cho `tsumind-standards`). Bộ cài `.exe` v26.12.2402 đã dựng, ký, giữ NHÁP vì 4/74 engine
-> VirusTotal gắn cờ, Microsoft không gắn (`docs/store/antivirus.md`); chủ dự án chấp nhận hoặc hết cờ thì công bố. Bản Latest: 26.12.0101. Repo `tsumind-org/tsutramon`. Deploy website: job `deploy`
+> thêm nút Store lên website và gửi phiếu KN đề xuất quy tắc cho `tsumind-standards`). **Bản Latest: 26.12.2402** (bộ cài `.exe`, công bố 24/12/2026;
+> 4/74 engine VirusTotal còn gắn cờ, chủ dự án chấp nhận). winget #516039 chờ duyệt. Repo `tsumind-org/tsutramon`. Deploy website: job `deploy`
 > của workflow "Website"; từ máy chỉ khẩn cấp `scripts/deploy-website.sh`. Việc khó đảo ngược (phát hành, xoá, đổi khoá) hỏi chủ dự án.
 
 > Agent đọc file này ở đầu mỗi phiên và cập nhật ở cuối mỗi phiên.
@@ -15,8 +15,6 @@
   `update_gate.relaunch.device_check` (`app-integrity.json`, hạn 01/02/2027).
 - 👤 **Báo nhầm bộ cài v26.12.2402** cho Skyhigh, Trapmine, Arctic Wolf, SecureAge: thư soạn sẵn ở `docs/store/antivirus.md` mục 2.1. Sau 3-7 ngày
   agent chạy workflow "Đo lại VirusTotal".
-- Khi công bố: Release nháp → công khai, xem `kenh-phat-hanh` nâng bản kê, chạy tay workflow "Website", PR `scoop-bucket`, rồi nộp winget `tsumind.TsuTramon`.
-  Tới lúc đó V1.87 báo bản mới nhưng liên kết trả 404 (`version_utf8.info` đã ghi 26.12.2402).
 - 👤 **Ký mã bộ cài** (Authenticode): chưa ký nên SmartScreen cảnh báo, Application Control chặn. SignPath và
   Azure không dùng được (ADR-0005); đường miễn phí còn lại là Microsoft Store (ADR-0006), tài khoản đã mở 24/12/2026.
 
@@ -70,6 +68,8 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 24/12/2026 - **Phát hành TsuTramon 26.12.2402** (thẻ ký ở `5cd48f5`, chủ dự án duyệt Environment `release` và chấp nhận 4/74 cờ): bản kê đã nâng, Scoop #79,
+  winget #516039 (đóng #477193), tuyên bố liên tục khoá đã ký. v26.12.2401 để nháp, không công bố.
 - 24/12/2026 - **Một tệp .exe cho người dùng** (#182, chủ dự án uỷ quyền chọn; rà độc lập opus ĐẠT): website chỉ đưa bộ cài khi bản phát hành có bộ cài;
   `.zip` giữ trong Release cho cập nhật trong ứng dụng và Scoop. Thêm workflow "Đo lại VirusTotal".
 - 24/12/2026 - **Bản kê tự nâng** (#173, HD-0083, XD-0090): `Kenh phat hanh` chạy đạt, bản kê có github và scoop 26.12.0101.
