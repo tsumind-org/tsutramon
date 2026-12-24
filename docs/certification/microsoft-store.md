@@ -68,4 +68,5 @@ Notes for certification:
 
 ## 5. Nhật ký
 
-- 24/12/2026: mở tài khoản, giữ tên, tạo submission 1, lưu nháp Pricing và Properties.
+- 24/12/2026: mở tài khoản, giữ tên, tạo submission 1; lưu nháp giá, thuộc tính, ghi chú cho người duyệt. Xếp hạng độ tuổi xong (chủ dự án tự đồng ý
+  điều khoản IARC): IARC 3+, PEGI 3+, ESRB Everyone, USK Everyone, ClassInd và PCBP mọi lứa tuổi.
