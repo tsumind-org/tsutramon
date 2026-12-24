@@ -7,7 +7,7 @@ hệ sinh thái TsuMIND: [tsumind.com/privacy](https://tsumind.com/privacy).
 ## Tóm tắt
 
 * Ứng dụng **không có tài khoản** và **không gửi dữ liệu nào của bạn** lên mạng. Cấu hình và lịch sử lưu lượng chỉ nằm
-  trên máy (`%AppData%\tsutramon` hoặc thư mục chương trình; bản Microsoft Store cài mới dùng thư mục riêng của gói trong
+  trên máy (`%AppData%\TsuMIND\TsuTramon`, tới bản 26.12.2403 là `%AppData%\tsutramon`, hoặc thư mục chương trình; bản Microsoft Store cài mới dùng thư mục riêng của gói trong
   `%LocalAppData%\Packages`, Windows xoá khi bạn gỡ ứng dụng). Không đo đếm (telemetry), không quảng cáo, không mã định
   danh. Nút **Xuất CSV...** (Thống kê lưu lượng) chỉ ghi tệp vào nơi bạn chọn trên máy.
 * TsuTramon đọc địa chỉ IP và địa chỉ MAC của máy chỉ để hiện trong hộp Chi tiết kết nối mạng, không lưu và không gửi đi.

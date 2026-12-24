@@ -33,7 +33,7 @@ body:
   - type: textarea
     attributes:
       label: Nhật ký lỗi (log)
-      description: "Tệp nhật ký nằm trong thư mục cấu hình của TsuTramon (mặc định %AppData%\\tsutramon; bản 26.11.1202 trở về trước: %AppData%\\tsudev-trafficmonitor). Nội dung sẽ được tự động định dạng thành mã."
+      description: "Tệp nhật ký nằm trong thư mục cấu hình của TsuTramon (mặc định %AppData%\\TsuMIND\\TsuTramon; bản 26.12.2403 trở về trước: %AppData%\\tsutramon). Nội dung sẽ được tự động định dạng thành mã."
       render: shell
   - type: textarea
     attributes:

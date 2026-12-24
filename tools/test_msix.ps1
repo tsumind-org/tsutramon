@@ -27,9 +27,10 @@ Add-AppxPackage -Path $thu
 $goi = Get-AppxPackage -Name $m.identityName
 Kiem 'đã cài gói' ($null -ne $goi)
 Kiem 'đúng họ gói do Store cấp' ($goi.PackageFamilyName -eq $m.packageFamilyName)
-$du = "$env:LOCALAPPDATA\Packages\$($goi.PackageFamilyName)\LocalCache\Roaming\tsutramon"
+$du = "$env:LOCALAPPDATA\Packages\$($goi.PackageFamilyName)\LocalState"   # StoreApp::PackageDataDir
 
-$that = "$env:APPDATA\tsutramon"
+$that = "$env:APPDATA\TsuMIND\TsuTramon"
+$cu = "$env:APPDATA\tsutramon"   # chỗ dữ liệu tới 26.12.2403
 Add-Type -Namespace Win -Name Api -MemberDefinition @'
 [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr FindWindow(string lop, string ten);
 [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
@@ -58,15 +59,36 @@ function Mo-Thoat([string]$ten) {
 try {
     # Máy đã dùng bản .exe: bản Store dùng tiếp cấu hình có sẵn
     if (Test-Path "$that\config.ini") { Remove-Item $that -Recurse -Force }
-    New-Item -ItemType Directory $that | Out-Null
+    New-Item -ItemType Directory -Force $that | Out-Null
     Set-Content "$that\config.ini" "[config]`r`nthu_msix = 1" -Encoding Unicode
-    $cu = (Get-Item "$that\config.ini").Length
+    $cu_dai = (Get-Item "$that\config.ini").Length
     Mo-Thoat 'ban-store-co-cau-hinh-cu'
     Get-ChildItem $that, $du -Recurse -ErrorAction SilentlyContinue | ForEach-Object { "  $($_.FullName) $($_.Length)" }
-    Kiem 'dùng tiếp cấu hình của bản .exe' ((Get-Item "$that\config.ini").Length -gt $cu)
+    Kiem 'dùng tiếp cấu hình của bản .exe' ((Get-Item "$that\config.ini").Length -gt $cu_dai)
+
+    # Máy chỉ có dữ liệu ở chỗ cũ: chép vào thư mục riêng của gói, chỗ cũ còn nguyên
+    foreach ($d in $that, $du) { if (Test-Path $d) { Remove-Item $d -Recurse -Force } }
+    New-Item -ItemType Directory -Force $cu | Out-Null
+    Set-Content "$cu\config.ini" "[config]`r`nthu_msix = 1" -Encoding Unicode
+    $goc = (Get-FileHash "$cu\config.ini").Hash
+    Mo-Thoat 'ban-store-cho-cu'
+    Get-ChildItem $cu, $that, $du -Recurse -ErrorAction SilentlyContinue | ForEach-Object { "  $($_.FullName) $($_.Length)" }
+    Kiem 'chép dữ liệu chỗ cũ vào thư mục riêng của gói' ((Test-Path "$du\config.ini") -and (Get-Item "$du\config.ini").Length -gt $cu_dai)
+    Kiem 'chỗ cũ không bị sửa' ((Get-FileHash "$cu\config.ini").Hash -eq $goc)
+
+    # Nâng từ bản Store 26.12.2402: dữ liệu ở chỗ Windows ảo hoá cho %APPDATA%\tsutramon
+    foreach ($d in $that, $du, $cu) { if (Test-Path $d) { Remove-Item $d -Recurse -Force } }
+    $ao = "$env:LOCALAPPDATA\Packages\$($goi.PackageFamilyName)\LocalCache\Roaming\tsutramon"
+    New-Item -ItemType Directory -Force $ao | Out-Null
+    Set-Content "$ao\config.ini" "[config]`r`nthu_msix = 1" -Encoding Unicode
+    'giu' | Set-Content "$ao\ghi-chu.txt"
+    Mo-Thoat 'ban-store-nang-tu-2402'
+    Get-ChildItem $cu, $that, $du, $ao -Recurse -ErrorAction SilentlyContinue | ForEach-Object { "  $($_.FullName) $($_.Length)" }
+    Kiem 'nâng từ bản Store 26.12.2402: dữ liệu sang đủ' ((Test-Path "$du\ghi-chu.txt") -and (Get-Item "$du\config.ini").Length -gt $cu_dai)
+    Remove-Item $ao -Recurse -Force
 
     # Máy mới: dữ liệu chỉ ở thư mục riêng của gói
-    Remove-Item $that -Recurse -Force
+    foreach ($d in $that, $du, $cu) { if (Test-Path $d) { Remove-Item $d -Recurse -Force } }
     Mo-Thoat 'ban-store'
     Get-ChildItem $that, $du -Recurse -ErrorAction SilentlyContinue | ForEach-Object { "  $($_.FullName) $($_.Length)" }
     Kiem 'cấu hình ở thư mục riêng của gói' (Test-Path "$du\config.ini")

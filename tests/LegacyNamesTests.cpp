@@ -47,7 +47,7 @@ static void TestBangTen()
 {
     // Tên hiện tại đúng ADR-0001 mục 3.4.
     CHECK(std::wstring(kCurrent.run_value) == L"TsuTramon");
-    CHECK(std::wstring(kCurrent.appdata_dir) == L"tsutramon");
+    CHECK(std::wstring(kCurrent.appdata_dir) == L"TsuMIND\\TsuTramon");     // INSTALL_LOCATIONS.md mục 2
     CHECK(std::wstring(kCurrent.exe_name) == L"TsuTramon.exe");
     CHECK(std::wstring(kCurrent.product_name) == L"TsuTramon");
     CHECK(std::wstring(kCurrent.task_folder) == L"\\TsuTramon");
@@ -149,20 +149,23 @@ static void TestNguonDiTru()
     // Máy mới, chưa có gì: không chép.
     CHECK(choose({}) == -1);
     // Đã có thư mục mới: không chép, kể cả khi còn thư mục cũ.
-    CHECK(choose({ L"tsutramon" }) == -1);
-    CHECK(choose({ L"tsutramon", L"tsudev-trafficmonitor", L"TrafficMonitor" }) == -1);
+    CHECK(choose({ L"TsuMIND\\TsuTramon" }) == -1);
+    CHECK(choose({ L"TsuMIND\\TsuTramon", L"tsutramon", L"tsudev-trafficmonitor", L"TrafficMonitor" }) == -1);
+    // Nâng từ 26.11.2401 - 26.12.2403, kể cả khi còn thư mục của bản cũ hơn.
+    CHECK(choose({ L"tsutramon" }) == 0);
+    CHECK(choose({ L"tsutramon", L"tsudev-trafficmonitor", L"TrafficMonitor" }) == 0);
     // Nâng từ 1201/1202.
-    CHECK(choose({ L"tsudev-trafficmonitor" }) == 0);
+    CHECK(choose({ L"tsudev-trafficmonitor" }) == 1);
     // Nâng thẳng từ bản trước 1201.
-    CHECK(choose({ L"TrafficMonitor" }) == 1);
+    CHECK(choose({ L"TrafficMonitor" }) == 2);
     // Cả hai thế hệ cũ: lấy bản mới nhất (1202 đã chép từ TrafficMonitor và có lịch sử mới hơn).
-    CHECK(choose({ L"tsudev-trafficmonitor", L"TrafficMonitor" }) == 0);
+    CHECK(choose({ L"tsudev-trafficmonitor", L"TrafficMonitor" }) == 1);
     // Hàm hỏi đúng thứ tự: thư mục mới trước, dừng ở thế hệ cũ đầu tiên có cấu hình.
     std::vector<std::wstring> asked;
     int r = ChooseAppDataMigrationSource([&](const std::wstring& d) { asked.push_back(d); return d == L"tsudev-trafficmonitor"; });
-    CHECK(r == 0);
-    CHECK(asked.size() == 2);
-    CHECK(asked.size() == 2 && asked[0] == L"tsutramon" && asked[1] == L"tsudev-trafficmonitor");
+    CHECK(r == 1);
+    CHECK(asked.size() == 3);
+    CHECK(asked.size() == 3 && asked[0] == L"TsuMIND\\TsuTramon" && asked[1] == L"tsutramon" && asked[2] == L"tsudev-trafficmonitor");
 }
 
 // TM7: skin "tsudev_*" -> "tsumind_*"; SK1: mọi skin đi kèm -> "<NN>_<TênMôTả>_<Sang|Toi>"; tên khác (skin người dùng)

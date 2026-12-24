@@ -118,7 +118,7 @@ public:
     //Lấy đường dẫn thư mục tạm
     static wstring GetTemplateDir();
 
-    //Lấy thư mục Appdata/Local/tsutramon, tự động tạo nếu chưa tồn tại
+    //Thư mục dữ liệu trong %AppData% (hoặc của gói Microsoft Store), có dấu \ ở cuối; lần đầu thì chép từ chỗ cũ (AppDataMigration.h)
     static wstring GetAppDataConfigDir();
 
     //Vẽ văn bản tại vị trí chỉ định

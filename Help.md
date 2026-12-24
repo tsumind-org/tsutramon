@@ -61,7 +61,7 @@ Khi chuyển giữa hai cơ chế, chương trình sẽ tự xóa mục tự kh�
 Nghĩa là chương trình không có quyền ghi vào thư mục của nó. Cách xử lý:
 
 1. Di chuyển chương trình sang thư mục có quyền ghi (ví dụ `D:\Tools\TsuTramon`), **không** đặt trong `C:\Program Files` nếu không chạy với quyền Quản trị viên; hoặc
-2. Vào **Cài đặt Chung** → **Nơi lưu tệp cấu hình** → chọn **Lưu trong ổ C (Thư mục Appdata)**. Cấu hình sẽ được lưu tại `C:\Users\<tên người dùng>\AppData\Roaming\TsuTramon`.
+2. Vào **Cài đặt Chung** → **Nơi lưu tệp cấu hình** → chọn **Lưu trong ổ C (Thư mục Appdata)**. Cấu hình sẽ được lưu tại `C:\Users\<tên người dùng>\AppData\Roaming\TsuMIND\TsuTramon` (bản 26.12.2403 trở về trước: `AppData\Roaming\tsutramon`).
 
 Nếu vẫn báo lỗi, tạo (hoặc sửa) tệp `global_cfg.ini` cạnh `TsuTramon.exe` với nội dung:
 
@@ -70,7 +70,7 @@ Nếu vẫn báo lỗi, tạo (hoặc sửa) tệp `global_cfg.ini` cạnh `TsuT
 portable_mode = false
 ```
 
-Nếu không tạo được tệp tại chỗ, hãy tạo ở Desktop rồi chép vào thư mục chương trình. Trường hợp cuối cùng, xóa tệp `C:\Users\<tên người dùng>\AppData\Roaming\tsutramon\config.ini` (tệp sẽ được tạo lại).
+Nếu không tạo được tệp tại chỗ, hãy tạo ở Desktop rồi chép vào thư mục chương trình. Trường hợp cuối cùng, xóa tệp `C:\Users\<tên người dùng>\AppData\Roaming\TsuMIND\TsuTramon\config.ini` (bản 26.12.2403 trở về trước: `AppData\Roaming\tsutramon\config.ini`); tệp sẽ được tạo lại, lịch sử lưu lượng giữ nguyên.
 
 Khi thư mục chương trình không ghi được, chương trình tự động lưu cấu hình vào AppData và tùy chọn **Lưu ngay trong thư mục phần mềm** sẽ bị vô hiệu hóa.
 

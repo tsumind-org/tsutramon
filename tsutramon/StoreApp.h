@@ -39,6 +39,8 @@ namespace StoreApp
     bool IsStartupEnabled();
     //Trả về false khi không đổi được: người dùng đã tắt trong Cài đặt hoặc Task Manager, chính sách của máy, hay lỗi của Windows
     bool SetStartup(bool enable);
+    //Thư mục dữ liệu riêng của gói (LocalState), Windows xoá khi gỡ ứng dụng; rỗng nếu không phải bản Store
+    std::wstring PackageDataDir();
     //Windows chuyển dữ liệu ghi vào %APPDATA% sang thư mục riêng của gói; trả về chỗ thật để mở bằng Explorer
     std::wstring RealDataDir(const std::wstring& config_dir);
 }

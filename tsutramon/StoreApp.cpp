@@ -54,6 +54,16 @@ bool StoreApp::SetStartup(bool enable)
     });
 }
 
+std::wstring StoreApp::PackageDataDir()
+{
+    std::wstring result;
+    PWSTR local = nullptr;
+    if (IsPackaged() && SUCCEEDED(SHGetKnownFolderPath(FOLDERID_LocalAppData, 0, nullptr, &local)))
+        result = std::wstring(local) + L"\\Packages\\" + PackageFamily() + L"\\LocalState";
+    CoTaskMemFree(local);
+    return result;
+}
+
 std::wstring StoreApp::RealDataDir(const std::wstring& config_dir)
 {
     PWSTR roaming = nullptr;

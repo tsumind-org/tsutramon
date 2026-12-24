@@ -1,4 +1,8 @@
 ﻿#include "stdafx.h"
+#include "AppDataMigration.h"
+#include "LegacyAccountCleanup.h"
+#include "IniHelper.h"
+#include "StoreApp.h"
 #include "Common.h"
 #include "ExternalLink.h"
 #pragma comment(lib, "comctl32.lib")     //TaskDialogIndirect
@@ -710,21 +714,33 @@ wstring CCommon::GetAppDataConfigDir()
     wstring app_data_path{ pszAppDataPath };        //Lấy đường dẫn C:/User/<tên người dùng>/AppData/Roaming
     CreateDirectory(app_data_path.c_str(), NULL);       //Nếu Roaming chưa tồn tại thì tạo mới
     const wstring roaming{ app_data_path + L"\\" };
-    app_data_path = roaming + LegacyNames::kCurrent.appdata_dir + L"\\";
-    CreateDirectory(app_data_path.c_str(), NULL);       //Nếu C:/User/<tên người dùng>/AppData/Roaming/tsutramon chưa tồn tại thì tạo mới
 
-    //Lần đầu chạy sau khi đổi tên: chép cấu hình, lịch sử lưu lượng, cấu hình plugin từ thư mục của thế hệ tên cũ gần nhất
-    //(LegacyNames::ChooseAppDataMigrationSource, có test). Giữ nguyên thư mục cũ để quay lại bản cũ vẫn dùng được;
-    //không ghi đè tệp đã có ở thư mục mới.
-    int source = LegacyNames::ChooseAppDataMigrationSource([&](const wstring& dir) {
-        return FileExist((roaming + dir + L"\\config.ini").c_str());
-    });
-    if (source >= 0)
+    //Lần đầu chạy sau khi đổi chỗ: chép cấu hình, lịch sử lưu lượng, cấu hình plugin từ thư mục cũ gần nhất (AppDataMigration.h, có test).
+    //Bản khác đang chạy thì chưa chép: nó còn ghi vào chỗ cũ. Cập nhật một chạm chờ bản cũ thoát rồi mới tới đây.
+    auto is_running = [](const wchar_t* mutex_name)
     {
-        std::error_code ec;
-        std::filesystem::copy(roaming + LegacyNames::kLegacyGenerations[source].appdata_dir + L"\\", app_data_path,
-            std::filesystem::copy_options::recursive | std::filesystem::copy_options::skip_existing, ec);
+        HANDLE mutex = ::OpenMutexW(SYNCHRONIZE, FALSE, mutex_name);
+        if (mutex == NULL)
+            return GetLastError() == ERROR_ACCESS_DENIED;     //có, nhưng của bản chạy quyền cao hơn
+        ::CloseHandle(mutex);
+        return true;
+    };
+    bool other_instance = is_running(LegacyNames::kCurrent.mutex_release);
+    for (const auto& gen : LegacyNames::kLegacyGenerations)
+        other_instance = other_instance || is_running(gen.mutex_release);
+    if (!other_instance)
+    {
+        //Chỗ cũ được giữ lại: không để sót phiên đăng nhập của bản <= 26.12.0101
+        const wstring old_dir{ roaming + LegacyNames::kLegacyAppDataDirs[0] + L"\\" };
+        LegacyAccountCleanup::RemoveData(old_dir);
+        if (FileExist((old_dir + L"config.ini").c_str()))
+        {
+            CIniHelper old_config{ old_dir + L"config.ini" };
+            if (old_config.RemoveSection(LegacyAccountCleanup::kIniSection))
+                old_config.Save();
+        }
     }
+    app_data_path = AppDataMigration::Resolve(roaming, other_instance, StoreApp::PackageDataDir()).wstring() + L"\\";
 
     return app_data_path;
 }
