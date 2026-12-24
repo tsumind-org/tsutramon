@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Mẫu manifest gói MSIX nộp Microsoft Store (ADR-0006). tools/make_msix.ps1 thay các ô @@...@@ bằng khoá "msix" của packaging/package.json
+<!-- Mẫu manifest gói MSIX nộp Microsoft Store (ADR-0006). tools/make_msix.ps1 thay các ô giữ chỗ bằng khoá "msix" của packaging/package.json
      và số phiên bản; tệp sinh ra không sửa tay. Identity do Partner Center cấp: đổi là Store từ chối gói.
      Ứng dụng Win32 nên cần runFullTrust; chạy quyền người dùng, không xin quyền quản trị. -->
 <Package

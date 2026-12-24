@@ -29,7 +29,7 @@ foreach ($k in $gia.Keys) {
     if (-not $gia[$k]) { throw "Thiếu giá trị $k" }
     $xml = $xml.Replace("@@$k@@", [Security.SecurityElement]::Escape($gia[$k]))
 }
-if ($xml.Contains('@@')) { throw 'Manifest còn ô chưa thay' }
+if ($xml -cmatch '@@[A-Z]+@@') { throw 'Manifest còn ô chưa thay' }
 [IO.File]::WriteAllText("$stage\AppxManifest.xml", $xml, [Text.UTF8Encoding]::new($false))
 
 # Chỉ mục tài nguyên: để Windows chọn đúng cỡ biểu tượng. Bỏ mục <packaging>: mọi biểu tượng nằm trong một gói, không tách gói con.
