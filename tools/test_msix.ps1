@@ -76,6 +76,17 @@ try {
     Kiem 'chép dữ liệu chỗ cũ vào thư mục riêng của gói' ((Test-Path "$du\config.ini") -and (Get-Item "$du\config.ini").Length -gt $cu_dai)
     Kiem 'chỗ cũ không bị sửa' ((Get-FileHash "$cu\config.ini").Hash -eq $goc)
 
+    # Nâng từ bản Store 26.12.2402: dữ liệu ở chỗ Windows ảo hoá cho %APPDATA%\tsutramon
+    foreach ($d in $that, $du, $cu) { if (Test-Path $d) { Remove-Item $d -Recurse -Force } }
+    $ao = "$env:LOCALAPPDATA\Packages\$($goi.PackageFamilyName)\LocalCache\Roaming\tsutramon"
+    New-Item -ItemType Directory -Force $ao | Out-Null
+    Set-Content "$ao\config.ini" "[config]`r`nthu_msix = 1" -Encoding Unicode
+    'giu' | Set-Content "$ao\ghi-chu.txt"
+    Mo-Thoat 'ban-store-nang-tu-2402'
+    Get-ChildItem $cu, $that, $du, $ao -Recurse -ErrorAction SilentlyContinue | ForEach-Object { "  $($_.FullName) $($_.Length)" }
+    Kiem 'nâng từ bản Store 26.12.2402: dữ liệu sang đủ' ((Test-Path "$du\ghi-chu.txt") -and (Get-Item "$du\config.ini").Length -gt $cu_dai)
+    Remove-Item $ao -Recurse -Force
+
     # Máy mới: dữ liệu chỉ ở thư mục riêng của gói
     foreach ($d in $that, $du, $cu) { if (Test-Path $d) { Remove-Item $d -Recurse -Force } }
     Mo-Thoat 'ban-store'

@@ -4,7 +4,7 @@
 //
 // Tệp dấu ở chỗ mới được ghi SAU CÙNG. Lỗi giữa chừng thì chưa có dấu: phiên này dùng tiếp chỗ cũ, lần mở sau chép lại. Có dấu rồi thì
 // không bao giờ chép nữa, kể cả khi người dùng xoá config.ini để đặt lại cấu hình: chép lại sẽ đè lịch sử cũ lên lịch sử mới.
-// Chỗ cũ không bị ghi, quay về bản cũ vẫn dùng được.
+// Việc chép không ghi vào chỗ cũ, quay về bản cũ vẫn dùng được.
 
 #include "LegacyNames.h"
 #include <filesystem>
@@ -15,6 +15,7 @@ namespace AppDataMigration
 {
     namespace fs = std::filesystem;
     inline constexpr const wchar_t* kConfigFile = L"config.ini";
+    inline constexpr const wchar_t* kHistoryFile = L"history_traffic.dat";
     inline constexpr const wchar_t* kPendingConfigFile = L"config.ini.dang-chep";
     inline constexpr const wchar_t* kDoneMarker = L".da-chuyen";
 
@@ -91,7 +92,8 @@ namespace AppDataMigration
             WriteMarker(target);
             return target;
         }
-        if (IsFile(shared / kConfigFile))
+        //Chỉ có dấu thì chưa đủ: bản di động cũng đặt dấu ở đây mà không để dữ liệu. Có dấu và lịch sử: người dùng vừa xoá config.ini.
+        if (IsFile(shared / kConfigFile) || (IsFile(shared / kDoneMarker) && IsFile(shared / kHistoryFile)))
             return shared;
         const int index = LegacyNames::ChooseAppDataMigrationSource([&](const std::wstring& dir) { return IsFile(roaming / dir / kConfigFile); });
         if (index >= 0)

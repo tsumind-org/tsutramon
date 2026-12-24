@@ -94,6 +94,23 @@ int main()
         CHECK(Resolve(r, false, goi) == r / moi);
         CHECK(!fs::exists(goi));
     }
+    {   // Bản Store dùng chung, người dùng xoá config.ini: vẫn dùng chung, không lấy lại lịch sử ở chỗ cũ
+        const fs::path r = MoiRoaming(), goi = r / "goi";
+        Ghi(r / L"tsutramon" / "config.ini", "cu");
+        Ghi(r / L"tsutramon" / "history_traffic.dat", "lich su cu");
+        CHECK(Resolve(r, false) == r / moi);
+        Ghi(r / moi / "history_traffic.dat", "lich su moi");
+        CHECK(Resolve(r, false, goi) == r / moi);
+        fs::remove(r / moi / "config.ini");
+        CHECK(Resolve(r, false, goi) == r / moi);
+        CHECK(Doc(r / moi / "history_traffic.dat") == "lich su moi" && !fs::exists(goi));
+    }
+    {   // Chỗ chung chỉ có dấu do bản di động đặt: bản Store vẫn chép từ chỗ cũ
+        const fs::path r = MoiRoaming(), goi = r / "goi";
+        CHECK(Resolve(r, false) == r / moi);
+        Ghi(r / L"tsutramon" / "config.ini", "cu");
+        CHECK(Resolve(r, false, goi) == goi && Doc(goi / "config.ini") == "cu");
+    }
     {   // Bản khác đang chạy: dùng chỗ cũ, chưa tạo gì ở chỗ mới
         const fs::path r = MoiRoaming(), cu = r / L"tsutramon";
         Ghi(cu / "config.ini", "c");

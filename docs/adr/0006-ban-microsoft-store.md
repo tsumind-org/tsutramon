@@ -27,6 +27,8 @@ mất phí, và là đường ký miễn phí duy nhất dự án dùng được
 - Máy đã có `%APPDATA%\TsuMIND\TsuTramon` của bản `.exe` thì bản Store dùng tiếp cấu hình đó; tệp này không mất khi gỡ bản Store. Chỉ có
   `%APPDATA%\tsutramon` (tới 26.12.2403) thì bản Store chép vào thư mục riêng của gói (`LocalState`), chỗ cũ còn nguyên. Ghi thẳng vào `LocalState`,
   không trông vào ảo hoá `%APPDATA%`: máy đã có `%APPDATA%\TsuMIND` của ứng dụng khác thì Windows ghi ra ngoài gói (thử trên CI 24/12/2026).
+- Đang dùng bản Store 26.12.2402 mà cài thêm bản `.exe` có cấu hình ở chỗ mới: bản Store kế tiếp dùng chung chỗ của bản `.exe`; dữ liệu riêng
+  trước đó còn trong gói, không hiện nữa. Chấp nhận vì tổ hợp hiếm và không mất tệp.
 - Thư mục cài chỉ đọc nên bản Store không thêm được plugin hay giao diện tự làm. Ai cần thì dùng bộ cài `.exe`.
 - Không chạy song song với bản `.exe` (cùng mutex).
 - Microsoft duyệt mỗi bản, thường 1-3 ngày làm việc; bản Store có thể ra sau GitHub.
