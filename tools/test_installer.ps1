@@ -89,9 +89,16 @@ New-Item -ItemType Directory -Force "$app\skins\99_BanSau", "$app\skins\cua-toi"
 '<skin/>' | Set-Content "$app\skins\cua-toi\skin.xml"
 Kiem 'gói có danh sách tệp' (Test-Path "$app\danh-sach-tep.txt")
 Add-Content "$app\danh-sach-tep.txt" "skins\99_BanSau\skin.xml"
+#    Thư mục người dùng tự trỏ sang chỗ khác: tệp ở đích phải còn
+$dich = Join-Path $env:RUNNER_TEMP 'dich-lien-ket'
+New-Item -ItemType Directory -Force $dich | Out-Null
+'<skin/>' | Set-Content "$dich\skin.xml"
+New-Item -ItemType Junction -Path "$app\skins\98_LienKet" -Target $dich | Out-Null
+Add-Content "$app\danh-sach-tep.txt" "skins\98_LienKet\skin.xml"
 $go = (Get-ItemProperty $goKey).UninstallString.Trim('"')
 Kiem 'gỡ: mã thoát 0' ((Chay $go $im) -eq 0)
 for ($i = 0; $i -lt 50 -and (Test-Path $go); $i++) { Start-Sleep -Milliseconds 200 }    # trình gỡ tự xoá mình sau khi thoát
+Kiem 'không xoá xuyên liên kết' (Test-Path "$dich\skin.xml")
 $con = @(Get-ChildItem $app -Recurse -Force -File | ForEach-Object FullName)
 $con
 Kiem 'chỉ còn giao diện người dùng tự chép' ($con.Count -eq 1 -and $con[0] -eq "$app\skins\cua-toi\skin.xml")

@@ -3,11 +3,11 @@
 Thay đổi của từng bản phát hành Tsu Tramon do tsudev thực hiện, mới nhất trên cùng. Tóm tắt mỗi bản một dòng: [CHANGELOG.md](../CHANGELOG.md).
 Bản 26.11.1201-1202 mang tên **tsudev-trafficmonitor**, các bản trước đó mang tên **TrafficMonitor-VN**; nội dung của chúng bên dưới giữ nguyên như lúc phát hành.
 
-## Chưa phát hành
+## 26.12.2401 (24/12/2026)
 
 ### Bộ cài .exe
 * Có bộ cài cho Windows 64-bit: chạy tệp `-setup.exe`, mở TsuTramon từ Start Menu, gỡ trong Cài đặt của Windows. Không cần quyền Quản trị viên. Gói `.zip` di động vẫn có.
-* Đang dùng bản di động mà chuyển sang bộ cài: thoát TsuTramon, chép `config.ini` và `history_traffic.dat` (nếu nằm cạnh `TsuTramon.exe` cũ) vào `%APPDATA%\tsutramon` trước khi mở bản mới.
+* Đang dùng bản di động mà chuyển sang bộ cài: thoát TsuTramon, chép `config.ini` và `history_traffic.dat` (nếu nằm cạnh `TsuTramon.exe` cũ) vào `%APPDATA%\tsutramon`; chép giao diện tự thêm trong `skins` và thư mục `plugins` vào `%LOCALAPPDATA%\Programs\TsuMIND\TsuTramon`, rồi mở bản mới.
 * Bộ cài và gói `.zip` kèm sẵn tệp chạy của Visual C++, không còn lỗi thiếu `MSVC*.dll` hay `mfc*.dll` trên máy mới.
 * Chỉ còn bản 64-bit. Máy Windows 11 trên ARM dùng bản này; Windows 32-bit dừng ở bản 26.12.0101. Plugin 32-bit cần đổi sang bản 64-bit.
 
@@ -26,7 +26,7 @@ Bản 26.11.1201-1202 mang tên **tsudev-trafficmonitor**, các bản trước �
 * Gỡ tra cứu địa chỉ IP công cộng trong hộp thoại Chi tiết kết nối mạng.
 * Mọi liên kết mở trang web đều hiện địa chỉ và hỏi xác nhận trước.
 * Ô Chế độ ngoại tuyến hoàn toàn chuyển sang Cài đặt Chung.
-* Ứng dụng không còn lời mời đóng góp tiền. Trợ giúp, Nhật ký thay đổi, Liên hệ và Tải về đều mở trên tramon.tsumind.com, ở mọi ngôn ngữ giao diện.
+* Ứng dụng không còn lời mời đóng góp tiền. Trợ giúp, Nhật ký thay đổi, Liên hệ và Tải về đều mở trên tramon.tsumind.com.
 
 ### Chỉ còn tiếng Việt
 * Giao diện luôn là tiếng Việt; ô chọn Ngôn ngữ trong Cài đặt Chung đã bỏ. Nếu trước đây bạn chọn ngôn ngữ khác, ứng dụng tự chuyển về tiếng Việt.
@@ -36,7 +36,7 @@ Bản 26.11.1201-1202 mang tên **tsudev-trafficmonitor**, các bản trước �
 * Cài đặt Chung hiện phần trăm còn trống và tình trạng ổ đĩa. TsuTramon chỉ đọc, không cần quyền quản trị và không đụng vào tệp nào trên ổ.
 
 ### Logo mới và skin gọn gàng
-* Logo TsuTramon mới: chú cú trong ô vuông bo góc xanh lam, nền trong suốt - dùng cho icon chương trình, icon khay hệ thống, ảnh hộp Giới thiệu, skin Logo, skin Đồ thị và website (favicon, icon cài lên màn hình chính, ảnh chia sẻ). Icon khay vẫn đạt độ tương phản tối thiểu 3:1 trên thanh tác vụ sáng và tối.
+* Logo TsuTramon mới: chú cú viền trắng, nền trong suốt (icon chương trình đặt trên ô xanh lam) - dùng cho icon chương trình, icon khay hệ thống, ảnh hộp Giới thiệu, skin Logo, skin Đồ thị và website (favicon, icon cài lên màn hình chính, ảnh chia sẻ). Icon khay vẫn đạt độ tương phản tối thiểu 3:1 trên thanh tác vụ sáng và tối.
 * Thư mục skin đi kèm đổi sang tên thống nhất `<số thứ tự>_<tên mô tả>_<Sang|Toi>` (ví dụ `01_CuTsuMIND_Sang`, `05_DoThi_Toi`, `09_HoDem_Toi`), sắp đúng thứ tự trong danh sách. Skin đang dùng tự chuyển sang tên mới và giữ nguyên tuỳ chỉnh màu; thư mục skin tên cũ còn sót do giải nén đè bản cũ được tự dọn khi khởi động (chỉ khi thư mục không chứa tệp bạn tự thêm).
 
 ## 26.12.0101 (01/12/2026)
