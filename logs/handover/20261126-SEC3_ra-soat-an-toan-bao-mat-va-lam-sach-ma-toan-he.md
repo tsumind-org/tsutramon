@@ -111,7 +111,7 @@ gh api repos/$R --jq '.security_and_analysis'   # secret scanning + push protect
 
 | Repo | Ngày | Cảnh báo trước → sau | PR | Ghi chú |
 | --- | --- | --- | --- | --- |
-| tsutramon | 24/12/2026 | 5 → 5 | #146, #175 và các PR rà quét | 0 bí mật lộ, 0 Dependabot, 0 lỗ hổng npm; PR và nhánh sạch; secret scanning + push protection bật. 5 cảnh báo còn mở là điểm cấu trúc Scorecard và #13, lý do từng mục ở `docs/THREAT_MODEL.md` mục 3 |
+| tsutramon | 24/12/2026 | 5 → 5 | #146, #175 và các PR rà quét | 0 bí mật lộ, 0 Dependabot, 0 lỗ hổng npm; không PR tồn; còn 20 nhánh cũ trên GitHub (16 của PR đã đóng, 1 của bot, 3 nhánh cất `cuu/*`, `luu/*`), đã so từng dòng: không còn mã nào cần mà `main` thiếu, chờ chủ dự án đồng ý xoá; secret scanning + push protection bật. 5 cảnh báo còn mở là điểm cấu trúc Scorecard và #13, lý do từng mục ở `docs/THREAT_MODEL.md` mục 3 |
 
 ## 5. Prompt chuẩn cho phiên của từng repo
 

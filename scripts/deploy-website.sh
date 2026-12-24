@@ -61,6 +61,7 @@ echo "KIỂM ĐẠT: dự án $PROJECT, tên miền: ${DOMAINS[*]}; dự án m�
 
 npm run build
 npx wrangler pages deploy dist --project-name "$PROJECT" --branch main --commit-dirty=true
-# Dự án đang phục vụ người dùng xong trước; dự án mới lỗi thì job đỏ nhưng website không bị ảnh hưởng.
+# Dự án đang phục vụ người dùng xong trước; dự án mới lỗi thì job đỏ nhưng website không bị ảnh hưởng. Tên miền đã chuyển hết thì bỏ dòng
+# deploy dự án cũ ở trên TRƯỚC khi đưa _redirects lên đó (HD-0062 mục 4).
 [[ -n "$row_moi" ]] || npx wrangler pages project create "$PROJECT_MOI" --production-branch main
 npx wrangler pages deploy dist --project-name "$PROJECT_MOI" --branch main --commit-dirty=true
