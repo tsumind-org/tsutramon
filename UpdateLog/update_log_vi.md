@@ -3,7 +3,14 @@
 Thay đổi của từng bản phát hành Tsu Tramon do tsudev thực hiện, mới nhất trên cùng. Tóm tắt mỗi bản một dòng: [CHANGELOG.md](../CHANGELOG.md).
 Bản 26.11.1201-1202 mang tên **tsudev-trafficmonitor**, các bản trước đó mang tên **TrafficMonitor-VN**; nội dung của chúng bên dưới giữ nguyên như lúc phát hành.
 
-## 26.12.2401 (24/12/2026)
+## 26.12.2402 (24/12/2026)
+
+Gồm mọi thay đổi của 26.12.2401 (đã dựng nhưng không công bố).
+
+### Bản Microsoft Store
+* TsuTramon có thêm bản cho Microsoft Store: Store lo việc cài và cập nhật, ứng dụng chỉ nhắc khi có bản mới.
+* Khởi động cùng Windows trong bản này bật ở Cài đặt Chung hoặc mục Startup apps của Windows.
+* Bản Store không thêm được plugin và giao diện tự làm; gỡ ứng dụng thì cấu hình và lịch sử cũng bị xoá. Bộ cài `.exe` không có hai giới hạn này.
 
 ### Bộ cài .exe
 * Có bộ cài cho Windows 64-bit: chạy tệp `-setup.exe`, mở TsuTramon từ Start Menu, gỡ trong Cài đặt của Windows. Không cần quyền Quản trị viên. Gói `.zip` di động vẫn có.

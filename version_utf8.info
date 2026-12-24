@@ -1,15 +1,15 @@
 ﻿<root>
-	<version>26.12.2401</version>
+	<version>26.12.2402</version>
 	<GitHub>
-		<link>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.2401/tsutramon_26.12.2401_windows-x64.zip</link>
-		<link_x64>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.2401/tsutramon_26.12.2401_windows-x64.zip</link_x64>
-		<link_arm64ec>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.2401/tsutramon_26.12.2401_windows-x64.zip</link_arm64ec>
-		<link_without_temperature>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.2401/tsutramon_26.12.2401_windows-x64.zip</link_without_temperature>
-		<link_without_temperature_x64>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.2401/tsutramon_26.12.2401_windows-x64.zip</link_without_temperature_x64>
-		<link_without_temperature_arm64ec>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.2401/tsutramon_26.12.2401_windows-x64.zip</link_without_temperature_arm64ec>
+		<link>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.2402/tsutramon_26.12.2402_windows-x64.zip</link>
+		<link_x64>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.2402/tsutramon_26.12.2402_windows-x64.zip</link_x64>
+		<link_arm64ec>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.2402/tsutramon_26.12.2402_windows-x64.zip</link_arm64ec>
+		<link_without_temperature>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.2402/tsutramon_26.12.2402_windows-x64.zip</link_without_temperature>
+		<link_without_temperature_x64>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.2402/tsutramon_26.12.2402_windows-x64.zip</link_without_temperature_x64>
+		<link_without_temperature_arm64ec>https://github.com/tsudev-tsudev/tsudev-trafficmonitor/releases/download/v26.12.2402/tsutramon_26.12.2402_windows-x64.zip</link_without_temperature_arm64ec>
 	</GitHub>
 	<update_contents>
-		<contents_vi>Bản 26.12.2401: có bộ cài .exe (tải ở tramon.tsumind.com). Từ bản này, các lần cập nhật sau chỉ cần một chạm: tự tải, kiểm chữ ký, thay tệp và mở lại; riêng lần này vẫn giải nén tay. Cảnh báo ổ đĩa sắp đầy hoặc có lỗi. Gỡ đăng nhập tài khoản, mọi tính năng miễn phí. Giao diện chỉ còn tiếng Việt. Chỉ còn bản 64-bit: Windows 32-bit dừng ở 26.12.0101, máy ARM chạy Windows 11 dùng bản này.</contents_vi>
-		<contents_en>Release 26.12.2401: an .exe installer (at tramon.tsumind.com). From this release on, updates take one click: download, signature check, file replacement and restart; this time you still unzip by hand. Warnings for low or failing disks. Account sign-in removed; every feature is free. Vietnamese interface only. 64-bit only: 32-bit Windows stays on 26.12.0101; Windows 11 on ARM runs this build.</contents_en>
+		<contents_vi>Bản 26.12.2402: có bộ cài .exe (tải ở tramon.tsumind.com). Từ bản này, các lần cập nhật sau chỉ cần một chạm: tự tải, kiểm chữ ký, thay tệp và mở lại; riêng lần này vẫn giải nén tay. Cảnh báo ổ đĩa sắp đầy hoặc có lỗi. Gỡ đăng nhập tài khoản, mọi tính năng miễn phí. Giao diện chỉ còn tiếng Việt. Chỉ còn bản 64-bit: Windows 32-bit dừng ở 26.12.0101, máy ARM chạy Windows 11 dùng bản này.</contents_vi>
+		<contents_en>Release 26.12.2402: an .exe installer (at tramon.tsumind.com). From this release on, updates take one click: download, signature check, file replacement and restart; this time you still unzip by hand. Warnings for low or failing disks. Account sign-in removed; every feature is free. Vietnamese interface only. 64-bit only: 32-bit Windows stays on 26.12.0101; Windows 11 on ARM runs this build.</contents_en>
 	</update_contents>
 </root>

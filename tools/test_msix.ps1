@@ -47,7 +47,7 @@ try {
 [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint msg, IntPtr w, IntPtr l);
 '@
     $lop = [regex]::Match((Get-Content -Raw -Encoding UTF8 tsutramon\stdafx.h), '#define APP_CLASS_NAME _T\("([^"]+)"\)').Groups[1].Value
-    $h = [Win.Api]::FindWindow($lop, $null)
+    $h = [Win.Api]::FindWindow($lop, [NullString]::Value)
     Kiem 'tìm thấy cửa sổ chính' ($h -ne [IntPtr]::Zero)
     [void][Win.Api]::PostMessage($h, 0x111, [IntPtr]0xE141, [IntPtr]::Zero)
     Kiem 'app tự thoát' ($p[0].WaitForExit(10000))

@@ -1,6 +1,7 @@
 # STATE.md - Trạng thái project
 
-> **Phiên kế tiếp:** đọc `docs/PLAN.md`. **v26.12.2401 đã dựng và ký, đang giữ NHÁP** vì bộ cài bị 5/74 engine VirusTotal gắn cờ, có Microsoft
+> **Phiên kế tiếp:** đọc `docs/PLAN.md`. **Đang nộp Microsoft Store** (26.12.2402, `docs/certification/microsoft-store.md`; chủ dự án
+> xác nhận rồi mới gửi). v26.12.2401 giữ NHÁP vì bộ cài bị 5/74 engine VirusTotal gắn cờ, có Microsoft
 > Defender (`docs/store/antivirus.md`). Kế: nộp báo nhầm, đo lại, hết cờ thì công bố. Bản Latest: 26.12.0101. Repo `tsumind-org/tsutramon`. Deploy website: job `deploy`
 > của workflow "Website"; từ máy chỉ khẩn cấp `scripts/deploy-website.sh`. Việc khó đảo ngược (phát hành, xoá, đổi khoá) hỏi chủ dự án.
 
@@ -15,9 +16,9 @@
 - 👤 **Nộp báo nhầm bộ cài v26.12.2401** cho Microsoft (trước hết), Skyhigh, Trapmine, Arctic Wolf, SecureAge: thư soạn sẵn ở `docs/store/antivirus.md`
   mục 2.1, hạn nội bộ 26/12/2026. Sau 3-7 ngày agent chạy workflow "Đo lại VirusTotal".
 - Khi công bố: Release nháp → công khai, xem `kenh-phat-hanh` nâng bản kê, chạy tay workflow "Website", PR `scoop-bucket`, rồi nộp winget `tsumind.TsuTramon`.
-  Tới lúc đó V1.87 báo bản mới nhưng liên kết trả 404 (`version_utf8.info` đã ghi 26.12.2401).
+  Tới lúc đó V1.87 báo bản mới nhưng liên kết trả 404 (`version_utf8.info` đã ghi 26.12.2402; công bố bản `.exe` thì dựng thẻ v26.12.2402).
 - 👤 **Ký mã bộ cài** (Authenticode): chưa ký nên SmartScreen cảnh báo, Application Control chặn. SignPath và
-  Azure không dùng được (ADR-0005); đường miễn phí còn lại là Microsoft Store, cần chủ dự án mở tài khoản Partner Center cá nhân.
+  Azure không dùng được (ADR-0005); đường miễn phí còn lại là Microsoft Store (ADR-0006), tài khoản đã mở 24/12/2026.
 
 ## Hàng đợi task (làm từ trên xuống)
 
