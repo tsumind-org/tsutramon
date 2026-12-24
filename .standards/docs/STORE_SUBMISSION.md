@@ -59,7 +59,7 @@ package name không khớp chứng chỉ, URL chính sách quyền riêng tư kh
 | Mô tả ngắn vi / en | ≤ 80 ký tự, không từ ngữ quảng cáo ("số 1", "tốt nhất") | |
 | Android `applicationId` | `com.tsumind.<ma>` - chữ thường, không gạch nối; **không bao giờ đổi** sau lần nộp đầu (mã đã nộp `com.tsudev.<ma>` giữ nguyên) | `com.tsumind.qulythuchi` |
 | iOS / macOS bundle ID | trùng `applicationId` | |
-| MSIX Identity Name / Publisher display | `tsumind.<Ma>` (mã đã nộp giữ nguyên) / tên Publisher đã đăng ký ở Partner Center (cấp Publisher CN - chép đúng; đổi tên hiển thị theo Phase TM9) | |
+| MSIX Identity Name / Publisher / PublisherDisplayName | `TsuMIND.<Tên app>` do Partner Center cấp khi giữ tên, chép đúng, không tự đặt (mã đã nộp giữ nguyên) / `CN=73A4CFD0-5AA5-4866-B790-5964A41C0691` / `TsuMIND`. Dùng chung mọi app (KN-0074); tên giữ chỗ chỉ được 3 tháng nên giữ khi sắp nộp | |
 | winget `PackageIdentifier` | `tsumind.<TenChuan>`; mã đã công bố (ví dụ `tsudev.SWICO`) chuyển theo `PACKAGING.md` mục 2.3 | |
 | Scoop / Homebrew / APT tên gói | `tsu<ma>` hoặc tên đã công bố trong `PACKAGING.md` | |
 | Trang chủ / chính sách quyền riêng tư / điều khoản | `https://<x>.tsumind.com`, `https://tsumind.com/privacy/<ma>`, `https://tsumind.com/terms` | Nộp cửa hàng dùng địa chỉ trên `tsumind.com`; trang `/privacy/` của website sản phẩm (`URL_AND_UI_TERMS.md`) không thay địa chỉ này |
@@ -151,6 +151,12 @@ quyền truy cập cho người duyệt) sai với bản mới - gom một đợ
    `network-egress.json`, manifest gộp của bản release (vd. `processReleaseMainManifest`: không quyền `INTERNET` ⇒ An toàn dữ liệu
    "không thu thập, không chia sẻ"). Đọc trang trợ giúp chính thức của Google cho mỗi mục khai trong chính phiên đó, ghi ngày đọc
    vào cột "Ngày đối chiếu chính sách". Khai báo `MUST` khớp hành vi thật của đúng bản gửi, không theo trí nhớ hay hồ sơ cũ.
+   **Câu hỏi chung: tải bản kê phiên bản từ `tsumind.com` có để lại dữ liệu người dùng không?** (đọc mã `main` của `tsumind` ngày 24/12/2026,
+   DP-0010). App chỉ gửi yêu cầu `GET` tới bản kê, không kèm định danh; app có gửi header
+   `X-Tsu-App` (`APP_INTEGRITY.md` I5) thì header đó chỉ gồm sản phẩm, phiên bản, kênh, nền tảng. Mã phục vụ (`pages/api/versions`, `content-service`) không đọc, không ghi và
+   không chuyển tiếp địa chỉ IP hay định danh; cấu hình Worker `tsumind` không bật ghi log hay đẩy log. Cloudflare vẫn thấy địa chỉ IP khi truyền dữ
+   liệu, như mọi dịch vụ mạng. Trước khi khai: đọc lại định nghĩa "thu thập" trên trang của Google, và xem trên trang quản trị Cloudflare rằng Workers Logs
+   của `tsumind` đang tắt (mã không cho biết thiết lập bật tay).
 3. **Mở trình duyệt** (mục 2 "Công cụ"), 👤 tự đăng nhập. Agent `MUST NOT` lưu cookie/phiên/hồ sơ đăng nhập ra tệp trong repo hay
    ngoài hồ sơ trình duyệt riêng, không chụp màn hình có thông tin tài khoản vào repo.
 4. **Điền**: agent tự điền/sửa/xoá/thêm từng trường theo bảng bước 2; mỗi màn lưu xong thì đọc lại giá trị trên trang và đối chiếu.
