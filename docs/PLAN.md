@@ -69,7 +69,8 @@ production hiện favicon/og mới, thử thật Windows ĐẠT.
       thật Windows ĐẠT. Còn cho lần phát hành kế: đo proxy + thử ngắt mạng; nhãn "Ngôn ngữ" ở Cài đặt chung bị cắt (lỗi có
       sẵn, VI1 gỡ ô chọn ngôn ngữ).
 - [ ] **Phase TM9 - TsuDEV → TsuMIND phần còn lại**: HD-0062 (tài nguyên nền
-      tảng).
+      tảng): script deploy đã sẵn sàng cho Pages `tsumind-tramon` (24/12/2026), CHƯA deploy lần đầu; deploy xong, kiểm 200
+      rồi mới gửi phiếu nhờ phiên điều phối chuyển tên miền + CNAME.
       HD-0007, DP-0005, HD-0027, DP-0006 đóng 24/12/2026.
 - [~] **Phase CN1 - Cài đặt + cập nhật một chạm** (mã đã vào `main` qua #175; bộ cài `.exe` + chỉ x64: ADR-0005; #173 đã gộp; v26.12.2402 công bố 24/12/2026; thử thật trên Windows của CI 24/12/2026 bắt được lỗi khoá ảnh skin, sửa ở 26.12.2403): HD-0071 + DP-0003 (cài theo người dùng
       vào `TsuMIND`, `install_scope`, `silent_update`), HD-0083 (`version_raise` CI), HD9R (huy hiệu bản cũ `update_gate.badge`),
