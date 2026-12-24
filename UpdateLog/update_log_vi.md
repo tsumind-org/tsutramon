@@ -6,9 +6,9 @@ Bản 26.11.1201-1202 mang tên **tsudev-trafficmonitor**, các bản trước �
 ## 26.12.2403 (24/12/2026)
 
 * Sửa lỗi của 26.12.2402: bấm "Cập nhật ngay" báo "Không cài được bản mới" khi dùng giao diện mặc định hoặc giao diện có ảnh nền PNG, vì ứng dụng giữ khoá ảnh đó.
-* **Đang dùng 26.12.2402 mà gặp lỗi trên:** cập nhật tay một lần, tải ở [trang Tải về](https://tramon.tsumind.com/download/). Từ bản này trở đi, cập nhật chỉ cần một chạm.
-  * Đã cài bằng bộ cài `.exe`: chạy bộ cài mới; cấu hình và lịch sử giữ nguyên.
-  * Đang dùng gói `.zip`: thoát TsuTramon, giải nén gói `.zip` mới đè lên thư mục cũ. Đừng dùng bộ cài: nó cài sang thư mục khác và không thấy cấu hình, lịch sử cũ.
+* **Đang dùng 26.12.2402 mà gặp lỗi trên:** cập nhật tay một lần theo cách đã cài. Từ bản này trở đi, cập nhật chỉ cần một chạm.
+  * Đã cài bằng bộ cài `.exe`: tải bộ cài mới ở [trang Tải về](https://tramon.tsumind.com/download/) rồi chạy; cấu hình và lịch sử giữ nguyên.
+  * Đang dùng gói `.zip`: tải [gói `.zip` mới](https://tramon.tsumind.com/tai/v26.12.2403/tsutramon_26.12.2403_windows-x64.zip), thoát TsuTramon, rồi chép đè mọi thứ trong thư mục `TsuTramon` của gói lên thư mục đang dùng. Đừng dùng bộ cài: nó cài sang thư mục khác và không thấy cấu hình, lịch sử cũ.
 * Ngày trong Thống kê lưu lượng và hộp Giới thiệu hiện dạng ngày/tháng/năm.
 * Hộp Giới thiệu gọn hơn, không còn dòng bị cắt chữ.
 
