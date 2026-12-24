@@ -19,7 +19,6 @@ void CAboutDlg::DoDataExchange(CDataExchange* pDX)
 {
     CBaseDialog::DoDataExchange(pDX);
     DDX_Control(pDX, IDC_STATIC_MAIL, m_mail);
-    DDX_Control(pDX, IDC_TRANSLATOR_STATIC, m_translator_static);
     DDX_Control(pDX, IDC_STATIC_LICENSE, m_license);
     DDX_Control(pDX, IDC_OPENHARDWAREMONITOR_LINK, m_openhardwaremonitor_link);
     DDX_Control(pDX, IDC_TINYXML2_LINK, m_tinyxml2_link);
@@ -114,16 +113,6 @@ BOOL CAboutDlg::OnInitDialog()
 
     m_tool_tip.SetDelayTime(300);   //Thiết lập độ trễ
     m_tool_tip.SetMaxTipWidth(800);
-
-    //Thiết lập thông tin người dịch
-    const auto& language_info{ theApp.m_str_table.GetLanguageInfo() };
-    wstring language_tag{ language_info.bcp_47 };
-    if (language_info.translator.empty())           //Không hiển thị thông tin người dịch khi không có người dịch
-    {
-        m_translator_static.ShowWindow(SW_HIDE);
-    }
-    m_translator_static.SetWindowTextW(theApp.m_str_table.LoadTextFormat(L"TXT_ABOUT_TRANSLATOR", { language_info.display_name, language_info.translator }).c_str());
-    m_translator_static.SetBackgroundColor(GetSysColor(COLOR_WINDOW));
 
     //Tải ảnh
     m_about_pic.LoadBitmap(IDB_ABOUT_BACKGROUND_HD);

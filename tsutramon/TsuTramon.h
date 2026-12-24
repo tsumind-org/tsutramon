@@ -120,9 +120,6 @@ public:
     void LoadGlobalConfig();
     void SaveGlobalConfig();
 
-    //Đăng xuất và xóa dữ liệu cục bộ của tài khoản TsuMIND (AUTH_AND_ACCOUNT 14.2-14.3): bỏ cả mã cài đặt cũ
-    //Ngày theo ngôn ngữ giao diện: DD/MM/YYYY (vi), "November 25, 2026" (ngôn ngữ khác - chuỗi Pro dự phòng tiếng Anh)
-
     int DPI(int pixel);
     void DPI(CRect& rect);
     void DPIFromWindow(CWnd* pWnd);

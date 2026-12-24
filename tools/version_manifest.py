@@ -27,12 +27,10 @@ ARCH = "x64"
 SUFFIXES = ("", "_x64", "_arm64ec")
 
 
-def read_contents(info_path: Path) -> tuple[str, str]:
+def read_contents(info_path: Path) -> str:
     text = info_path.read_text(encoding="utf-8-sig")
-    def node(name: str) -> str:
-        m = re.search(rf"<{name}>(.*?)</{name}>", text, re.S)
-        return m.group(1).strip() if m else ""
-    return node("contents_vi"), node("contents_en")
+    m = re.search(r"<contents_vi>(.*?)</contents_vi>", text, re.S)
+    return m.group(1).strip() if m else ""
 
 
 def version_of(tag: str) -> str:
@@ -63,7 +61,7 @@ def build(args: argparse.Namespace) -> int:
         return 1
     link = escape(prefix + name)
     digest = hashlib.sha256(path.read_bytes()).hexdigest()
-    contents_vi, contents_en = read_contents(Path(args.info))
+    contents_vi = read_contents(Path(args.info))
 
     tags = Path(args.released).read_text(encoding="utf-8").split()
     lines = ["<root>", f"\t<version>{version}</version>", f"\t<recent>{recent(version, tags)}</recent>", "\t<GitHub>"]
@@ -76,7 +74,6 @@ def build(args: argparse.Namespace) -> int:
         lines.append(f"\t\t<sha256{suffix}>{digest}</sha256{suffix}>")
     lines += ["\t</GitHub>", "\t<update_contents>",
               f"\t\t<contents_vi>{contents_vi}</contents_vi>",
-              f"\t\t<contents_en>{contents_en}</contents_en>",
               "\t</update_contents>", "</root>", ""]
     sys.stdout.buffer.write("\n".join(lines).encode("utf-8"))
     return 0

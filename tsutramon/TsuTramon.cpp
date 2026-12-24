@@ -1276,11 +1276,6 @@ BOOL CTsuTramonApp::InitInstance()
     //Khởi tạo tài nguyên chuỗi
     m_str_table.Init();
 
-    //Cấu hình ngôn ngữ lưu cả tên hiển thị và người dịch; khi gói ngôn ngữ đổi tên hiển thị
-    //(ví dụ "Tiếng Việt (Chuẩn)" -> "Tiếng Việt") thì cấu hình cũ không còn khớp chính xác.
-    //Khi đó chuyển sang gói cùng mã BCP-47 (ưu tiên cùng người dịch) để ô chọn ngôn ngữ và cấu hình lưu lại vẫn đúng.
-    m_general_data.language = m_str_table.FindLanguage(m_general_data.language);
-
     //Kiểm tra đã có thực thể nào đang chạy chưa
     CIniHelper ini{ m_config_path };
     m_no_multistart_warning = ini.GetBool(_T("other"), _T("no_multistart_warning"), false);

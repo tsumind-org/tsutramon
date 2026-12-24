@@ -171,16 +171,13 @@ private:
 
 struct LanguageInfo
 {
-    wstring display_name;           // Chuỗi hiển thị trong menu thả xuống chọn ngôn ngữ
+    wstring display_name;           // Tên hiển thị
     wstring bcp_47;                 // Mã BCP-47
     wstring default_font_name;      // Phông chữ mặc định
-    wstring translator;
     WORD language_id{};
 
-    bool operator==(const LanguageInfo& another) const;
     wstring toConfigString() const;
     void fromConfigString(const wstring& config_str);
-    bool isEmpty() const;
 };
 
 //Dữ liệu tùy chọn

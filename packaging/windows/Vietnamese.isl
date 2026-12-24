@@ -75,7 +75,7 @@ AboutSetupMenuItem=&Thông tin về trình cài đặt...
 AboutSetupTitle=Thông tin về trình cài đặt
 AboutSetupMessage=%1 phiên bản %2%n%3%n%nTrang chủ %1:%n%4
 AboutSetupNote=
-TranslatorNote=Vietnamese translation by memecoder
+TranslatorNote=
 
 ; *** Buttons
 ButtonBack=< &Quay lại
