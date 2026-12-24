@@ -6,7 +6,8 @@ Kênh ký miễn phí của TsuTramon (ADR-0006). Bảng dưới là giá trị 
 - **Phí**: 0 đồng. Nguyên văn trên storedeveloper.microsoft.com, đối chiếu 24/12/2026: "To publish on the Microsoft Store, you need a developer
   account. Both individual developers and companies can register for free. Publishing is free, and Microsoft takes a percentage of paid app revenue."
 - **Mã Store**: `9PNWDPHWTR13`. Tên `TsuTramon` giữ từ 24/12/2026, phải nộp bản đầu trong 3 tháng.
-- **Trạng thái**: submission 1 (26.12.2402) đã nộp 24/12/2026, đang chờ Microsoft duyệt.
+- **Trạng thái**: submission 1 (26.12.2402) đã nộp 24/12/2026, đang chờ Microsoft duyệt. Bản Store không tự thay tệp nên không dính lỗi cập nhật
+  của 26.12.2402; duyệt xong thì nộp 26.12.2403 trở lên.
 
 ## 1. Giá trị điền
 

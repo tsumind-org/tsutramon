@@ -1,7 +1,7 @@
 # STATE.md - Trạng thái project
 
 > **Phiên kế tiếp:** đọc `docs/PLAN.md`. **26.12.2402 đã nộp Microsoft Store 24/12/2026, chờ duyệt** (`docs/certification/microsoft-store.md`; duyệt xong thì
-> thêm nút Store lên website và gửi phiếu KN đề xuất quy tắc cho `tsumind-standards`). **Bản Latest: 26.12.2402** (bộ cài `.exe`, công bố 24/12/2026;
+> thêm nút Store lên website và gửi phiếu KN đề xuất quy tắc cho `tsumind-standards`). **Bản Latest: 26.12.2403** (công bố 24/12/2026, sửa cập nhật một chạm;
 > 4/74 engine VirusTotal còn gắn cờ, chủ dự án chấp nhận). winget #516039 chờ duyệt. Repo `tsumind-org/tsutramon`. Deploy website: job `deploy`
 > của workflow "Website"; từ máy chỉ khẩn cấp `scripts/deploy-website.sh`. Việc khó đảo ngược (phát hành, xoá, đổi khoá) hỏi chủ dự án.
 
@@ -10,9 +10,6 @@
 
 ## Chờ chủ dự án
 
-- 👤 **Thử thật bản mới**: Windows trên máy phát triển chặn exe chưa ký (Application Control), agent không chạy được app (thử lại bộ cài 26.12.2402 ngày 24/12/2026: Smart App Control chặn; thử bằng bản Store khi được duyệt). Cần xem: modal cập nhật,
-  "Thoát" ở khay khi modal đang mở, huy hiệu khay, nhóm Ổ đĩa trong Cài đặt Chung, tự mở lại sau cập nhật; rồi điền
-  `update_gate.relaunch.device_check` (`app-integrity.json`, hạn 01/02/2027).
 - **Báo nhầm bộ cài v26.12.2402**: đã gửi Skyhigh, Trapmine, Arctic Wolf, SecureAge 24/12/2026. Agent chạy workflow "Đo lại VirusTotal" từ 27/12 đến
   31/12/2026, ghi vào `docs/store/antivirus.md`; hãng trả lời qua hộp thư của chủ dự án.
 - 👤 **Ký mã bộ cài** (Authenticode): chưa ký nên SmartScreen cảnh báo, Application Control chặn. SignPath và
@@ -53,7 +50,7 @@
 - [x] (đã đóng, thay bằng #516039) Theo dõi PR winget-pkgs #477193 (`tsudev.TrafficMonitor` 26.11.1001, chờ Microsoft duyệt): phiếu `logs/handover/20261112-03_nhac-theo-doi-winget.md` - kiểm mỗi phiên.
 - 👤 Chủ dự án: thay khoá VirusTotal đã lộ (phiếu SEC1 mục 4).
 - [x] Gửi báo nhầm Malwarebytes: ticket **8706403** (24/11, qua chatbot help.malwarebytes.com; diễn đàn chặn ISP 403). [ ] Đo lại VT 27/11-01/12 (`docs/store/antivirus.md` mục 3); hết cờ ⇒ ĐÓNG AV1.
-- Deploy website: CI `website-deploy.yml` (tầng 0) hoặc khẩn cấp `scripts/deploy-website.sh` (token tầng 1, ghim account + dự án Pages + 2 tên miền; `--kiem` chỉ-đọc). Báo "Cannot find native binding" ⇒ `cd website && npm ci`.
+- Deploy website: CI `website-deploy.yml` (tầng 0) hoặc khẩn cấp `scripts/deploy-website.sh` (token tầng 1, ghim account + dự án Pages `tsumind-tramon` + 3 tên miền, dự án cũ chỉ nhận `_redirects`; `--kiem` chỉ-đọc). Báo "Cannot find native binding" ⇒ `cd website && npm ci`.
 - [x] Token Cloudflare riêng của dự án `~/.config/tsumind/tsutramon-cloudflare.env` đã có (01/12/2026; `deploy-website.sh --kiem` ĐẠT, deploy BQ1 dùng token này).
 - [x] **TK1** (phiếu `20261201-TK1`; ADR-0003 chấp nhận 02/12/2026, tsumind-standards #134): `deploy-website.sh` dùng token tầng 1 `cloudflare-tsumind-pages.env` (dừng khi account khác ghim), bỏ token dự án + thư mục OAuth cũ; workflow `website-deploy.yml` (tầng 0) + environment `production` chỉ `main`.
 - ✅ TK1 tầng 0 xong 10/12/2026: agent tạo token CI `tsutramon-ci-pages` (Cloudflare `Pages Write`, hạn 2027-03-10, sổ hạn) bằng token gốc trong kho (bó `cloudflare-tsumind-tao-token`, chủ dự án ủy quyền) ⇒ secret `CLOUDFLARE_API_TOKEN` environment `production`; website-deploy chạy tay deploy thành công (run 48472990391). Quy tắc chung: phiếu `tsumind-standards` HD-0114 (ĐÓNG, bộ quy ước 13.74.0, ADR-0031).
@@ -68,6 +65,11 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 24/12/2026 - **Phát hành TsuTramon 26.12.2403** (thẻ ký ở `4f405e5`, #194; chủ dự án duyệt Environment `release` và chấp nhận 4/74 cờ). Bản 26.12.2402
+  cập nhật một chạm luôn hỏng với giao diện có ảnh nền PNG vì GDI+ giữ khoá tệp; `tools/test_that.ps1` bắt được khi chạy app thật trên Windows của CI
+  và nay chạy ở mọi PR đổi mã ứng dụng. winget #516039 nâng lên bản này, Scoop #81.
+- 24/12/2026 - **Website sang Pages `tsumind-tramon`** (HD-0062, XD-0093, #193, #195): dự án cũ chỉ còn 301, giữ vĩnh viễn.
+- 24/12/2026 - **Dọn 20 nhánh cũ trên GitHub** (chủ dự án đồng ý; đã so, không có mã cần giữ mà `main` thiếu). Mã commit cuối: `chore/ban-quyen-github` a3cb0b8033; `chore/dong-bo-phieu-ban-giao-2212` 50fb743923; `chore/ten-tai-khoan-tsumind-dev` 4d19bd5172; `ci/codeql-action-4397` de90a6e670; `cuu/20261219-tm9` 52b72ece6e; `cuu/20261222-wip-tsutramon` d0f6aa2c5b; `dependabot/github_actions/github/codeql-action/analyze-4.39.7` ad71863ced; `dependabot/github_actions/github/codeql-action/init-4.39.7` d27bbe5b3b; `dependabot/github_actions/github/codeql-action/upload-sarif-4.39.7` 9891248e8e; `dependabot/npm_and_yarn/website/website-9a982de88f` 968f81c9d8; `docs/phieu-hd-0248-2312` 46eb4cf846; `feat/app-go-github-ung-ho` cf7ba5a135; `feat/bo-cai-exe-x64` 85d50df019; `feat/cn1-cai-dat-cap-nhat-mot-cham` 35543ed270; `feat/cn1-modal-huy-hieu` a58d3517c4; `feat/lenh-cai-qua-tsumind-com` 131e9ba612; `feat/web-url-chuan` c6ffccc810; `feat/wr1-canh-bao-o-dia` 16086f1d7b; `luu/20261222-may` 35c9bbabca; `refactor/vi1-chi-tieng-viet` 12c8d3923d.
 - 24/12/2026 - **Phát hành TsuTramon 26.12.2402** (thẻ ký ở `5cd48f5`, chủ dự án duyệt Environment `release` và chấp nhận 4/74 cờ): bản kê đã nâng, Scoop #79,
   winget #516039 (đóng #477193), tuyên bố liên tục khoá đã ký. v26.12.2401 để nháp, không công bố.
 - 24/12/2026 - **Một tệp .exe cho người dùng** (#182, chủ dự án uỷ quyền chọn; rà độc lập opus ĐẠT): website chỉ đưa bộ cài khi bản phát hành có bộ cài;

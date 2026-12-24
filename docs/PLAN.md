@@ -72,18 +72,20 @@ production hiện favicon/og mới, thử thật Windows ĐẠT.
       tảng): 24/12/2026 ba tên miền đã sang Pages `tsumind-tramon` (XD-0093); dự án cũ chỉ còn chuyển hướng 301, giữ vĩnh viễn.
       Còn TM11: bỏ `*.tsudev.com` khỏi ứng dụng, từ khoảng 31/12/2026.
       HD-0007, DP-0005, HD-0027, DP-0006 đóng 24/12/2026.
-- [~] **Phase CN1 - Cài đặt + cập nhật một chạm** (mã đã vào `main` qua #175; bộ cài `.exe` + chỉ x64: ADR-0005; #173 đã gộp; v26.12.2402 công bố 24/12/2026; thử thật trên Windows của CI 24/12/2026 bắt được lỗi khoá ảnh skin, sửa ở 26.12.2403): HD-0071 + DP-0003 (cài theo người dùng
+- [x] **Phase CN1 - Cài đặt + cập nhật một chạm** (mã đã vào `main` qua #175; bộ cài `.exe` + chỉ x64: ADR-0005; #173 đã gộp; v26.12.2402 công bố 24/12/2026; thử thật trên Windows của CI 24/12/2026 bắt được lỗi khoá ảnh skin, sửa ở 26.12.2403, công bố cùng ngày): HD-0071 + DP-0003 (cài theo người dùng
       vào `TsuMIND`, `install_scope`, `silent_update`), HD-0083 (`version_raise` CI), HD9R (huy hiệu bản cũ `update_gate.badge`),
       KN5R (một target x64, ARM64 chạy tay - đổi từ `arm64ec`, ADR repo).
 - [x] **Phase VI1 - Chỉ tiếng Việt** (#175, phát hành trong 26.12.2402) (HD-0018, ADR-0021): 24/12/2026 chủ dự án quyết chỉ còn tiếng Việt: đã gỡ mọi gói ngôn ngữ khác, `*_en-us.md`,
-      nội dung cập nhật tiếng Anh, dòng người dịch ở hộp Giới thiệu. Bản 26.12.0101 đặt giao diện ngôn ngữ khác sẽ mở liên kết trợ giúp 404. Nhật ký bản kế: ghi "hộp Giới thiệu gọn hơn, bỏ dòng bản dịch".
+      nội dung cập nhật tiếng Anh, dòng người dịch ở hộp Giới thiệu. Bản 26.12.0101 đặt giao diện ngôn ngữ khác sẽ mở liên kết trợ giúp 404.
 - [x] **Phase HH1 - Huy hiệu + rà quét bảo mật** (#175; rà quét 24/12/2026): HH1 + HD4R (kế hoạch huy hiệu chi phí 0, mục `## Kế hoạch huy hiệu`),
       `docs/THREAT_MODEL.md` (khoảng trống NN1), RQ1 (rà quét sâu, dọn cảnh báo
       Code scanning #13...).
 - [x] **Phase WR1 - Cảnh báo ổ đĩa** (mã đã vào `main` qua #175; 24/12/2026 thấy cảnh báo và nhóm Ổ đĩa đúng trên app thật ở Windows của CI) (phiếu `20261128-WR1-TRAMON`, `DISK_AND_WSL_SAFETY.md` D1-D3): cảnh báo khi ổ hệ thống trống
       < 15% (ngưỡng cấu hình được) và `ext4.vhdx` tăng nhanh; hiện `MSFT_PhysicalDisk.HealthStatus` qua CIM/WMI, không cần Admin; logic
       ngưỡng tách header thuần + test bộ đọc giả lập. Thử thật trong Sandbox, KHÔNG `wsl --shutdown` trên máy agent.
-- [x] **Phát hành kế** sau CN1 + NB1 + VI1: 26.12.2402, 24/12/2026 (còn thử thật Windows; TM11 theo phiếu riêng).
+- [x] **Phát hành kế** sau CN1 + NB1 + VI1: 26.12.2402, 24/12/2026 (TM11 theo phiếu riêng).
+- [ ] **Phase DL1 - Dữ liệu về đúng chỗ chuẩn** (`INSTALL_LOCATIONS.md` mục 2, 6; DP-0003): chuyển `%APPDATA%\tsutramon` sang `%APPDATA%\TsuMIND\TsuTramon`;
+      lần chạy đầu chép dữ liệu cũ, giữ bản cũ, test nâng cấp và bài thử thật, PR riêng.
 
 ## Phase TM7b - Phần chờ của TM7 (làm ngay khi điều kiện đạt, không chờ phiếu mới)
 
@@ -108,7 +110,7 @@ production hiện favicon/og mới, thử thật Windows ĐẠT.
       đổi chữ), đọc tên cũ khi tên mới trống, chép refresh token sang đích mới (giữ đích cũ tới TM11), test nâng cấp từ 26.12.0101.
 - [x] **Đo lại bằng chứng `/security/` trên host mới** (01/12/2026): `tramon.tsumind.com` SSL Labs A+ 4/4 địa chỉ,
       Observatory A+ 140 (12/12); `trust.json` trỏ host mới, bỏ `^docs/security/trust.json:` khỏi allowlist.
-- [ ] **B10 gói**: winget ID mới `tsumind.TsuTramon` (nộp 24/12/2026: winget-pkgs #516039, chờ Microsoft duyệt; #477193 đã đóng; duyệt xong thì gửi phiếu WEB cho lệnh winget (HD-0217) và thêm winget vào `version_raise` (HD-0083)), `packaging/package.json`; Scoop `tsutramon` (phiếu TM1 ở `scoop-bucket`). Updater: kênh vẫn là GitHub Releases
+- [ ] **B10 gói**: winget ID mới `tsumind.TsuTramon` (nộp 24/12/2026: winget-pkgs #516039, đã nâng lên 26.12.2403, chờ Microsoft duyệt; #477193 đã đóng; duyệt xong thì gửi phiếu WEB cho lệnh winget (HD-0217) và thêm winget vào `version_raise` (HD-0083)), `packaging/package.json`; Scoop `tsutramon` (phiếu TM1 ở `scoop-bucket`). Updater: kênh vẫn là GitHub Releases
       (`version_signed.xml` ký ECDSA) - không cần kênh `*.tsumind.com`, không cần bản cầu nối.
 - [x] **Email** `security@tsumind.com` ở `SECURITY.md`, `security.txt`, trang `/security/` (24/12/2026; hộp thư nhận từ 06/12/2026 theo `EMAIL.md`).
 - [x] **Skin `tsumind_VongMang`** (01/12/2026, chủ dự án ủy quyền): avatar mới = vòng mạng cũ + dấu cú TsuMIND

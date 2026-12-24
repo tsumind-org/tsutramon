@@ -30,6 +30,8 @@ Phiếu: `logs/handover/20261122-AV1_bao-nham-antivirus.md`. Thư soạn sẵn c
 | 24/12/2026 | `v26.12.2401` (nháp) | `tsutramon_26.12.2401_windows-x64.zip` | `994cbcd1260c8dcd5208027a9afa1d33243335a3b0d3acaa8befd07eaabc374b` | 0+0/74 | - |
 | 24/12/2026 | `v26.12.2402` | `tsutramon_26.12.2402_windows-x64-setup.exe` | `4e08008c93e032184b0ce87fdb3518892c3d8803e465be74707e93d115468301` | 4+0/74 | Skyhigh `BehavesLike.Win32.ObfuscatedPoly.tc`; Trapmine `suspicious.low.ml.score`; Cylance `Unsafe`; APEX `Malicious`. Microsoft: không gắn cờ |
 | 24/12/2026 | `v26.12.2402` | `tsutramon_26.12.2402_windows-x64.zip` | `9f77cc3d9cc9d9bdcec26fbfb99a4decba90c5facce437ef4d669ceb34370e84` | 0+0/74 | - |
+| 24/12/2026 | `v26.12.2403` | `tsutramon_26.12.2403_windows-x64-setup.exe` | `615caffd1b8ac30883d23dc3cb89d58c6976523836e9ea66614e545340b67c1e` | 4+0/74 | Bốn hãng và tên nhận diện như 26.12.2402. Microsoft: không gắn cờ |
+| 24/12/2026 | `v26.12.2403` | `tsutramon_26.12.2403_windows-x64.zip` | `5b40b4d45ddc8580a54d3789041c9bb5d9d4bad8ed0689c6c7bfe9d2fabee564` | 0+0/74 | - |
 
 Malwarebytes `Malware.Heuristic.2108` là nhận diện heuristic chung (không phải chữ ký mẫu mã độc cụ thể), chỉ trên
 bản ARM64EC; bản x64/x86 build từ cùng mã nguồn sạch 0/74.
@@ -115,3 +117,6 @@ Kiểm thư soạn sẵn (mục 3.8 phiếu điều phối) ngày 24/11/2026:
   phải bằng chứng. Microsoft Defender có sẵn trên mọi máy Windows nên **phải hết cờ Microsoft mới công bố**, trừ khi chủ dự án chấp nhận.
 - 24/12/2026: `v26.12.2402` về nháp vì bộ cài 4/74; gói `.zip` 0/74, Microsoft không còn gắn cờ. Bốn tên còn lại đều là loại học máy, phỏng đoán
   hoặc tên chung. Chủ dự án **chấp nhận** và cho công bố trong phiên; SHA256SUMS, chứng thực nguồn gốc và chữ ký ECDSA đều ĐẠT.
+- 24/12/2026: `v26.12.2403` về nháp vì đúng bốn cờ của 26.12.2402 (bộ cài 4/74, gói `.zip` 0/74, Microsoft không gắn cờ). Bản này sửa cập nhật một chạm
+  bị hỏng ở 26.12.2402. Chủ dự án **chấp nhận** và cho công bố trong phiên; SHA256SUMS, chứng thực nguồn gốc và chữ ký ECDSA đều ĐẠT. Hồ sơ báo
+  nhầm đã gửi nêu tệp 26.12.2402; hãng hỏi thêm thì gửi kèm SHA-256 của 26.12.2403.

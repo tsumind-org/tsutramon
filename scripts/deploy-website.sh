@@ -22,7 +22,7 @@ PROJECT=tsumind-tramon
 # Dự án Pages trước 24/12/2026, không còn tên miền nào, chỉ còn chuyển hướng 301 (HD-0062, ADR-0029). KHÔNG BAO GIỜ xoá: tên *.pages.dev
 # là toàn cầu, xoá là nhả cho người khác chiếm.
 PROJECT_CU=tsudev-trafficmonitor                # TMNC-EXCEPTION: giữ vĩnh viễn (ADR-0029 mục 5.2)
-DOMAINS=(tramon.tsumind.com tramon.tsudev.com trafficmonitor.tsudev.com)  # TMNC-EXCEPTION: tên miền cũ giữ song song tới TM11
+DOMAINS=(tramon.tsumind.com tramon.tsudev.com trafficmonitor.tsudev.com)  # TMNC-EXCEPTION: hai tên cũ 301 sang tên mới; trafficmonitor.tsudev.com không gỡ (website/src/lib/chuyen-huong.mjs)
 TIER1_FILE="$HOME/.config/tsumind/cloudflare-tsumind-pages.env"
 
 cd "$(git rev-parse --show-toplevel)/website"
