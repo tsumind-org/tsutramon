@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0071
 - **Từ**: `tsumind-org/tsumind-standards` (phiên điều phối, KN-0049) - **Đến**: `tsumind-org/tsutramon`
 - **Thời điểm**: 22:30 09/12/2026
-- **Trạng thái**: MÃ XONG - chờ thử thật và phát hành
+- **Trạng thái**: HOÀN THÀNH (24/12/2026)
 - **Ưu tiên / hạn**: chặn phát hành - trước bản phát hành kế tiếp; `check-standards.sh` 5e TRƯỢT từ 23/12/2026
 - **AKB**: LES-20261209-1912-9adf (lotus-share)
 
@@ -44,6 +44,4 @@ và tự cài đúng bản cho hệ điều hành/kiến trúc; cài/lưu/cập 
 ## 7. Kết quả (phiên nhận điền)
 
 - **24/12/2026 (tsutramon)**: Cài tại chỗ, tự hoàn tác, tự mở lại, modal khoá. `device_check` còn trống: Windows trên máy phát triển chặn exe chưa ký (Application Control). PR #167, #171 (qua #175).
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **24/12/2026**: `device_check` đã điền; `check-install-update.sh` ĐẠT và chạy trong `release.yml`. Phát hành 26.12.2403.

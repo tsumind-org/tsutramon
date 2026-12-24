@@ -1,6 +1,6 @@
 # PHIẾU ĐIỀU PHỐI INT1 - Toàn vẹn ứng dụng: bắt buộc cập nhật, chứng thực app, làm rối mã PRIVATE
 
-- **Mã phiếu**: 20261125-INT1 - **Từ**: điều phối `projects-05`, 25/11/2026 - **Trạng thái**: MỞ
+- **Mã phiếu**: 20261125-INT1 - **Từ**: điều phối `projects-05`, 25/11/2026 - **Trạng thái**: HOÀN THÀNH (24/12/2026)
 - **Quyết định chủ dự án (25/11/2026)**: có bản mới ⇒ bản cũ bị **khoá ngay** bằng modal toàn màn (chỉ **Cập nhật** +
   **Xuất dữ liệu**); app/thiết bị bị can thiệp không cập nhật được qua app, không kết nối tài nguyên/dữ liệu của hệ thống;
   dự án **PRIVATE** làm rối mã mạnh, không hỏng tính năng, không bị antivirus báo nhầm; không gửi dữ liệu người dùng ra ngoài.
@@ -55,3 +55,4 @@ ký lại bằng khoá khác ⇒ `403 untrusted_client` + modal không chính th
 ## 5. Kết quả xử lý
 
 - 25/11/2026 - projects-05: mở phiếu; tsudev-standards v7.0.0 PR #85. Chủ dự án gộp #85; bản sao phát vào `logs/handover/` của các repo (chưa commit - phiên repo tự commit).
+- **24/12/2026**: Phần `tsutramon` xong: modal khoá, cập nhật một chạm, thử app thật ĐẠT, phát hành 26.12.2403. Repo khác theo dõi ở bản phiếu của họ.
