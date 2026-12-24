@@ -100,7 +100,7 @@ void CHistoryTrafficListDlg::ShowListData()
         {
             CString date_str;
             //CString k_bytes_str;
-            date_str.Format(_T("%.4d/%.2d/%.2d ("), m_history_traffics[i].year, m_history_traffics[i].month, m_history_traffics[i].day);
+            date_str.Format(_T("%.2d/%.2d/%.4d ("), m_history_traffics[i].day, m_history_traffics[i].month, m_history_traffics[i].year);
 
             int week_day = CCalendarHelper::CaculateWeekDay(m_history_traffics[i].year, m_history_traffics[i].month, m_history_traffics[i].day);
             switch (week_day)
@@ -150,24 +150,16 @@ void CHistoryTrafficListDlg::ShowListData()
             CString date_str;
             if (theApp.m_cfg_data.m_view_type == HistoryTrafficViewType::HV_WEEK)
             {
-                date_str.Format(_T("%.4d/"), traffic.year);
-                date_str += CCommon::LoadTextFormat(IDS_WEEK_NUM, { traffic.week() });
+                date_str = CCommon::LoadTextFormat(IDS_WEEK_NUM, { traffic.week() });
+                date_str.AppendFormat(_T("/%.4d"), traffic.year);
             }
             else if (theApp.m_cfg_data.m_view_type == HistoryTrafficViewType::HV_MONTH)      //Xem theo tháng
             {
-                date_str.Format(_T("%.4d/%.2d"), traffic.year, traffic.month);
+                date_str.Format(_T("%.2d/%.4d"), traffic.month, traffic.year);
             }
             else if (theApp.m_cfg_data.m_view_type == HistoryTrafficViewType::HV_QUARTER)   //Xem theo quý
             {
-                date_str.Format(_T("%.4d/"), traffic.year);
-                if (traffic.month <= 3)
-                    date_str += _T("Q1");
-                else if (traffic.month <= 6)
-                    date_str += _T("Q2");
-                else if (traffic.month <= 9)
-                    date_str += _T("Q3");
-                else
-                    date_str += _T("Q4");
+                date_str.Format(_T("Q%d/%.4d"), (traffic.month + 2) / 3, traffic.year);
             }
             else    //Xem theo năm
             {

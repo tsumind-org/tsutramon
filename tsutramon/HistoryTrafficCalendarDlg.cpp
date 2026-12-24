@@ -398,7 +398,7 @@ void CHistoryTrafficCalendarDlg::OnMouseMove(UINT nFlags, CPoint point)
     if (show_tip && last_tip_day != tip_day)
     {
         CString tip_info;
-        tip_info.Format(_T("%d/%d/%d\r\n"), m_year, m_month, tip_day);
+        tip_info.Format(_T("%.2d/%.2d/%.4d\r\n"), tip_day, m_month, m_year);
         tip_info += CCommon::LoadText(IDS_TRAFFIC_USED1);
         tip_info += CCommon::KBytesToString(tip_traffic.traffic());
         if (!tip_traffic.mixed && tip_traffic.traffic() > 0)

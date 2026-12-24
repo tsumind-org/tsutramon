@@ -29,6 +29,9 @@ public class W {
   [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int GetWindowText(IntPtr h, StringBuilder s, int n);
   [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
   [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h, uint m, IntPtr w, IntPtr l);
+  [DllImport("user32.dll")] public static extern IntPtr GetDlgItem(IntPtr h, int id);
+  [DllImport("kernel32.dll", CharSet=CharSet.Unicode, SetLastError=true)] public static extern bool MoveFileExW(string a, string b, uint f);
+  public static int DoiTen(string a, string b) { return MoveFileExW(a, b, 0) ? 0 : Marshal.GetLastWin32Error(); }
   public static IntPtr Tim(uint pid, string cls, string ten, bool hien) {
     IntPtr kq = IntPtr.Zero;
     EnumWindows((h,l)=>{ uint p; GetWindowThreadProcessId(h, out p); if (p!=pid || (hien && !IsWindowVisible(h))) return true;
@@ -74,7 +77,7 @@ Kiem "cài bản $Version" ($c.ExitCode -eq 0 -and (Get-Item $exe).VersionInfo.F
 
 # 2. Không tự kiểm cập nhật: chụp mọi hộp thoại; ổ hệ thống sắp đầy thì có cảnh báo
 New-Item -ItemType Directory -Force $data | Out-Null
-[IO.File]::WriteAllText($ini, "[general]`r`ncheck_update_when_start = false`r`n[config]`r`nshow_task_bar_wnd = true`r`n", [Text.UTF8Encoding]::new($true))
+[IO.File]::WriteAllText($ini, "[general]`r`ncheck_update_when_start = false`r`n[config]`r`nshow_task_bar_wnd = true`r`n[other]`r`ndebug_log = true`r`n", [Text.UTF8Encoding]::new($true))
 $o = Get-PSDrive $env:SystemDrive.TrimEnd(':')
 $chiem = [long]($o.Free - 0.08 * ($o.Free + $o.Used))
 $day = "$env:SystemDrive\thu-o-day.bin"
@@ -103,7 +106,18 @@ $p = MoApp
 Kiem 'modal cập nhật hiện lại' (Cho 60 { (Modal $p) -ne [IntPtr]::Zero })
 [void][W]::PostMessage((Modal $p), 0x0466, [IntPtr]100, [IntPtr]::Zero)   # TDM_CLICK_BUTTON, nút "Cập nhật ngay"
 Start-Sleep 1; Chup 'dang-cap-nhat'
-Kiem 'bản cũ tự thoát' ($p.WaitForExit(240000))
+$loi = $false
+[void](Cho 240 { if ($p.HasExited) { return $true }
+    $h = Modal $p; if ($h -ne [IntPtr]::Zero -and [W]::GetDlgItem($h, 6) -ne [IntPtr]::Zero) { Set-Variable loi $true -Scope Script; return $true } })   # hộp "Không cài được bản mới" có nút Yes
+if (-not $p.HasExited) {
+    Get-Content "$data\error.log", "$app\error.log" -ErrorAction SilentlyContinue
+    Get-ChildItem $app -Recurse -Force | ForEach-Object { "$($_.Length)`t$($_.FullName)" }
+    foreach ($f in Get-ChildItem $app -Recurse -File -Force) {   # tệp nào không đổi tên được khi app đang chạy
+        $m = [W]::DoiTen($f.FullName, "$($f.FullName).thu")
+        if ($m) { "BỊ GIỮ  lỗi $m  $($f.FullName)" } else { [void][W]::DoiTen("$($f.FullName).thu", $f.FullName) }
+    }
+}
+Kiem 'bản cũ tự thoát' ($p.HasExited -and -not $loi)
 Kiem 'bản mới tự mở lại' (Cho 60 { @(Get-Process TsuTramon -ErrorAction SilentlyContinue).Count -gt 0 })
 Start-Sleep 12
 $m = @(Get-Process TsuTramon)
