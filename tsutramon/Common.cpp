@@ -1,6 +1,8 @@
 ﻿#include "stdafx.h"
 #include "AppDataMigration.h"
 #include "LegacyAccountCleanup.h"
+#include "IniHelper.h"
+#include "StoreApp.h"
 #include "Common.h"
 #include "ExternalLink.h"
 #pragma comment(lib, "comctl32.lib")     //TaskDialogIndirect
@@ -715,17 +717,30 @@ wstring CCommon::GetAppDataConfigDir()
 
     //Lần đầu chạy sau khi đổi chỗ: chép cấu hình, lịch sử lưu lượng, cấu hình plugin từ thư mục cũ gần nhất (AppDataMigration.h, có test).
     //Bản khác đang chạy thì chưa chép: nó còn ghi vào chỗ cũ. Cập nhật một chạm chờ bản cũ thoát rồi mới tới đây.
-    HANDLE running = ::OpenMutexW(SYNCHRONIZE, FALSE, LegacyNames::kCurrent.mutex_release);
-    for (const auto& gen : LegacyNames::kLegacyGenerations)
+    auto is_running = [](const wchar_t* mutex_name)
     {
-        if (running == NULL)
-            running = ::OpenMutexW(SYNCHRONIZE, FALSE, gen.mutex_release);
+        HANDLE mutex = ::OpenMutexW(SYNCHRONIZE, FALSE, mutex_name);
+        if (mutex == NULL)
+            return GetLastError() == ERROR_ACCESS_DENIED;     //có, nhưng của bản chạy quyền cao hơn
+        ::CloseHandle(mutex);
+        return true;
+    };
+    bool other_instance = is_running(LegacyNames::kCurrent.mutex_release);
+    for (const auto& gen : LegacyNames::kLegacyGenerations)
+        other_instance = other_instance || is_running(gen.mutex_release);
+    if (!other_instance)
+    {
+        //Chỗ cũ được giữ lại: không để sót phiên đăng nhập của bản <= 26.12.0101
+        const wstring old_dir{ roaming + LegacyNames::kLegacyAppDataDirs[0] + L"\\" };
+        LegacyAccountCleanup::RemoveData(old_dir);
+        if (FileExist((old_dir + L"config.ini").c_str()))
+        {
+            CIniHelper old_config{ old_dir + L"config.ini" };
+            if (old_config.RemoveSection(LegacyAccountCleanup::kIniSection))
+                old_config.Save();
+        }
     }
-    const bool other_instance = running != NULL;
-    if (running != NULL)
-        ::CloseHandle(running);
-    LegacyAccountCleanup::RemoveData(roaming + LegacyNames::kLegacyAppDataDirs[0] + L"\\");     //chỗ cũ được giữ lại: không để sót phiên đăng nhập cũ
-    app_data_path = AppDataMigration::Resolve(roaming, other_instance).wstring() + L"\\";
+    app_data_path = AppDataMigration::Resolve(roaming, other_instance, StoreApp::PackageDataDir()).wstring() + L"\\";
 
     return app_data_path;
 }

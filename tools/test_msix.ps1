@@ -27,7 +27,7 @@ Add-AppxPackage -Path $thu
 $goi = Get-AppxPackage -Name $m.identityName
 Kiem 'đã cài gói' ($null -ne $goi)
 Kiem 'đúng họ gói do Store cấp' ($goi.PackageFamilyName -eq $m.packageFamilyName)
-$du = "$env:LOCALAPPDATA\Packages\$($goi.PackageFamilyName)\LocalCache\Roaming\TsuMIND\TsuTramon"
+$du = "$env:LOCALAPPDATA\Packages\$($goi.PackageFamilyName)\LocalState"   # StoreApp::PackageDataDir
 
 $that = "$env:APPDATA\TsuMIND\TsuTramon"
 $cu = "$env:APPDATA\tsutramon"   # chỗ dữ liệu tới 26.12.2403

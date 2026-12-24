@@ -38,7 +38,10 @@ int main()
     {   // Máy mới: tạo thư mục mới, không có gì để chép
         const fs::path r = MoiRoaming();
         CHECK(Resolve(r, false) == r / moi);
-        CHECK(fs::is_directory(r / moi) && fs::is_empty(r / moi));
+        CHECK(fs::is_directory(r / moi) && !fs::exists(r / moi / "config.ini"));
+        // Về sau mới có dữ liệu ở chỗ cũ (chạy lại bản cũ): không đè chỗ mới
+        Ghi(r / L"tsutramon" / "config.ini", "cu");
+        CHECK(Resolve(r, false) == r / moi && !fs::exists(r / moi / "config.ini"));
     }
     {   // Nâng từ bản phát hành cuối (26.12.2403): cấu hình, lịch sử, cấu hình plugin sang đủ; chỗ cũ còn nguyên
         const fs::path r = MoiRoaming(), cu = r / L"tsutramon";
@@ -55,6 +58,41 @@ int main()
         Ghi(r / moi / "history_traffic.dat", "moi");
         CHECK(Resolve(r, false) == r / moi);
         CHECK(Doc(r / moi / "history_traffic.dat") == "moi");
+        // Xoá config.ini để đặt lại cấu hình (Help.md): lịch sử mới còn, cấu hình cũ không quay về
+        fs::remove(r / moi / "config.ini");
+        CHECK(Resolve(r, false) == r / moi);
+        CHECK(Doc(r / moi / "history_traffic.dat") == "moi");
+        CHECK(!fs::exists(r / moi / "config.ini"));
+    }
+    {   // Chỗ mới có cấu hình mà chưa có dấu: coi là đã xong, đặt dấu
+        const fs::path r = MoiRoaming();
+        Ghi(r / moi / "config.ini", "m");
+        Ghi(r / moi / "history_traffic.dat", "moi");
+        Ghi(r / L"tsutramon" / "config.ini", "cu");
+        Ghi(r / L"tsutramon" / "history_traffic.dat", "cu");
+        CHECK(Resolve(r, false) == r / moi);
+        fs::remove(r / moi / "config.ini");
+        CHECK(Resolve(r, false) == r / moi);
+        CHECK(Doc(r / moi / "history_traffic.dat") == "moi");
+    }
+    {   // Bản Microsoft Store: máy mới thì ở thư mục gói, không tạo gì trong %AppData%
+        const fs::path r = MoiRoaming(), goi = r / "goi";
+        CHECK(Resolve(r, false, goi) == goi);
+        CHECK(!fs::exists(r / moi));
+    }
+    {   // Bản Store, máy chỉ có chỗ cũ: chép vào thư mục gói; về sau bản .exe có cấu hình riêng cũng không đổi chỗ
+        const fs::path r = MoiRoaming(), goi = r / "goi";
+        Ghi(r / L"tsutramon" / "config.ini", "c");
+        CHECK(Resolve(r, false, goi) == goi);
+        CHECK(Doc(goi / "config.ini") == "c" && !fs::exists(r / moi));
+        Ghi(r / moi / "config.ini", "exe");
+        CHECK(Resolve(r, false, goi) == goi);
+    }
+    {   // Bản Store, máy đang dùng bản .exe mới: dùng chung
+        const fs::path r = MoiRoaming(), goi = r / "goi";
+        Ghi(r / moi / "config.ini", "exe");
+        CHECK(Resolve(r, false, goi) == r / moi);
+        CHECK(!fs::exists(goi));
     }
     {   // Bản khác đang chạy: dùng chỗ cũ, chưa tạo gì ở chỗ mới
         const fs::path r = MoiRoaming(), cu = r / L"tsutramon";

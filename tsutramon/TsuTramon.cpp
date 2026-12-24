@@ -660,7 +660,7 @@ void CTsuTramonApp::LoadGlobalConfig()
     }
     bool portable_mode_default{ false };
     wstring global_cfg_path{ m_module_dir + L"global_cfg.ini" };
-    if (!CCommon::FileExist(global_cfg_path.c_str()))       //Nếu global_cfg.ini không tồn tại thì dựa vào việc thư mục AppData/Roaming/tsutramon có config.ini hay không để xác định vị trí lưu tệp cấu hình
+    if (!CCommon::FileExist(global_cfg_path.c_str()))       //Nếu global_cfg.ini không tồn tại thì dựa vào việc m_appdata_dir có config.ini hay không để xác định vị trí lưu tệp cấu hình
     {
         portable_mode_default = !CCommon::FileExist((m_appdata_dir + L"config.ini").c_str());
     }

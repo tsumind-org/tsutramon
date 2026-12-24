@@ -53,7 +53,7 @@ function Cho([int]$giay, [scriptblock]$dk) {
     for ($i = 0; $i -lt $giay * 2; $i++) { if (& $dk) { return $true }; Start-Sleep -Milliseconds 500 }
     $false
 }
-function MoApp { $p = Start-Process $exe -WorkingDirectory $app -PassThru; Start-Sleep 5; if ($p.HasExited) { throw "TRƯỢT: app thoát ngay, mã $($p.ExitCode)" }; $p }
+function MoApp([string]$tep = $exe) { $p = Start-Process $tep -WorkingDirectory (Split-Path $tep) -PassThru; Start-Sleep 5; if ($p.HasExited) { throw "TRƯỢT: app thoát ngay, mã $($p.ExitCode)" }; $p }
 function CuaSoChinh($p) { [W]::Tim([uint32]$p.Id, 'TsuTramon_r7XZaS4p', $null, $false) }
 function Modal($p) { [W]::Tim([uint32]$p.Id, '#32770', 'TsuTramon', $true) }
 function Thoat($p) {
@@ -83,10 +83,22 @@ $c = Start-Process "$env:RUNNER_TEMP\cai\tsutramon_${Version}_windows-x64-setup.
 Kiem "cài bản $Version" ($c.ExitCode -eq 0 -and (Get-Item $exe).VersionInfo.FileVersion -eq $Version)
 
 # 2. Không tự kiểm cập nhật: chụp mọi hộp thoại; ổ hệ thống sắp đầy thì có cảnh báo
-# Cấu hình đặt ở chỗ cũ như máy đang dùng bản trước: app phải tự chép sang chỗ mới
+# Nâng cấp từ bản đang phát hành thật: chạy gói đó trước để nó tự ghi cấu hình và lịch sử, rồi mới mở bản thử
 New-Item -ItemType Directory -Force "$cu\plugins" | Out-Null
 'thu' | Set-Content "$cu\plugins\thu.ini"
 [IO.File]::WriteAllText("$cu\config.ini", "[general]`r`ncheck_update_when_start = false`r`n[config]`r`nshow_task_bar_wnd = true`r`n[other]`r`ndebug_log = true`r`n", [Text.UTF8Encoding]::new($true))
+Expand-Archive $LatestZip "$env:RUNNER_TEMP\truoc" -Force
+$truoc = "$env:RUNNER_TEMP\truoc\TsuTramon"
+"[config]`r`nportable_mode = false" | Set-Content "$truoc\global_cfg.ini"
+$p = MoApp "$truoc\TsuTramon.exe"
+Kiem "bản $Latest chạy và thoát" (Thoat $p)
+$noi = if (Test-Path $ini) { $data } else { $cu }   # chỗ bản đang phát hành để dữ liệu (tới 26.12.2403: chỗ cũ)
+"Bản $Latest để dữ liệu ở $noi"
+Kiem "bản $Latest đã ghi lịch sử" (Test-Path "$noi\history_traffic.dat")
+$ls = @(Get-Content "$noi\history_traffic.dat")
+$moi = @('lines: "2"', $ls[1], '2026/01/02 111/222')
+[IO.File]::WriteAllText("$noi\history_traffic.dat", ($moi -join "`r`n") + "`r`n")   # một ngày cũ, để nhận ra lịch sử đã sang đủ
+$goc = [IO.File]::ReadAllText("$noi\config.ini"); $gocLs = (Get-FileHash "$noi\history_traffic.dat").Hash
 $o = Get-PSDrive $env:SystemDrive.TrimEnd(':')
 $chiem = [long]($o.Free - 0.08 * ($o.Free + $o.Used))
 $day = "$env:SystemDrive\thu-o-day.bin"
@@ -96,8 +108,8 @@ Kiem 'ổ hệ thống còn dưới 15%' ($o.Free / ($o.Free + $o.Used) -lt 0.15
 # Thông báo cảnh báo ổ đĩa và chữ trong hộp thoại: xem ảnh bằng mắt, không có phép kiểm tự động
 $p = MoApp
 Chup 'app-dang-chay'
-$goc = [IO.File]::ReadAllText("$cu\config.ini")
 Kiem 'chép cấu hình sang chỗ mới' ((Test-Path $ini) -and [IO.File]::ReadAllText($ini).Contains('debug_log = true'))
+Kiem 'lịch sử sang chỗ mới' ([IO.File]::ReadAllText("$data\history_traffic.dat").Contains('2026/01/02 111/222'))
 Kiem 'chép cả thư mục con' (Test-Path "$data\plugins\thu.ini")
 Start-Sleep 58
 for ($i = 1; $i -le 4; $i++) { Chup "canh-bao-o-dia-$i"; Start-Sleep 3 }
@@ -106,7 +118,7 @@ Remove-Item $day -ErrorAction SilentlyContinue
 foreach ($t in 'skin', 'plugin', 'about', 'history') { Kiem "mở được hộp thoại $t" (Test-Path "$OutDir\hop-thoai\${t}_t0_p0.png") }
 Kiem 'chụp được hộp thoại Cài đặt' (@(Get-ChildItem "$OutDir\hop-thoai\options_t*.png" -ErrorAction SilentlyContinue).Count -ge 3)
 Kiem 'thoát bình thường' (Thoat $p)
-Kiem 'chỗ cũ không bị sửa' ([IO.File]::ReadAllText("$cu\config.ini") -eq $goc -and -not (Test-Path "$cu\history_traffic.dat"))
+if ($noi -eq $cu) { Kiem 'chỗ cũ không bị sửa' ([IO.File]::ReadAllText("$cu\config.ini") -eq $goc -and (Get-FileHash "$cu\history_traffic.dat").Hash -eq $gocLs) }
 
 # 3. Có bản mới: modal hiện; "Thoát" khi modal đang mở phải thoát hẳn
 DatIni 'general' 'check_update_when_start' 'true'
@@ -152,7 +164,9 @@ Kiem 'giao diện tự chép còn nguyên' (Test-Path "$app\skins\cua-toi\skin.x
 Kiem 'phiên bản trong danh sách ứng dụng' ((Get-ItemProperty $goKey).DisplayVersion -eq $Latest)
 Kiem 'thư mục tạm đã dọn' (-not (Test-Path "$app\.tsutramon-cap-nhat"))
 Kiem 'thoát bản mới bình thường' (Thoat $m[0])
-Kiem 'còn tệp lịch sử lưu lượng' (Test-Path "$data\history_traffic.dat")
-Kiem 'cấu hình còn nguyên' ([IO.File]::ReadAllText($ini) -match '(?m)^disk_free_percent\s*=\s*23\s*$')
+# Bản vừa lên đọc dữ liệu ở $noi
+Kiem 'lịch sử còn nguyên' ([IO.File]::ReadAllText("$noi\history_traffic.dat").Contains('2026/01/02 111/222'))
+Kiem 'cấu hình của bản vừa lên còn nguyên' ([IO.File]::ReadAllText("$noi\config.ini") -match '(?m)^debug_log\s*=\s*true\s*$')
+Kiem 'cấu hình của bản thử còn nguyên' ([IO.File]::ReadAllText($ini) -match '(?m)^disk_free_percent\s*=\s*23\s*$')
 Start-Sleep 5
 Kiem 'không tự mở lại sau khi người dùng thoát' (@(Get-Process TsuTramon -ErrorAction SilentlyContinue).Count -eq 0)

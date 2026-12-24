@@ -2,11 +2,13 @@
 // Chọn thư mục dữ liệu trong %AppData% (Roaming) và chép dữ liệu từ chỗ cũ ở lần chạy đầu (INSTALL_LOCATIONS.md mục 6, Phase DL1).
 // KHÔNG phụ thuộc MFC/Win32: tests/AppDataMigrationTests.cpp chạy được trên mọi nền tảng.
 //
-// config.ini ở chỗ mới là dấu "đã chép xong" nên luôn được đặt vào SAU CÙNG, bằng đổi tên. Lỗi hoặc mất điện giữa chừng thì chưa có
-// dấu: phiên này dùng tiếp chỗ cũ, lần mở sau chép lại. Chỗ cũ không bị sửa, quay về bản cũ vẫn dùng được.
+// Tệp dấu ở chỗ mới được ghi SAU CÙNG. Lỗi giữa chừng thì chưa có dấu: phiên này dùng tiếp chỗ cũ, lần mở sau chép lại. Có dấu rồi thì
+// không bao giờ chép nữa, kể cả khi người dùng xoá config.ini để đặt lại cấu hình: chép lại sẽ đè lịch sử cũ lên lịch sử mới.
+// Chỗ cũ không bị ghi, quay về bản cũ vẫn dùng được.
 
 #include "LegacyNames.h"
 #include <filesystem>
+#include <fstream>
 #include <system_error>
 
 namespace AppDataMigration
@@ -14,6 +16,18 @@ namespace AppDataMigration
     namespace fs = std::filesystem;
     inline constexpr const wchar_t* kConfigFile = L"config.ini";
     inline constexpr const wchar_t* kPendingConfigFile = L"config.ini.dang-chep";
+    inline constexpr const wchar_t* kDoneMarker = L".da-chuyen";
+
+    inline bool IsFile(const fs::path& path)
+    {
+        std::error_code ec;
+        return fs::is_regular_file(path, ec);
+    }
+
+    inline void WriteMarker(const fs::path& target)
+    {
+        std::ofstream(target / kDoneMarker) << "TsuTramon\n";
+    }
 
     // Chép một tệp hoặc cả thư mục, ghi đè tệp trùng tên. Không dùng fs::copy: gặp thư mục trùng tên tệp thì nó chép vào trong mà không báo lỗi.
     inline bool CopyEntry(const fs::path& from, const fs::path& to)
@@ -36,7 +50,7 @@ namespace AppDataMigration
         return !ec;
     }
 
-    // Chép mọi thứ từ source sang target. Chỉ gọi khi target chưa có config.ini.
+    // Chép mọi thứ từ source sang target. Chỉ gọi khi target chưa có dấu và chưa có config.ini.
     inline bool CopyData(const fs::path& source, const fs::path& target)
     {
         std::error_code ec;
@@ -61,22 +75,34 @@ namespace AppDataMigration
         return !ec;
     }
 
-    // Thư mục dữ liệu dùng cho phiên này (không có dấu phân cách cuối). other_instance_running: bản khác đang chạy và có thể còn ghi vào
-    // chỗ cũ, nên chưa chép.
-    inline fs::path Resolve(const fs::path& roaming, bool other_instance_running)
+    // Thư mục dữ liệu dùng cho phiên này (không có dấu phân cách cuối).
+    //   other_instance_running: bản khác đang chạy và có thể còn ghi vào chỗ cũ, nên chưa chép.
+    //   package_dir: thư mục riêng của gói Microsoft Store, rỗng với bản thường. Bản Store dùng chung chỗ của bản .exe nếu ở đó đã có cấu hình,
+    //   còn lại dùng thư mục riêng để gỡ ứng dụng là hết dữ liệu. Không trông vào ảo hoá %AppData%: %AppData%\TsuMIND đã có (của ứng dụng khác)
+    //   thì Windows ghi thẳng ra ngoài.
+    inline fs::path Resolve(const fs::path& roaming, bool other_instance_running, const fs::path& package_dir = {})
     {
-        const fs::path target = roaming / LegacyNames::kCurrent.appdata_dir;
-        const int index = LegacyNames::ChooseAppDataMigrationSource([&](const std::wstring& dir) {
-            std::error_code ec;
-            return fs::is_regular_file(roaming / dir / kConfigFile, ec);
-        });
-        if (index < 0)
+        const fs::path shared = roaming / LegacyNames::kCurrent.appdata_dir;
+        const fs::path target = package_dir.empty() ? shared : package_dir;
+        if (IsFile(target / kDoneMarker))
+            return target;
+        if (IsFile(target / kConfigFile))
         {
-            std::error_code ec;
-            fs::create_directories(target, ec);
+            WriteMarker(target);
             return target;
         }
-        const fs::path source = roaming / LegacyNames::kLegacyAppDataDirs[index];
-        return !other_instance_running && CopyData(source, target) ? target : source;
+        if (IsFile(shared / kConfigFile))
+            return shared;
+        const int index = LegacyNames::ChooseAppDataMigrationSource([&](const std::wstring& dir) { return IsFile(roaming / dir / kConfigFile); });
+        if (index >= 0)
+        {
+            const fs::path source = roaming / LegacyNames::kLegacyAppDataDirs[index];
+            if (other_instance_running || !CopyData(source, target))
+                return source;
+        }
+        std::error_code ec;
+        fs::create_directories(target, ec);
+        WriteMarker(target);
+        return target;
     }
 }
