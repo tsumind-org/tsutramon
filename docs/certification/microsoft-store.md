@@ -6,7 +6,7 @@ Kênh ký miễn phí của TsuTramon (ADR-0006). Bảng dưới là giá trị 
 - **Phí**: 0 đồng. Nguyên văn trên storedeveloper.microsoft.com, đối chiếu 24/12/2026: "To publish on the Microsoft Store, you need a developer
   account. Both individual developers and companies can register for free. Publishing is free, and Microsoft takes a percentage of paid app revenue."
 - **Mã Store**: `9PNWDPHWTR13`. Tên `TsuTramon` giữ từ 24/12/2026, phải nộp bản đầu trong 3 tháng.
-- **Trạng thái**: đang soạn, chưa nộp.
+- **Trạng thái**: submission 1 (26.12.2402) đã nộp 24/12/2026, đang chờ Microsoft duyệt.
 
 ## 1. Giá trị điền
 
@@ -23,7 +23,7 @@ Kênh ký miễn phí của TsuTramon (ADR-0006). Bảng dưới là giá trị 
 | Age ratings | App type | All Other App Types | tiện ích, không có nội dung người dùng hay giao tiếp |
 | Packages | Gói | artifact `tsutramon_microsoft-store_<commit>` của job "Build x64" trên `main` | `tools/make_msix.ps1` |
 | Store listings | Ngôn ngữ | Tiếng Việt | ADR-0021 của bộ quy ước |
-| Store listings | Ảnh | 3 ảnh 1920x1080 trong `assets/store/` | `tools/brand/anh_store.py` ghép từ `Screenshots/vi` |
+| Store listings | Ảnh | 3 ảnh 1920x1080, `logo-hop.png`, `logo-poster.png` trong `assets/store/` | `tools/brand/anh_store.py` ghép từ `Screenshots/vi` |
 | Submission options | Restricted capabilities, Notes | mục 3 | manifest |
 
 ## 2. Trang cửa hàng (tiếng Việt)
@@ -44,6 +44,10 @@ Kênh ký miễn phí của TsuTramon (ADR-0006). Bảng dưới là giá trị 
 > được bằng Chế độ ngoại tuyến hoàn toàn.
 >
 > Bản Microsoft Store không thêm được plugin và giao diện tự làm. Gỡ ứng dụng thì cấu hình và lịch sử cũng bị xoá.
+
+**Từ khoá**: tốc độ mạng, lưu lượng mạng, CPU, RAM, thanh tác vụ
+
+**Bản quyền**: © 2026 TsuMIND. Dựa trên TrafficMonitor, © 2019 zhongyang219. Mã nguồn mở, giấy phép Anti 996 kèm trong gói.
 
 ## 3. Ghi chú cho người chứng nhận (tiếng Anh)
 
@@ -68,4 +72,7 @@ Notes for certification:
 
 ## 5. Nhật ký
 
-- 24/12/2026: mở tài khoản, giữ tên, tạo submission 1, lưu nháp Pricing và Properties.
+- 24/12/2026: mở tài khoản, giữ tên, tạo submission 1; lưu nháp giá, thuộc tính, ghi chú cho người duyệt. Xếp hạng độ tuổi xong (chủ dự án tự đồng ý
+  điều khoản IARC): IARC 3+, PEGI 3+, ESRB Everyone, USK Everyone, ClassInd và PCBP mọi lứa tuổi.
+- 24/12/2026: **nộp submission 1**, chủ dự án uỷ quyền nộp trong phiên. Gói `tsutramon_26.12.2402_windows-x64.msix` dựng từ commit `5cd48f5`, SHA-256
+  `7fcbf9020360789a4ce786ccc7488c2adcc29e8d41fa22452f5cd8814fc8cc40`. Sáu phần đều Complete, trạng thái "In certification".
