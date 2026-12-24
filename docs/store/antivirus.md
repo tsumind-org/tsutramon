@@ -40,16 +40,16 @@ bản ARM64EC; bản x64/x86 build từ cùng mã nguồn sạch 0/74.
 | --- | --- | --- | --- | --- |
 | Malwarebytes | Ticket hỗ trợ qua chatbot https://help.malwarebytes.com/hc/en-us (diễn đàn báo nhầm trả 403 "Request not allowed from this Internet Service Provider" với nhà mạng của máy) | 24/11/2026 | Ticket **8706403** (thư xác nhận về hộp thư liên hệ của dự án) | Chờ phản hồi - cả 2 SHA-256 arm64ec (1202, 2401); 01/12/2026 cờ vẫn còn trên 2502 và 0101 (heuristic bắt lại mọi bản arm64ec mới) |
 | Microsoft (Defender) | https://www.microsoft.com/en-us/wdsi/filesubmission | không cần nộp | - | Chỉ gắn cờ bộ cài 26.12.2401 (không công bố); 26.12.2402 không bị gắn cờ |
-| Skyhigh | gatewayantimalwarefpsubmission@skyhighsecurity.com | chưa | - | Đã soạn (mục 2.1), 👤 gửi |
-| Trapmine | fp@trapmine.com | chưa | - | Đã soạn (mục 2.1), 👤 gửi |
-| Cylance | virustotal@arcticwolf.com (danh sách VirusTotal ghi "Arctic Wolf (Aurora)", không ghi tên Cylance) | chưa | - | Đã soạn (mục 2.1), 👤 gửi |
-| APEX | https://www.secureage.com/contact-us (danh sách VirusTotal ghi "SecureAge", không ghi tên APEX) | chưa | - | Đã soạn (mục 2.1), 👤 gửi |
+| Skyhigh | gatewayantimalwarefpsubmission@skyhighsecurity.com | 24/12/2026 | - | Đã gửi thư kèm liên kết tải (Gmail chặn tệp `.exe`); chờ trả lời |
+| Trapmine | fp@trapmine.com | 24/12/2026 | - | Đã gửi thư kèm liên kết tải (Gmail chặn tệp `.exe`); chờ trả lời |
+| Cylance | virustotal@arcticwolf.com (danh sách VirusTotal ghi "Arctic Wolf (Aurora)", không ghi tên Cylance) | 24/12/2026 | - | Đã gửi thư kèm liên kết tải (Gmail chặn tệp `.exe`); chờ trả lời |
+| APEX | https://www.secureage.com/contact-us (danh sách VirusTotal ghi "SecureAge", không ghi tên APEX) | 24/12/2026 | - | Đã gửi biểu mẫu "Get support" (sản phẩm CatchPulse), trang báo nhận thành công; chờ trả lời |
 
 Kênh lấy từ https://docs.virustotal.com/docs/false-positive-contacts ngày 24/12/2026.
 
 ### 2.1. Thư báo nhầm bộ cài v26.12.2402
 
-Thay `<DETECTION>` bằng tên nhận diện của đúng hãng (bảng mục 1), đính kèm tệp bộ cài lấy từ Release. Không chạy tệp trên máy có Defender.
+Thay `<DETECTION>` bằng tên nhận diện của đúng hãng (bảng mục 1), ghi liên kết tải vì dịch vụ thư chặn tệp `.exe`. Không chạy tệp trên máy có Defender.
 
 ```text
 Subject: False positive: TsuTramon 26.12.2402 installer (<DETECTION>)
