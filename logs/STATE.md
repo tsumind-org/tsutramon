@@ -1,7 +1,7 @@
 # STATE.md - Trạng thái project
 
-> **Phiên kế tiếp:** đọc `docs/PLAN.md`. **Đang nộp Microsoft Store** (26.12.2402, `docs/certification/microsoft-store.md`; chủ dự án
-> xác nhận rồi mới gửi). v26.12.2401 giữ NHÁP vì bộ cài bị 5/74 engine VirusTotal gắn cờ, có Microsoft
+> **Phiên kế tiếp:** đọc `docs/PLAN.md`. **26.12.2402 đã nộp Microsoft Store 24/12/2026, chờ duyệt** (`docs/certification/microsoft-store.md`; duyệt xong thì
+> thêm nút Store lên website và gửi phiếu KN đề xuất quy tắc cho `tsumind-standards`). v26.12.2401 giữ NHÁP vì bộ cài bị 5/74 engine VirusTotal gắn cờ, có Microsoft
 > Defender (`docs/store/antivirus.md`). Kế: nộp báo nhầm, đo lại, hết cờ thì công bố. Bản Latest: 26.12.0101. Repo `tsumind-org/tsutramon`. Deploy website: job `deploy`
 > của workflow "Website"; từ máy chỉ khẩn cấp `scripts/deploy-website.sh`. Việc khó đảo ngược (phát hành, xoá, đổi khoá) hỏi chủ dự án.
 
