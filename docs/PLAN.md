@@ -134,7 +134,7 @@ Theo `CERTIFICATION.md` mục 3 (phiếu HH1, HD4R). Điểm Scorecard đo ngày
 | C1 | OpenSSF Best Practices | không áp dụng: giấy phép Anti 996 không phải giấy phép FLOSS được chương trình công nhận | `docs/THREAT_MODEL.md` mục 3 | - | - |
 | C2 | OpenSSF Scorecard | đạt 8.1; cảnh báo còn lại có lý do | `docs/THREAT_MODEL.md` mục 3 | mỗi lần rà quét | agent |
 | C3 | Chứng thực build + SBOM | đạt từ các bản đã phát hành | `SECURITY.md` | mỗi bản | agent (CI) |
-| C4 | Microsoft Store | chưa (chỉ đường miễn phí); cần gói MSIX và tài khoản Partner Center chung; là đường ký miễn phí duy nhất còn lại (ADR-0005) | - | sau khi có tài khoản | 👤 + agent |
+| C4 | Microsoft Store | đang làm: có tài khoản, tên và gói MSIX (ADR-0006); hồ sơ đang ở nháp | `docs/certification/microsoft-store.md` | nộp trước 24/03/2027 | agent + 👤 xác nhận nộp |
 | C5 | winget / Scoop | Scoop đạt; winget `tsumind.TsuTramon` đã soạn, chờ nộp | phiếu DP-0006 | bản kế | 👤 + agent |
 | C6 | Ký mã SignPath Foundation | không áp dụng: chương trình đòi giấy phép được OSI công nhận | `SECURITY.md` | - | - |
 | C7 | WDSI (báo nhầm) | theo dõi, chỉ nộp khi bị gắn cờ | `docs/store/antivirus.md` | khi có cờ | agent + 👤 |

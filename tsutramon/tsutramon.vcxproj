@@ -871,6 +871,7 @@
     <ClInclude Include="DiskHealth.h" />
     <ClInclude Include="DiskMonitor.h" />
     <ClInclude Include="UpdateGate.h" />
+    <ClInclude Include="StoreApp.h" />
     <ClInclude Include="UpdateInstall.h" />
     <ClInclude Include="EdgeDock.h" />
     <ClInclude Include="HistoryCsv.h" />
@@ -1008,6 +1009,7 @@
     <ClCompile Include="WindowsSettingHelper.cpp" />
     <ClCompile Include="WindowsWebExperienceDetector.cpp" />
     <ClCompile Include="WineTaskbarDlg.cpp" />
+    <ClCompile Include="StoreApp.cpp" />
     <ClCompile Include="WinVersionHelper.cpp" />
   </ItemGroup>
   <ItemGroup>

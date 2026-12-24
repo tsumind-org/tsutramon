@@ -41,6 +41,8 @@ Không có tài khoản, không thu thập, không gửi dữ liệu người d�
 | Tạm khi cập nhật | Cùng ổ với chương trình | `<thư mục chương trình>\.tsutramon-cap-nhat`, tự dọn ở lần mở kế |
 | Lối tắt | Nhóm `TsuMIND` | Bộ cài: `TsuMIND\TsuTramon` ở Start Menu. Bản di động: không tạo |
 
+Bản Microsoft Store (MSIX, ADR-0006): Windows cài vào thư mục chỉ đọc, dữ liệu ở thư mục riêng của gói, tự khởi động qua `StartupTask`.
+
 Bản cài qua Scoop/winget: app không tự ghi đè tệp, chỉ hiện lệnh cập nhật. Chuẩn cho phép gọi ngầm trình quản lý gói; chưa làm vì
 Scoop từ chối cập nhật khi app đang chạy.
 
@@ -51,7 +53,7 @@ Tag có chữ ký SSH → `release.yml` (duyệt environment `release`) build �
 ## Nền tảng theo giai đoạn (LANGUAGE_SELECTION 5.3, ADR-0009)
 
 - **Loại**: phần mềm desktop gắn thanh tác vụ Windows (đọc bộ đếm mạng/CPU/RAM của Windows).
-- **Thứ tự**: Website → Windows. Giai đoạn hiện tại: **Windows** (website `tramon.tsumind.com` đã chạy; bộ cài `.exe`, gói `.zip`, Scoop; winget nộp ở bản kế). Chỉ `x64` (ADR-0005).
+- **Thứ tự**: Website → Windows. Giai đoạn hiện tại: **Windows** (website `tramon.tsumind.com` đã chạy; bộ cài `.exe`, gói `.zip`, Scoop; winget và Microsoft Store đang chuẩn bị). Chỉ `x64` (ADR-0005).
 - **Android, iOS**: không áp dụng - sản phẩm là phần mở rộng thanh tác vụ Windows, không có bản tương đương trên điện thoại.
 - **Linux, macOS**: dừng, chưa có lịch (chờ chủ dự án ấn định, ADR-0009 mục 4). Chưa từng phát hành, không có job CI cho hai nền tảng này.
 - **Cổng sang giai đoạn kế**: không có - Windows là nền tảng duy nhất áp dụng.

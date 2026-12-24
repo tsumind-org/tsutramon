@@ -15,6 +15,7 @@ Sinh ra (xem assets/brand/README.md):
   tsutramon/res/about_background_hd.bmp               ảnh đầu hộp thoại Giới thiệu 479x92, 24-bit
   tsutramon/res/notifyicon{,2,3,4,5}.ico              icon vùng thông báo (khay) 16..64, các kiểu chọn trong
                                                                   "Đổi biểu tượng vùng thông báo" (xem make_notify_icons)
+  packaging/windows/msix/Assets/*.png             biểu tượng gói Microsoft Store (xem make_msix)
   website/public/favicon.ico, favicon-{16,32,96}.png, apple-touch-icon.png, android-chrome[-maskable]-{192,512}.png
   website/public/og-image.png                              ảnh chia sẻ 1200x630
   website/public/brand/{logo,mark}-tsutramon.{png,webp,avif}
@@ -45,6 +46,7 @@ BRAND = ROOT / "assets/brand"
 FONTS = BRAND / "fonts"
 RES = ROOT / "tsutramon/res"
 WEB = ROOT / "website/public"
+MSIX = ROOT / "packaging/windows/msix/Assets"
 ICO_SIZES = [16, 20, 24, 28, 32, 40, 48, 64, 128, 256]
 FAVICON_SIZES = [16, 24, 32, 48, 64, 128, 256]
 TILE_SCALE = 0.84       # cạnh dài của cú so với ô xanh (cỡ > 40 px)
@@ -252,6 +254,21 @@ def make_notify_icons(out: Out, owl: Image.Image, c: dict) -> None:
         out.image(RES / name, layers[-1], sizes=[(s, s) for s in NOTIFY_SIZES], append_images=layers[:-1])
 
 
+def make_msix(out: Out, logo: Image.Image, c: dict) -> None:
+    """Biểu tượng gói MSIX. Windows chọn tệp theo tên: scale-*, targetsize-* (thanh tác vụ, Start; unplated = không lót nền)."""
+    for scale in (100, 200):
+        k = scale // 100
+        for name, w, h in (("Square44x44Logo", 44, 44), ("StoreLogo", 50, 50), ("Square71x71Logo", 71, 71),
+                           ("Square150x150Logo", 150, 150), ("Square310x310Logo", 310, 310), ("Wide310x150Logo", 310, 150)):
+            side = round(min(w, h) * k * (1 if w <= 50 else 0.66))    # ô lớn chừa lề cho tên ứng dụng
+            im = Image.new("RGBA", (w * k, h * k), (0, 0, 0, 0))
+            im.alpha_composite(app_tile(logo, side, c), ((w * k - side) // 2, (h * k - side) // 2))
+            out.image(MSIX / f"{name}.scale-{scale}.png", im)
+    for s in (16, 24, 32, 48, 256):
+        for form in ("", "_altform-unplated", "_altform-lightunplated"):
+            out.image(MSIX / f"Square44x44Logo.targetsize-{s}{form}.png", app_tile(logo, s, c))
+
+
 def make_about(out: Out, logo: Image.Image, c: dict) -> None:
     w, h = 479, 92
     im = Image.new("RGB", (w, h), hex_rgb(c["about_bg"]))
@@ -356,6 +373,7 @@ def main() -> int:
     make_ico(out, RES / "tsutramon.ico", logo, c, ICO_SIZES)
     make_notify_icons(out, mark, c)
     make_about(out, logo, c)
+    make_msix(out, logo, c)
 
     # website
     make_ico(out, WEB / "favicon.ico", logo, c, FAVICON_SIZES)

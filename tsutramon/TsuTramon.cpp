@@ -652,6 +652,12 @@ void CTsuTramonApp::LoadPluginDisabledSettings()
 
 void CTsuTramonApp::LoadGlobalConfig()
 {
+    if (StoreApp::IsPackaged())     //Thư mục cài của Microsoft Store chỉ đọc
+    {
+        m_module_dir_writable = false;
+        m_general_data.portable_mode = false;
+        return;
+    }
     bool portable_mode_default{ false };
     wstring global_cfg_path{ m_module_dir + L"global_cfg.ini" };
     if (!CCommon::FileExist(global_cfg_path.c_str()))       //Nếu global_cfg.ini không tồn tại thì dựa vào việc thư mục AppData/Roaming/tsutramon có config.ini hay không để xác định vị trí lưu tệp cấu hình
@@ -678,6 +684,8 @@ void CTsuTramonApp::LoadGlobalConfig()
 
 void CTsuTramonApp::SaveGlobalConfig()
 {
+    if (StoreApp::IsPackaged())
+        return;
     CIniHelper ini{ m_module_dir + L"global_cfg.ini" };
     ini.WriteBool(L"config", L"portable_mode", m_general_data.portable_mode);
 
@@ -852,6 +860,8 @@ UINT CTsuTramonApp::InitOpenHardwareMonitorLibThreadFunc(LPVOID lpParam)
 
 bool  CTsuTramonApp::SetAutoRun(bool auto_run, bool task_scheduler)
 {
+    if (StoreApp::IsPackaged())
+        return StoreApp::SetStartup(auto_run);
     if (task_scheduler)
     {
         //Thiết lập tự khởi động cùng Windows bằng Task Scheduler
@@ -868,6 +878,8 @@ bool CTsuTramonApp::GetAutoRun(wstring* auto_run_path, bool task_scheduler)
 {
     if (auto_run_path != nullptr)
         auto_run_path->clear();
+    if (StoreApp::IsPackaged())
+        return !task_scheduler && StoreApp::IsStartupEnabled();
 
     if (task_scheduler)
     {
@@ -1326,17 +1338,20 @@ BOOL CTsuTramonApp::InitInstance()
 
 #ifdef WITHOUT_TEMPERATURE
     //Dọn thư mục tạm của lần cập nhật trước, dở dang thì trả tệp cũ. Chỉ khi chắc chắn là bản duy nhất: giữ được mutex và khoá thư mục.
-    if (hMutex != NULL)
+    const bool store_app = StoreApp::IsPackaged();      //Microsoft Store giữ tệp và số phiên bản
+    if (hMutex != NULL && !store_app)
     {
         UpdateInstall::InstallLock lock(m_module_dir);
         if (lock.Held())
             UpdateInstall::RecoverInterrupted(m_module_dir);
     }
-    UpdateInstall::SyncInstalledVersion(m_module_dir, VERSION);
+    if (!store_app)
+        UpdateInstall::SyncInstalledVersion(m_module_dir, VERSION);
 #endif
 
     //Chuyển tự khởi động cùng Windows của các thế hệ tên cũ sang tên mới
-    MigrateLegacyAutoRun();
+    if (!StoreApp::IsPackaged())
+        MigrateLegacyAutoRun();
 
     //Khởi tạo GDI+
     Gdiplus::GdiplusStartupInput gdiplusStartupInput;

@@ -7,7 +7,10 @@ hệ sinh thái TsuMIND: [tsumind.com/privacy](https://tsumind.com/privacy).
 ## Tóm tắt
 
 * Ứng dụng **không có tài khoản** và **không gửi dữ liệu nào của bạn** lên mạng. Cấu hình và lịch sử lưu lượng chỉ nằm
-  trên máy (`%AppData%\tsutramon` hoặc thư mục chương trình). Không đo đếm (telemetry), không quảng cáo, không mã định
+  trên máy (`%AppData%\tsutramon` hoặc thư mục chương trình; bản Microsoft Store cài mới dùng thư mục riêng của gói trong
+  `%LocalAppData%\Packages`, Windows xoá khi bạn gỡ ứng dụng). TsuTramon đọc địa chỉ IP và địa chỉ
+  MAC của máy chỉ để hiện trong hộp Chi tiết kết nối mạng, không lưu và không gửi đi; tên card mạng đang chọn nằm trong
+  cấu hình. Không đo đếm (telemetry), không quảng cáo, không mã định
   danh. Nút **Xuất CSV...** (Thống kê lưu lượng) chỉ ghi tệp vào nơi bạn chọn trên máy.
 * **Chế độ ngoại tuyến hoàn toàn** (Cài đặt Chung): ứng dụng **không tự kết nối ra ngoài** - không kiểm tra bản cập
   nhật. Plugin bên thứ ba tự quản lý kết nối của chúng.
@@ -17,7 +20,7 @@ hệ sinh thái TsuMIND: [tsumind.com/privacy](https://tsumind.com/privacy).
 | Kết nối | Khi nào | Gửi đi | Nhận về |
 | --- | --- | --- | --- |
 | GitHub: thông tin phiên bản có chữ ký (`version_signed.xml` + `.sig`) | Khi khởi động (tuỳ chọn "Tự động kiểm tra bản cập nhật mới") hoặc bấm "Kiểm tra phiên bản mới" | Không có dữ liệu của bạn (yêu cầu GET thông thường) | Số phiên bản, liên kết tải, SHA-256 - chỉ tin khi chữ ký hợp lệ |
-| GitHub: gói cập nhật `.zip` | Chỉ khi bạn đồng ý cập nhật | Không | Gói zip, chỉ dùng khi SHA-256 khớp |
+| GitHub: gói cập nhật `.zip` | Chỉ khi bạn đồng ý cập nhật; bản Microsoft Store không tải gói này | Không | Gói zip, chỉ dùng khi SHA-256 khớp |
 | Trang web (Trợ giúp, Nhật ký thay đổi, Kho giao diện...) | Chỉ khi bạn bấm liên kết **và đồng ý** ở hộp thoại hiện địa chỉ | Mở trình duyệt mặc định của bạn | - |
 
 **Chế độ ngoại tuyến hoàn toàn chặn mọi dòng trên** (trừ việc bạn tự bấm liên kết mở trình duyệt).
