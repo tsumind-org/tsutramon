@@ -1,0 +1,67 @@
+# Thử app thật trên Windows: chụp mọi hộp thoại, cảnh báo ổ đĩa, và cập nhật một chạm từ bản hạ phiên bản lên bản đang phát hành
+# (APP_INTEGRITY 2.7.2). Chạy tay trước mỗi bản có đổi cơ chế cập nhật; tự chạy khi chính bài thử thay đổi.
+name: Thử thật trên Windows
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths: ["tools/test_that.ps1", "tools/chup_man_hinh.ps1", ".github/workflows/thu-that.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: thu-that-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  thu-that:
+    name: Cập nhật một chạm và hộp thoại
+    runs-on: windows-2022   # như build.yml: VS 2022 (v143 + MFC)
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Thêm MSBuild vào PATH
+        uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57  # v3.0.0
+
+      - name: Hạ số phiên bản, dựng, đóng gói
+        shell: pwsh
+        env:
+          THU: "26.11.3001"   # thấp hơn mọi bản phát hành từ 26.12.2402, bản đầu tiên có cập nhật một chạm
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $v = [regex]::Match((Get-Content tsutramon/stdafx.h -Raw), '#define VERSION L"([^"]+)"').Groups[1].Value
+          foreach ($t in @{ f = 'tsutramon/stdafx.h'; e = [Text.UTF8Encoding]::new($true) }, @{ f = 'tsutramon/tsutramon.rc'; e = [Text.Encoding]::Unicode }) {
+            $s = [IO.File]::ReadAllText($t.f).Replace($v, $env:THU).Replace($v.Replace('.', ','), $env:THU.Replace('.', ','))
+            [IO.File]::WriteAllText($t.f, $s, $t.e)
+          }
+          python -X utf8 tools/check_version.py --version $env:THU
+          if ($LASTEXITCODE -ne 0) { throw 'Chưa hạ được số phiên bản' }
+          msbuild tsutramon_Lite.sln -m -p:Configuration="Release (lite)" -p:Platform=x64 -p:PlatformToolset=v143 -v:minimal -nologo
+          if ($LASTEXITCODE -ne 0) { throw 'Build thất bại' }
+          ./tools/make_package.ps1 -Name thu -BinDir "Bin/x64/Release (lite)" -WorkDir (Join-Path $env:RUNNER_TEMP 'goi') -OutZip thu.zip -Epoch 1764547200
+
+      - name: Thử thật (tools/test_that.ps1)
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          THU: "26.11.3001"
+        run: |
+          $the = gh api "repos/$env:GITHUB_REPOSITORY/releases/latest" --jq .tag_name
+          $moi = $the.TrimStart('v')
+          gh release download $the --pattern "tsutramon_${moi}_windows-x64.zip" --dir $env:RUNNER_TEMP
+          if ($LASTEXITCODE -ne 0) { throw 'Không tải được gói phát hành' }
+          ./tools/test_that.ps1 -SourceDir (Join-Path $env:RUNNER_TEMP 'goi/thu/TsuTramon') -Version $env:THU -Latest $moi -LatestZip (Join-Path $env:RUNNER_TEMP "tsutramon_${moi}_windows-x64.zip") -OutDir thu-that
+
+      - name: Tải lên ảnh chụp
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: tsutramon_thu-that_${{ github.sha }}
+          path: thu-that
+          if-no-files-found: ignore
+          retention-days: 14
