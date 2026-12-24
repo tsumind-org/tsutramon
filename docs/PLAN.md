@@ -68,9 +68,9 @@ production hiện favicon/og mới, thử thật Windows ĐẠT.
       công cộng; liên kết ngoài qua danh sách trắng + xác nhận; nút Ủng hộ; `network-egress.json` trong CI; ADR-0003. Thử
       thật Windows ĐẠT. Còn cho lần phát hành kế: đo proxy + thử ngắt mạng; nhãn "Ngôn ngữ" ở Cài đặt chung bị cắt (lỗi có
       sẵn, VI1 gỡ ô chọn ngôn ngữ).
-- [ ] **Phase TM9 - TsuDEV → TsuMIND phần còn lại**: HD-0007, HD-0009 (tên TrafficMonitor còn sót), HD-0062 (tài nguyên nền
+- [ ] **Phase TM9 - TsuDEV → TsuMIND phần còn lại**: HD-0009 (tên TrafficMonitor còn sót), HD-0062 (tài nguyên nền
       tảng).
-      DP-0005, HD-0027, DP-0006 đóng 24/12/2026.
+      HD-0007, DP-0005, HD-0027, DP-0006 đóng 24/12/2026.
 - [~] **Phase CN1 - Cài đặt + cập nhật một chạm** (mã đã vào `main` qua #175; bộ cài `.exe` + chỉ x64: ADR-0005; #173 đã gộp; v26.12.2402 công bố 24/12/2026; còn thử thật Windows): HD-0071 + DP-0003 (cài theo người dùng
       vào `TsuMIND`, `install_scope`, `silent_update`), HD-0083 (`version_raise` CI), HD9R (huy hiệu bản cũ `update_gate.badge`),
       KN5R (một target x64, ARM64 chạy tay - đổi từ `arm64ec`, ADR repo).
@@ -81,7 +81,7 @@ production hiện favicon/og mới, thử thật Windows ĐẠT.
 - [~] **Phase WR1 - Cảnh báo ổ đĩa** (mã đã vào `main` qua #175, chờ xem trên Windows thật) (phiếu `20261128-WR1-TRAMON`, `DISK_AND_WSL_SAFETY.md` D1-D3): cảnh báo khi ổ hệ thống trống
       < 15% (ngưỡng cấu hình được) và `ext4.vhdx` tăng nhanh; hiện `MSFT_PhysicalDisk.HealthStatus` qua CIM/WMI, không cần Admin; logic
       ngưỡng tách header thuần + test bộ đọc giả lập. Thử thật trong Sandbox, KHÔNG `wsl --shutdown` trên máy agent.
-- [ ] **Phát hành kế** sau CN1 + NB1 + VI1 (thử thật Windows; TM11 theo phiếu riêng).
+- [x] **Phát hành kế** sau CN1 + NB1 + VI1: 26.12.2402, 24/12/2026 (còn thử thật Windows; TM11 theo phiếu riêng).
 
 ## Phase TM7b - Phần chờ của TM7 (làm ngay khi điều kiện đạt, không chờ phiếu mới)
 

@@ -5,7 +5,7 @@
 - **Người gửi**: agent-tsuswico (phiên tsuswico-6e) theo uỷ quyền của chủ dự án
 - **Phiếu điều phối**: `~/projects/logs/handover/20261122-AV1_bao-nham-antivirus-toan-he.md` (bảng kết quả cả hệ + thư soạn sẵn từng hãng)
 - **Chuẩn**: `.standards/docs/DISTRIBUTION_TRUST.md` mục 3, 3.1
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG 24/12/2026 - gói ARM64EC không còn phát hành
 
 ## 1. Kết quả VirusTotal 22/11/2026 - bản Latest `V26.11.1202-vn`
 
@@ -38,3 +38,4 @@
   VirusTotal đưa Release về nháp; chủ dự án chấp nhận, đã công bố. Diễn đàn báo nhầm Malwarebytes chặn nhà mạng của máy
   (403) ⇒ theo lựa chọn của chủ dự án, gửi qua chatbot hỗ trợ: **ticket 8706403** (cả SHA-256 1202 và 2401). Còn: đo lại VT
   sau 3-7 ngày (≈ 27/11-01/12); hết cờ ⇒ ghi ngày gỡ vào sổ, ĐÓNG phiếu.
+- **24/12/2026 (tsutramon)**: Cờ Malwarebytes chỉ có ở gói ARM64EC, đã bỏ từ 26.12.2402 (ADR-0005). Cờ của bộ cài x64 theo dõi ở `docs/store/antivirus.md`.
