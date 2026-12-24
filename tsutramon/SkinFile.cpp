@@ -8,6 +8,36 @@
 #include "DrawCommonEx.h"
 #include "SkinManager.h"
 #include "DrawCommonHelper.h"
+#include <shlwapi.h>
+#include <wrl/client.h>
+
+#pragma comment(lib, "shlwapi.lib")
+
+//Nạp ảnh qua bộ nhớ. Gdiplus::Image mở thẳng tệp thì giữ khoá tệp suốt đời đối tượng, khiến cập nhật một chạm (UpdateInstall.h) và
+//việc sửa skin không thay được tệp khi ứng dụng đang chạy.
+static Gdiplus::Image* LoadImageWithoutLock(const wstring& path)
+{
+    Microsoft::WRL::ComPtr<IStream> stream;
+    try
+    {
+        CFile file;
+        if (file.Open(path.c_str(), CFile::modeRead | CFile::shareDenyNone))
+        {
+            const ULONGLONG size = file.GetLength();
+            if (size > 0 && size <= 64 * 1024 * 1024)
+            {
+                std::vector<BYTE> data(static_cast<size_t>(size));
+                if (file.Read(data.data(), static_cast<UINT>(data.size())) == data.size())
+                    stream.Attach(::SHCreateMemStream(data.data(), static_cast<UINT>(data.size())));
+            }
+        }
+    }
+    catch (CFileException* e)   //lỗi đọc đĩa, ổ mạng: coi như thiếu tệp
+    {
+        e->Delete();
+    }
+    return new Gdiplus::Image(stream.Get());    //stream rỗng: GetLastStatus() khác Ok, như khi thiếu tệp. Image tự giữ tham chiếu tới stream.
+}
 
 
 CSkinFile::CSkinFile()
@@ -133,13 +163,13 @@ bool CSkinFile::Load(const wstring& skin_name)
     m_is_png = true;
     //Thử nạp định dạng png trước, thất bại thì nạp định dạng bmp
     SAFE_DELETE(m_background_png_s);
-    m_background_png_s = new Gdiplus::Image((path_dir + BACKGROUND_IMAGE_S_PNG).c_str());
+    m_background_png_s = LoadImageWithoutLock(path_dir + BACKGROUND_IMAGE_S_PNG);
     if (m_background_png_s->GetLastStatus() != Gdiplus::Ok)
     {
         m_is_png = false;
     }
     SAFE_DELETE(m_background_png_l);
-    m_background_png_l = new Gdiplus::Image((path_dir + BACKGROUND_IMAGE_L_PNG).c_str());
+    m_background_png_l = LoadImageWithoutLock(path_dir + BACKGROUND_IMAGE_L_PNG);
     if (m_background_png_l->GetLastStatus() != Gdiplus::Ok)
     {
         m_is_png = false;

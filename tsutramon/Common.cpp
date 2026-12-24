@@ -1343,6 +1343,9 @@ CString CCommon::GetLastCompileTime()
     CString str_compile_time = GetTextResource(IDR_COMPILE_TIME, 0);
     str_compile_time.Replace(_T("\r\n"), _T(""));
     str_compile_time.Delete(str_compile_time.GetLength() - 1, 1);
+    //print_compile_time.bat ghi yyyy-MM-dd; hiển thị dd/MM/yyyy
+    if (str_compile_time.GetLength() >= 10 && str_compile_time[4] == _T('-') && str_compile_time[7] == _T('-'))
+        str_compile_time = str_compile_time.Mid(8, 2) + _T('/') + str_compile_time.Mid(5, 2) + _T('/') + str_compile_time.Left(4) + str_compile_time.Mid(10);
     return str_compile_time;
 }
 

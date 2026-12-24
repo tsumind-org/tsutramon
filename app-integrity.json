@@ -16,7 +16,7 @@
     },
     "relaunch": {
       "test": "tests/UpdateInstallTests.cpp",
-      "device_check": ""
+      "device_check": "24/12/2026 - Windows Server 2022 (máy ảo của CI, tools/test_that.ps1), tự mở lại đúng một lần, dữ liệu còn"
     },
     "badge": {
       "icons": "tsutramon/res/update",
