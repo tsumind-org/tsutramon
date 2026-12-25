@@ -173,7 +173,7 @@ jobs:
           persist-credentials: false
 
       - name: Cổng cài đặt + cập nhật một chạm (APP_INTEGRITY 8.1)
-        run: bash .standards/scripts/check-install-update.sh
+        run: bash .standards/scripts/check-install-update.sh --phat-hanh
 
       - name: Cổng đã nối bản kê phiên bản (APP_INTEGRITY 8.1, HD-0211)
         env:

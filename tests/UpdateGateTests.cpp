@@ -90,8 +90,23 @@ static std::wstring Node(const std::string& xml, const std::string& name)
     return value;
 }
 
+//Chậm đúng một bản (chưa có mức tối thiểu nào ép) vẫn phải khoá, và modal chỉ có hai nút: cập nhật, xuất dữ liệu
+static void CoBanMoiThiKhoaKhongCoNutBoQua()
+{
+    using namespace UpdateGate;
+    const int behind = CountBehind(L"26.12.0101", L"26.12.2401", L"26.12.2401,26.12.0101");
+    CHECK(behind == 1);
+    CHECK(MustLock(LevelFor(behind), false));
+    CHECK(MustLock(LevelFor(2), false));
+    CHECK(!MustLock(LevelFor(0), false));
+    CHECK(!MustLock(LevelFor(behind), true));       //bản của trình quản lý gói: chỉ huy hiệu
+    static_assert(sizeof(kModalButtons) / sizeof(kModalButtons[0]) == 2 && kModalButtons[0] == kButtonUpdate && kModalButtons[1] == kButtonExport,
+        "Modal khoa chi co hai nut: cap nhat, xuat du lieu");
+}
+
 int main()
 {
+    CoBanMoiThiKhoaKhongCoNutBoQua();
     using UpdateGate::Level;
     const TestKey key;
     CHECK(key.ok);

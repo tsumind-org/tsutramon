@@ -3027,7 +3027,7 @@ LRESULT CTsuTramonDlg::OnUpdateAvailable(WPARAM wParam, LPARAM lParam)
     const bool new_version = m_update_offer.version != offer->version;
     m_update_offer = *offer;
     LoadUpdateBadge();
-    if (UpdateInstall::IsPackageManaged(theApp.m_module_dir))
+    if (!UpdateGate::MustLock(m_update_offer.level, UpdateInstall::IsPackageManaged(theApp.m_module_dir)))
     {
         ShowManagedUpdate(static_cast<CTsuTramonApp::UpdateCheck>(wParam), new_version);
         return 0;
@@ -3136,12 +3136,14 @@ void CTsuTramonDlg::ShowUpdateModal()
     if (m_update_modal_open || theApp.IsInstallingUpdate())
         return;
     m_update_modal_open = true;
-    const int ID_UPDATE = 100, ID_EXPORT = 101;
+    const int ID_UPDATE = UpdateGate::kButtonUpdate, ID_EXPORT = UpdateGate::kButtonExport;
     const CString title = CCommon::LoadText(IDS_UPDATE_REQUIRED_TITLE);
     const CString body = CCommon::LoadTextFormat(IDS_UPDATE_REQUIRED_BODY, { m_update_offer.version.c_str(), VERSION });
     const CString update_text = CCommon::LoadText(IDS_UPDATE_REQUIRED_NOW);
     const CString export_text = CCommon::LoadText(IDS_UPDATE_REQUIRED_EXPORT);
-    const TASKDIALOG_BUTTON buttons[] = { { ID_UPDATE, update_text.GetString() }, { ID_EXPORT, export_text.GetString() } };
+    TASKDIALOG_BUTTON buttons[ARRAYSIZE(UpdateGate::kModalButtons)]{};
+    for (size_t i = 0; i < ARRAYSIZE(buttons); ++i)
+        buttons[i] = { UpdateGate::kModalButtons[i], UpdateGate::kModalButtons[i] == UpdateGate::kButtonUpdate ? update_text.GetString() : export_text.GetString() };
     TASKDIALOGCONFIG cfg{};
     cfg.cbSize = sizeof(cfg);
     cfg.hInstance = AfxGetInstanceHandle();
