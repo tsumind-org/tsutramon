@@ -1,4 +1,4 @@
-# Quyền riêng tư và chế độ ngoại tuyến - TsuTramon
+# Quyền riêng tư - TsuTramon
 
 TsuTramon chạy đủ mọi tính năng **mà không cần tài khoản và không cần mạng**. Trang này liệt kê đầy đủ mọi kết nối
 mạng mà ứng dụng có thể mở, khi nào mở và gửi đi những gì - để bạn tự kiểm chứng. Chính sách quyền riêng tư chung của

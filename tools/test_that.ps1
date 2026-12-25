@@ -111,6 +111,7 @@ Kiem 'ổ hệ thống còn dưới 15%' ($o.Free / ($o.Free + $o.Used) -lt 0.15
 # Thông báo cảnh báo ổ đĩa và chữ trong hộp thoại: xem ảnh bằng mắt, không có phép kiểm tự động
 $p = MoApp
 Chup 'app-dang-chay'
+Kiem 'chặn GitHub có hiệu lực: chưa có modal cập nhật' (-not (Cho 8 { (Modal $p) -ne [IntPtr]::Zero }))
 Kiem 'chép cấu hình sang chỗ mới' ((Test-Path $ini) -and [IO.File]::ReadAllText($ini).Contains('debug_log = true'))
 Kiem 'lịch sử sang chỗ mới' ([IO.File]::ReadAllText("$data\history_traffic.dat").Contains('2026/01/02 111/222'))
 Kiem 'chép cả thư mục con' (Test-Path "$data\plugins\thu.ini")
