@@ -27,8 +27,8 @@ npm run check:theme  # bộ chọn giao diện trong Chromium, với CSP của p
 ../scripts/deploy-website.sh --kiem   # chỉ đọc: đúng tài khoản Cloudflare, dự án Pages, đủ tên miền
 npm run deploy                         # = ../scripts/deploy-website.sh: kiểm như trên, build, deploy (chỉ khẩn cấp)
 # Production deploy qua CI (tầng 0, ADR-0003): job `deploy` của workflow "Website" chạy sau khi build xanh trên main, dùng secret
-# CLOUDFLARE_API_TOKEN của environment `production`. Từ máy: token tầng 1 ~/.config/tsumind/cloudflare-tsumind-pages.env
-# (Account API token, Cloudflare Pages: Edit + CLOUDFLARE_ACCOUNT_ID). Không token riêng dự án. KHÔNG dùng `wrangler login` chung.
+# CLOUDFLARE_API_TOKEN của environment `production`. Từ máy: bó cloudflare-tsumind-pages trong kho, script tự gọi tsu-kv
+# (ADR-0058 bộ quy ước; Account API token, Cloudflare Pages: Edit + CLOUDFLARE_ACCOUNT_ID). Không token riêng dự án. KHÔNG dùng `wrangler login` chung.
 # Dự án Pages: tsudev-trafficmonitor (giữ tên, hạ tầng đang chạy); tên miền tramon.tsumind.com + tramon.tsudev.com
 # (gắn ở Cloudflare: Pages > dự án > Custom domains; tên cũ giữ tới TM11). TMNC-EXCEPTION: tên dự án Pages/tên miền cũ.
 ```

@@ -32,7 +32,8 @@ elif [[ -n "${CLOUDFLARE_API_TOKEN:-}" ]]; then
   echo "Tài khoản: tầng 1 - bó cloudflare-tsumind-pages từ môi trường (tsu-kv chay, không ghi đĩa)"
 else
   command -v tsu-kv >/dev/null || { echo "Thiếu tsu-kv: cài theo scripts/kv/README.md của bộ quy ước." >&2; exit 1; }
-  exec tsu-kv --tai-khoan may-agent-ghi chay cloudflare-tsumind-pages -- "$SCRIPT" "$@"
+  [[ -z "${TSU_DA_QUA_KHO:-}" ]] || { echo "Bó cloudflare-tsumind-pages trong kho thiếu CLOUDFLARE_API_TOKEN - dừng." >&2; exit 1; }
+  exec env TSU_DA_QUA_KHO=1 tsu-kv --tai-khoan may-agent-ghi chay cloudflare-tsumind-pages -- "$SCRIPT" "$@"
 fi
 # Tệp/secret có khai tài khoản thì phải trùng giá trị ghim (12.6 ý 2).
 if [[ -n "${CLOUDFLARE_ACCOUNT_ID:-}" && "$CLOUDFLARE_ACCOUNT_ID" != "$ACCOUNT_ID" ]]; then
