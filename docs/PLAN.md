@@ -1,7 +1,7 @@
 # PLAN - tsutramon (TsuTramon)
 
 Kế hoạch theo Phase (`.standards/docs/AGENT_PROTOCOL.md` mục 4.1-4.3). Nguồn sự thật cho phiên sau; hàng đợi việc nhỏ và
-lịch sử ở `logs/STATE.md`. Mỗi Phase một ngữ cảnh; xong Phase thì đánh `[x]`, cập nhật STATE, commit rồi dừng.
+lịch sử ở `logs/STATE.md`. Xong Phase thì đánh `[x]`, cập nhật STATE, commit rồi làm tiếp Phase kế.
 
 ## Phase TM7 - [XONG 01/12/2026] Đổi tên TsuDEV → TsuMIND (phiếu `logs/handover/20261130-TM7_doi-ten-tsudev-tsumind.md` + TMD1 + ACC1R)
 
@@ -52,7 +52,7 @@ Tiêu chí nghiệm thu: mục 6 phiếu TM7 + mục 4 phiếu TMD1.
 Tiêu chí nghiệm thu: CI xanh (gồm "Kiểm thử C++" LegacyNames, build `/WX`), `build_brand.py --check` khớp, website
 production hiện favicon/og mới, thử thật Windows ĐẠT.
 
-## Lộ trình sau SK1 (đối soát 29 phiếu tồn 10/12/2026 - mỗi Phase một ngữ cảnh, làm từ trên xuống)
+## Lộ trình sau SK1 (đối soát 29 phiếu tồn 10/12/2026 - làm từ trên xuống)
 
 > TM5 (đổi issuer OIDC) **THAY bằng NB1** - ADR-0008 bỏ tài khoản/đăng nhập (phiếu NB1R); phiếu TM5B chỉ còn là thông tin.
 
