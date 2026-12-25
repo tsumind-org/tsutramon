@@ -72,7 +72,6 @@ protected:
 public:
     virtual BOOL OnInitDialog();
     afx_msg void OnBnClickedCheckNowButton();
-    afx_msg void OnBnClickedCheckUpdateCheck();
     afx_msg void OnBnClickedAutoRunCheck();
     virtual void OnOK();
     afx_msg void OnBnClickedTodayTrafficTipCheck();
@@ -80,7 +79,6 @@ public:
     afx_msg void OnBnClickedDiskWarningCheck();
     afx_msg void OnBnClickedOpenConfigPathButton();
     afx_msg void OnBnClickedShowAllConnectionCheck();
-    afx_msg void OnBnClickedOfflineModeCheck();
     virtual BOOL PreTranslateMessage(MSG* pMsg);
     afx_msg void OnBnClickedUseCpuTimeRadio();
     afx_msg void OnBnClickedUsePdhRadio();

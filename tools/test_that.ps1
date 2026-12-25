@@ -82,7 +82,10 @@ if ($LASTEXITCODE -ne 0) { throw 'Dựng bộ cài thất bại' }
 $c = Start-Process "$env:RUNNER_TEMP\cai\tsutramon_${Version}_windows-x64-setup.exe" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -PassThru -Wait
 Kiem "cài bản $Version" ($c.ExitCode -eq 0 -and (Get-Item $exe).VersionInfo.FileVersion -eq $Version)
 
-# 2. Không tự kiểm cập nhật: chụp mọi hộp thoại; ổ hệ thống sắp đầy thì có cảnh báo
+# 2. Không có mạng tới GitHub: chụp mọi hộp thoại; ổ hệ thống sắp đầy thì có cảnh báo
+$hosts = "$env:SystemRoot\System32\drivers\etc\hosts"
+$hostsGoc = [IO.File]::ReadAllText($hosts)
+[IO.File]::WriteAllText($hosts, "$hostsGoc`r`n0.0.0.0 github.com`r`n"); ipconfig /flushdns | Out-Null
 # Nâng cấp từ bản đang phát hành thật: chạy gói đó trước để nó tự ghi cấu hình và lịch sử, rồi mới mở bản thử
 New-Item -ItemType Directory -Force "$cu\plugins" | Out-Null
 'thu' | Set-Content "$cu\plugins\thu.ini"
@@ -120,8 +123,12 @@ Kiem 'chụp được hộp thoại Cài đặt' (@(Get-ChildItem "$OutDir\hop-t
 Kiem 'thoát bình thường' (Thoat $p)
 if ($noi -eq $cu) { Kiem 'chỗ cũ không bị sửa' ([IO.File]::ReadAllText("$cu\config.ini") -eq $goc -and (Get-FileHash "$cu\history_traffic.dat").Hash -eq $gocLs) }
 
-# 3. Có bản mới: modal hiện; "Thoát" khi modal đang mở phải thoát hẳn
-DatIni 'general' 'check_update_when_start' 'true'
+# 3. Có bản mới: modal hiện, kể cả khi cấu hình cũ đã tắt kiểm bản mới và bật ngoại tuyến; "Thoát" khi modal đang mở phải thoát hẳn
+[IO.File]::WriteAllText($hosts, $hostsGoc); ipconfig /flushdns | Out-Null
+$s = [IO.File]::ReadAllText($ini) -replace '(?m)^(check_update_when_start|offline_mode)\s*=.*\r?\n', ''
+$s = $s -replace '(?m)^\[general\]\r?\n', "[general]`r`ncheck_update_when_start = false`r`noffline_mode = true`r`n"
+Kiem 'đặt được cấu hình cũ' ($s.Contains('offline_mode = true'))
+[IO.File]::WriteAllText($ini, $s, [Text.UTF8Encoding]::new($true))
 DatIni 'notify_tip' 'disk_free_percent' '23'
 New-Item -ItemType Directory -Force "$app\skins\cua-toi" | Out-Null
 '<skin/>' | Set-Content "$app\skins\cua-toi\skin.xml"

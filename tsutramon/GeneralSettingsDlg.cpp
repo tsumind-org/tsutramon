@@ -221,8 +221,6 @@ void CGeneralSettingsDlg::SetControlEnable()
 
 BEGIN_MESSAGE_MAP(CGeneralSettingsDlg, CTabDlg)
     ON_BN_CLICKED(IDC_CHECK_NOW_BUTTON, &CGeneralSettingsDlg::OnBnClickedCheckNowButton)
-    ON_BN_CLICKED(IDC_CHECK_UPDATE_CHECK, &CGeneralSettingsDlg::OnBnClickedCheckUpdateCheck)
-    ON_BN_CLICKED(IDC_OFFLINE_MODE_CHECK, &CGeneralSettingsDlg::OnBnClickedOfflineModeCheck)
     ON_BN_CLICKED(IDC_AUTO_RUN_CHECK, &CGeneralSettingsDlg::OnBnClickedAutoRunCheck)
     ON_BN_CLICKED(IDC_TODAY_TRAFFIC_TIP_CHECK, &CGeneralSettingsDlg::OnBnClickedTodayTrafficTipCheck)
     ON_BN_CLICKED(IDC_DISK_WARNING_CHECK, &CGeneralSettingsDlg::OnBnClickedDiskWarningCheck)
@@ -263,8 +261,6 @@ BOOL CGeneralSettingsDlg::OnInitDialog()
 
     // TODO:  Thêm khởi tạo bổ sung tại đây
 
-    ((CButton*)GetDlgItem(IDC_CHECK_UPDATE_CHECK))->SetCheck(m_data.check_update_when_start);
-    CheckDlgButton(IDC_OFFLINE_MODE_CHECK, m_data.offline_mode);
     if (theApp.IsForceShowNotifyIcon())
     {
         m_data.show_notify_icon = true;
@@ -483,13 +479,6 @@ void CGeneralSettingsDlg::OnBnClickedCheckNowButton()
 {
     // TODO: Thêm mã xử lý thông báo của điều khiển tại đây
     theApp.CheckUpdateInThread(CTsuTramonApp::UpdateCheck::Manual);
-}
-
-
-void CGeneralSettingsDlg::OnBnClickedCheckUpdateCheck()
-{
-    // TODO: Thêm mã xử lý thông báo của điều khiển tại đây
-    m_data.check_update_when_start = (IsDlgButtonChecked(IDC_CHECK_UPDATE_CHECK) != 0);
 }
 
 
@@ -848,9 +837,4 @@ void CGeneralSettingsDlg::OnBnClickedAutoRunMethodTaskScheduleRadio()
     m_data.auto_run_by_task_scheduler = true;
     m_auto_run_modified = true;
     SetControlEnable();
-}
-
-void CGeneralSettingsDlg::OnBnClickedOfflineModeCheck()
-{
-    m_data.offline_mode = (IsDlgButtonChecked(IDC_OFFLINE_MODE_CHECK) != 0);
 }

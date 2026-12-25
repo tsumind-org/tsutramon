@@ -235,8 +235,7 @@ void CTsuTramonApp::LoadConfig()
     CSettingsHelper ini;
 
     //Thiết lập chung
-    m_general_data.check_update_when_start = ini.GetBool(_T("general"), _T("check_update_when_start"), true);
-    m_general_data.offline_mode = ini.GetBool(L"general", L"offline_mode", false);
+    //Không có công tắc tắt kiểm bản mới (APP_INTEGRITY 2.2): khoá cũ check_update_when_start, offline_mode không còn được đọc
 
     //Bản <= 26.12.0101 có đăng nhập tài khoản: xoá dữ liệu còn sót trên máy (không gọi mạng)
     LegacyAccountCleanup::RemoveData(m_config_dir);
@@ -474,8 +473,6 @@ void CTsuTramonApp::SaveConfig()
     CSettingsHelper ini;
 
     //Thiết lập chung
-    ini.WriteBool(_T("general"), _T("check_update_when_start"), m_general_data.check_update_when_start);
-    ini.WriteBool(L"general", L"offline_mode", m_general_data.offline_mode);
     //ini.WriteBool(_T("general"), _T("allow_skin_cover_font"), m_general_data.allow_skin_cover_font);
     //ini.WriteBool(_T("general"), _T("allow_skin_cover_text"), m_general_data.allow_skin_cover_text);
     ini.WriteString(_T("general"), _T("language"), m_general_data.language.toConfigString());
@@ -729,13 +726,6 @@ void CTsuTramonApp::CheckUpdate(UpdateCheck mode)
     const bool message = mode == UpdateCheck::Manual;
     if (m_checking_update)      //Nếu vẫn đang kiểm tra cập nhật thì trả về ngay
         return;
-    //Chế độ ngoại tuyến hoàn toàn chặn cả kiểm tra cập nhật (AUTH_AND_ACCOUNT 14.1)
-    if (m_general_data.offline_mode)
-    {
-        if (message)
-            AfxMessageBox(CCommon::LoadText(IDS_OFFLINE_MODE_UPDATE_BLOCKED), MB_OK | MB_ICONINFORMATION);
-        return;
-    }
     CFlagLocker update_locker(m_checking_update);
     CWaitCursor wait_cursor;
 

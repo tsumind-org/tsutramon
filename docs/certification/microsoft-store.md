@@ -41,8 +41,7 @@ Kênh ký miễn phí của TsuTramon (ADR-0006). Bảng dưới là giá trị 
 > - Báo khi lưu lượng, CPU hoặc RAM vượt mức bạn đặt; cảnh báo ổ đĩa sắp đầy hoặc có lỗi.
 > - Chi tiết kết nối mạng trên máy.
 >
-> Miễn phí, không quảng cáo, không cần tài khoản. Cấu hình và lịch sử chỉ nằm trên máy bạn. Ứng dụng chỉ kết nối mạng để xem có bản mới hay không, và tắt
-> được bằng Chế độ ngoại tuyến hoàn toàn.
+> Miễn phí, không quảng cáo, không cần tài khoản. Cấu hình và lịch sử chỉ nằm trên máy bạn. Ứng dụng chỉ kết nối mạng để xem có bản mới hay không.
 >
 > Bản Microsoft Store không thêm được plugin và giao diện tự làm. Gỡ ứng dụng thì cấu hình và lịch sử cũng bị xoá.
 
