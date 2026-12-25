@@ -1247,8 +1247,7 @@ BOOL CTsuTramonDlg::OnInitDialog()
 
     //Kiểm bản mới khi mở, rồi mỗi 6 giờ. Bộ định thời thưa hơn để máy vừa ngủ dậy cũng được kiểm sớm.
     m_last_update_check = GetTickCount64();
-    if (theApp.m_general_data.check_update_when_start)
-        theApp.CheckUpdateInThread(CTsuTramonApp::UpdateCheck::Startup);
+    theApp.CheckUpdateInThread(CTsuTramonApp::UpdateCheck::Startup);
     SetTimer(UPDATE_CHECK_TIMER, 10 * 60 * 1000, NULL);
     SetTimer(DISK_CHECK_TIMER, 60 * 1000, NULL);
 
@@ -2144,7 +2143,7 @@ void CTsuTramonDlg::OnTimer(UINT_PTR nIDEvent)
     if (nIDEvent == UPDATE_CHECK_TIMER)
     {
         const ULONGLONG six_hours = 6ull * 60 * 60 * 1000;
-        if (!IsUpdateLocked() && theApp.m_general_data.check_update_when_start && GetTickCount64() - m_last_update_check >= six_hours)
+        if (!IsUpdateLocked() && GetTickCount64() - m_last_update_check >= six_hours)
         {
             m_last_update_check = GetTickCount64();
             theApp.CheckUpdateInThread(CTsuTramonApp::UpdateCheck::Periodic);

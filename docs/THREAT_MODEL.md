@@ -17,12 +17,12 @@ Cập nhật 24/12/2026 (ADR-0003, ADR-0004). Chi tiết biện pháp: [SECURITY
 | Bản cập nhật giả | Bản kê ký ECDSA P-256, SHA-256, danh sách máy chủ ở mọi bước chuyển hướng; trước khi thay tệp: băm lại khi giữ khoá ghi, kiểm phiên bản và kiến trúc trong gói | Lộ khoá ký |
 | Gói hoặc tệp mới bị thay trên đĩa lúc cập nhật | Gói bị khoá ghi từ lúc băm tới khi giải nén xong; `tar.exe` gọi bằng đường dẫn tuyệt đối | Mã độc cùng quyền người dùng sửa được thư mục chương trình bất cứ lúc nào, không riêng lúc cập nhật; người dùng tự chạy app bằng quyền Quản trị thì rủi ro này thành leo thang quyền |
 | Liên kết dẫn người dùng tới trang giả (skin, plugin, bản kê) | Danh sách trắng ghim trong mã + hộp thoại xác nhận (ADR-0003); test và fuzz | Plugin tự mở trình duyệt |
-| Người dùng ở lại bản cũ có lỗ hổng | Modal khoá khi có bản mới, kiểm khi mở và mỗi 6 giờ (ADR-0004) | Người dùng tắt kiểm cập nhật hoặc bật ngoại tuyến; bản 26.12.0101 trở về trước chưa có modal |
+| Người dùng ở lại bản cũ có lỗ hổng | Modal khoá khi có bản mới, kiểm khi mở và mỗi 6 giờ (ADR-0004) | Máy không có mạng; bản tới 26.12.2403 còn tắt được kiểm cập nhật; bản 26.12.0101 trở về trước chưa có modal |
 | Liên kết thư mục (junction) đặt sẵn trong thư mục tạm khi cập nhật | Chỉ gỡ liên kết, không xoá vào đích; có test | Khe đua rất nhỏ khi chạy quyền Quản trị trong thư mục người thường ghi được |
 | Lỗ hổng trong mã kế thừa từ TrafficMonitor | `advisory-goc.yml` kiểm advisory và bản phát hành của dự án gốc hai lần mỗi tuần | Thư viện chép kèm (tinyxml2, LibreHardwareMonitor) chưa được theo dõi tự động |
 | Skin XML độc hại | Giới hạn kích thước, kiểm giá trị, fuzz | Lỗi trong GDI+/tinyxml2 |
 | DLL hijacking, plugin lạ | `SetDefaultDllDirectories`, nạp bằng đường dẫn tuyệt đối | Plugin chạy cùng quyền, không kiểm chữ ký |
-| Rò dữ liệu người dùng | Không tài khoản, không telemetry; chỉ E1, E2 (`network-egress.json`); chế độ ngoại tuyến hoàn toàn | Plugin bên thứ ba |
+| Rò dữ liệu người dùng | Không tài khoản, không telemetry; chỉ E1, E2 (`network-egress.json`) | Plugin bên thứ ba |
 | Token cũ sót trên máy sau khi gỡ tài khoản | `LegacyAccountCleanup.h` xoá mỗi lần khởi động | Phiên trên máy chủ tự hết hạn |
 
 ## 3. Rủi ro chấp nhận ở mức repo (cảnh báo Code scanning #7-#9, #11, #13)

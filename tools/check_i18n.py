@@ -57,7 +57,7 @@ PARAMS = {
     "TXT_ABOUT_VERSION": "<%1%> <%2%>",
 }
 # Khoá phải có ở cả [text] lẫn [menu]
-BOTH_SECTIONS = ("TXT_CHECK_UPDATE", "TXT_DISPLAY_SETTINGS", "TXT_RESTORE_DEFAULT")
+BOTH_SECTIONS = ("TXT_DISPLAY_SETTINGS", "TXT_RESTORE_DEFAULT")
 
 # Hậu tố cố ý để trống: tiếng Việt không cần chữ đứng sau ô nhập
 EMPTY_OK = {"TXT_TODAY_TRAFFIC_BACK"}

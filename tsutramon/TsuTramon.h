@@ -91,8 +91,6 @@ public:
     CDllFunctions m_dll_functions;
     CStrTable m_str_table;
 
-    //Tài khoản TsuMIND / TsuMIND Pro (P9; ADR-0002). Luồng nền chỉ gọi mạng khi đã đăng nhập và không ngoại tuyến.
-
     CMenu m_main_menu;          //Menu chuột phải của cửa sổ chính
     CMenu m_main_menu_plugin;   //Menu chuột phải khi nhấp vào vùng plugin của cửa sổ chính
     CMenu m_main_menu_plugin_sub_menu;
