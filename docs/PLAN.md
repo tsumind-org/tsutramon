@@ -89,6 +89,13 @@ production hiện favicon/og mới, thử thật Windows ĐẠT.
       Nhật ký bản kế phải ghi: chỗ dữ liệu mới; chuyển từ bản di động sang bộ cài thì chép vào `%APPDATA%\TsuMIND\TsuTramon`; quay về bản cũ rồi lên
       lại thì dữ liệu ghi trong lúc dùng bản cũ không được chép sang.
 
+- [ ] **Phase CN2 - Không tắt được kiểm bản mới** (APP_INTEGRITY 2.2, HD-0261; làm cùng lần phát hành kế): hai chỗ trong Cài đặt chung đang cho
+      người dùng bỏ qua cập nhật bắt buộc: "Chế độ ngoại tuyến hoàn toàn" (`offline_mode`, chặn trong `CCommon::GetURL` và `CheckUpdate`) và
+      ô "kiểm bản mới khi mở" (`check_update_when_start`). Phương án: gỡ cả hai, khoá cấu hình cũ đọc rồi bỏ qua; máy không có mạng vẫn dùng bình thường.
+      Sửa cùng lượt vì đang hứa công khai: `PRIVACY.md` dòng 15 và 26, `Help.md` dòng 151, website `index.astro` và `privacy.astro`,
+      `docs/THREAT_MODEL.md`, `docs/certification/microsoft-store.md` dòng 45, chuỗi ở `language/Vietnamese.ini`, điều khiển trong `tsutramon.rc`.
+      Nhật ký cập nhật phải nói rõ vì người đang bật công tắc sẽ thấy app gọi `tsumind.com` trở lại.
+
 ## Phase TM7b - Phần chờ của TM7 (làm ngay khi điều kiện đạt, không chờ phiếu mới)
 
 - [~] **TM5 - máy chủ đăng nhập** (THAY bằng Phase NB1 10/12/2026 - giữ ghi chú dưới để tham khảo): mở khoá khi discovery `https://<máy chủ mới>/oidc/.well-known/openid-configuration`
