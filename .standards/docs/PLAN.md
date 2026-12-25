@@ -40,6 +40,7 @@ Gõ **"tiếp hàng đợi"** = lấy mục đầu tiên chưa xong và không b
 | # | Phase | Việc | Loại | Ghi chú |
 | --- | --- | --- | --- | --- |
 | Q1 ✅ | Rà PLAN (XONG 03/12/2026) | Đánh `[x]` mục đã xong mà quên đánh: HD4 (`v13.5.0`), AG1 (`v13.9.0`), WR1, HD5 (`actionlint`/`zizmor` đã có ở `~/.local/bin` - đối chiếu sha256 ghim), XD4 (tuỳ chọn ⇒ quyết làm/không), NN1, UT1 (đối chiếu tracker) | nhỏ | Kiểm bằng tag/release/`gh` trước khi đánh; mục nào chưa xong ghi rõ còn gì |
+| **Q0** | XK-DP | Theo phiếu `XD-0096` (repo riêng tư `tsumind-infra`), giai đoạn 0 tới 8 | bảo mật | Xếp trước mọi việc thường; dẫn chủ dự án mỗi tin nhắn một bước |
 | Q2 | MTA1 phần A | ⏰ **09/12/2026**: MTA-STS `enforce` theo mục 00 phiếu MTA1; `tsumind.com` lịch riêng >= 15/12 | hạ tầng | Không làm trước ngày |
 | Q3 | RQ1 | ⏰ sau 05/12 10:44: soạn ruleset repo chưa báo ⇒ dòng `!`; đo lại tracker | bảo mật | `logs/RQ1_TRACKER.md` |
 | Q4 | Theo dõi phiếu con | DP-0001 (ID1, hạn sync 10/12), DP-0002 (TEN1, hạn 11/12), DP-0003 (CN2, hạn 11/12, `logs/CN2_TRACKER.md`), DP-0004 (KV1, không hạn), DP-0005 (TM9a, hạn soạn 18/12), DP-0006 (TM9b, hạn soạn 18/12), TM7, CT0 G0, NN1, UT1, HD9R/HD9B, KN5R (hạn 10/12): đọc "Kết quả", cập nhật tracker, nhắc repo quá hạn | định kỳ | Mỗi lần mở phiên làm nhanh trước Phase chính |
@@ -57,6 +58,7 @@ Gõ **"tiếp hàng đợi"** = lấy mục đầu tiên chưa xong và không b
 
 ### Danh sách chờ chủ dự án (agent không làm thay được - nhắc ở đầu phiên, không chặn hàng đợi)
 
+- ADR-0056: chọn phương án A, B (đề xuất) hoặc C cho việc chặn dùng khi app bị can thiệp (HD-0261).
 - ID1: sửa 2 câu CLAUDE.md máy (dọn phiếu theo ADR-0017 2.4; tên phiếu XK khuôn mới); cài lại hook `phase-context.py`.
 - KN9/AG1/KN10: cài `quyen-guard.py`, `kiem-tai-khoan-may.sh` vào thư mục hook máy; chạy `ap-mau-quyen.py` rồi `--ghi`.
 - ACC1: duyệt PR CODEOWNERS còn mở; gỡ quyền ghi của `tsudev-tsudev` (agent chuẩn bị danh sách + lệnh); duyệt câu CLAUDE.md cấp tài khoản.
@@ -1152,7 +1154,7 @@ Nghiệm thu: số token đầu phiên đo trước/sau giảm, không mất lư
 
 - [x] (`v13.142.0`) `scripts/quet-osv.py`: Python thuần, không tải binary; thêm NuGet và pip; CI của repo này chạy ở mức cảnh báo
 - [x] Thử thật 24/12/2026: `tsuscan` 1073 gói trong 5 giây, 0 cảnh báo mức chặn; bản `tsucwico` trước #198 bị báo đúng hai lỗi High của `domutils`
-- [x] Quét `main` của 27 repo TsuMIND, TsuGameLabs, TsuTmyLINK (24/12/2026): 23 repo không có lỗ hổng mức chặn. Đã mở PR vá `tsumind-nuicam3d` #157 (12 mục), `tsumind-luyen-go-phim` #36 (3 mục).
+- [x] Quét `main` của 27 repo TsuMIND, TsuGameLabs, TsuTmyLINK (24/12/2026): 23 repo không có lỗ hổng mức chặn. Đã vá `tsumind-nuicam3d` #157, `tsumind-luyen-go-phim` #36.
       `lotus-share` 2 mục chỉ đi qua webrtc đang tắt, đã khai ở `deny.toml`, rà lại 31/03/2027. `tsuswico` 3 mục: bản vá #131 kẹt ở RI2
 - [ ] Repo con thêm bước chạy khi đồng bộ; đổi sang `--chan` khi đã sạch
 
@@ -1166,3 +1168,20 @@ Nghiệm thu: lỗ hổng biết trước trong cây thử được báo; CI th�
 - [ ] Gắn vào workflow deploy từng website khi repo đồng bộ bản này; website chính dựng động nên dùng `version.json` (phiên `tsumind`)
 
 Nghiệm thu: deploy cũ còn phục vụ ⇒ script đỏ; deploy mới ⇒ xanh.
+
+## Phase XK-DP - Dẫn chủ dự án theo phiếu `XD-0096` (chủ dự án giao 25/12/2026, phiếu XD-0097)
+
+Nội dung, tiêu chí xong và kết quả chỉ ở phiếu `XD-0096`, repo riêng tư `tsumind-infra`. `MUST NOT` chép tên khoá, nơi đặt hay tình trạng vào repo này.
+Mỗi tin nhắn một bước, chờ chủ dự án xác nhận. Việc thuộc repo khác do phiên của repo đó làm (ADR-0055).
+
+- [x] Giai đoạn 0 (25/12/2026)
+- [ ] Giai đoạn 1
+- [ ] Giai đoạn 2
+- [ ] Giai đoạn 3
+- [ ] Giai đoạn 4
+- [ ] Giai đoạn 5
+- [ ] Giai đoạn 6
+- [ ] Giai đoạn 7
+- [ ] Giai đoạn 8
+
+Nghiệm thu: mọi giai đoạn đạt dòng "Xong khi" của phiếu, hoặc có lý do giữ lại được chủ dự án đồng ý.
