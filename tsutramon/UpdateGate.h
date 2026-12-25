@@ -58,4 +58,14 @@ namespace UpdateGate
             return Level::None;
         return behind == 1 ? Level::Warning : Level::Critical;
     }
+
+    //Có bản mới là khoá, kể cả mới chậm một bản. Riêng bản cài qua Scoop, winget, Microsoft Store chỉ mang huy hiệu (APP_INTEGRITY 2.1).
+    inline bool MustLock(Level level, bool package_managed)
+    {
+        return level != Level::None && !package_managed;
+    }
+
+    //Mọi nút của modal khoá, theo thứ tự hiển thị. Không có nút "Để sau" hay "Bỏ qua" (APP_INTEGRITY 2.2).
+    enum ModalButton { kButtonUpdate = 100, kButtonExport = 101 };
+    inline constexpr ModalButton kModalButtons[] = { kButtonUpdate, kButtonExport };
 }

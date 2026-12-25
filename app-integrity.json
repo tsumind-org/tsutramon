@@ -21,6 +21,10 @@
     "badge": {
       "icons": "tsutramon/res/update",
       "test": "tests/UpdateGateTests.cpp"
+    },
+    "no_skip_test": {
+      "test": "tests/UpdateGateTests.cpp",
+      "case": "CoBanMoiThiKhoaKhongCoNutBoQua"
     }
   },
   "legacy_mechanism": "https://github.com/tsumind-org/tsutramon/releases/latest/download/version_signed.xml",
