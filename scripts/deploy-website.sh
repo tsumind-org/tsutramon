@@ -8,9 +8,7 @@
 #   - Tầng 0 (đích chuẩn): CI - job `deploy` của workflow website.yml, environment `production`, secret CLOUDFLARE_API_TOKEN của
 #     repo này; script nhận token qua biến môi trường khi chạy trong GitHub Actions.
 #   - Tầng 1 (máy agent, xem trước/khẩn cấp) - bó `cloudflare-tsumind-pages` (Account API token "Cloudflare Pages: Edit"
-#     + CLOUDFLARE_ACCOUNT_ID). Ưu tiên lấy từ kho, không ghi đĩa (ADR-0007, DP-0004):
-#       tsu-kv --tai-khoan may-agent-ghi chay cloudflare-tsumind-pages -- scripts/deploy-website.sh --kiem
-#     Dự phòng: tệp ~/.config/tsumind/cloudflare-tsumind-pages.env (KEY=VALUE, 600).
+#     + CLOUDFLARE_ACCOUNT_ID). Chưa có token trong môi trường thì script tự chạy lại qua `tsu-kv` (ADR-0058).
 #     Lấy từ môi trường thì BẮT BUỘC có cả CLOUDFLARE_ACCOUNT_ID để đối chiếu tài khoản ghim bên dưới.
 #   - Tầng 2 (token riêng dự án): KHÔNG dùng - website chỉ là Pages, Cloudflare không cô lập Pages theo dự án
 #     (12.6 ý 1); không có R2/zone riêng/dữ liệu cá nhân.
@@ -23,8 +21,8 @@ PROJECT=tsumind-tramon
 # là toàn cầu, xoá là nhả cho người khác chiếm.
 PROJECT_CU=tsudev-trafficmonitor                # TMNC-EXCEPTION: giữ vĩnh viễn (ADR-0029 mục 5.2)
 DOMAINS=(tramon.tsumind.com tramon.tsudev.com trafficmonitor.tsudev.com)  # TMNC-EXCEPTION: hai tên cũ 301 sang tên mới; trafficmonitor.tsudev.com không gỡ (website/src/lib/chuyen-huong.mjs)
-TIER1_FILE="$HOME/.config/tsumind/cloudflare-tsumind-pages.env"
 
+SCRIPT=$(realpath "$0")
 cd "$(git rev-parse --show-toplevel)/website"
 if [[ "${GITHUB_ACTIONS:-}" == "true" ]]; then
   [[ -n "${CLOUDFLARE_API_TOKEN:-}" ]] || { echo "CI: thiếu secret CLOUDFLARE_API_TOKEN (environment production)." >&2; exit 1; }
@@ -32,14 +30,10 @@ if [[ "${GITHUB_ACTIONS:-}" == "true" ]]; then
 elif [[ -n "${CLOUDFLARE_API_TOKEN:-}" ]]; then
   [[ -n "${CLOUDFLARE_ACCOUNT_ID:-}" ]] || { echo "Có CLOUDFLARE_API_TOKEN trong môi trường nhưng thiếu CLOUDFLARE_ACCOUNT_ID - dừng (chạy qua: tsu-kv ... chay cloudflare-tsumind-pages -- ...)." >&2; exit 1; }
   echo "Tài khoản: tầng 1 - bó cloudflare-tsumind-pages từ môi trường (tsu-kv chay, không ghi đĩa)"
-elif [[ -f "$TIER1_FILE" ]]; then
-  unset CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID
-  set -a; . "$TIER1_FILE"; set +a
-  [[ -n "${CLOUDFLARE_API_TOKEN:-}" ]] || { echo "$TIER1_FILE thiếu CLOUDFLARE_API_TOKEN." >&2; exit 1; }
-  echo "Tài khoản: tầng 1 ($TIER1_FILE)"
 else
-  echo "Thiếu token tầng 1 $TIER1_FILE (chủ dự án tạo theo ADR-0003: Account API token, Cloudflare Pages: Edit)." >&2
-  exit 1
+  command -v tsu-kv >/dev/null || { echo "Thiếu tsu-kv: cài theo scripts/kv/README.md của bộ quy ước." >&2; exit 1; }
+  [[ -z "${TSU_DA_QUA_KHO:-}" ]] || { echo "Bó cloudflare-tsumind-pages trong kho thiếu CLOUDFLARE_API_TOKEN - dừng." >&2; exit 1; }
+  exec env TSU_DA_QUA_KHO=1 tsu-kv --tai-khoan may-agent-ghi chay cloudflare-tsumind-pages -- "$SCRIPT" "$@"
 fi
 # Tệp/secret có khai tài khoản thì phải trùng giá trị ghim (12.6 ý 2).
 if [[ -n "${CLOUDFLARE_ACCOUNT_ID:-}" && "$CLOUDFLARE_ACCOUNT_ID" != "$ACCOUNT_ID" ]]; then
