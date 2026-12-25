@@ -100,9 +100,8 @@ static void CoBanMoiThiKhoaKhongCoNutBoQua()
     CHECK(MustLock(LevelFor(2), false));
     CHECK(!MustLock(LevelFor(0), false));
     CHECK(!MustLock(LevelFor(behind), true));       //bản của trình quản lý gói: chỉ huy hiệu
-    CHECK(sizeof(kModalButtons) / sizeof(kModalButtons[0]) == 2);
-    CHECK(kModalButtons[0] == kButtonUpdate);
-    CHECK(kModalButtons[1] == kButtonExport);
+    static_assert(sizeof(kModalButtons) / sizeof(kModalButtons[0]) == 2 && kModalButtons[0] == kButtonUpdate && kModalButtons[1] == kButtonExport,
+        "Modal khoa chi co hai nut: cap nhat, xuat du lieu");
 }
 
 int main()
