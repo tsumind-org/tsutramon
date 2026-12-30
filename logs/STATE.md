@@ -65,6 +65,8 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 30/12/2026 - **Kiểm tra liên kết hết đỏ nhầm** (LO-0098): `tools/check_urls.py --live` bỏ qua `logs/` và hai URL không phải trang; chạy thử 88 URL, 0 hỏng.
+  Đưa ba phiếu đang chờ lên kho: LO-0086, HD-0318, HD-0322.
 - 24/12/2026 - **Phát hành TsuTramon 26.12.2403** (thẻ ký ở `4f405e5`, #194; chủ dự án duyệt Environment `release` và chấp nhận 4/74 cờ). Bản 26.12.2402
   cập nhật một chạm luôn hỏng với giao diện có ảnh nền PNG vì GDI+ giữ khoá tệp; `tools/test_that.ps1` bắt được khi chạy app thật trên Windows của CI
   và nay chạy ở mọi PR đổi mã ứng dụng. winget #516039 nâng lên bản này, Scoop #81.
@@ -78,7 +80,7 @@
 - 24/12/2026 - **Bộ cài .exe, chỉ x64** (ADR-0005, KN5R; chủ dự án uỷ quyền): Inno Setup theo người dùng, kèm DLL Visual C++, `tools/test_installer.ps1` cài
   và mở app thật trên CI. Lúc phát hành: PR `scoop-bucket` bỏ `32bit`/`arm64` khỏi `tsutramon.json` (tệp không còn, autoupdate sẽ lỗi); nộp winget (DP-0006).
 - 24/12/2026 - **Dọn sau CN1**: codeql-action 4.39.7 (thay #159, #160, #161, #170); đưa 12 phiếu lên kho và điền kết quả (thay #163, #164);
-  bảy tệp `*_en-us.md` dẫn về website cho bản 26.12.0101 đang cài. Rà quét định kỳ: 0 bí mật lộ, 4 lỗ hổng `domutils` đã vá ở #175.
+  bảy tệp `*_en-us.md` dẫn về website cho bản 26.12.0101 đang cài (đã gỡ ở #190, chấp nhận 404). Rà quét định kỳ: 0 bí mật lộ, 4 lỗ hổng `domutils` đã vá ở #175.
 - 24/12/2026 - **CN1, HH1, VI1, WR1, website đường dẫn chuẩn** (PR #175, làn C (deploy/updater/ký, cổng bản quyền), rà độc lập: opus, 2 lượt, ĐƯỢC
   GỘP tại `ce22812` sau khi sửa 2 lỗi chặn): gộp một lần chuỗi #165-#169, #171, #172, #174. CI xanh trọn. Chưa thử giao diện trên Windows thật.
 - 10/12/2026 - **Khoá ký commit + deploy qua kho**: chủ dự án đăng ký Signing key `may-agent-ky-commit-20261210` trên `nguyentrangtinhsu` (repo ký bằng `~/.ssh/tsumind_ky_commit_ed25519`, ADR-0032 + XD-0049) ⇒ commit Verified; gộp #143 (DP-0004), #144 (`deploy-website.sh` nhận xác thực từ `tsu-kv chay`).
