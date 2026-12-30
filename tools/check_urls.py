@@ -106,6 +106,15 @@ NOT_PAGES = [
     "https://forums.malwarebytes.com/", "https://help.malwarebytes.com/",
 ]
 
+# Khớp đúng cả chuỗi: tiền tố ghép tên tệp (chuyen-huong.mjs) và địa chỉ giả để thử chuyển hướng (check-dist.mjs)
+NOT_PAGES_EXACT = {
+    "https://github.com/tsumind-org/tsutramon/releases/download",
+    "https://trafficmonitor.tsudev.com/x/?a=1",
+}
+
+# Nhật ký lịch sử: vẫn kiểm danh sách cho phép, không kiểm còn sống (URL cũ chết hoặc bị cắt là bình thường, LO-0098)
+LIVE_EXCLUDE = ("logs/",)
+
 ALLOWED_HTTP = ["http://schemas.microsoft.com/developer/msbuild/2003", "http://www.sitemaps.org/schemas/sitemap/0.9",
                 "http://localhost:", "http://127.0.0.1"]   # máy chủ tạm chỉ trên máy (website/scripts/check-a11y.mjs)
 
@@ -209,7 +218,7 @@ def scan() -> tuple[list[str], set[str]]:
                     continue  # URL mẫu/biến, ví dụ https://github.com/$GITHUB_REPOSITORY
                 if not is_allowed(url):
                     errors.append(f"{where}: URL ngoài danh sách cho phép: {url}")
-                else:
+                elif not rel.startswith(LIVE_EXCLUDE):
                     urls.add(url)
             # Chỉ áp cho ứng dụng chính; PluginDemo là plugin mẫu độc lập, không dùng ForkConfig.h
             if is_cpp and rel.startswith("tsutramon/") and rel != FORK_CONFIG:
@@ -224,7 +233,7 @@ def check_live(urls: set[str]) -> list[str]:
     for url in sorted(urls):
         host = (urllib.parse.urlsplit(url).hostname or "").lower()
         if host == "img.shields.io" or re.match(r"api\d*\.", host) or url.endswith(("/releases/download/", "/releases/tag/")) \
-                or any(url.startswith(p) for p in NOT_PAGES):
+                or url in NOT_PAGES_EXACT or any(url.startswith(p) for p in NOT_PAGES):
             continue  # huy hiệu, API trả nội dung động, tiền tố tải, định danh (không phải trang)
         target = url.split("#", 1)[0]
         req = urllib.request.Request(target, method="GET", headers={"User-Agent": "tsutramon-link-check"})
