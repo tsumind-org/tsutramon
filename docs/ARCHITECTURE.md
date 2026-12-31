@@ -48,7 +48,7 @@ Scoop từ chối cập nhật khi app đang chạy.
 
 ## Chuỗi tin cậy bản phát hành
 
-Tag có chữ ký SSH → `release.yml` (duyệt environment `release`) build → `SHA256SUMS.txt` + chứng thực build (attest-build-provenance) + `version_signed.xml` ký bằng secret `UPDATE_SIGNING_KEY`. Chi tiết: [SECURITY.md](../SECURITY.md).
+Tag có chữ ký SSH → `release.yml` (duyệt environment `release`) build → `SHA256SUMS.txt` + chứng thực build (attest-build-provenance) + `version_signed.xml` ký bằng secret `UPDATE_SIGNING_KEY` → Release nháp → VirusTotal sạch → job `cong-bo` công khai Release, sau đó nâng bản kê. Bản bị gắn cờ hoặc chưa quét được ở lại nháp, kèm Issue. Chi tiết: [SECURITY.md](../SECURITY.md).
 
 ## Nền tảng theo giai đoạn (LANGUAGE_SELECTION 5.3, ADR-0009)
 

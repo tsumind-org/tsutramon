@@ -242,15 +242,25 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Tạo Release
+      - name: Tạo Release nháp (job cong-bo xuất bản sau khi VirusTotal sạch)
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.inputs.tag || github.ref_name }}
         run: |
+          set -euo pipefail
           TITLE="TsuTramon ${TAG#v}"   # VERSIONING 2.2: "{Tên sản phẩm} {phiên bản}"
           them=()
           [[ -f dist/tsutramon.json.tsutramon-updater.sig ]] && them=(dist/tsutramon.json dist/tsutramon.json.tsutramon-updater.sig)
-          gh release create "$TAG" dist/*.zip dist/*.exe dist/*.spdx.json dist/SHA256SUMS.txt dist/version_signed.xml dist/version_signed.xml.sig "${them[@]}" \
+          tep=(dist/*.zip dist/*.exe dist/*.spdx.json dist/SHA256SUMS.txt dist/version_signed.xml dist/version_signed.xml.sig "${them[@]}")
+          # Chạy lại job: dùng lại đúng bản nháp cũ. Tạo thêm bản nháp trùng thẻ thì job sau có thể công khai nhầm bản thiếu tệp.
+          nhap="$(gh release list -R "$GITHUB_REPOSITORY" --limit 100 --json tagName,isDraft --jq '.[] | select(.tagName == env.TAG) | .isDraft')"
+          case "$nhap" in
+            true) gh release upload "$TAG" "${tep[@]}" --clobber -R "$GITHUB_REPOSITORY"; exit 0 ;;
+            "") ;;
+            *) echo "::error::Release $TAG đã công khai hoặc có nhiều bản cùng thẻ - không ghi đè"; exit 1 ;;
+          esac
+          gh release create "$TAG" "${tep[@]}" \
+            --draft \
             --repo "$GITHUB_REPOSITORY" \
             --title "$TITLE" \
             --notes "Xem nhật ký thay đổi: https://github.com/$GITHUB_REPOSITORY/blob/main/UpdateLog/update_log_vi.md
@@ -258,8 +268,8 @@ jobs:
           Kiểm tra mã băm SHA-256 trong SHA256SUMS.txt và chứng thực nguồn gốc build (gh attestation verify) trước khi sử dụng - xem SECURITY.md. Mỗi gói kèm SBOM SPDX (*.spdx.json) có chứng thực."
 
   # DISTRIBUTION_TRUST.md mục 3: bộ cài và gói .zip của Release được gửi lên VirusTotal, link báo cáo ghi vào Release
-  # notes; có engine gắn cờ ⇒ Release về nháp + job đỏ (mở phiếu báo nhầm, hạn 48 giờ) - bản đã cài sẽ không thấy
-  # bản mới cho tới khi gỡ cờ, đúng ý đồ. Chưa có VT_API_KEY của tổ chức ⇒ job xanh, bỏ qua. Phiếu 20261120-TR1, TR1-b.
+  # notes khi Release còn NHÁP; có engine gắn cờ ⇒ giữ nháp + job đỏ (mở phiếu báo nhầm, hạn 48 giờ) - bản đã cài không
+  # thấy bản mới cho tới khi gỡ cờ, đúng ý đồ. Chưa quét được (thiếu VT_API_KEY) ⇒ cũng giữ nháp. Phiếu 20261120-TR1, TR1-b.
   virustotal:
     needs: publish
     permissions:
@@ -272,12 +282,66 @@ jobs:
     secrets:
       VT_API_KEY: ${{ secrets.VT_API_KEY }}
 
+  cong-bo:
+    name: Xuất bản Release
+    needs: [build, virustotal]
+    if: needs.virustotal.outputs.flagged == 'false'   # 'skipped' (chưa quét được) thì giữ nháp, không coi là sạch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - name: Xuất bản
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+        run: |
+          set -euo pipefail
+          co="$(gh release view "$TAG" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name')"
+          for mau in 'version_signed\.xml' 'version_signed\.xml\.sig' 'SHA256SUMS\.txt' '.*\.zip' '.*-setup\.exe' '.*\.spdx\.json'; do
+            grep -qxE "$mau" <<<"$co" || { echo "::error::Release $TAG thiếu tệp $mau - giữ nháp"; exit 1; }
+          done
+          # Bản kẹt nháp được chạy lại sau khi bản mới hơn đã ra thì không được giành nhãn latest.
+          the="$(gh release list -R "$GITHUB_REPOSITORY" --exclude-drafts --exclude-pre-releases --limit 30 --json tagName --jq '.[].tagName')"
+          LATEST=false
+          if [[ "$(printf '%s\n' "$the" "$TAG" | sed '/^$/d' | LC_ALL=C sort -V | tail -n 1)" == "$TAG" ]]; then LATEST=true; fi
+          gh release edit "$TAG" -R "$GITHUB_REPOSITORY" --draft=false --latest="$LATEST"
+          echo "### Release $TAG đã xuất bản (VirusTotal sạch)" >> "$GITHUB_STEP_SUMMARY"
+
+  bao-nhap:
+    name: Mở Issue khi Release còn ở nháp
+    needs: [publish, virustotal, cong-bo]
+    if: always() && needs.publish.result == 'success' && needs.cong-bo.result != 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Mở Issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.event.inputs.tag || github.ref_name }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          FLAGGED: ${{ needs.virustotal.outputs.flagged }}
+        run: |
+          set -euo pipefail
+          printf '%s\n' "Release \`$TAG\` đang giữ ở **nháp**, chưa xuất bản (VirusTotal: \`${FLAGGED:-lỗi}\`)." "" \
+            "- Lượt chạy: $RUN" \
+            "- \`true\`: có engine gắn cờ, nộp báo nhầm theo \`.standards/docs/DISTRIBUTION_TRUST.md\` mục 3 (hạn 48 giờ)." \
+            "- \`false\`: đã quét sạch, lỗi ở job \`Xuất bản Release\`; xem nhật ký rồi chạy lại đúng job đó." \
+            "- Giá trị khác: chưa quét được; chạy lại đúng job \`virustotal\` của lượt trên, các job sau tự chạy theo." \
+            "- Khi mọi cờ đã được gỡ: chạy lại job \`virustotal\` để quét lại và xuất bản." > body.md
+          title="Phát hành $TAG giữ ở nháp"
+          so="$(gh issue list -R "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number,title --jq ".[] | select(.title == \"$title\") | .number" | head -1)"
+          if [[ -n "$so" ]]; then gh issue comment "$so" -R "$GITHUB_REPOSITORY" --body-file body.md
+          else gh issue create -R "$GITHUB_REPOSITORY" --title "$title" --body-file body.md; fi
+
   # APP_INTEGRITY 2.1.3 (HD-0083): nâng latest trên bản kê tsumind.com sau khi Release đã công khai. Lỗi thì mở Issue,
   # không làm đỏ việc phát hành; kenh-phat-hanh.yml bù mỗi 6 giờ.
   nang-latest:
-    needs: [build, publish, virustotal]   # VirusTotal gắn cờ thì Release về nháp: không được nâng latest trước đó
+    needs: [build, cong-bo]   # chỉ nâng latest khi Release đã công khai
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 25
     environment: versions
     permissions:
       contents: read
