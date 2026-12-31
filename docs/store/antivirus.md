@@ -50,7 +50,7 @@ bản ARM64EC; bản x64/x86 build từ cùng mã nguồn sạch 0/74.
 | Skyhigh | gatewayantimalwarefpsubmission@skyhighsecurity.com | 30/12/2026 | Gmail `1a2c554797721a5d` | Hồ sơ cho đúng mã băm bản 26.12.2403 (hồ sơ 24/12 là của 26.12.2402); đo lại từ 02/01 đến 06/01/2027 |
 | Cylance (Arctic Wolf) | virustotal@arcticwolf.com | 30/12/2026 | Gmail `1a2c554851a9291e`, có thư tự động xác nhận | Hồ sơ cho đúng mã băm bản 26.12.2403 (hồ sơ 24/12 là của 26.12.2402); đo lại từ 02/01 đến 06/01/2027 |
 | Trapmine | fp@trapmine.com | 30/12/2026 | Gmail `1a2c554940b18c12` | Hồ sơ cho đúng mã băm bản 26.12.2403 (hồ sơ 24/12 là của 26.12.2402); đo lại từ 02/01 đến 06/01/2027 |
-| APEX (SecureAge) | https://www.secureage.com/contact-us | 30/12/2026 | không cấp mã, trang báo "Report Submitted" | Hồ sơ cho đúng mã băm bản 26.12.2403 (hồ sơ 24/12 là của 26.12.2402); đo lại từ 02/01 đến 06/01/2027 |
+| APEX (SecureAge) | https://uav.secureage.com/falsepositive/index.php | 30/12/2026 | không cấp mã, trang báo "Report Submitted" | Hồ sơ cho đúng mã băm bản 26.12.2403 (hồ sơ 24/12 là của 26.12.2402); đo lại từ 02/01 đến 06/01/2027 |
 
 Kênh lấy từ https://docs.virustotal.com/docs/false-positive-contacts ngày 24/12/2026.
 

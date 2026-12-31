@@ -264,7 +264,7 @@ jobs:
     needs: publish
     permissions:
       contents: write
-    # tsumind-org/.github @ 8a393eb (feat(ci): workflow dung chung quet VirusTotal, #4)
+    # tsumind-org/.github @ 4c8e422 (ban sua loi bao sach nham, #24)
     uses: tsumind-org/.github/.github/workflows/virustotal.yml@4c8e4229eb95f0adbb9f0a510e1e2733ed30b97a
     with:
       tag: ${{ github.event.inputs.tag || github.ref_name }}
