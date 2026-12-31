@@ -88,6 +88,7 @@ ALLOWED_PREFIXES = [
     "https://docs.virustotal.com/docs/false-positive-contacts",
     "https://www.microsoft.com/en-us/wdsi/filesubmission",
     "https://www.secureage.com/contact-us",
+    "https://uav.secureage.com/falsepositive/index.php",   # biểu mẫu báo nhầm của SecureAge (APEX)
     # Trang kết quả bên thứ ba của /security/ (docs/security/trust.json, phiếu 20261125-SEC2)
     "https://www.ssllabs.com/ssltest/",
     "https://developer.mozilla.org/en-US/observatory/",
