@@ -32,6 +32,7 @@ Phiếu: `logs/handover/20261122-AV1_bao-nham-antivirus.md`. Thư soạn sẵn c
 | 24/12/2026 | `v26.12.2402` | `tsutramon_26.12.2402_windows-x64.zip` | `9f77cc3d9cc9d9bdcec26fbfb99a4decba90c5facce437ef4d669ceb34370e84` | 0+0/74 | - |
 | 24/12/2026 | `v26.12.2403` | `tsutramon_26.12.2403_windows-x64-setup.exe` | `615caffd1b8ac30883d23dc3cb89d58c6976523836e9ea66614e545340b67c1e` | 4+0/74 | Bốn hãng và tên nhận diện như 26.12.2402. Microsoft: không gắn cờ |
 | 24/12/2026 | `v26.12.2403` | `tsutramon_26.12.2403_windows-x64.zip` | `5b40b4d45ddc8580a54d3789041c9bb5d9d4bad8ed0689c6c7bfe9d2fabee564` | 0+0/74 | - |
+| 30/12/2026 (đo lại) | `v26.12.2403` | `tsutramon_26.12.2403_windows-x64-setup.exe` | `615caffd1b8ac30883d23dc3cb89d58c6976523836e9ea66614e545340b67c1e` | 4 cờ | APEX, Cylance, Skyhigh, Trapmine |
 
 Malwarebytes `Malware.Heuristic.2108` là nhận diện heuristic chung (không phải chữ ký mẫu mã độc cụ thể), chỉ trên
 bản ARM64EC; bản x64/x86 build từ cùng mã nguồn sạch 0/74.
@@ -46,6 +47,10 @@ bản ARM64EC; bản x64/x86 build từ cùng mã nguồn sạch 0/74.
 | Trapmine | fp@trapmine.com | 24/12/2026 | - | Đã gửi thư kèm liên kết tải (Gmail chặn tệp `.exe`); chờ trả lời |
 | Cylance | virustotal@arcticwolf.com (danh sách VirusTotal ghi "Arctic Wolf (Aurora)", không ghi tên Cylance) | 24/12/2026 | - | Đã gửi thư kèm liên kết tải (Gmail chặn tệp `.exe`); chờ trả lời |
 | APEX | https://www.secureage.com/contact-us (danh sách VirusTotal ghi "SecureAge", không ghi tên APEX) | 24/12/2026 | - | Đã gửi biểu mẫu "Get support" (sản phẩm CatchPulse), trang báo nhận thành công; chờ trả lời |
+| Skyhigh | gatewayantimalwarefpsubmission@skyhighsecurity.com | 30/12/2026 | Gmail `1a2c554797721a5d` | Hồ sơ cho đúng mã băm bản 26.12.2403 (hồ sơ 24/12 là của 26.12.2402); đo lại từ 02/01 đến 06/01/2027 |
+| Cylance (Arctic Wolf) | virustotal@arcticwolf.com | 30/12/2026 | Gmail `1a2c554851a9291e`, có thư tự động xác nhận | Hồ sơ cho đúng mã băm bản 26.12.2403 (hồ sơ 24/12 là của 26.12.2402); đo lại từ 02/01 đến 06/01/2027 |
+| Trapmine | fp@trapmine.com | 30/12/2026 | Gmail `1a2c554940b18c12` | Hồ sơ cho đúng mã băm bản 26.12.2403 (hồ sơ 24/12 là của 26.12.2402); đo lại từ 02/01 đến 06/01/2027 |
+| APEX (SecureAge) | https://uav.secureage.com/falsepositive/index.php | 30/12/2026 | không cấp mã, trang báo "Report Submitted" | Hồ sơ cho đúng mã băm bản 26.12.2403 (hồ sơ 24/12 là của 26.12.2402); đo lại từ 02/01 đến 06/01/2027 |
 
 Kênh lấy từ https://docs.virustotal.com/docs/false-positive-contacts ngày 24/12/2026.
 
