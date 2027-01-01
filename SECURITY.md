@@ -75,9 +75,9 @@ Get-FileHash "Bin\x64\Release (lite)\TsuTramon.exe"   # so với TsuTramon.exe t
 
 ## Chữ ký số Authenticode
 
-`TsuTramon.exe` **không** được ký Authenticode, và dự án **không có kế hoạch** ký: TsuTramon được xây dựng và phát triển với **chi phí 0 đồng**, trong khi mọi chứng thư ký mã được Windows tin cậy đều tốn phí; chương trình ký miễn phí cho mã nguồn mở (SignPath Foundation) chỉ nhận giấy phép được OSI phê duyệt, còn TsuTramon phải giữ giấy phép Anti 996 của dự án gốc.
+`TsuTramon.exe` **không** được ký Authenticode, và dự án **không có kế hoạch** ký: mọi chứng thư ký mã được Windows tin cậy đều phải mua, còn chương trình ký mã của SignPath Foundation chỉ nhận giấy phép được OSI phê duyệt, trong khi TsuTramon phải giữ giấy phép Anti 996 của dự án gốc.
 
-Vì vậy Windows SmartScreen có thể cảnh báo "Windows protected your PC" khi chạy lần đầu (bấm **More info** → **Run anyway** sau khi đã kiểm tra tệp). Tính toàn vẹn được bảo đảm bằng các cách miễn phí, kiểm được độc lập:
+Vì vậy Windows SmartScreen có thể cảnh báo "Windows protected your PC" khi chạy lần đầu (bấm **More info** → **Run anyway** sau khi đã kiểm tra tệp). Tính toàn vẹn được bảo đảm bằng các cách kiểm được độc lập:
 
 * SHA-256 trong `SHA256SUMS.txt` và trên trang Tải về;<!-- web:bo -->
 * chứng thực nguồn gốc build và SBOM của GitHub (`gh attestation verify`);<!-- /web:bo -->

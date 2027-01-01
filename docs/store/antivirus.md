@@ -63,7 +63,7 @@ Subject: False positive: TsuTramon 26.12.2402 installer (<DETECTION>)
 
 Hello,
 
-We are the developer (TsuMIND) of TsuTramon, a free, source-available network/CPU/memory monitor for the Windows taskbar.
+We are the developer (TsuMIND) of TsuTramon, a source-available network/CPU/memory monitor for the Windows taskbar.
 It is derived from the open project TrafficMonitor by zhongyang219 (see NOTICE.md in the repository).
 Your engine flags our installer as <DETECTION>. We believe this is a false positive and ask you to review it.
 
