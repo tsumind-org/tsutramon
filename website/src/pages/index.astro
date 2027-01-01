@@ -31,17 +31,16 @@ const sanPham = JSON.stringify({
   softwareVersion: ban.phienBan,
   downloadUrl: `${SITE}/download/`,
   inLanguage: 'vi',
-  offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
 }).replace(/</g, '\\u003c');
 ---
-<Trang moTa="TsuTramon: phần mềm theo dõi tốc độ mạng, CPU, RAM trên Windows, giao diện tiếng Việt, gia cố bảo mật, miễn phí và mã nguồn mở." duongDan="/">
+<Trang moTa="TsuTramon: phần mềm theo dõi tốc độ mạng, CPU, RAM trên Windows, giao diện tiếng Việt, gia cố bảo mật." duongDan="/">
   <script is:inline type="application/ld+json" set:html={sanPham} />
   <section class="mo-dau">
     <div class="khung mo-dau__luoi">
       <div class="mo-dau__chu">
         <span class="nhan">Phiên bản {ban.phienBan} · {ban.ngay}</span>
         <h1>Theo dõi tốc độ mạng và tài nguyên máy, <span class="chu-nhan">bằng tiếng Việt</span></h1>
-        <p class="mo-dau__phu">TsuTramon hiện tốc độ mạng, mức dùng CPU, RAM ngay trên thanh tác vụ Windows. Nhẹ, miễn phí, mã nguồn mở và được gia cố bảo mật.</p>
+        <p class="mo-dau__phu">TsuTramon hiện tốc độ mạng, mức dùng CPU, RAM ngay trên thanh tác vụ Windows. Nhẹ và được gia cố bảo mật.</p>
         <div class="mo-dau__nut">
           <a class="nut nut--chinh" href={goiChinh.url}>{goiChinh.loai === 'cai' ? 'Tải bộ cài cho Windows' : 'Tải bản 64-bit (x64)'}</a>
           <a class="nut nut--phu" href="/download/">{goiChinh.loai === 'cai' ? 'Hướng dẫn và kiểm tra tệp' : 'Bản khác và kiểm tra tệp'}</a>

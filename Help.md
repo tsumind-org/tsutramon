@@ -128,7 +128,7 @@ Bản Lite được phát hành **không đo nhiệt độ**. Tính năng đo nh
 
 Ở bản đầy đủ, tính năng này **tắt theo mặc định** vì có thể gây lỗi trên một số máy. Để bật, vào **Cài đặt Chung** → **Theo dõi Phần cứng**. Sau khi bật, các mục nhiệt độ sẽ xuất hiện trong **Sắp xếp hiển thị...** của cửa sổ Taskbar.
 
-Tính năng này dựa trên thư viện mã nguồn mở [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor). Nếu không hiển thị được nhiệt độ hoặc nhiệt độ sai, hãy tải LibreHardwareMonitor về chạy thử:
+Tính năng này dựa trên thư viện [LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor). Nếu không hiển thị được nhiệt độ hoặc nhiệt độ sai, hãy tải LibreHardwareMonitor về chạy thử:
 
 * Nếu LibreHardwareMonitor cũng không hiển thị được → vấn đề nằm ở thư viện/phần cứng, hãy báo cho dự án LibreHardwareMonitor.
 * Nếu bản mới nhất của LibreHardwareMonitor hiển thị đúng → có thể thay tệp `LibreHardwareMonitorLib.dll` trong thư mục TsuTramon bằng tệp mới. **Chỉ tải tệp từ trang chính thức** của LibreHardwareMonitor và kiểm tra chữ ký/mã băm trước khi thay.

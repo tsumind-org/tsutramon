@@ -41,13 +41,13 @@ Kênh ký miễn phí của TsuTramon (ADR-0006). Bảng dưới là giá trị 
 > - Báo khi lưu lượng, CPU hoặc RAM vượt mức bạn đặt; cảnh báo ổ đĩa sắp đầy hoặc có lỗi.
 > - Chi tiết kết nối mạng trên máy.
 >
-> Miễn phí, không quảng cáo, không cần tài khoản. Cấu hình và lịch sử chỉ nằm trên máy bạn. Ứng dụng chỉ kết nối mạng để xem có bản mới hay không.
+> Không cần tài khoản. Cấu hình và lịch sử chỉ nằm trên máy bạn. Ứng dụng chỉ kết nối mạng để xem có bản mới hay không.
 >
 > Bản Microsoft Store không thêm được plugin và giao diện tự làm. Gỡ ứng dụng thì cấu hình và lịch sử cũng bị xoá.
 
 **Từ khoá**: tốc độ mạng, lưu lượng mạng, CPU, RAM, thanh tác vụ
 
-**Bản quyền**: © 2026 TsuMIND. Dựa trên TrafficMonitor, © 2019 zhongyang219. Mã nguồn mở, giấy phép Anti 996 kèm trong gói.
+**Bản quyền**: © 2026 TsuMIND. Dựa trên TrafficMonitor, © 2019 zhongyang219. Giấy phép Anti 996 kèm trong gói.
 
 ## 3. Ghi chú cho người chứng nhận (tiếng Anh)
 

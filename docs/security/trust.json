@@ -68,12 +68,12 @@
     {
       "ma": "E1",
       "ten": "OpenSSF Best Practices",
-      "ly_do": "Không áp dụng: tiêu chí bắt buộc floss_license đòi giấy phép mã nguồn mở được OSI công nhận, còn TsuTramon kế thừa giấy phép Anti 996 của dự án gốc (không thuộc danh sách OSI). Khai \"đạt\" sẽ là khai sai nên không tạo hồ sơ."
+      "ly_do": "Không áp dụng: tiêu chí bắt buộc floss_license đòi giấy phép được OSI công nhận, còn TsuTramon kế thừa giấy phép Anti 996 của dự án gốc (không thuộc danh sách OSI). Khai \"đạt\" sẽ là khai sai nên không tạo hồ sơ."
     },
     {
       "ma": "E8",
       "ten": "Chữ ký số Authenticode (SignPath Foundation)",
-      "ly_do": "Không áp dụng: SignPath Foundation chỉ nhận dự án có giấy phép OSI; chứng thư thương mại tốn phí, trái nguyên tắc chi phí 0 đồng. Thay bằng SHA-256, chứng thực build, manifest ký ECDSA và build tái lập."
+      "ly_do": "Không áp dụng: SignPath Foundation chỉ nhận dự án có giấy phép OSI; dự án không mua chứng thư thương mại. Thay bằng SHA-256, chứng thực build, manifest ký ECDSA và build tái lập."
     },
     {
       "ma": "E7",

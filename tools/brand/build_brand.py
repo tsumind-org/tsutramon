@@ -338,7 +338,7 @@ def make_og(out: Out, owl: Image.Image, c: dict) -> None:
     reg = font("Regular", 28)
     d.text((x, 262), "Theo dõi tốc độ mạng, CPU, RAM", font=reg, fill=hex_rgb(c["text2"]), anchor="ls")
     d.text((x, 302), "trên thanh tác vụ Windows - tiếng Việt,", font=reg, fill=hex_rgb(c["text2"]), anchor="ls")
-    d.text((x, 342), "gia cố bảo mật, miễn phí.", font=reg, fill=hex_rgb(c["text2"]), anchor="ls")
+    d.text((x, 342), "gia cố bảo mật.", font=reg, fill=hex_rgb(c["text2"]), anchor="ls")
     url = "tramon.tsumind.com"
     uf = font("SemiBold", 24)
     pw = round(d.textlength(url, font=uf)) + 56

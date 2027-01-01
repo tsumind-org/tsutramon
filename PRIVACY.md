@@ -8,7 +8,7 @@ hệ sinh thái TsuMIND: [tsumind.com/privacy](https://tsumind.com/privacy).
 
 * Ứng dụng **không có tài khoản** và **không gửi dữ liệu nào của bạn** lên mạng. Cấu hình và lịch sử lưu lượng chỉ nằm
   trên máy (`%AppData%\TsuMIND\TsuTramon`, tới bản 26.12.2403 là `%AppData%\tsutramon`, hoặc thư mục chương trình; bản Microsoft Store cài mới dùng thư mục riêng của gói trong
-  `%LocalAppData%\Packages`, Windows xoá khi bạn gỡ ứng dụng). Không đo đếm (telemetry), không quảng cáo, không mã định
+  `%LocalAppData%\Packages`, Windows xoá khi bạn gỡ ứng dụng). Không đo đếm (telemetry), không mã định
   danh. Nút **Xuất CSV...** (Thống kê lưu lượng) chỉ ghi tệp vào nơi bạn chọn trên máy.
 * TsuTramon đọc địa chỉ IP và địa chỉ MAC của máy chỉ để hiện trong hộp Chi tiết kết nối mạng, không lưu và không gửi đi.
   Tên card mạng bạn chọn hoặc ẩn nằm trong cấu hình; nhật ký gỡ lỗi (mặc định tắt) ghi tên các card.
@@ -31,7 +31,7 @@ nhập trong Windows Credential Manager, hai tệp trạng thái Pro trong thư 
 
 ## Kiểm chứng
 
-Mọi kết nối của ứng dụng được khai trong mã nguồn và kiểm tự động ở mỗi lần thay đổi.<!-- web:bo --> Mã nguồn mở tại
+Mọi kết nối của ứng dụng được khai trong mã nguồn và kiểm tự động ở mỗi lần thay đổi.<!-- web:bo --> Mã nguồn tại
 [tsumind-org/tsutramon](https://github.com/tsumind-org/tsutramon): đường mạng khai ở
 [`network-egress.json`](./network-egress.json); quyết định ở
 [ADR-0003](./docs/adr/0003-du-lieu-o-thiet-bi-go-tai-khoan-pro.md).<!-- /web:bo --> Cách kiểm bản tải về là bản thật:
