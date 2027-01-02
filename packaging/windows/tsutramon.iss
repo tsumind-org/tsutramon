@@ -29,12 +29,17 @@ PrivilegesRequired=lowest
 DefaultDirName={userpf}\TsuMIND\TsuTramon
 DefaultGroupName=TsuMIND
 DisableProgramGroupPage=yes
+; Bỏ trang "Sẵn sàng cài đặt" (LO-0143): còn giấy phép, thư mục, biểu tượng, tiến độ, màn cuối.
+DisableReadyPage=yes
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 ; Giấy phép Anti 996 điều 1: kèm nguyên văn giấy phép
 LicenseFile=..\..\LICENSE
 SetupIconFile=..\..\tsutramon\res\tsutramon.ico
+; Ảnh trình thuật sĩ lấy từ bộ logo, sinh bởi tools/brand/sinh_anh_bo_cai.py (nhiều cỡ cho HiDPI, Setup tự chọn cỡ khớp nhất)
+WizardImageFile=..\..\assets\brand\app\wizard-large-164x314.bmp,..\..\assets\brand\app\wizard-large-202x386.bmp,..\..\assets\brand\app\wizard-large-269x515.bmp,..\..\assets\brand\app\wizard-large-336x643.bmp,..\..\assets\brand\app\wizard-large-430x824.bmp
+WizardSmallImageFile=..\..\assets\brand\app\wizard-small-58x58.bmp,..\..\assets\brand\app\wizard-small-77x77.bmp,..\..\assets\brand\app\wizard-small-97x97.bmp,..\..\assets\brand\app\wizard-small-124x124.bmp
 UninstallDisplayIcon={app}\TsuTramon.exe
 UninstallDisplayName=TsuTramon
 OutputDir={#OutDir}
@@ -49,6 +54,10 @@ RestartApplications=no
 [Languages]
 ; Default.isl trước để chuỗi mới của Inno chưa có trong bản dịch vẫn đủ
 Name: "vi"; MessagesFile: "compiler:Default.isl,Vietnamese.isl"
+
+[Messages]
+; Giấy phép Anti 996 giữ nguyên văn tiếng Anh và vẫn hiện đầy đủ (giấy phép đòi hiển thị); câu giải thích tiếng Việt ở phía trên.
+LicenseLabel3=TsuTramon dùng giấy phép Anti 996 (văn bản gốc tiếng Anh, hiển thị nguyên văn bên dưới): được dùng, sao chép, sửa đổi và phân phối với điều kiện tuân thủ pháp luật lao động. Vui lòng đọc và chọn đồng ý để tiếp tục cài đặt.
 
 [Tasks]
 Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{cm:AdditionalIcons}"; Flags: unchecked
