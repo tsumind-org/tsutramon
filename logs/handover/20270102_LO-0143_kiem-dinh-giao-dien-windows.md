@@ -3,7 +3,7 @@
 - **Mã phiếu**: LO-0143
 - **Từ**: tsumind-org/tsumind-kiem-dinh - **Đến**: tsumind-org/tsutramon
 - **Thời điểm**: 13:12 02/01/2027
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐANG LÀM
 - **Mức**: vừa
 - **Tiêu chí**: I1, I2, I3
 - **AKB**: không
@@ -53,6 +53,6 @@ nên phần đổi kiểu dáng chờ chuẩn mới, phần lỗi chức năng v
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Kiểm định đo lại**:
+- **Đã làm**: dell gộp PR #219 (thanh tốc độ nằm góc dưới phải) và #220 (bộ cài ít màn), theo phiếu kênh #95 của dell. Chưa nhìn trên Windows thật.
+- **Ngày**: 02/01/2027
+- **Kiểm định đo lại**: chưa, chờ chụp lại trên bản phát hành kế.
