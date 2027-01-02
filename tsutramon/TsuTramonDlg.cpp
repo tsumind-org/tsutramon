@@ -1218,6 +1218,17 @@ BOOL CTsuTramonDlg::OnInitDialog()
     SetItemPosition();
     if (theApp.m_cfg_data.m_position_x != -1 && theApp.m_cfg_data.m_position_y != -1)
         SetWindowPos(nullptr, theApp.m_cfg_data.m_position_x, theApp.m_cfg_data.m_position_y, 0, 0, SWP_NOZORDER | SWP_NOSIZE);
+    else
+    {
+        //Lần chạy đầu chưa có vị trí lưu: đặt ở góc dưới bên phải vùng làm việc của màn hình chính, không che giữa màn hình
+        CRect work, rect;
+        GetWindowRect(rect);
+        if (::SystemParametersInfo(SPI_GETWORKAREA, 0, &work, 0))
+        {
+            const int margin = theApp.DPI(12);
+            SetWindowPos(nullptr, work.right - rect.Width() - margin, work.bottom - rect.Height() - margin, 0, 0, SWP_NOZORDER | SWP_NOSIZE);
+        }
+    }
     CheckWindowPos();
 
     //Nạp ảnh nền
